@@ -1,0 +1,558 @@
+---
+// Study Lock-in: protocol -> configuration -> frozen SAS/R package sealed with a
+// SHA-256 manifest and lock record -> gatekeeper at each data site -> aggregate
+// JSON back, viewed here. Everything runs in the browser. The package logic is
+// public/study-lock-in/lockin-core.js (shared with scripts/study-lock-in/e2e.mjs);
+// the frozen macros are public/study-lock-in/lib/, listed in lib/index.json.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const inp = "w-full min-w-0 rounded-md border border-slate-300 bg-white px-2 py-1.5 text-base sm:text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100";
+const F = (k: string, en: string, zh: string, extra = "") => ({ k, en, zh, extra });
+const groups = [
+  { en: "Study", zh: "研究", fields: [F("study_id", "Study ID", "研究代號"), F("version", "Version", "版本"), F("title", "Title", "標題", "sm:col-span-2")] },
+  { en: "Calendar", zh: "期間", fields: [F("study_start", "Index from", "納入起", "date"), F("study_end", "Index to", "納入迄", "date"), F("data_end", "Data end", "資料截止", "date"), F("followup_max_days", "Max follow-up (days)", "最長追蹤（天）")] },
+  { en: "Eligibility", zh: "納入", fields: [F("age_min", "Age from", "年齡下限"), F("age_max", "Age to", "年齡上限"), F("washout_days", "Washout (days)", "Washout（天）"), F("min_enroll_days", "Enrolled before (days)", "納保至少（天）"),
+    F("indication.label", "Indication", "適應症"), F("indication.dx", "ICD-10", "ICD-10"), F("indication.dx9", "ICD-9", "ICD-9"), F("indication.window", "Window (days)", "時間窗（天）")] },
+  { en: "Treatments", zh: "治療", fields: [F("exposure.label", "Exposure", "暴露藥物"), F("exposure.atc", "ATC", "ATC"), F("comparator.label", "Comparator", "對照藥物"), F("comparator.atc", "ATC", "ATC"), F("grace_days", "Grace (days)", "Grace（天）")] },
+  { en: "Outcome", zh: "Outcome", fields: [F("outcome.label", "Outcome", "Outcome"), F("outcome.dx", "ICD-10", "ICD-10"), F("outcome.dx9", "ICD-9", "ICD-9"), F("outcome.death_icd10", "Death causes (ICD-10)", "死因（ICD-10）"),
+    F("outcome.exclude_prior_days", "Exclude if in prior (days)", "先前發生排除（天）")] },
+  { en: "Confounding and release", zh: "干擾控制與輸出", fields: [F("ps.match_ratio", "Match ratio 1:", "配對比 1:"), F("ps.caliper_sd", "Caliper (SD of logit)", "Caliper（logit SD）"), F("ps.iptw_truncate_pct", "Truncate weights (%)", "權重截尾（%）"),
+    F("smd_threshold", "SMD threshold", "SMD 門檻"), F("km_days", "KM time points (days)", "KM 時間點（天）", "sm:col-span-2"), F("min_cell", "Suppress counts below", "小於此數遮蔽"), F("dq.fail_pct", "DQ stop above (%)", "DQ 失敗門檻（%）")] },
+];
+const selects = [
+  { k: "sex", en: "Sex", zh: "性別", opts: [["both", "Both", "皆可"], ["male", "Male", "男"], ["female", "Female", "女"]] },
+  { k: "outcome.setting", en: "Setting", zh: "場域", opts: [["inpatient", "Inpatient", "住院"], ["any", "Any", "不限"]] },
+  { k: "outcome.position", en: "Diagnosis position", zh: "診斷位置", opts: [["primary", "Primary", "主診斷"], ["any", "Any", "不限"]] },
+  { k: "competing_risk", en: "Competing risk", zh: "競爭風險", opts: [["death", "Death", "死亡"], ["none", "None", "無"]] },
+  { k: "ps.iptw_weights", en: "IPTW weights", zh: "IPTW 權重", opts: [["ate", "ATE", "ATE"], ["att", "ATT", "ATT"], ["overlap", "Overlap", "Overlap"]] },
+  { k: "ps.iptw_stabilize", en: "Stabilise", zh: "穩定化", opts: [["yes", "Yes", "是"], ["no", "No", "否"]] },
+];
+---
+
+<BaseLayout
+  title="Study Lock-in — Daniel Tsai"
+  titleZh="Study Lock-in｜蔡相德 Daniel Tsai"
+  description="Turn a study protocol into a locked SAS or R analysis package: one configuration, frozen macros, a SHA-256 manifest and lock record, and a gatekeeper that runs at each data site and releases aggregates only."
+  descriptionZh="把研究計畫書轉成鎖定的 SAS 或 R 分析程式包：一份設定檔、凍結的巨集、SHA-256 清單與鎖定紀錄，以及在各資料庫端執行、只輸出彙總結果的 gatekeeper。"
+>
+  <PageHeader
+    eyebrow="RWE Tools"
+    eyebrowZh="RWE 工具"
+    title="Study Lock-in"
+    description="Protocol → locked SAS/R package → run at each site. Only aggregates come back."
+    descriptionZh="計畫書 → 鎖定的 SAS/R 程式包 → 各資料庫端執行，只帶回彙總結果。"
+  />
+
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8" data-base={base} id="sl-root">
+    <a class="text-sm text-brand-700 hover:underline font-semibold" href={`${base}/tools`}>← <span class="l-en">RWE Tools</span><span class="l-zh">RWE 工具</span></a>
+
+    <ol class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2" role="tablist">
+      <li><button type="button" class="sl-tab" data-tab="cfg"><b>1</b> <span class="l-en">Configure</span><span class="l-zh">設定</span></button></li>
+      <li><button type="button" class="sl-tab" data-tab="lock"><b>2</b> <span class="l-en">Lock</span><span class="l-zh">鎖定</span></button></li>
+      <li><button type="button" class="sl-tab" data-tab="verify"><b>3</b> <span class="l-en">Verify</span><span class="l-zh">驗證</span></button></li>
+      <li><button type="button" class="sl-tab" data-tab="results"><b>4</b> <span class="l-en">Results</span><span class="l-zh">結果</span></button></li>
+    </ol>
+
+    <!-- 1. Configure -->
+    <section data-panel="cfg" class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+      <div class="space-y-5 min-w-0">
+        <div class="sl-card">
+          <div class="flex flex-wrap gap-2 items-center">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500"><span class="l-en">Start from</span><span class="l-zh">從這裡開始</span></span>
+            <button type="button" class="sl-btn" data-act="from-acnu"><span class="l-en">ACNU protocol draft</span><span class="l-zh">ACNU 計畫書草稿</span></button>
+            <label class="sl-btn cursor-pointer"><span class="l-en">Open .cfg</span><span class="l-zh">開啟 .cfg</span><input type="file" accept=".cfg,.txt" class="hidden" data-act="open-cfg" /></label>
+            <button type="button" class="sl-btn" data-act="example"><span class="l-en">Example: SGLT2i vs DPP-4i</span><span class="l-zh">範例：SGLT2i vs DPP-4i</span></button>
+          </div>
+          <p class="mt-2 text-xs text-slate-500 min-h-[1rem]" data-msg="src"></p>
+        </div>
+
+        {groups.map((g) => (
+          <div class="sl-card">
+            <h2 class="sl-h"><span class="l-en">{g.en}</span><span class="l-zh">{g.zh}</span></h2>
+            <div class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {g.fields.map((f) => (
+                <label class={`block min-w-0 ${f.extra === "date" ? "" : f.extra}`}>
+                  <span class="sl-lab"><span class="l-en">{f.en}</span><span class="l-zh">{f.zh}</span></span>
+                  <input class={inp} data-k={f.k} type={f.extra === "date" ? "date" : "text"} />
+                </label>
+              ))}
+              {selects.filter((s) => (g.en === "Eligibility" && s.k === "sex") || (g.en === "Outcome" && s.k.startsWith("outcome.")) || (g.en === "Outcome" && s.k === "competing_risk") || (g.en.startsWith("Confounding") && s.k.startsWith("ps."))).map((s) => (
+                <label class="block min-w-0">
+                  <span class="sl-lab"><span class="l-en">{s.en}</span><span class="l-zh">{s.zh}</span></span>
+                  <select class={inp} data-k={s.k}>{s.opts.map((o) => <option value={o[0]}>{o[1]} / {o[2]}</option>)}</select>
+                </label>
+              ))}
+            </div>
+            {g.en === "Outcome" && (
+              <div class="mt-3 flex flex-wrap gap-4 text-sm">
+                <span class="sl-lab"><span class="l-en">Estimands</span><span class="l-zh">Estimand</span></span>
+                <label><input type="checkbox" data-multi="estimands" value="ITT" /> ITT</label>
+                <label><input type="checkbox" data-multi="estimands" value="PP" /> <span class="l-en">Per-protocol</span><span class="l-zh">Per-protocol</span></label>
+              </div>
+            )}
+            {g.en.startsWith("Confounding") && (
+              <div class="mt-3 flex flex-wrap gap-4 text-sm">
+                <span class="sl-lab">PS</span>
+                <label><input type="checkbox" data-multi="ps.methods" value="match" /> <span class="l-en">Matching</span><span class="l-zh">配對</span></label>
+                <label><input type="checkbox" data-multi="ps.methods" value="iptw" /> IPTW</label>
+              </div>
+            )}
+          </div>
+        ))}
+
+        <div class="sl-card">
+          <h2 class="sl-h"><span class="l-en">Exclusions</span><span class="l-zh">排除條件</span></h2>
+          <div class="mt-3 space-y-2" data-list="excl"></div>
+          <button type="button" class="sl-link mt-2" data-add="excl">+ <span class="l-en">Add</span><span class="l-zh">新增</span></button>
+        </div>
+        <div class="sl-card">
+          <h2 class="sl-h"><span class="l-en">Baseline covariates</span><span class="l-zh">基準共變項</span></h2>
+          <div class="mt-3 space-y-2" data-list="cov"></div>
+          <button type="button" class="sl-link mt-2" data-add="cov">+ <span class="l-en">Add</span><span class="l-zh">新增</span></button>
+        </div>
+      </div>
+
+      <aside class="min-w-0">
+        <div class="lg:sticky lg:top-20 sl-card">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="sl-h">study.cfg</h2>
+            <div class="flex gap-3">
+              <button type="button" class="sl-link" data-act="copy-cfg"><span class="l-en">Copy</span><span class="l-zh">複製</span></button>
+              <button type="button" class="sl-link" data-act="save-cfg"><span class="l-en">Download</span><span class="l-zh">下載</span></button>
+            </div>
+          </div>
+          <div data-cfg-errs class="mt-2"></div>
+          <pre class="sl-pre mt-2 max-h-[34rem]" data-cfg-text></pre>
+          <button type="button" class="sl-primary mt-3 w-full" data-go="lock"><span class="l-en">Next: lock →</span><span class="l-zh">下一步：鎖定 →</span></button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 2. Lock -->
+    <section data-panel="lock" class="mt-6 space-y-5" hidden>
+      <div class="sl-card">
+        <h2 class="sl-h"><span class="l-en">Protocol to seal with the configuration</span><span class="l-zh">與設定一起封存的計畫書</span></h2>
+        <div class="mt-3 flex flex-wrap items-center gap-3 text-sm">
+          <label class="sl-btn cursor-pointer"><span class="l-en">Attach protocol</span><span class="l-zh">附上計畫書</span><input type="file" class="hidden" data-act="protocol" /></label>
+          <span data-protocol-name class="text-slate-600"></span>
+        </div>
+        <p class="mt-2 text-xs text-slate-500"><span class="l-en">HARPER protocol (Word, PDF or Markdown). Without one, the parameter annex stands as the protocol.</span><span class="l-zh">HARPER 計畫書（Word、PDF 或 Markdown）。未附上時，以參數附錄作為計畫書。</span></p>
+        <button type="button" class="sl-primary mt-4" data-act="build"><span class="l-en">Build locked package</span><span class="l-zh">產生鎖定程式包</span></button>
+        <p class="mt-2 text-sm min-h-[1.25rem]" data-msg="build"></p>
+      </div>
+      <div data-lock-out hidden class="space-y-5">
+        <div class="sl-card">
+          <p class="sl-lab"><span class="l-en">Lock record SHA-256: register this</span><span class="l-zh">鎖定紀錄 SHA-256：登錄這個值</span></p>
+          <p class="mt-1 font-mono text-sm sm:text-base break-all text-slate-900" data-lock-sha></p>
+          <p class="mt-1 text-xs text-slate-500" data-lock-id></p>
+          <div class="mt-3 flex flex-wrap gap-3">
+            <button type="button" class="sl-btn" data-act="dl-zip"><span class="l-en">Download package (.zip)</span><span class="l-zh">下載程式包（.zip）</span></button>
+            <button type="button" class="sl-btn" data-act="dl-lock"><span class="l-en">Download LOCK.json</span><span class="l-zh">下載 LOCK.json</span></button>
+            <button type="button" class="sl-btn" data-act="copy-reg"><span class="l-en">Copy registration text</span><span class="l-zh">複製登錄文字</span></button>
+          </div>
+        </div>
+        <div class="sl-card">
+          <h2 class="sl-h"><span class="l-en">Public timestamp</span><span class="l-zh">公開時間戳記</span></h2>
+          <div class="mt-3 grid gap-3 sm:grid-cols-3 text-sm">
+            <a class="sl-reg" target="_blank" rel="noopener" href="https://zenodo.org/uploads/new"><b>Zenodo</b><span class="l-en">New upload → add LOCK.json → paste the text → Publish. You get a DOI.</span><span class="l-zh">New upload → 上傳 LOCK.json → 貼上文字 → Publish，取得 DOI。</span></a>
+            <a class="sl-reg" target="_blank" rel="noopener" href="https://osf.io/registries/osf/new"><b>OSF Registries</b><span class="l-en">New registration → attach LOCK.json and the protocol → paste the text.</span><span class="l-zh">New registration → 附上 LOCK.json 與計畫書 → 貼上文字。</span></a>
+            <div class="sl-reg"><b>GitHub release</b>
+              <input class={inp} placeholder="owner/repo" data-gh-repo />
+              <a class="sl-link mt-1 inline-block" target="_blank" rel="noopener" data-gh-link href="#"><span class="l-en">Open the release form →</span><span class="l-zh">開啟 release 表單 →</span></a>
+            </div>
+          </div>
+        </div>
+        <details class="sl-card">
+          <summary class="sl-h cursor-pointer"><span class="l-en">Files and hashes</span><span class="l-zh">檔案與 hash</span> <span data-nfiles class="text-slate-500 font-normal"></span></summary>
+          <div class="mt-3 overflow-x-auto"><table class="sl-table" data-files></table></div>
+        </details>
+        <div class="sl-card text-sm text-slate-700">
+          <h2 class="sl-h"><span class="l-en">Run at each site</span><span class="l-zh">在各資料庫端執行</span></h2>
+          <pre class="sl-pre mt-2">sas -sysin "&lt;package&gt;\sas\run_gatekeeper.sas" -sysparm "&lt;path&gt;\site.cfg"
+Rscript "&lt;package&gt;/r/run_gatekeeper.R" "&lt;path&gt;/site.cfg"</pre>
+          <p class="mt-2 text-xs text-slate-500"><span class="l-en">site.cfg (template in site/) holds the data paths and the registered hash. Keep it outside the package. Bring back the release folder only.</span><span class="l-zh">site.cfg（範本在 site/）只放資料路徑與登錄的 hash，放在程式包外面。只帶回 release 資料夾。</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Verify -->
+    <section data-panel="verify" class="mt-6 space-y-5" hidden>
+      <div class="sl-card">
+        <div class="grid gap-3 sm:grid-cols-[auto_minmax(0,1fr)] items-end">
+          <label class="sl-btn cursor-pointer"><span class="l-en">Choose package .zip</span><span class="l-zh">選擇程式包 .zip</span><input type="file" accept=".zip" class="hidden" data-act="verify" /></label>
+          <label class="block min-w-0"><span class="sl-lab"><span class="l-en">Registered SHA-256 (optional)</span><span class="l-zh">登錄的 SHA-256（選填）</span></span><input class={inp + " font-mono"} data-expected /></label>
+        </div>
+        <div class="mt-4" data-verify-out></div>
+      </div>
+    </section>
+
+    <!-- 4. Results -->
+    <section data-panel="results" class="mt-6 space-y-5" hidden>
+      <div class="sl-card">
+        <div class="flex flex-wrap gap-3 items-center">
+          <label class="sl-btn cursor-pointer"><span class="l-en">Open gatekeeper output (.json)</span><span class="l-zh">開啟 gatekeeper 輸出（.json）</span><input type="file" accept=".json" multiple class="hidden" data-act="results" /></label>
+          <button type="button" class="sl-link" data-act="sample"><span class="l-en">Synthetic test run (SAS and R)</span><span class="l-zh">合成資料測試（SAS 與 R）</span></button>
+        </div>
+      </div>
+      <div data-results class="space-y-5"></div>
+    </section>
+  </div>
+
+  <style is:global>
+    .sl-tab { width: 100%; text-align: left; padding: 0.55rem 0.8rem; border: 1px solid var(--color-slate-200); border-radius: 0.7rem; font-size: 0.9rem; font-weight: 700; color: var(--color-slate-600); background: #fff; }
+    .sl-tab b { display: inline-block; width: 1.4rem; height: 1.4rem; border-radius: 999px; background: var(--color-slate-100); text-align: center; line-height: 1.4rem; font-size: 0.75rem; margin-right: 0.25rem; }
+    .sl-tab[aria-selected="true"] { border-color: var(--color-brand-600); color: var(--color-brand-800); background: var(--color-brand-50); }
+    .sl-tab[aria-selected="true"] b { background: var(--color-brand-600); color: #fff; }
+    .sl-card { border: 1px solid var(--color-slate-200); border-radius: 0.9rem; background: #fff; padding: 1rem 1.1rem; min-width: 0; }
+    .sl-h { font-size: 0.95rem; font-weight: 800; color: var(--color-slate-900); }
+    .sl-lab { display: block; font-size: 0.72rem; font-weight: 700; color: var(--color-slate-500); margin-bottom: 0.2rem; }
+    .sl-btn { display: inline-flex; align-items: center; gap: 0.3rem; border: 1px solid var(--color-brand-600); color: var(--color-brand-700); background: #fff; border-radius: 0.55rem; padding: 0.4rem 0.75rem; font-size: 0.85rem; font-weight: 700; }
+    .sl-btn:hover { background: var(--color-brand-50); }
+    .sl-primary { background: var(--color-brand-700); color: #fff; border-radius: 0.6rem; padding: 0.55rem 1rem; font-weight: 700; font-size: 0.9rem; }
+    .sl-primary:hover { background: var(--color-brand-800); }
+    .sl-primary:disabled { opacity: 0.5; }
+    .sl-link { color: var(--color-brand-700); font-weight: 700; font-size: 0.85rem; }
+    .sl-link:hover { text-decoration: underline; }
+    .sl-pre { background: var(--color-slate-50); border: 1px solid var(--color-slate-200); border-radius: 0.6rem; padding: 0.6rem 0.7rem; font-size: 0.72rem; line-height: 1.45; overflow: auto; white-space: pre; }
+    .sl-row { display: grid; grid-template-columns: 7rem minmax(0, 1fr) 8.5rem minmax(0, 1fr) minmax(0, 0.8fr) 6.5rem 1.5rem; gap: 0.4rem; align-items: center; }
+    .sl-row.excl { grid-template-columns: 7rem minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr) 6.5rem 1.5rem; }
+    .sl-row .x { color: var(--color-slate-400); font-weight: 700; }
+    .sl-row .x:hover { color: #be123c; }
+    .sl-row-head { font-size: 0.68rem; font-weight: 700; color: var(--color-slate-500); }
+    @media (max-width: 700px) {
+      .sl-row, .sl-row.excl { grid-template-columns: 1fr 1fr; border-top: 1px solid var(--color-slate-100); padding-top: 0.5rem; }
+      .sl-row-head { display: none; }
+    }
+    .sl-reg { display: block; border: 1px solid var(--color-slate-200); border-radius: 0.7rem; padding: 0.7rem 0.8rem; color: var(--color-slate-600); }
+    .sl-reg b { display: block; color: var(--color-slate-900); margin-bottom: 0.25rem; }
+    a.sl-reg:hover { border-color: var(--color-brand-600); }
+    .sl-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+    .sl-table th { text-align: left; font-size: 0.68rem; font-weight: 700; color: var(--color-slate-500); padding: 0.25rem 0.5rem 0.3rem 0; border-bottom: 1px solid var(--color-slate-200); white-space: nowrap; }
+    .sl-table td { padding: 0.3rem 0.5rem 0.3rem 0; border-bottom: 1px solid var(--color-slate-100); vertical-align: top; }
+    .sl-table td.num, .sl-table th.num { text-align: right; }
+    .sl-ok { color: #047857; font-weight: 800; }
+    .sl-bad { color: #be123c; font-weight: 800; }
+    .sl-warn { color: #92400e; }
+    .sl-sup { color: var(--color-slate-400); }
+    .sl-err { color: #9f1239; background: #fff1f2; border: 1px solid #fecdd3; border-radius: 0.5rem; padding: 0.45rem 0.6rem; font-size: 0.78rem; }
+    .sl-big { font-size: 1.8rem; font-weight: 800; color: var(--color-slate-900); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  </style>
+
+  <script>
+    type Cfg = Record<string, string>;
+    const root = document.getElementById("sl-root")!;
+    const BASE = root.dataset.base || "";
+    const CORE_URL = BASE + "/study-lock-in/lockin-core.js";
+    const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T;
+    const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll(s)] as T[];
+    const T = (en: string, zh: string) => `<span class="l-en">${en}</span><span class="l-zh">${zh}</span>`;
+    const esc = (s: unknown) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+    const words = (s: string) => (s || "").trim().split(/\s+/).filter(Boolean);
+    const KEY = "studylockin.cfg";
+    let core: any = null;
+    // A runtime import that the bundler leaves alone: the core is a static file
+    // in public/, shared with the Node test harness.
+    const importUrl = new Function("u", "return import(u)") as (u: string) => Promise<any>;
+    const loadCore = async () => (core ||= await importUrl(CORE_URL));
+
+    // ---------- tabs
+    const show = (tab: string) => {
+      $$("[data-tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
+      $$("[data-panel]").forEach((p) => ((p as HTMLElement).hidden = p.getAttribute("data-panel") !== tab));
+      try { history.replaceState(null, "", "#" + tab); } catch {}
+    };
+    $$("[data-tab]").forEach((b) => b.addEventListener("click", () => show(b.dataset.tab!)));
+    $$("[data-go]").forEach((b) => b.addEventListener("click", () => { show(b.dataset.go!); window.scrollTo({ top: root.offsetTop - 20 }); }));
+
+    // ---------- state: flat cfg plus the two lists
+    type Cov = { name: string; label: string; type: string; codes: string; dx9: string; window: string };
+    type Ex = { name: string; label: string; dx: string; dx9: string; window: string };
+    let cfg: Cfg = {};
+    let covs: Cov[] = [];
+    let excl: Ex[] = [];
+    let protocol: { name: string; data: Uint8Array } | null = null;
+
+    const fromCfg = (c: Cfg) => {
+      cfg = { ...c };
+      covs = words(c.covariates).map((n) => ({ name: n, label: c[`cov.${n}.label`] || "", type: c[`cov.${n}.type`] || "dx",
+        codes: c[`cov.${n}.type`] === "drug" ? c[`cov.${n}.atc`] || "" : c[`cov.${n}.dx`] || "", dx9: c[`cov.${n}.dx9`] || "", window: c[`cov.${n}.window`] || "-365 -1" }));
+      excl = words(c.exclusions).map((n) => ({ name: n, label: c[`excl.${n}.label`] || "", dx: c[`excl.${n}.dx`] || "", dx9: c[`excl.${n}.dx9`] || "", window: c[`excl.${n}.window`] || "-99999 0" }));
+      for (const k of Object.keys(cfg)) if (k.startsWith("cov.") || k.startsWith("excl.")) delete cfg[k];
+      paint();
+    };
+    // Typed code lists are read the way the macros read them: ICD-10 and ATC as
+    // prefixes, wildcards and dots dropped, ranges such as I10-I15 expanded.
+    const toCfg = (): Cfg => {
+      const c: Cfg = { ...cfg };
+      const n10 = (s: string) => (core ? core.icd10Codes(s).join(" ") : s);
+      const n9 = (s: string) => (core ? core.icd9Codes(s).join(" ") : s);
+      const na = (s: string) => (core ? core.atcCodes(s).join(" ") : s);
+      for (const k of ["indication.dx", "outcome.dx", "outcome.death_icd10"]) c[k] = n10(c[k] || "");
+      for (const k of ["indication.dx9", "outcome.dx9"]) c[k] = n9(c[k] || "");
+      for (const k of ["exposure.atc", "comparator.atc"]) c[k] = na(c[k] || "");
+      c.covariates = covs.map((x) => x.name).join(" ");
+      for (const x of covs) {
+        c[`cov.${x.name}.label`] = x.label || x.name; c[`cov.${x.name}.type`] = x.type;
+        if (x.type === "dx") { c[`cov.${x.name}.dx`] = n10(x.codes); c[`cov.${x.name}.dx9`] = n9(x.dx9); }
+        if (x.type === "drug") { c[`cov.${x.name}.atc`] = na(x.codes); c[`cov.${x.name}.nhi`] = ""; }
+        if (!["age", "male", "index_year"].includes(x.type)) c[`cov.${x.name}.window`] = x.window;
+      }
+      c.exclusions = excl.map((x) => x.name).join(" ");
+      for (const x of excl) { c[`excl.${x.name}.label`] = x.label || x.name; c[`excl.${x.name}.dx`] = n10(x.dx); c[`excl.${x.name}.dx9`] = n9(x.dx9); c[`excl.${x.name}.window`] = x.window; }
+      return c;
+    };
+
+    const TYPES = [["dx", "Diagnosis", "診斷"], ["drug", "Drug (ATC)", "藥物（ATC）"], ["age", "Age", "年齡"], ["male", "Male sex", "男性"], ["index_year", "Index year", "納入年"],
+      ["n_op_visits", "Outpatient visits", "門診次數"], ["n_ip_admissions", "Admissions", "住院次數"], ["any_ip_admission", "Any admission", "曾住院"]];
+    const rowInp = (v: string, f: string, ph: string, cls = "") => `<input class="${"w-full min-w-0 rounded-md border border-slate-300 px-2 py-1 text-base sm:text-xs " + cls}" data-f="${f}" value="${esc(v)}" placeholder="${esc(ph)}" />`;
+    const paintLists = () => {
+      const cl = $("[data-list=cov]");
+      cl.innerHTML = `<div class="sl-row sl-row-head"><span>${T("Name", "代號")}</span><span>${T("Label", "名稱")}</span><span>${T("Type", "類型")}</span><span>${T("ICD-10 or ATC", "ICD-10 或 ATC")}</span><span>ICD-9</span><span>${T("Window", "時間窗")}</span><span></span></div>` +
+        covs.map((x, i) => `<div class="sl-row" data-i="${i}">${rowInp(x.name, "name", "name", "font-mono")}${rowInp(x.label, "label", "label")}
+          <select class="w-full rounded-md border border-slate-300 px-1 py-1 text-base sm:text-xs" data-f="type">${TYPES.map(([v, en, zh]) => `<option value="${v}" ${v === x.type ? "selected" : ""}>${en} / ${zh}</option>`).join("")}</select>
+          ${["dx", "drug"].includes(x.type) ? rowInp(x.codes, "codes", x.type === "drug" ? "C10AA" : "I50") : "<span></span>"}
+          ${x.type === "dx" ? rowInp(x.dx9, "dx9", "428") : "<span></span>"}
+          ${["age", "male", "index_year"].includes(x.type) ? "<span></span>" : rowInp(x.window, "window", "-365 -1", "font-mono")}
+          <button type="button" class="x" data-del="${i}" aria-label="remove">×</button></div>`).join("");
+      const el = $("[data-list=excl]");
+      el.innerHTML = `<div class="sl-row excl sl-row-head"><span>${T("Name", "代號")}</span><span>${T("Label", "名稱")}</span><span>ICD-10</span><span>ICD-9</span><span>${T("Window", "時間窗")}</span><span></span></div>` +
+        excl.map((x, i) => `<div class="sl-row excl" data-i="${i}">${rowInp(x.name, "name", "name", "font-mono")}${rowInp(x.label, "label", "label")}${rowInp(x.dx, "dx", "E10")}${rowInp(x.dx9, "dx9", "")}${rowInp(x.window, "window", "-99999 0", "font-mono")}
+          <button type="button" class="x" data-del="${i}" aria-label="remove">×</button></div>`).join("");
+    };
+    const paintFields = () => {
+      $$<HTMLInputElement>("[data-k]").forEach((el) => { el.value = cfg[el.dataset.k!] ?? ""; });
+      $$<HTMLInputElement>("[data-multi]").forEach((el) => { el.checked = words(cfg[el.dataset.multi!]).includes(el.value); });
+    };
+    let keysText = "";
+    const paintCfg = () => {
+      const c = toCfg();
+      try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {}
+      if (!core) return;
+      const text = core.cfgText(c);
+      $("[data-cfg-text]").textContent = text;
+      const errs = keysText ? core.validateCfg(core.parseCfg(text), keysText) : [];
+      $("[data-cfg-errs]").innerHTML = errs.length ? `<div class="sl-err">${errs.map(esc).join("<br>")}</div>` : `<p class="text-xs sl-ok">✓ ${T("Valid for the gatekeeper", "gatekeeper 可接受")}</p>`;
+    };
+    const paint = () => { paintFields(); paintLists(); paintCfg(); };
+
+    root.addEventListener("input", (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.dataset.k) cfg[t.dataset.k] = t.value;
+      else if (t.dataset.multi) cfg[t.dataset.multi] = $$<HTMLInputElement>(`[data-multi="${t.dataset.multi}"]`).filter((x) => x.checked).map((x) => x.value).join(" ");
+      else if (t.dataset.f) {
+        const row = t.closest<HTMLElement>("[data-i]")!, list = row.parentElement!.dataset.list, i = +row.dataset.i!;
+        const arr: any[] = list === "cov" ? covs : excl;
+        arr[i][t.dataset.f] = t.dataset.f === "name" ? t.value.toLowerCase().replace(/[^a-z0-9_]/g, "_") : t.value;
+        if (t.dataset.f === "type") { paintLists(); }
+      } else return;
+      paintCfg();
+    });
+    root.addEventListener("change", (e) => { const t = e.target as HTMLElement; if (t.dataset.f === "type") paintLists(); });
+    root.addEventListener("click", (e) => {
+      const t = (e.target as HTMLElement).closest<HTMLElement>("[data-del],[data-add]");
+      if (!t) return;
+      if (t.dataset.add === "cov") covs.push({ name: "cov" + (covs.length + 1), label: "", type: "dx", codes: "", dx9: "", window: "-365 -1" });
+      else if (t.dataset.add === "excl") excl.push({ name: "excl" + (excl.length + 1), label: "", dx: "", dx9: "", window: "-99999 0" });
+      else {
+        const list = t.closest<HTMLElement>("[data-list]")!.dataset.list;
+        (list === "cov" ? covs : excl).splice(+t.dataset.del!, 1);
+      }
+      paintLists(); paintCfg();
+    });
+
+    const msg = (k: string, html: string) => { $(`[data-msg="${k}"]`).innerHTML = html; };
+    const download = (name: string, data: BlobPart, type = "application/octet-stream") => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([data], { type }));
+      a.download = name; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    };
+
+    // ---------- sources
+    const fromAcnu = (quiet = false) => {
+      let hand: any = null, draft: any = null;
+      try { hand = JSON.parse(localStorage.getItem("studylockin.handoff") || "null"); } catch {}
+      try { draft = JSON.parse(localStorage.getItem("aspen.protocol-builder.acnu") || "null"); } catch {}
+      const s = hand?.state || draft;
+      if (!s) { if (!quiet) msg("src", T("No ACNU protocol draft in this browser yet. Open the ACNU builder first.", "這個瀏覽器還沒有 ACNU 計畫書草稿，請先到 ACNU builder。") + ` <a class="sl-link" href="${BASE}/tools/active-comparator-new-user">ACNU builder →</a>`); return false; }
+      const r = core.fromAcnuDraft(s);
+      fromCfg(r.cfg);
+      if (hand?.markdown) { protocol = { name: (r.cfg.study_id || "protocol") + "_protocol.md", data: new TextEncoder().encode(hand.markdown) }; paintProtocol(); }
+      msg("src", `${T("Read from your ACNU draft", "已讀取 ACNU 草稿")}: <b>${esc(s.title || r.cfg.title)}</b>` +
+        (r.skipped.length ? `<br><span class="sl-warn">${T("Not carried over", "未帶入")}: ${r.skipped.map(esc).join("; ")}</span>` : ""));
+      return true;
+    };
+    $("[data-act=from-acnu]").addEventListener("click", () => fromAcnu());
+    $("[data-act=example]").addEventListener("click", () => { fromCfg(core.EXAMPLE); msg("src", T("Example loaded.", "已載入範例。")); });
+    $<HTMLInputElement>("[data-act=open-cfg]").addEventListener("change", async (e) => {
+      const f = (e.target as HTMLInputElement).files?.[0]; if (!f) return;
+      try { fromCfg(core.parseCfg(await f.text())); msg("src", `${T("Opened", "已開啟")} ${esc(f.name)}`); }
+      catch (err: any) { msg("src", `<span class="sl-bad">${esc(err.message)}</span>`); }
+    });
+    $("[data-act=copy-cfg]").addEventListener("click", () => navigator.clipboard?.writeText($("[data-cfg-text]").textContent || ""));
+    $("[data-act=save-cfg]").addEventListener("click", () => download("study.cfg", $("[data-cfg-text]").textContent || "", "text/plain"));
+
+    // ---------- lock
+    const paintProtocol = () => { $("[data-protocol-name]").textContent = protocol ? protocol.name : ""; };
+    $<HTMLInputElement>("[data-act=protocol]").addEventListener("change", async (e) => {
+      const f = (e.target as HTMLInputElement).files?.[0]; if (!f) return;
+      protocol = { name: f.name, data: new Uint8Array(await f.arrayBuffer()) }; paintProtocol();
+    });
+    let built: any = null;
+    let drugDb: any = null;
+    $("[data-act=build]").addEventListener("click", async () => {
+      const btn = $<HTMLButtonElement>("[data-act=build]"); btn.disabled = true;
+      try {
+        const c = toCfg();
+        const errs = core.validateCfg(core.parseCfg(core.cfgText(c)), keysText);
+        if (errs.length) throw new Error(errs.join("; "));
+        msg("build", T("Resolving ATC codes to NHI drug codes…", "把 ATC 對應到健保藥品代碼…"));
+        drugDb ||= await (await fetch(core.DRUG_DB_URL)).json();
+        const filled = core.fillNhi(c, drugDb);
+        msg("build", T("Fetching the frozen library…", "讀取凍結的程式庫…"));
+        const lib = await core.fetchLibrary(BASE + "/study-lock-in");
+        msg("build", T("Hashing and sealing…", "計算 hash 並封存…"));
+        built = await core.buildPackage({ cfg: filled, libFiles: lib.files, protocol });
+        const nE = words(filled["exposure.nhi"]).length, nC = words(filled["comparator.nhi"]).length;
+        msg("build", `<span class="sl-ok">✓</span> ${T(`Sealed ${built.files.length} files. NHI codes: ${nE} exposure, ${nC} comparator.`, `已封存 ${built.files.length} 個檔案。健保藥品代碼：暴露 ${nE}、對照 ${nC}。`)}`);
+        $("[data-lock-out]").hidden = false;
+        $("[data-lock-sha]").textContent = built.lockSha;
+        $("[data-lock-id]").textContent = `${built.lock.lock_id} · ${built.lock.created_utc}`;
+        $("[data-nfiles]").textContent = `(${built.files.length})`;
+        const hs: Record<string, string> = {};
+        for (const ln of built.manifest.trim().split("\n")) hs[ln.slice(66)] = ln.slice(0, 64);
+        $("[data-files]").innerHTML = `<tr><th>${T("File", "檔案")}</th><th>SHA-256</th></tr>` +
+          built.files.map((f: any) => `<tr><td class="font-mono">${esc(f.path)}</td><td class="font-mono text-slate-500">${esc(hs[f.path] ? hs[f.path].slice(0, 16) + "…" : "")}</td></tr>`).join("");
+        paintGh();
+        download(built.root + ".zip", built.zip, "application/zip");
+      } catch (err: any) {
+        msg("build", `<span class="sl-bad">${esc(err.message)}</span>`);
+      } finally { btn.disabled = false; }
+    });
+    const regText = () => built ? `Study Lock-in lock record\nStudy: ${built.lock.study_id} v${built.lock.version} (${built.lock.design})\nLock ID: ${built.lock.lock_id}\nCreated: ${built.lock.created_utc}\nSHA-256 of LOCK.json: ${built.lockSha}\nConfiguration SHA-256: ${built.lock.config_sha256}\nProtocol SHA-256: ${built.lock.protocol_sha256}\n` : "";
+    const paintGh = () => {
+      const repo = ($<HTMLInputElement>("[data-gh-repo]").value || "").trim();
+      const a = $<HTMLAnchorElement>("[data-gh-link]");
+      a.href = /^[\w.-]+\/[\w.-]+$/.test(repo) && built
+        ? `https://github.com/${repo}/releases/new?tag=${encodeURIComponent("lock-" + built.lock.lock_id)}&title=${encodeURIComponent("Lock " + built.lock.lock_id)}&body=${encodeURIComponent(regText())}`
+        : "https://docs.github.com/repositories/releasing-projects-on-github/managing-releases-in-a-repository";
+    };
+    $("[data-gh-repo]").addEventListener("input", paintGh);
+    $("[data-act=dl-zip]").addEventListener("click", () => built && download(built.root + ".zip", built.zip, "application/zip"));
+    $("[data-act=dl-lock]").addEventListener("click", () => built && download("LOCK.json", built.lockText, "application/json"));
+    $("[data-act=copy-reg]").addEventListener("click", () => navigator.clipboard?.writeText(regText()));
+
+    // ---------- verify
+    $<HTMLInputElement>("[data-act=verify]").addEventListener("change", async (e) => {
+      const f = (e.target as HTMLInputElement).files?.[0]; if (!f) return;
+      const out = $("[data-verify-out]");
+      out.innerHTML = T("Hashing…", "計算 hash…");
+      const r = await core.verifyPackage(new Uint8Array(await f.arrayBuffer()), $<HTMLInputElement>("[data-expected]").value);
+      const bad = r.checks.filter((c: any) => !c.ok);
+      out.innerHTML = `<p class="sl-big ${r.ok ? "sl-ok" : "sl-bad"}">${r.ok ? T("✓ Intact", "✓ 未被更動") : T("✗ Refused", "✗ 拒絕")}</p>
+        <p class="mt-1 text-sm text-slate-600">${esc(r.lock?.lock_id || f.name)} · ${r.checks.length} ${T("checks", "項檢查")}${r.lockSha ? ` · LOCK.json <span class="font-mono break-all">${r.lockSha}</span>` : ""}</p>
+        ${!$<HTMLInputElement>("[data-expected]").value ? `<p class="mt-1 text-xs sl-warn">${T("Compare the LOCK.json hash with the registered one, or paste it above.", "請將 LOCK.json 的 hash 與登錄值比對，或貼在上方。")}</p>` : ""}
+        <div class="mt-3 overflow-x-auto"><table class="sl-table"><tr><th></th><th>${T("Check", "項目")}</th><th>${T("Detail", "細節")}</th></tr>
+        ${[...bad, ...r.checks.filter((c: any) => c.ok)].map((c: any) => `<tr><td class="${c.ok ? "sl-ok" : "sl-bad"}">${c.ok ? "✓" : "✗"}</td><td class="font-mono">${esc(c.item)}</td><td class="font-mono text-slate-500 break-all">${esc(c.detail)}</td></tr>`).join("")}</table></div>`;
+    });
+
+    // ---------- results viewer
+    const nf = (x: any, d = 2) => (x === null || x === undefined ? `<span class="sl-sup" title="suppressed">&lt;k</span>` : typeof x === "number" ? (Number.isInteger(x) ? x.toLocaleString("en-US") : x.toFixed(d)) : esc(x));
+    const ci = (e: any) => (e.hr == null ? `<span class="sl-sup">${T("suppressed", "已遮蔽")}</span>` : `<b>${e.hr.toFixed(2)}</b> <span class="text-slate-500">(${e.lcl.toFixed(2)}–${e.ucl.toFixed(2)})</span>`);
+    const MLAB: Record<string, string> = { crude: T("Crude", "未調整"), match: T("PS matched", "PS 配對"), iptw: "IPTW" };
+    const kmSvg = (rows: any[], r: any) => {
+      const W = 520, H = 170, P = 34;
+      const days = [...new Set(rows.map((x) => x.day))] as number[];
+      const maxD = Math.max(...days), maxY = Math.max(0.01, ...rows.map((x) => x.cif ?? 0)) * 1.15;
+      const X = (d: number) => P + (d / maxD) * (W - P - 8), Y = (y: number) => H - 22 - (y / maxY) * (H - 34);
+      const line = (arm: number, col: string) => {
+        const pts = [[0, 0], ...rows.filter((x) => x.arm === arm && x.cif != null).map((x) => [x.day, x.cif])];
+        return `<polyline fill="none" stroke="${col}" stroke-width="2" points="${pts.map(([d, y]) => `${X(d).toFixed(1)},${Y(y).toFixed(1)}`).join(" ")}"/>`;
+      };
+      return `<svg viewBox="0 0 ${W} ${H}" class="w-full max-w-xl" role="img" aria-label="cumulative incidence">
+        <line x1="${P}" y1="${H - 22}" x2="${W - 8}" y2="${H - 22}" stroke="#cbd5e1"/><line x1="${P}" y1="8" x2="${P}" y2="${H - 22}" stroke="#cbd5e1"/>
+        ${days.map((d) => `<text x="${X(d)}" y="${H - 8}" font-size="10" text-anchor="middle" fill="#64748b">${d}</text>`).join("")}
+        <text x="${P - 4}" y="${Y(maxY / 1.15) + 3}" font-size="10" text-anchor="end" fill="#64748b">${((maxY / 1.15) * 100).toFixed(0)}%</text>
+        ${line(1, "var(--color-brand-600)")}${line(0, "#94a3b8")}
+        <text x="${W - 10}" y="18" font-size="11" text-anchor="end" fill="var(--color-brand-700)">${esc(r.exposure)}</text>
+        <text x="${W - 10}" y="32" font-size="11" text-anchor="end" fill="#64748b">${esc(r.comparator)}</text></svg>`;
+    };
+    const renderResult = (r: any, other: any) => {
+      const est = r.estimates || [];
+      const cmp = other ? new Map((other.estimates || []).map((e: any) => [e.analysis + "/" + e.method, e])) : null;
+      const km = (r.km || []).filter((x: any) => x.analysis === est[0]?.analysis && x.method === (est.find((e: any) => e.method === "iptw") ? "iptw" : "crude"));
+      const bal = (r.baseline || []).filter((b: any) => b.method === "crude");
+      const bm = (m: string) => new Map((r.baseline || []).filter((b: any) => b.method === m).map((b: any) => [b.covariate + "|" + b.level, b]));
+      const bmatch = bm("match"), biptw = bm("iptw");
+      return `<div class="sl-card">
+        <p class="sl-lab">${esc(r.language)} · ${esc(r.data_model)} · ${esc(r.site_id)} · ${esc(r.lock_id)}</p>
+        <h2 class="mt-1 text-lg font-extrabold text-slate-900">${esc(r.exposure)} vs ${esc(r.comparator)}: ${esc(r.outcome)}</h2>
+        <p class="text-xs text-slate-500">n = ${nf(r.counts?.n)} (${nf(r.counts?.n1)} vs ${nf(r.counts?.n0)}) · ${T("counts below", "小於")} ${r.min_cell} ${T("suppressed", "已遮蔽")}: ${r.suppressed_cells} ${T("cells", "格")}</p>
+        <div class="mt-3 overflow-x-auto"><table class="sl-table"><tr><th>${T("Analysis", "分析")}</th><th>${T("Method", "方法")}</th><th>HR (95% CI)</th><th class="num">${T("Events", "事件")}</th>${cmp ? `<th>${esc(other.language)}</th><th class="num">|ΔHR|</th>` : ""}</tr>
+        ${est.map((e: any) => { const o: any = cmp?.get(e.analysis + "/" + e.method); return `<tr><td>${esc(e.analysis)}</td><td>${MLAB[e.method] || esc(e.method)}</td><td>${ci(e)}</td><td class="num">${nf(e.events1)} / ${nf(e.events0)}</td>${cmp ? `<td>${o ? ci(o) : ""}</td><td class="num font-mono">${o && e.hr != null && o.hr != null ? Math.abs(e.hr - o.hr).toExponential(1) : ""}</td>` : ""}</tr>`; }).join("")}</table></div>
+        ${km.length ? `<div class="mt-4"><p class="sl-lab">${T("Cumulative incidence", "累積發生率")} (${esc(km[0].analysis)}, ${MLAB[km[0].method] || ""})</p>${kmSvg(km, r)}</div>` : ""}
+      </div>
+      <div class="grid gap-5 lg:grid-cols-2">
+        <div class="sl-card"><h3 class="sl-h">${T("Attrition", "納入流程")}</h3><div class="mt-2 overflow-x-auto"><table class="sl-table"><tr><th>${T("Step", "步驟")}</th><th class="num">n</th><th class="num">${T("Excluded", "排除")}</th></tr>
+          ${(r.attrition || []).map((a: any) => `<tr><td>${esc(a.label)}</td><td class="num">${nf(a.n)}</td><td class="num">${a.excluded == null && a.step === 0 ? "" : nf(a.excluded)}</td></tr>`).join("")}</table></div></div>
+        <div class="sl-card"><h3 class="sl-h">${T("Events and rates", "事件與發生率")}</h3><div class="mt-2 overflow-x-auto"><table class="sl-table"><tr><th></th><th></th><th class="num">n</th><th class="num">${T("Events", "事件")}</th><th class="num">PY</th><th class="num">/1000 PY</th></tr>
+          ${(r.outcomes || []).map((o: any) => `<tr><td>${esc(o.analysis)} ${MLAB[o.method] || ""}</td><td>${o.arm === 1 ? esc(r.exposure) : esc(r.comparator)}</td><td class="num">${nf(o.n)}</td><td class="num">${nf(o.events)}</td><td class="num">${nf(o.person_years, 0)}</td><td class="num">${nf(o.ir_per_1000py, 1)}</td></tr>`).join("")}</table></div></div>
+      </div>
+      <div class="sl-card"><h3 class="sl-h">${T("Baseline and balance (SMD)", "基準特徵與平衡（SMD）")}</h3><div class="mt-2 overflow-x-auto"><table class="sl-table"><tr><th></th><th class="num">${esc(r.exposure)}</th><th class="num">${esc(r.comparator)}</th><th class="num">SMD</th>${bmatch.size ? `<th class="num">${T("matched", "配對後")}</th>` : ""}${biptw.size ? `<th class="num">IPTW</th>` : ""}</tr>
+        ${bal.map((b: any) => { const k = b.covariate + "|" + b.level, f = (v: any) => (b.kind === "binary" ? (v == null ? nf(null) : v.toFixed(1) + "%") : v == null ? nf(null) : v.toFixed(1)); const s = (x: any) => (x?.smd == null ? nf(null) : `<span class="${Math.abs(x.smd) > 0.1 ? "sl-warn font-bold" : ""}">${x.smd.toFixed(3)}</span>`);
+          return `<tr><td>${esc(b.covariate)}${b.level ? " " + esc(b.level) : ""}</td><td class="num">${f(b.value1)}</td><td class="num">${f(b.value0)}</td><td class="num">${s(b)}</td>${bmatch.size ? `<td class="num">${s(bmatch.get(k))}</td>` : ""}${biptw.size ? `<td class="num">${s(biptw.get(k))}</td>` : ""}</tr>`; }).join("")}</table></div></div>`;
+    };
+    const renderDq = (d: any) => {
+      const rows = [...d.rules].sort((a: any, b: any) => ["FAIL", "WARN", "PASS", "SKIP"].indexOf(a.status) - ["FAIL", "WARN", "PASS", "SKIP"].indexOf(b.status));
+      const cnt = (s: string) => d.rules.filter((x: any) => x.status === s).length;
+      return `<div class="sl-card"><p class="sl-lab">${T("Data quality", "資料品質")} · ${esc(d.language)} · ${esc(d.data_model)} · ${esc(d.site_id)}</p>
+        <p class="sl-big ${d.overall === "FAIL" ? "sl-bad" : d.overall === "WARN" ? "sl-warn" : "sl-ok"}">${esc(d.overall)}</p>
+        <p class="text-xs text-slate-500">${cnt("PASS")} pass · ${cnt("WARN")} warn · ${cnt("FAIL")} fail · ${cnt("SKIP")} skip</p>
+        <details class="mt-2"><summary class="sl-link cursor-pointer">${T("All rules", "全部規則")}</summary><div class="mt-2 overflow-x-auto"><table class="sl-table"><tr><th></th><th>${T("Table", "表")}</th><th>${T("Field", "欄位")}</th><th>${T("Check", "檢查")}</th><th class="num">${T("Rows", "筆數")}</th><th class="num">${T("Failing", "不符")}</th></tr>
+        ${rows.map((x: any) => `<tr><td class="${x.status === "FAIL" ? "sl-bad" : x.status === "WARN" ? "sl-warn" : x.status === "PASS" ? "sl-ok" : "sl-sup"}">${esc(x.status)}</td><td>${esc(x.table)}</td><td class="font-mono">${esc(x.field)}</td><td>${esc(x.check)}</td><td class="num">${nf(x.n_checked)}</td><td class="num">${nf(x.n_fail)}${x.pct_fail ? ` <span class="text-slate-500">(${x.pct_fail}%)</span>` : ""}</td></tr>`).join("")}</table></div></details></div>`;
+    };
+    const renderFail = (f: any) => `<div class="sl-card"><p class="sl-lab">${T("Failure report", "失敗報告")} · ${esc(f.language)} · ${esc(f.site_id)}</p>
+      <p class="sl-big sl-bad">${T("Stopped at", "停在")}: ${esc(f.stage)}</p><p class="mt-2 font-mono text-sm break-words">${esc(f.message)}</p><p class="mt-2 text-xs text-slate-500">${esc(f.note)}</p></div>`;
+    const renderLog = (l: any) => `<div class="sl-card"><p class="sl-lab">${T("Execution log", "執行紀錄")} · ${esc(l.language)} · ${esc(l.software)}</p>
+      <p class="text-sm"><b class="${l.status === "success" ? "sl-ok" : "sl-bad"}">${esc(l.status)}</b> · ${esc(l.lock_id)} · ${esc(l.started_utc)} → ${esc(l.finished_utc)} · ${l.files_verified} ${T("files verified", "個檔案已驗證")}</p>
+      <p class="mt-1 text-xs text-slate-500">${(l.steps || []).map((s: any) => esc(s.step)).join(" → ")}</p>
+      <details class="mt-2"><summary class="sl-link cursor-pointer">${T("Parameters applied", "套用的參數")} (${Object.keys(l.parameters || {}).length})</summary><pre class="sl-pre mt-2 max-h-72">${esc(Object.entries(l.parameters || {}).map(([k, v]) => `${k} = ${String(v).length > 120 ? String(v).slice(0, 120) + " …" : v}`).join("\n"))}</pre></details></div>`;
+    const showResults = (docs: any[]) => {
+      const res = docs.filter((d) => d.kind === "study-lockin-result");
+      const html = [
+        ...res.map((r, i) => renderResult(r, res.length === 2 ? res[1 - i] : null)).slice(0, res.length === 2 ? 1 : res.length),
+        ...docs.filter((d) => d.kind === "study-lockin-failure").map(renderFail),
+        ...docs.filter((d) => d.kind === "study-lockin-dq").slice(0, 1).map(renderDq),
+        ...docs.filter((d) => d.kind === "study-lockin-execution-log").map(renderLog),
+      ];
+      const unknown = docs.filter((d) => !String(d.kind || "").startsWith("study-lockin"));
+      $("[data-results]").innerHTML = html.join("") + (unknown.length ? `<p class="sl-err">${T("Not a gatekeeper file", "不是 gatekeeper 輸出")}: ${unknown.length}</p>` : "");
+    };
+    $<HTMLInputElement>("[data-act=results]").addEventListener("change", async (e) => {
+      const fs = [...((e.target as HTMLInputElement).files || [])];
+      const docs: any[] = [];
+      for (const f of fs) { try { docs.push(JSON.parse(await f.text())); } catch { docs.push({ kind: "bad" }); } }
+      showResults(docs);
+    });
+    $("[data-act=sample]").addEventListener("click", async () => {
+      const idx = await (await fetch(BASE + "/study-lock-in/samples/index.json")).json();
+      showResults(await Promise.all(idx.files.map(async (f: string) => (await fetch(BASE + "/study-lock-in/samples/" + f)).json())));
+    });
+
+    // ---------- start
+    (async () => {
+      await loadCore();
+      try { keysText = await (await fetch(BASE + "/study-lock-in/lib/designs/acnu.keys")).text(); } catch {}
+      let saved: Cfg | null = null;
+      try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch {}
+      const want = new URLSearchParams(location.search).get("from");
+      if (want === "acnu" && fromAcnu(true)) {}
+      else if (saved) fromCfg(saved);
+      else if (!fromAcnu(true)) fromCfg(core.EXAMPLE);
+      const h = location.hash.slice(1);
+      show(["cfg", "lock", "verify", "results"].includes(h) ? h : "cfg");
+    })();
+  </script>
+</BaseLayout>

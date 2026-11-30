@@ -37,6 +37,16 @@ export const toolsList = (base: string) => [
   },
   // Study Lock-in goes here (row 2, first).
   {
+    name: "Study Lock-in",
+    blurb: "Turn a protocol into a locked SAS or R analysis package.",
+    note: "Hash-sealed · runs at each site",
+    href: `${base}/tools/study-lock-in`,
+    cta: "Lock an analysis",
+    blurbZh: "把計畫書轉成鎖定的 SAS 或 R 分析程式包。",
+    noteZh: "hash 封存 · 各資料庫端執行",
+    ctaZh: "鎖定分析",
+  },
+  {
     name: "RWE Studio",
     blurb: "Clean a small hospital dataset and run the analysis in R.",
     note: "Experimental · data stays on your device",

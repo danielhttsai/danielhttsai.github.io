@@ -1286,6 +1286,9 @@ Schneeweiss S, Rassen JA, Glynn RJ, Avorn J, Mogun H, Brookhart MA. High-dimensi
           <button type="button" data-action="copy" class="text-brand-700 hover:underline font-semibold text-sm">
             📋 Copy
           </button>
+          <button type="button" data-action="to-lockin" class="text-brand-700 hover:underline font-semibold text-sm" title="Carry these parameters and this protocol into Study Lock-in, which seals them with the frozen SAS and R analysis code.">
+            🔒 Lock the analysis
+          </button>
           <button type="button" data-action="reset" class="ml-auto text-slate-500 hover:text-rose-600 hover:underline text-sm font-semibold">
             Clear all
           </button>
@@ -3909,6 +3912,14 @@ _Drafted with the AsPEN protocol builder (${today})._
       };
 
       // ── Markdown download / copy ─────────────────────
+      // Study Lock-in reads the same draft from localStorage; the handoff adds the
+      // protocol text so the lock seals the protocol together with its parameters.
+      document.querySelector("[data-action='to-lockin']")?.addEventListener("click", () => {
+        try {
+          localStorage.setItem("studylockin.handoff", JSON.stringify({ state: readForm(), markdown: preview.textContent || "", at: new Date().toISOString() }));
+        } catch (e) { console.error(e); }
+        location.href = BASE + "/tools/study-lock-in?from=acnu";
+      });
       document.querySelector("[data-action='download-md']")?.addEventListener("click", async () => {
         let body = preview.textContent || "";
         try {

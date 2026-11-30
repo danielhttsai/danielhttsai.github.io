@@ -1,0 +1,4 @@
+{
+  "note": "Gatekeeper output from the synthetic end-to-end test (RWE Studio synthetic NHIRD, 30,000 people, seed 20261130). SIMULATED DATA.",
+  "files": ["hhf_sas_result_set.json", "hhf_r_result_set.json", "hhf_sas_dq_report.json", "hhf_sas_execution_log.json", "fault_sas_failure_report.json"]
+}

@@ -1,0 +1,15 @@
+{
+"kind":"study-lockin-failure",
+"format":1,
+"lock_id":"SGLT2i-DPP4i-MACE-v1.0.0-20261130T071839Z",
+"study_id":"SGLT2i-DPP4i-MACE",
+"site_id":"SYNTH01",
+"language":"SAS",
+"software":"SAS 9.04.01M7P080520 X64_10PRO",
+"library_version":"1.0.0",
+"created_utc":"2026-11-30T07:39:40Z",
+"stage":"ps",
+"error_class":"SAS error",
+"message":"File WORK.LK_FAULT_INJECTED_AT_THIS_STEP.DATA does not exist.",
+"note":"No results were produced. This report holds system messages only."
+}
