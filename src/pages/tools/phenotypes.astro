@@ -132,11 +132,13 @@ const others = (v: Validation) =>
         </label>
       </div>
       <p class="mt-1.5 text-xs text-slate-500 min-h-[1rem]" aria-live="polite" data-ph-status></p>
-      <nav class="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm" aria-label="Sections" data-i18n-attr="aria-label" data-en-aria-label="Sections" data-zh-aria-label="分類">
+      <nav data-ph-nav class="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm" aria-label="Sections" data-i18n-attr="aria-label" data-en-aria-label="Sections" data-zh-aria-label="分類">
         {groups.map((g) => (
           <a href={`#${g.key}`} class="font-semibold text-brand-700 hover:underline"><span class="l-en">{g.en}</span><span class="l-zh">{g.zh}</span> <span class="font-normal text-slate-500" data-ph-count={g.key}>{g.items.length}</span></a>
         ))}
       </nav>
+      <!-- While searching or filtering: the matching entries by name, per section. -->
+      <div data-ph-hits hidden class="mt-2 max-h-[40vh] overflow-y-auto text-sm leading-relaxed space-y-4"></div>
     </div>
 
     {groups.map((g) => (
@@ -350,6 +352,16 @@ const others = (v: Validation) =>
       var status = document.querySelector("[data-ph-status]");
       var none = document.querySelector("[data-ph-none]");
       var total = entries.length;
+      // British and American spellings match each other (ischaemic / ischemic, oedema / edema).
+      function norm(t) { return t.toLowerCase().replace(/ae/g, "e").replace(/oe/g, "e"); }
+      var nav = document.querySelector("[data-ph-nav]");
+      var hits = document.querySelector("[data-ph-hits]");
+      // Section names in both languages, taken from the section links.
+      var navLabel = {};
+      [].forEach.call(nav.querySelectorAll("a"), function (a) {
+        var key = a.getAttribute("href").slice(1);
+        navLabel[key] = [].map.call(a.querySelectorAll(".l-en, .l-zh"), function (x) { return x.outerHTML; }).join("");
+      });
 
       // The database list follows the country choice.
       function syncDbOptions() {
@@ -365,12 +377,12 @@ const others = (v: Validation) =>
       // country or database choice keeps the entries with a study from it and
       // shows only those studies.
       function filter() {
-        var words = (input.value || "").toLowerCase().split(/\s+/).filter(Boolean);
+        var words = norm(input.value || "").split(/\s+/).filter(Boolean);
         var c = selCountry.value, d = selDb.value;
         var byPlace = !!(c || d);
         var shown = 0;
         entries.forEach(function (e) {
-          var hay = e.getAttribute("data-hay");
+          var hay = e.hayN || (e.hayN = norm(e.getAttribute("data-hay")));
           var ok = words.every(function (w) { return hay.indexOf(w) >= 0; });
           var rows = [].slice.call(e.querySelectorAll("[data-ph-row]"));
           var hit = 0;
@@ -402,12 +414,55 @@ const others = (v: Validation) =>
           document.querySelectorAll('[data-ph-count="' + s.getAttribute("data-ph-section") + '"]').forEach(function (el) { el.textContent = String(n); });
         });
         none.hidden = shown !== 0;
+        // List what matched under the search bar, by section, each name a link to its entry.
+        var filtering = words.length > 0 || byPlace;
+        hits.hidden = !filtering || shown === 0;
+        nav.hidden = filtering && shown > 0;
+        if (filtering) {
+          hits.innerHTML = "";
+          sections.forEach(function (s) {
+            var es = [].slice.call(s.querySelectorAll("[data-ph-entry]:not([hidden])"));
+            if (!es.length) return;
+            // Entries whose own name has the words, in bold on their own line; the
+            // entries that matched only somewhere in their studies, on a second line.
+            var named = function (e) { var n = norm(e.querySelector(".ph-name").textContent); return words.length > 0 && words.every(function (w) { return n.indexOf(w) >= 0; }); };
+            var main = words.length ? es.filter(named) : es;
+            var rest = words.length ? es.filter(function (e) { return !named(e); }) : [];
+            var block = document.createElement("div");
+            var head = document.createElement("a");
+            head.href = "#" + s.getAttribute("data-ph-section");
+            head.className = "block text-xs font-bold uppercase tracking-widest text-brand-700 hover:underline";
+            head.innerHTML = navLabel[s.getAttribute("data-ph-section")];
+            block.appendChild(head);
+            function line(list, cls, label) {
+              if (!list.length) return;
+              var p = document.createElement("p");
+              p.className = cls;
+              if (label) p.innerHTML = label;
+              list.forEach(function (e, i) {
+                if (i) p.appendChild(document.createTextNode(" · "));
+                var a = document.createElement("a");
+                a.href = "#" + e.id;
+                a.className = "hover:text-brand-700 hover:underline";
+                a.textContent = e.querySelector(".ph-name").textContent.trim();
+                p.appendChild(a);
+              });
+              block.appendChild(p);
+            }
+            line(main, "font-bold text-slate-900");
+            line(rest, "text-[13px] text-slate-500",
+              '<span class="l-en">Mentioned in the studies of: </span><span class="l-zh">研究內容提到：</span>');
+            hits.appendChild(block);
+          });
+        }
         var zh = document.documentElement.lang === "zh-Hant";
         status.textContent = words.length || byPlace ? (zh ? "符合 " + shown + " 筆，共 " + total + " 筆" : shown + " of " + total + " match") : "";
       }
       input.addEventListener("input", filter);
       // "Show all N studies", and a click on a clamped setting line, open in place.
       document.addEventListener("click", function (ev) {
+        var hit = ev.target.closest("[data-ph-hits] a");
+        if (hit && hit.getAttribute("href") === location.hash) { ev.preventDefault(); goTo(); return; }
         var more = ev.target.closest("[data-ph-more]");
         if (more) { var e = more.closest("[data-ph-entry]"); e.setAttribute("data-open", ""); e.classList.add("show-all"); return; }
         var cl = ev.target.closest("[data-ph-clamp]");
