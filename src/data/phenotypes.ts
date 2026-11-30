@@ -13,7 +13,8 @@
 // no validation study (a methods paper, a study that only used the definition)
 // were not carried over.
 
-import { VALIDATIONS, HIGH_IMPACT } from "./phenotype-evidence";
+import { VALIDATIONS, HIGH_IMPACT, PHEVALUATOR, OHDSI_COHORTS } from "./phenotype-evidence";
+import { SYSTEMS } from "./phenotype-systems";
 
 /** One validation study: an algorithm compared with a reference standard, accuracy measured. */
 export interface Validation {
@@ -30,7 +31,35 @@ export interface Validation {
   agree?: string;        // agreement figures that are not PPV / sensitivity (drug records, cause of death)
   abstractOnly?: boolean; // only the abstract could be read: nothing beyond it is recorded
   note?: string;
+  noteZh?: string;
+  appliedTo?: string;    // a database the algorithm was then used in / written for (db is where accuracy was measured)
+  appliedToZh?: string;
+  appliedKey?: string;   // "country|db" of appliedTo, so the database filter finds the row
+  sys?: string;          // another coding system validated (Read v2, ICPC-2, KCD-7 ...) ...
+  codes?: string;        // ... and its codes (never SNOMED CT: licence)
+  ppvN?: number; sensN?: number; specN?: number; npvN?: number; // leading figure in percent, for tools
   cite: string; short: string; doi?: string; pmid?: string;
+}
+
+/** A published PheValuator (OHDSI) silver-standard estimate: not a chart-review validation. */
+export interface PheValuatorEstimate {
+  db: string; country: string; cohort?: string;
+  sens?: string; spec?: string; ppv?: string; npv?: string;
+  sensN?: number; specN?: number; ppvN?: number; npvN?: number;
+  cite?: string; short: string; doi?: string; pmid?: string; url?: string;
+}
+
+/** A matching cohort definition in the OHDSI Phenotype Library (Circe JSON). */
+export interface OhdsiCohort { id: number; name: string; json: string; github?: string; }
+
+/** One entry's definition in one coding system, and where it came from. */
+export interface CodeList {
+  codes?: string;        // absent when the licence forbids reproducing them (then url + n)
+  n?: number;
+  kind: "validation" | "published" | "map" | "rule" | "library" | "link";
+  label: string; labelZh: string;
+  note?: string;
+  url?: string; short?: string; doi?: string; pmid?: string;
 }
 
 /** A definition used in a claims / EHR study in a journal with JIF >= 15. Not a validation:
@@ -45,17 +74,28 @@ export interface HighImpactUse {
 
 /** Clinical area, used to sub-group each section on the page. */
 export type Area = "cv" | "metab" | "renal" | "resp" | "neuro" | "cancer" | "gi" | "msk" | "eye" | "inf" | "injury" | "safety" | "preg" | "death" | "other"
+  | "vax" | "expdef" | "covdef" | "outdef"
   | "glu" | "cvdrug" | "anticoag" | "psydrug" | "pain" | "general";
+
+export type Role = "population" | "covariate" | "outcome";
+export type Section = "diseases" | "exposures" | "populations" | "methods";
 
 export interface Phenotype {
   name: string;
   area?: Area;
+  section?: Section;
+  roles?: Role[];
+  links?: string[];      // names of related entries (history vs acute event, methods that apply)
   codes?: string;        // the entry's general definition (what the builders fill in)
   notes?: string;
+  notesZh?: string;
   definition?: string;
   atc?: string[];        // drugs: ATC prefixes for the NHI drug-code lookup
   validations?: Validation[];
   highImpact?: HighImpactUse[];
+  pheValuator?: PheValuatorEstimate[];
+  ohdsi?: OhdsiCohort[];
+  systems?: Record<string, CodeList>;
 }
 
 export const AREAS: Record<Area, { en: string; zh: string }> = {
@@ -74,6 +114,10 @@ export const AREAS: Record<Area, { en: string; zh: string }> = {
   preg: { en: "Pregnancy and birth", zh: "懷孕與出生" },
   death: { en: "Death", zh: "死亡" },
   other: { en: "Other", zh: "其他" },
+  vax: { en: "Vaccines", zh: "疫苗" },
+  expdef: { en: "Exposure and comparator definitions", zh: "暴露與對照定義" },
+  covdef: { en: "Covariate proxies and indices", zh: "共變項代理與指數" },
+  outdef: { en: "Outcome definitions and follow-up", zh: "結局定義與追蹤" },
   glu: { en: "Glucose-lowering", zh: "降血糖藥" },
   cvdrug: { en: "Cardiovascular", zh: "心血管用藥" },
   anticoag: { en: "Anticoagulants", zh: "抗凝血劑" },
@@ -82,7 +126,7 @@ export const AREAS: Record<Area, { en: string; zh: string }> = {
   general: { en: "General", zh: "一般" },
 };
 
-export const PHENOTYPES: Record<"indications" | "exposures" | "outcomes", Phenotype[]> = {
+export const PHENOTYPES: Record<"indications" | "exposures" | "outcomes" | "populations" | "methods", Phenotype[]> = {
   indications: [
     { name: "Type 2 diabetes (T2DM)", area: "metab", codes: "ICD-10 E11.* (or ICD-9 250.*0 / 250.*2); confirm by ≥1 antidiabetic dispensing", notes: "Exclude T1DM (E10.*) separately in the exclusion section." },
     { name: "Hypertension", area: "cv", codes: "ICD-10 I10-I15; or ≥2 dispensings of antihypertensive (ATC C02-C09) within 365 d", notes: "" },
@@ -102,7 +146,8 @@ export const PHENOTYPES: Record<"indications" | "exposures" | "outcomes", Phenot
       // PMID 41000540, Methods). This used to say G40.812, one code of the
       // G40.81x family the paper actually validated.
       codes: "Base cohort: ≥2 epilepsy diagnosis records (ICD-10 G40/G41; ICD-9-CM 345). Confirmed LGS: \"ICD-10 LGS codes (all G40.81 codes) or at least one rufinamide prescription\", i.e. any G40.81x. Probable LGS: \"aged 10 years or younger when simultaneously prescribed 3 or more antiseizure medications (ASMs), with any ICD-9/10 code for developmental delay\" and no codes for other etiologies (code lists in the paper's Supplementary Tables 1-2).",
-      notes: "NHIRD-CGRD two-stage validation: NHIRD identification adjusted by CGRD EMR-confirmed PPV (68% confirmed, 42% probable). 2018 PPV-adjusted prevalence ~2.4 / 100,000 overall (0.6 adult, 10.2 paediatric).",
+      notes: "Validated in CGRD by chart review, 2011-2020: PPV 68% for confirmed and 42% for probable LGS. The same algorithm was then applied to NHIRD 2007-2018 (190 confirmed LGS), and NHIRD prevalence and incidence were adjusted with the CGRD PPV, assuming the same error in both databases. 2018 PPV-adjusted prevalence about 2.4 per 100,000 (0.6 adult, 10.2 paediatric).",
+      notesZh: "在 CGRD 以病歷審查驗證（2011–2020）：確診 LGS 的 PPV 68%，疑似 LGS 42%。同一演算法再套用到 NHIRD 2007–2018（190 位確診 LGS），並以 CGRD 的 PPV 校正 NHIRD 的盛行率與發生率，假設兩個資料庫的誤差相同。2018 年校正後盛行率約每十萬人 2.4（成人 0.6，兒童 10.2）。",
     },
     // Added 2026-11-24 with their validation studies; no general code set of their own yet:
     // the algorithms are in the studies.
@@ -135,6 +180,10 @@ export const PHENOTYPES: Record<"indications" | "exposures" | "outcomes", Phenot
     { name: "Glaucoma", area: "eye" },
     { name: "Diabetic macular oedema", area: "eye" },
     { name: "Age-related macular degeneration", area: "eye" },
+    // Added 2026-11-30 with ICD-9-era and key-database validations.
+    { name: "Peptic ulcer", area: "gi" },
+    { name: "Psoriatic arthritis", area: "msk" },
+    { name: "Treatment-resistant depression", area: "neuro" },
   ],
   exposures: [
     { name: "Metformin", area: "glu", atc: ["A10BA02"], codes: "ATC A10BA02", notes: "" },
@@ -158,6 +207,7 @@ export const PHENOTYPES: Record<"indications" | "exposures" | "outcomes", Phenot
     // Added 2026-11-24 with their validation studies; no general code set of their own yet:
     // the algorithms are in the studies.
     { name: "Prescription drug records (general)", area: "general" },
+    { name: "Vaccination records", area: "vax" },
   ],
   outcomes: [
     {
@@ -327,24 +377,150 @@ export const PHENOTYPES: Record<"indications" | "exposures" | "outcomes", Phenot
     { name: "Surgical site infection", area: "inf" },
     { name: "Burn injury", area: "injury" },
     { name: "Carbon monoxide poisoning", area: "injury" },
+    // Added 2026-11-30 with ICD-9-era and key-database validations.
+    { name: "Ventricular arrhythmia / sudden cardiac death", area: "cv" },
+    { name: "COPD exacerbation", area: "resp" },
+    { name: "Congenital heart defects", area: "preg" },
+    { name: "Stillbirth", area: "preg" },
+  ],
+  // Special populations (not diseases). Pregnancy, mother-infant linkage and TB contact stay in
+  // `indications` for the builders and are moved to this section by SECTION_OF below.
+  populations: [
+    { name: "Pregnancy start date and gestational age", area: "preg" },
+    { name: "Long-term-care / nursing-home residents", area: "other" },
+    { name: "Kidney transplant recipients", area: "renal" },
+    { name: "Cancer patients (registry linkage)", area: "cancer" },
+  ],
+  // Definition methods: how exposures, comparators, covariates and outcomes are built from records.
+  methods: [
+    { name: "Treatment episodes: days' supply and grace periods", area: "expdef" },
+    { name: "Discontinuation and switching", area: "expdef" },
+    { name: "Dose and cumulative dose (DDD)", area: "expdef" },
+    { name: "Adherence (PDC / MPR)", area: "expdef" },
+    { name: "Exposure windows (current / recent / past)", area: "expdef" },
+    { name: "Over-the-counter and out-of-pocket drugs missing from claims", area: "expdef" },
+    { name: "In-hospital drug use missing from outpatient claims", area: "expdef" },
+    { name: "Active comparator, new-user design", area: "expdef" },
+    { name: "Non-user / unexposed comparator", area: "expdef" },
+    { name: "Obesity / BMI", area: "covdef" },
+    { name: "Alcohol use", area: "covdef" },
+    { name: "Socioeconomic status (insurance premium, income, region)", area: "covdef" },
+    { name: "Laboratory-defined states (eGFR stage, HbA1c)", area: "covdef" },
+    { name: "Charlson comorbidity index", area: "covdef" },
+    { name: "Elixhauser comorbidity index", area: "covdef" },
+    { name: "Diabetes Complications Severity Index (DCSI)", area: "covdef" },
+    { name: "CHA2DS2-VASc and HAS-BLED from claims", area: "covdef" },
+    { name: "Claims-based frailty index", area: "covdef" },
+    { name: "Polypharmacy and medication counts", area: "covdef" },
+    { name: "Healthcare utilisation proxies", area: "covdef" },
+    { name: "Look-back window", area: "covdef" },
+    { name: "Diagnosis position and care setting", area: "outdef" },
+    { name: "Event-date accuracy", area: "outdef" },
+    { name: "Death ascertainment", area: "outdef" },
+    { name: "End of follow-up and loss to follow-up", area: "outdef" },
+    { name: "Washout and incident vs recurrent events", area: "outdef" },
   ],
 };
+
+// Page sections and roles. Conditions and outcomes form one "diseases" section; a disease can
+// define a population, act as a covariate, or be an outcome. A separate outcome entry exists only
+// where the event definition differs from the history definition, and the two are linked.
+const SECTION_OF: Record<string, Section> = {
+  Pregnancy: "populations", "Mother-infant linkage": "populations", "Tuberculosis contact": "populations",
+  Smoking: "methods",
+};
+const AREA_OF: Record<string, Area> = { Smoking: "covdef" };
+const ONLY_OUTCOME = new Set(["All-cause mortality", "Cardiovascular death", "Cause of death (death certificates)", "3-point MACE", "4-point MACE",
+  "Dementia (incident)", "Stillbirth", "Preterm birth / gestational age"]);
+const ONLY_POPULATION = new Set(["Lennox-Gastaut Syndrome (LGS)", "Treatment-resistant depression"]);
+const LINKS: [string, string][] = [
+  ["Heart failure", "Heart failure hospitalisation"], ["Dementia", "Dementia (incident)"], ["Asthma", "Asthma exacerbation"],
+  ["COPD", "COPD exacerbation"], ["Ischemic stroke", "Stroke (any type)"], ["Myocardial infarction (MI)", "Acute coronary syndrome"],
+  ["Hip fracture", "Any fracture"], ["Pregnancy", "Pregnancy start date and gestational age"], ["Pregnancy", "Mother-infant linkage"],
+  ["All-cause mortality", "Death ascertainment"], ["Cardiovascular death", "Death ascertainment"],
+  ["Cause of death (death certificates)", "Death ascertainment"], ["Intracranial haemorrhage", "Diagnosis position and care setting"],
+  ["Ischemic stroke", "Diagnosis position and care setting"], ["Myocardial infarction (MI)", "Diagnosis position and care setting"],
+  ["Major depressive disorder", "Treatment-resistant depression"], ["Cancer (any)", "Cancer patients (registry linkage)"],
+  ["End-stage kidney disease / dialysis", "Kidney transplant recipients"], ["Chronic kidney disease (CKD)", "Laboratory-defined states (eGFR stage, HbA1c)"],
+];
+{
+  const byName = new Map(Object.values(PHENOTYPES).flat().map((p) => [p.name, p]));
+  for (const [key, items] of Object.entries(PHENOTYPES)) {
+    for (const p of items) {
+      p.section = SECTION_OF[p.name] ?? (key === "indications" || key === "outcomes" ? "diseases" : (key as Section));
+      if (AREA_OF[p.name]) p.area = AREA_OF[p.name];
+      if (p.section === "diseases") {
+        p.roles = ONLY_OUTCOME.has(p.name) ? ["outcome"] : ONLY_POPULATION.has(p.name) ? ["population"]
+          : key === "outcomes" ? ["outcome", "covariate"] : ["population", "covariate", "outcome"];
+      } else if (p.section === "populations") p.roles = ["population"];
+    }
+  }
+  for (const [a, b] of LINKS) {
+    const pa = byName.get(a), pb = byName.get(b);
+    if (!pa || !pb) throw new Error(`phenotypes.ts LINKS: unknown entry ${!pa ? a : b}`);
+    (pa.links ??= []).push(b);
+    (pb.links ??= []).push(a);
+  }
+}
+
+/** Coding systems the page's picker offers, grouped. `note` shows under the picker when chosen. */
+export const CODE_SYSTEMS: { group: { en: string; zh: string }; items: { id: string; label: string; note?: { en: string; zh: string } }[] }[] = [
+  { group: { en: "Diagnoses", zh: "診斷" }, items: [
+    { id: "icd10", label: "ICD-10" },
+    { id: "icd10cm", label: "ICD-10-CM" },
+    { id: "kcd", label: "KCD-7/8 (Korea)" },
+    { id: "icd10tm", label: "ICD-10-TM (Thailand)" },
+    { id: "medis", label: "MEDIS disease names (Japan)", note: { en: "Japanese receipts record MEDIS standard disease names, each carrying an ICD-10 code; the master itself is not reproduced here.", zh: "日本申報使用 MEDIS 標準病名，每個病名附 ICD-10 代碼；病名主檔本身不在此轉載。" } },
+    { id: "icd9cm", label: "ICD-9-CM", note: { en: "Taiwan NHI claims switched from ICD-9-CM to ICD-10-CM on 2016-01-01.", zh: "台灣健保申報自 2016-01-01 起由 ICD-9-CM 改為 ICD-10-CM。" } },
+    { id: "icpc2", label: "ICPC-2", note: { en: "ICPC-2 © WONCA; shown for non-commercial use.", zh: "ICPC-2 © WONCA，供非商業使用。" } },
+    { id: "read", label: "Read v2" },
+    { id: "ctv3", label: "CTV3 (Read v3)", note: { en: "Read v2 and CTV3 are Crown copyright, released under the Open Government Licence for TRUD.", zh: "Read v2 與 CTV3 為英國皇家版權，依 TRUD 開放政府授權釋出。" } },
+    { id: "snomed", label: "SNOMED CT", note: { en: "SNOMED CT codes are not reproduced here (licence); each entry links to the published list.", zh: "SNOMED CT 代碼因授權不在此轉載；每筆連到已發表清單。" } },
+    { id: "drg", label: "MS-DRG (US)" },
+  ] },
+  { group: { en: "Drugs", zh: "藥品" }, items: [
+    { id: "atc", label: "ATC" },
+    { id: "nhi", label: "NHI drug codes (Taiwan)" },
+    { id: "hira", label: "HIRA ingredient codes (Korea)", note: { en: "From HIRA's drug master (Korea Open Government Licence Type 1).", zh: "取自 HIRA 藥價主檔（韓國公共著作物第一類授權）。" } },
+    { id: "yj", label: "YJ codes (Japan)", note: { en: "Ingredient-level prefixes from the MHLW drug price list (MHLW public data licence).", zh: "取自厚生勞動省藥價基準收載品目清單的成分層級字首。" } },
+    { id: "bnf", label: "BNF (UK)", note: { en: "NHSBSA BNF codes, Open Government Licence v3.0.", zh: "NHSBSA BNF 代碼，英國開放政府授權 v3.0。" } },
+    { id: "rxnorm", label: "RxNorm (US)", note: { en: "RxNorm, courtesy of the U.S. National Library of Medicine.", zh: "RxNorm 由美國國家醫學圖書館提供。" } },
+    { id: "fdb", label: "FDB ETC (US Medicaid)" },
+  ] },
+  { group: { en: "Procedures", zh: "處置" }, items: [
+    { id: "icd10pcs", label: "ICD-10-PCS" },
+    { id: "icd9proc", label: "ICD-9-CM vol. 3" },
+    { id: "cpt", label: "CPT-4" },
+    { id: "hcpcs", label: "HCPCS" },
+    { id: "opcs4", label: "OPCS-4" },
+    { id: "ncsp", label: "NCSP (Nordic)" },
+    { id: "nhiproc", label: "NHI procedure codes (Taiwan)" },
+    { id: "edi", label: "EDI procedure codes (Korea)" },
+    { id: "kcode", label: "K-codes (Japan)" },
+  ] },
+];
 
 // Attach the evidence by name. A key in phenotype-evidence.ts that matches no
 // entry would be silently dropped, so it fails the build instead.
 {
   const names = new Set(Object.values(PHENOTYPES).flat().map((p) => p.name));
-  for (const k of [...Object.keys(VALIDATIONS), ...Object.keys(HIGH_IMPACT)]) {
+  for (const k of [...Object.keys(VALIDATIONS), ...Object.keys(HIGH_IMPACT), ...Object.keys(PHEVALUATOR), ...Object.keys(SYSTEMS)]) {
     if (!names.has(k)) throw new Error(`phenotype-evidence.ts: no phenotype named "${k}"`);
   }
   for (const p of Object.values(PHENOTYPES).flat()) {
     if (VALIDATIONS[p.name]) p.validations = VALIDATIONS[p.name];
     if (HIGH_IMPACT[p.name]) p.highImpact = HIGH_IMPACT[p.name];
+    if (PHEVALUATOR[p.name]) p.pheValuator = PHEVALUATOR[p.name];
+    if (OHDSI_COHORTS[p.name]) p.ohdsi = OHDSI_COHORTS[p.name];
+    if (SYSTEMS[p.name]) p.systems = SYSTEMS[p.name];
   }
 }
 
 /** "validated" | "highImpact" | "none" */
-export const tierOf = (p: Phenotype) => (p.validations?.length ? "validated" : p.highImpact?.length ? "highImpact" : "none");
+/** "validated" (chart-review or other reference standard) | "phevaluator" (silver-standard estimate only)
+ *  | "highImpact" (used in a major-journal study, not validated) | "none" */
+export const tierOf = (p: Phenotype) =>
+  p.validations?.length ? "validated" : p.pheValuator?.length ? "phevaluator" : p.highImpact?.length ? "highImpact" : "none";
 
 /** Highest PPV a study of this entry reports, as a number in percent (for the builders' short form). */
 export function bestPpv(p: Phenotype): { ppv: number; study: Validation } | null {
