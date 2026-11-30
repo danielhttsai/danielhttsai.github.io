@@ -45,7 +45,7 @@ followup_max_days|int
 estimands|list
 covariates|list
 cov.<x>.label|text
-cov.<x>.type|enum:age,male,index_year,dx,drug,n_op_visits,n_ip_admissions
+cov.<x>.type|enum:age,male,index_year,dx,drug,n_op_visits,n_ip_admissions,any_ip_admission
 cov.<x>.dx|codes
 cov.<x>.dx9|codes
 cov.<x>.atc|codes

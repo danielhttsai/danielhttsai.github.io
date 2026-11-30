@@ -130,8 +130,10 @@
     isE = (e.find() = 0); isC = (c.find() = 0);
     if isE or isC;
   run;
+  /* every setting reveals earlier use; dispensings (O) give the index date and episodes */
+  data work._lk_armo; set work._lk_arm(where=(setting = 'O')); run;
   proc sql;
-    create table work._lk_co as select pid, min(date) as index from work._lk_arm
+    create table work._lk_co as select pid, min(date) as index from work._lk_armo
       where date between &ss and &se group by pid order by pid;
   quit;
   %let _lk_lab = Filled %superq(C_exposure_label) or %superq(C_comparator_label) in the study period;
@@ -141,10 +143,11 @@
       where a.pid = c.pid and a.date >= c.index - &wo and a.date < c.index;
     delete from work._lk_co where pid in (select pid from work._lk_prev);
   quit;
-  %let _lk_lab = No use of either drug in the &wo days before;
+  %if &wo >= 36500 %then %let _lk_lab = No earlier use of either drug;
+  %else %let _lk_lab = No use of either drug in the &wo days before;
   %_lk_att;
   proc sql;
-    create table work._lk_onidx as select a.pid, max(a.isE) as e1, max(a.isC) as c1 from work._lk_arm a, work._lk_co c
+    create table work._lk_onidx as select a.pid, max(a.isE) as e1, max(a.isC) as c1 from work._lk_armo a, work._lk_co c
       where a.pid = c.pid and a.date = c.index group by a.pid;
     create table work._lk_co2 as select c.pid, c.index, o.e1 as treat from work._lk_co c, work._lk_onidx o
       where c.pid = o.pid and not (o.e1 = 1 and o.c1 = 1) order by c.pid;
@@ -235,7 +238,7 @@
   /* per-protocol censoring */
   proc sql;
     create table work._lk_own as select a.pid, a.date, a.days, a.isE, a.isC, c.index, c.treat
-      from work._lk_arm a, work._lk_co c where a.pid = c.pid;
+      from work._lk_armo a, work._lk_co c where a.pid = c.pid;
   quit;
   data work._lk_oth(keep=pid date) work._lk_own2(keep=pid date days);
     set work._lk_own;
@@ -287,7 +290,10 @@
     %else %do;
       data work._lk_vv; set work._lk_visit(where=(setting = %if &ty = n_op_visits %then 'O'; %else 'I';)); run;
       %_lk_count_window(work._lk_vv, &&C_cov_&nm._window, work._lk_keep, _cnt);
-      data work._lk_X; merge work._lk_X(in=a) work._lk_keep; by pid; if a; x_&nm = coalesce(_cnt, 0); drop _cnt; run;
+      data work._lk_X; merge work._lk_X(in=a) work._lk_keep; by pid; if a;
+        %if &ty = any_ip_admission %then %do; x_&nm = (coalesce(_cnt, 0) > 0); %end;
+        %else %do; x_&nm = coalesce(_cnt, 0); %end;
+        drop _cnt; run;
     %end;
   %end;
   %lk_check(covariates);

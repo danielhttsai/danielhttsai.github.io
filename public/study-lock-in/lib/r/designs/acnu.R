@@ -154,17 +154,18 @@ lk_design_acnu <- function(cfg, L) {
   lk_fault("cohort")
   rx$isE <- rx$code %in% S$exposure$drug
   rx$isC <- rx$code %in% S$comparator$drug
-  arm <- rx[rx$isE | rx$isC, ]
+  armall <- rx[rx$isE | rx$isC, ]          # every setting: reveals earlier use
+  arm <- armall[armall$setting == "O", ]    # dispensings: index date and treatment episodes
   inw <- arm[arm$date >= ss & arm$date <= se, ]
   first <- tapply(as.numeric(inw$date), inw$pid, min)
   co <- data.frame(pid = names(first), index = as.Date(as.numeric(first), origin = "1970-01-01"), stringsAsFactors = FALSE)
   co <- co[order(co$pid), ]
   add(paste0("Filled ", cfg$exposure.label, " or ", cfg$comparator.label, " in the study period"), nrow(co))
 
-  j <- merge(arm[, c("pid", "date")], co, by = "pid")
+  j <- merge(armall[, c("pid", "date")], co, by = "pid")
   prev <- unique(j$pid[j$date >= j$index - wo & j$date < j$index])
   co <- co[!co$pid %in% prev, ]
-  add(paste0("No use of either drug in the ", wo, " days before"), nrow(co))
+  add(if (wo >= 36500) "No earlier use of either drug" else paste0("No use of either drug in the ", wo, " days before"), nrow(co))
 
   j <- merge(arm, co, by = "pid"); j <- j[j$date == j$index, ]
   e1 <- tapply(j$isE, j$pid, any); c1 <- tapply(j$isC, j$pid, any)
@@ -260,7 +261,8 @@ lk_design_acnu <- function(cfg, L) {
       dx = as.integer(co$pid %in% lk_in_window(co, dx[lk_dx_flag(dx, st), ], w)),
       drug = as.integer(co$pid %in% lk_in_window(co, rx[rx$code %in% st$drug, ], w)),
       n_op_visits = lk_count_window(co, vis[vis$setting == "O", ], w),
-      n_ip_admissions = lk_count_window(co, vis[vis$setting == "I", ], w))
+      n_ip_admissions = lk_count_window(co, vis[vis$setting == "I", ], w),
+      any_ip_admission = as.integer(lk_count_window(co, vis[vis$setting == "I", ], w) > 0))
   }
 
   # propensity score

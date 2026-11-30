@@ -53,69 +53,121 @@
     %let role = &&_lkr&i;
     %lk_kv(work._lk_site, sas.&role, _lk_ref);
     %let ref = %sysfunc(strip(%superq(_lk_ref)));
-    %global _lkhas_&role;
+    %global _lkhas_&role _lkcfg_&role;
     %let _lkhas_&role = 0;
+    %let _lkcfg_&role = %eval(%length(&ref) > 0);
     %if %length(&ref) = 0 %then %goto next;
     %let colon = %eval(%index(&ref, :) > 0);
     %let lib = %upcase(%scan(&ref, 1, .));
     %let mem = %upcase(%scan(%sysfunc(compress(&ref, :)), 2, .));
+    /* every member dataset: HWDC splits a file by year or month */
     proc sql noprint;
-      select memname into :_lkm trimmed from dictionary.tables
-        where libname = "&lib" and memtype = 'DATA' and
+      create table work._lk_mem as select memname from dictionary.tables
+        where libname = "&lib" and memtype in ('DATA', 'VIEW') and
         %if &colon %then substr(memname, 1, %length(&mem)) = "&mem"; %else memname = "&mem"; order by memname;
     quit;
     %if &sqlobs = 0 %then %goto next;
     %let _lkhas_&role = 1;
+    /* The fields the rules name, found in each member under the current or the
+       legacy name. A field held as text in some members and as a number in
+       others (FEE_YM and SEQ_NO from 2018) becomes text everywhere. */
     proc sql noprint;
-      create table work._lk_c1 as select upcase(name) as name length=64, case when type = 'num' then 1 else 2 end as type
-        from dictionary.columns
-        where libname = "&lib" and memname = "&_lkm" order by varnum;
+      create table work._lk_mc as select memname, upcase(name) as name length=32,
+        case when type = 'num' then 1 else 2 end as type, length from dictionary.columns
+        where libname = "&lib" and memname in (select memname from work._lk_mem);
+      create table work._lk_need0 as select distinct upcase(field) as field length=32, upcase(alias) as alias length=32
+        from work._lk_rules where role = "&role" and field ne ''
+        union select distinct upcase(param) as field length=32, '' as alias length=32
+        from work._lk_rules where role = "&role" and check = 'order';
+      create table work._lk_need as select field, max(alias) as alias length=32 from work._lk_need0 group by field;
+      create table work._lk_mn as select m.memname, n.field, n.alias from work._lk_mem m, work._lk_need n;
+      create table work._lk_src as
+        select mn.memname, mn.field,
+               case when f.name is not null then f.name when a.name is not null then a.name else '' end as src length=32,
+               coalesce(f.type, a.type) as type, coalesce(f.length, a.length) as length
+        from work._lk_mn mn
+             left join work._lk_mc f on f.memname = mn.memname and f.name = mn.field
+             left join work._lk_mc a on a.memname = mn.memname and a.name = mn.alias and mn.alias ne ''
+        order by mn.memname, mn.field;
+      create table work._lk_ft as select field, max(type) as type,
+        max(case when type = 2 then length else 16 end) as length
+        from work._lk_src where src ne '' group by field;
+      select cats(field, ' $', length) into :_lk_len separated by ' ' from work._lk_ft where type = 2;
     quit;
-    /* legacy-layout aliases */
-    %let _lkren = ;
+    %if &sqlobs = 0 %then %let _lk_len = ;
+    proc sql;
+      create table work._lk_src2 as select s.*, t.type as ftype from work._lk_src s, work._lk_ft t
+        where s.field = t.field and s.src ne '' order by s.memname, s.field;
+    quit;
+    filename _lkgen temp;
     data _null_;
-      if _n_ = 1 then do; declare hash c(dataset: 'work._lk_c1'); c.definekey('name'); c.definedone(); end;
-      set work._lk_rules(where=(role = "&role" and alias ne '')) end=e;
-      length ren $32767 name $64;
-      retain ren '';
-      name = upcase(field); hf = (c.find() = 0);
-      name = upcase(alias); ha = (c.find() = 0);
-      if not hf and ha and indexw(ren, upcase(alias) || '=') = 0 then do;
-        ren = catx(' ', ren, upcase(alias) || '=' || upcase(field));
-        call symputx('LK_ALIASED', catx(' ', symget('LK_ALIASED'), "&role.." || strip(alias) || '->' || strip(field)));
+      file _lkgen lrecl=32767;
+      set work._lk_src2 end=eof;
+      by memname;
+      length keep ren conv ln $32767 vn $64;
+      retain keep ren conv '' k 0 nm 0;
+      if first.memname then do; keep = ''; ren = ''; conv = ''; nm + 1; end;
+      vn = cats("work._rm_&role._", nm);
+      keep = catx(' ', keep, src);
+      if type = 1 and ftype = 2 then do;
+        k + 1;
+        ren = catx(' ', ren, cats(src, '=__n', k));
+        conv = catx(' ', conv, cats(field, '=strip(put(__n', k, ',best16.)); drop __n', k, ';'));
       end;
-      if e then call symputx('_lkren', ren);
+      else if src ne field then ren = catx(' ', ren, cats(src, '=', field));
+      if last.memname then do;
+        ln = 'data ' || strip(vn) || ' / view=' || strip(vn) || ';'; put ln;
+        %if %length(&_lk_len) %then %do; put "  length &_lk_len;"; %end;
+        ln = "  set &lib.." || strip(memname) || '(keep=' || strip(keep);
+        if ren ne '' then ln = strip(ln) || ' rename=(' || strip(ren) || ')';
+        ln = '  ' || strip(ln) || ');'; put ln;
+        if conv ne '' then do; ln = '  ' || strip(conv); put ln; end;
+        put 'run;';
+      end;
+      if eof then do;
+        put "data work._raw_&role / view=work._raw_&role;";
+        %if %length(&_lk_len) %then %do; put "  length &_lk_len;"; %end;
+        put "  set";
+        do j = 1 to nm; ln = cats("    work._rm_&role._", j); put ln; end;
+        put "  ;";
+        put "run;";
+      end;
     run;
-    data work._raw_&role / view=work._raw_&role;
-      set %if &colon %then &lib..&mem:; %else &lib..&mem; ;
-      %if %length(&_lkren) %then %do; rename &_lkren; %end;
-    run;
-    data work._lk_c1;
-      set work._lk_c1;
-      length role $64;
-      role = "&role";
-      %if %length(&_lkren) %then %do;
-        %local j;
-        %do j = 1 %to %sysfunc(countw(&_lkren, %str( )));
-          if name = "%scan(%scan(&_lkren, &j, %str( )), 1, =)" then name = "%scan(%scan(&_lkren, &j, %str( )), 2, =)";
-        %end;
-      %end;
+    %include _lkgen;
+    filename _lkgen clear;
+    data work._lk_c1(keep=role name type);
+      length role $64 name $64;
+      set work._lk_ft;
+      role = "&role"; name = field;
     run;
     proc append base=work._lk_cols data=work._lk_c1 force; run;
     %next:
   %end;
-  /* variable types as macro variables _lkt_<role>_<FIELD> (1 num, 2 char) */
+  /* variable types, one macro variable per role: _lkt_<role> = " FIELD=1 FIELD=2 "
+     (1 num, 2 char); OMOP column names are too long for one variable per field */
+  proc sort data=work._lk_cols; by role name; run;
   data _null_;
     set work._lk_cols;
-    call symputx(cats('_lkt_', role, '_', name), type, 'G');
+    by role;
+    length s $32767;
+    retain s;
+    if first.role then s = '';
+    s = catx(' ', s, cats(upcase(name), '=', type));
+    if last.role then call symputx(cats('_lkt_', role), s, 'G');
   run;
   %lk_check(inputs);
 %mend lk_load_inputs;
 
 %macro _lk_t(role, field);
-  %local nm;
-  %let nm = _lkt_&role._%upcase(&field);
-  %if %symexist(&nm) %then &&&nm;
+  %local nm s p f;
+  %let nm = _lkt_&role;
+  %let f = %upcase(&field);
+  %if %symexist(&nm) %then %do;
+    %let s = %str( )&&&nm%str( );
+    %let p = %index(&s, %str( )&f=);
+    %if &p > 0 %then %substr(&s, %eval(&p + %length(&f) + 2), 1);
+    %else 0;
+  %end;
   %else 0;
 %mend _lk_t;
 
@@ -217,10 +269,13 @@
     set work._lk_dq0;
     length status $4;
     has = symgetn(cats('_lkhas_', role));
+    cfg = symgetn(cats('_lkcfg_', role));
     hard = 0; skip = 0;
     if missing(n_checked) then n_checked = 0;
-    if check = 'table' then do; if has = 0 then n_checked = 0; n_fail = (has = 0 or n_checked = 0); hard = n_fail; end;
-    else if has = 0 or t = 0 then do;
+    if check = 'table' and cfg = 0 then skip = 1;
+    else if check = 'table' then do; if has = 0 then n_checked = 0; n_fail = (has = 0 or n_checked = 0); hard = n_fail; end;
+    else if has = 0 then skip = 1;
+    else if t = 0 then do;
       if check = 'exists' then do; hard = 1; n_fail = 1; end; else skip = 1;
     end;
     else if check = 'maxlen' and t = 1 then skip = 1;
@@ -295,7 +350,7 @@
        %lk_charexpr(SEQ_NO, %_lk_t(&role, SEQ_NO)), %lk_charexpr(HOSP_ID, %_lk_t(&role, HOSP_ID)))
 %mend _lk_key;
 
-%macro _lk_rx_from(ord, vis, dayfield);
+%macro _lk_rx_from(ord, vis, dayfield, datevar=FUNC_DATE, setting=O);
   data work._lk_o_&ord(keep=k code oday);
     if _n_ = 1 then do; declare hash h(dataset: 'work._lk_drug'); h.definekey('code'); h.definedone(); end;
     length code $32 k $400;
@@ -306,19 +361,21 @@
     %if %length(&dayfield) %then %do; oday = %lk_numexpr(&dayfield, %_lk_t(&ord, &dayfield)); %end;
     %else %do; oday = .; %end;
   run;
-  data work._lk_rx_&ord(keep=pid date code days);
+  data work._lk_rx_&ord(keep=pid date code days setting);
     if _n_ = 1 then do;
       declare hash o(dataset: "work._lk_o_&ord", multidata: 'y'); o.definekey('k'); o.definedata('code', 'oday'); o.definedone();
     end;
-    length k $400 code $32 pid $64;
-    set work._raw_&vis(keep=ID FUNC_DATE DRUG_DAYS FEE_YM APPL_TYPE APPL_DATE CASE_TYPE SEQ_NO HOSP_ID);
+    length k $400 code $32 pid $64 setting $1;
+    set work._raw_&vis(keep=ID &datevar %if &setting = O %then DRUG_DAYS; FEE_YM APPL_TYPE APPL_DATE CASE_TYPE SEQ_NO HOSP_ID);
+    setting = "&setting";
     k = %_lk_key(&vis);
     call missing(code, oday);
     rc = o.find();
     if rc = 0 then do;
       pid = strip(ID);
-      date = %lk_dateexpr(FUNC_DATE, %_lk_t(&vis, FUNC_DATE));
-      vdays = %lk_numexpr(DRUG_DAYS, %_lk_t(&vis, DRUG_DAYS));
+      date = %lk_dateexpr(&datevar, %_lk_t(&vis, &datevar));
+      %if &setting = O %then %do; vdays = %lk_numexpr(DRUG_DAYS, %_lk_t(&vis, DRUG_DAYS)); %end;
+      %else %do; vdays = 1; %end;
       do while (rc = 0);
         if not missing(oday) and oday > 0 then days = oday;
         else if not missing(vdays) and vdays > 0 then days = vdays;
@@ -348,14 +405,17 @@
   %_lk_codes_prep(nhi);
   data work._lk_codes; set work._lk_codes; output; if kind = 'nhi' then do; kind = 'drug'; output; end; run;
   proc sort data=work._lk_codes nodupkey; by set kind code; run;
+  /* outpatient and pharmacy dispensing (setting O); inpatient orders (setting I)
+     dated by the admission, which reveal earlier use but never start an index */
   %_lk_rx_from(oo, cd, ORDER_DRUG_DAY);
-  %_lk_rx_from(go, gd, );
+  %if &_lkhas_go and &_lkhas_gd %then %do; %_lk_rx_from(go, gd, ); %end;
+  %if &_lkhas_do %then %do; %_lk_rx_from(do, dd, , datevar=IN_DATE, setting=I); %end;
   data work._lk_rx;
-    set work._lk_rx_oo work._lk_rx_go;
+    set work._lk_rx_oo %if &_lkhas_go and &_lkhas_gd %then work._lk_rx_go; %if &_lkhas_do %then work._lk_rx_do;;
     if not missing(date) and pid ne '';
   run;
-  proc sort data=work._lk_rx; by pid date code descending days; run;
-  proc sort data=work._lk_rx nodupkey; by pid date code; run;
+  proc sort data=work._lk_rx; by pid date code setting descending days; run;
+  proc sort data=work._lk_rx nodupkey; by pid date code setting; run;
   proc sql;
     create table work._lk_cand as select distinct pid from work._lk_rx
       where code in (select code from work._lk_codes where kind = 'drug' and set in ('exposure', 'comparator'))
@@ -441,9 +501,10 @@
   data work._lk_codes; set work._lk_codes work._lk_codes2; run;
   proc sort data=work._lk_codes nodupkey; by set kind code; run;
   %_lk_codes_prep(drug);
-  data work._lk_rx0(keep=pid date code days);
+  data work._lk_rx0(keep=pid date code days setting);
     if _n_ = 1 then do; declare hash h(dataset: 'work._lk_drug'); h.definekey('code'); h.definedone(); end;
-    length pid $64 code $32;
+    length pid $64 code $32 setting $1;
+    setting = 'O';
     set work._raw_drug_exposure(keep=person_id drug_concept_id drug_exposure_start_date days_supply
         %if %_lk_t(drug_exposure, drug_exposure_end_date) > 0 %then drug_exposure_end_date;);
     code = %lk_charexpr(drug_concept_id, %_lk_t(drug_exposure, drug_concept_id));

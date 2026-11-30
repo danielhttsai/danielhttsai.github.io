@@ -21,6 +21,7 @@ lk_gatekeeper <- function(root, site_path) {
   stamp <- format(Sys.time(), "%Y%m%dT%H%M%SZ", tz = "UTC")
   site <- NULL; ver <- NULL; cfg <- NULL; dq_rel <- NULL; stage <- "site"
   lk_env$fault <- NULL
+  lk_env$cur_step <- NULL
   out_dir <- NULL
   result <- tryCatch({
     site <- lk_read_kv(site_path, "site.cfg")
@@ -79,7 +80,7 @@ lk_gatekeeper <- function(root, site_path) {
     lk_step("release filter applied")
     list(ok = TRUE, rel = rel, k = k, model = model)
   }, error = function(e) {
-    st <- if (inherits(e, "lk_error")) attr(e, "stage") else stage
+    st <- if (inherits(e, "lk_error")) attr(e, "stage") else if (stage == "analysis" && !is.null(lk_env$cur_step)) lk_env$cur_step else stage
     list(ok = FALSE, stage = st, msg = lk_sanitize(st, conditionMessage(e)), cls = class(e)[1])
   })
 

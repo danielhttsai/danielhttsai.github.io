@@ -102,7 +102,7 @@
         if c.find(key: k2) ne 0 then do; m = strip(k2) || ' is missing'; goto done; end;
         ty = strip(value);
         k2 = 'cov.' || strip(mem) || '.window';
-        if ty in ('dx', 'drug', 'n_op_visits', 'n_ip_admissions') and c.find(key: k2) ne 0 then do;
+        if ty in ('dx', 'drug', 'n_op_visits', 'n_ip_admissions', 'any_ip_admission') and c.find(key: k2) ne 0 then do;
           m = strip(k2) || ' is missing'; goto done;
         end;
         nc = 0;

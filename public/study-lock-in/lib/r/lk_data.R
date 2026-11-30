@@ -15,14 +15,29 @@ lk_read_rules <- function(path) {
 # Load every table the rules name; rename legacy-layout fields to the current
 # names when only the legacy name is present.
 lk_load_inputs <- function(site, rules) {
-  raw <- list(); aliased <- character(0)
+  raw <- list(); aliased <- character(0); configured <- character(0)
   for (role in unique(rules$role)) {
     p <- site[[paste0("r.", role)]]
     if (is.null(p) || !nzchar(p)) { raw[role] <- list(NULL); next }
+    configured <- c(configured, role)
     files <- Sys.glob(p)
     if (length(files) == 0) { raw[role] <- list(NULL); next }
-    d <- do.call(rbind, lapply(files, function(f)
-      utils::read.csv(f, colClasses = "character", na.strings = character(0), check.names = FALSE)))
+    # only the columns the rules name (current and legacy names) are read
+    want <- unique(c(rules$field[rules$role == role], rules$alias[rules$role == role],
+                     rules$param[rules$role == role & rules$check == "order"]))
+    want <- want[nzchar(want)]
+    rd <- function(f) {
+      hd <- names(utils::read.csv(f, nrows = 1, colClasses = "character", check.names = FALSE))
+      keep <- hd[hd %in% want]
+      if (requireNamespace("data.table", quietly = TRUE)) {
+        x <- data.table::fread(f, select = keep, colClasses = "character", na.strings = NULL, showProgress = FALSE)
+        return(as.data.frame(x, stringsAsFactors = FALSE))
+      }
+      cc <- ifelse(hd %in% keep, "character", "NULL")
+      utils::read.csv(f, colClasses = cc, na.strings = character(0), check.names = FALSE)
+    }
+    d <- do.call(rbind, lapply(files, rd))
+    for (cn in names(d)) d[[cn]][is.na(d[[cn]])] <- ""
     rr <- rules[rules$role == role & nzchar(rules$alias), ]
     for (i in seq_len(nrow(rr))) {
       if (!rr$field[i] %in% names(d) && rr$alias[i] %in% names(d)) {
@@ -33,6 +48,7 @@ lk_load_inputs <- function(site, rules) {
     raw[[role]] <- d
   }
   attr(raw, "aliased") <- unique(aliased)
+  attr(raw, "configured") <- configured
   raw
 }
 
@@ -49,11 +65,18 @@ lk_dq <- function(raw, rules, data_end, fail_pct) {
     r <- rules[i, ]
     d <- raw[[r$role]]
     nchk <- 0; nfail <- 0; skip <- FALSE
-    if (r$check == "table") {
+    # A table the site does not hold (optional files left out of site.cfg) is
+    # skipped; every other check on a missing table is skipped too, because
+    # the table rule already reports it.
+    if (r$check == "table" && !(r$role %in% attr(raw, "configured"))) {
+      skip <- TRUE
+    } else if (r$check == "table") {
       nchk <- if (is.null(d)) 0 else nrow(d)
       nfail <- if (is.null(d) || nrow(d) == 0) 1 else 0
-    } else if (is.null(d) || !(r$field %in% names(d))) {
-      if (r$check == "exists") { nchk <- if (is.null(d)) 0 else nrow(d); nfail <- 1 } else skip <- TRUE
+    } else if (is.null(d)) {
+      skip <- TRUE
+    } else if (!(r$field %in% names(d))) {
+      if (r$check == "exists") { nchk <- nrow(d); nfail <- 1 } else skip <- TRUE
     } else {
       x <- d[[r$field]]
       nb <- !lk_blank(x)
@@ -124,24 +147,28 @@ lk_layer_nhird <- function(raw, sets) {
   num <- function(x) suppressWarnings(as.numeric(x))
   key <- function(d) paste(trimws(d$FEE_YM), trimws(d$APPL_TYPE), trimws(d$APPL_DATE), trimws(d$CASE_TYPE),
                            trimws(d$SEQ_NO), trimws(d$HOSP_ID), sep = "|")
-  pick_rx <- function(ord, vis, day_field) {
+  pick_rx <- function(ord, vis, day_field, date_field = "FUNC_DATE", setting = "O") {
+    if (is.null(ord) || is.null(vis)) return(NULL)
     ord$code <- toupper(trimws(ord$ORDER_CODE))
     ord <- ord[ord$code %in% drug_codes, , drop = FALSE]
     if (nrow(ord) == 0) return(NULL)
     ord$k <- key(ord)
-    v <- data.frame(k = key(vis), pid = trimws(vis$ID), date = lk_parse_date(vis$FUNC_DATE),
-                    vdays = num(vis$DRUG_DAYS), stringsAsFactors = FALSE)
+    v <- data.frame(k = key(vis), pid = trimws(vis$ID), date = lk_parse_date(vis[[date_field]]),
+                    vdays = if (setting == "O") num(vis$DRUG_DAYS) else rep(1, nrow(vis)), stringsAsFactors = FALSE)
     v <- v[!duplicated(v$k), ]
     m <- merge(ord[, c("k", "code", if (!is.null(day_field)) day_field), drop = FALSE], v, by = "k")
     od <- if (!is.null(day_field)) num(m[[day_field]]) else rep(NA_real_, nrow(m))
     days <- ifelse(!is.na(od) & od > 0, od, ifelse(!is.na(m$vdays) & m$vdays > 0, m$vdays, 1))
-    data.frame(pid = m$pid, date = m$date, code = m$code, days = days, stringsAsFactors = FALSE)
+    data.frame(pid = m$pid, date = m$date, code = m$code, days = days, setting = setting, stringsAsFactors = FALSE)
   }
-  rx <- rbind(pick_rx(raw$oo, raw$cd, "ORDER_DRUG_DAY"), pick_rx(raw$go, raw$gd, NULL))
-  if (is.null(rx)) rx <- data.frame(pid = character(0), date = as.Date(character(0)), code = character(0), days = numeric(0))
+  # outpatient and pharmacy dispensing (setting O); inpatient orders (setting I)
+  # dated by the admission, which reveal earlier use but never start an index
+  rx <- rbind(pick_rx(raw$oo, raw$cd, "ORDER_DRUG_DAY"), pick_rx(raw$go, raw$gd, NULL),
+              pick_rx(raw$do, raw$dd, NULL, "IN_DATE", "I"))
+  if (is.null(rx)) rx <- data.frame(pid = character(0), date = as.Date(character(0)), code = character(0), days = numeric(0), setting = character(0))
   rx <- rx[!is.na(rx$date) & nzchar(rx$pid), ]
-  rx <- rx[order(rx$pid, rx$date, rx$code, -rx$days), ]
-  rx <- rx[!duplicated(rx[, c("pid", "date", "code")]), ]
+  rx <- rx[order(rx$pid, rx$date, rx$code, rx$setting, -rx$days, method = "radix"), ]
+  rx <- rx[!duplicated(rx[, c("pid", "date", "code", "setting")]), ]
   cand <- sort(unique(rx$pid[rx$code %in% arm_codes]))
   rx <- rx[rx$pid %in% cand, ]
 
@@ -215,11 +242,11 @@ lk_layer_omop <- function(raw, sets) {
   ed <- if ("drug_exposure_end_date" %in% names(de)) lk_parse_date(de$drug_exposure_end_date) else as.Date(rep(NA, nrow(de)))
   ds <- num(de$days_supply)
   days <- ifelse(!is.na(ds) & ds > 0, ds, ifelse(!is.na(ed) & ed >= sd, as.numeric(ed - sd) + 1, 1))
-  rx <- data.frame(pid = trimws(de$person_id), date = sd, code = trimws(de$drug_concept_id), days = days, stringsAsFactors = FALSE)
+  rx <- data.frame(pid = trimws(de$person_id), date = sd, code = trimws(de$drug_concept_id), days = days, setting = "O", stringsAsFactors = FALSE)
   rx <- rx[!is.na(rx$date), ]
   cand <- sort(unique(rx$pid[rx$code %in% arm_codes]))
   rx <- rx[rx$pid %in% cand & rx$code %in% unique(unlist(lapply(sets, `[[`, "drug"))), ]
-  rx <- rx[order(rx$pid, rx$date, rx$code, -rx$days), ]
+  rx <- rx[order(rx$pid, rx$date, rx$code, -rx$days, method = "radix"), ]
   rx <- rx[!duplicated(rx[, c("pid", "date", "code")]), ]
 
   vo <- raw$visit_occurrence

@@ -13,6 +13,7 @@ lk_now_utc <- function() format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
 # Self-test: site.cfg fault_injection = <step> makes that step fail with a
 # genuine R error, to confirm that a failure releases nothing but a report.
 lk_fault <- function(step) {
+  lk_env$cur_step <- step
   if (identical(lk_env$fault, step)) get("lk_fault_injected_at_this_step")
 }
 
@@ -107,7 +108,7 @@ lk_validate_cfg <- function(cfg, keys_path) {
       } else {
         ty <- cfg[[paste0("cov.", m, ".type")]]
         if (is.null(ty)) lk_stop("config", sprintf("cov.%s.type is missing", m))
-        if (ty %in% c("dx", "drug", "n_op_visits", "n_ip_admissions") && is.null(cfg[[paste0("cov.", m, ".window")]]))
+        if (ty %in% c("dx", "drug", "n_op_visits", "n_ip_admissions", "any_ip_admission") && is.null(cfg[[paste0("cov.", m, ".window")]]))
           lk_stop("config", sprintf("cov.%s.window is missing", m))
         if (ty == "dx" && length(c(lk_codes(cfg[[paste0("cov.", m, ".dx")]]), lk_codes(cfg[[paste0("cov.", m, ".dx9")]]))) == 0)
           lk_stop("config", sprintf("covariate %s has no diagnosis codes", m))

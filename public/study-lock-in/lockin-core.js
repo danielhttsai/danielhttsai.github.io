@@ -151,6 +151,63 @@ export function cfgText(cfg) {
   return lines.join("\n");
 }
 
+/** The checks r/lk_util.R and sas/lk_config.sas make, so the page never seals a
+ *  configuration the gatekeeper would refuse. Returns a list of problems. */
+export function validateCfg(cfg, keysText) {
+  const errs = [];
+  const spec = keysText.replace(/\r/g, "").split("\n").filter((l) => l.trim() && !l.startsWith("#")).map((l) => l.split("|"));
+  const ok = (v, t) => {
+    if (t === "int") return /^-?\d+$/.test(v);
+    if (t === "num") return v !== "" && !isNaN(+v);
+    if (t === "date") return /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v));
+    if (t === "id") return /^[A-Za-z0-9._-]+$/.test(v);
+    if (t === "yesno") return v === "yes" || v === "no";
+    if (t === "window") { const m = /^(-?\d+)\s+(-?\d+)$/.exec(v); return !!m && +m[1] <= +m[2]; }
+    if (t === "codes") return /^[A-Za-z0-9. -]+$/.test(v);
+    if (t === "list") return /^[A-Za-z0-9_ ]+$/.test(v);
+    if (t.startsWith("enum:")) return t.slice(5).split(",").includes(v);
+    return true;
+  };
+  const known = new Set();
+  for (const [k, t] of spec) {
+    if (k.includes("<x>")) continue;
+    known.add(k);
+    const v = cfg[k];
+    if (v === undefined) { errs.push(`${k} is missing`); continue; }
+    if (String(v).trim() === "" && !["text", "codes", "list"].includes(t)) { errs.push(`${k} is empty`); continue; }
+    if (String(v).trim() !== "" && !ok(String(v).trim(), t)) errs.push(`${k}: "${v}" is not a valid ${t.replace("enum:", "choice of ")}`);
+  }
+  for (const [fam, list] of [["excl", "exclusions"], ["cov", "covariates"]]) {
+    for (const m of words(cfg[list])) {
+      if (!/^[a-z][a-z0-9_]{0,15}$/.test(m)) errs.push(`name "${m}" must be lower case, up to 16 characters`);
+      for (const [k, t] of spec.filter(([k]) => k.startsWith(fam + ".<x>."))) {
+        const key = k.replace("<x>", m);
+        known.add(key);
+        const v = cfg[key];
+        if (v !== undefined && String(v).trim() !== "" && !ok(String(v).trim(), t)) errs.push(`${key}: "${v}" is not valid`);
+      }
+      const g = (s) => words(cfg[`${fam}.${m}.${s}`]).length;
+      if (fam === "excl") {
+        if (cfg[`excl.${m}.window`] === undefined) errs.push(`exclusion ${m} has no window`);
+        if (!g("dx") && !g("dx9")) errs.push(`exclusion ${m} has no codes`);
+      } else {
+        const ty = cfg[`cov.${m}.type`];
+        if (!ty) errs.push(`covariate ${m} has no type`);
+        if (["dx", "drug", "n_op_visits", "n_ip_admissions", "any_ip_admission"].includes(ty) && cfg[`cov.${m}.window`] === undefined) errs.push(`covariate ${m} has no window`);
+        if (ty === "dx" && !g("dx") && !g("dx9")) errs.push(`covariate ${m} has no diagnosis codes`);
+        if (ty === "drug" && !g("atc") && !g("nhi")) errs.push(`covariate ${m} has no drug codes`);
+      }
+    }
+  }
+  for (const k of Object.keys(cfg)) if (!known.has(k)) errs.push(`unknown key ${k}`);
+  if (words(cfg.estimands).some((x) => !["ITT", "PP"].includes(x)) || !words(cfg.estimands).length) errs.push("estimands must be ITT and/or PP");
+  if (words(cfg["ps.methods"]).some((x) => !["match", "iptw"].includes(x)) || !words(cfg["ps.methods"]).length) errs.push("ps.methods must be match and/or iptw");
+  if (cfg.study_start > cfg.study_end) errs.push("study_start is after study_end");
+  if (cfg.study_end > cfg.data_end) errs.push("study_end is after data_end");
+  if (+cfg.min_cell < 1) errs.push("min_cell must be at least 1");
+  return errs;
+}
+
 // ---------------------------------------------------------------- codes
 const stripVocab = (s) => s.replace(/ICD[- ]?(?:9|10)(?:[- ]?CM)?/gi, " ").replace(/ATC/g, " ");
 function expandRange(a, b) {
@@ -252,7 +309,7 @@ function cov(name, label, type, c = {}) {
   const o = { [`cov.${name}.label`]: label, [`cov.${name}.type`]: type };
   if (type === "dx") { o[`cov.${name}.dx`] = c.dx || ""; o[`cov.${name}.dx9`] = c.dx9 || ""; }
   if (type === "drug") { o[`cov.${name}.atc`] = c.atc || ""; o[`cov.${name}.nhi`] = ""; }
-  if (["dx", "drug", "n_op_visits", "n_ip_admissions"].includes(type)) o[`cov.${name}.window`] = c.window || "-365 -1";
+  if (["dx", "drug", "n_op_visits", "n_ip_admissions", "any_ip_admission"].includes(type)) o[`cov.${name}.window`] = c.window || "-365 -1";
   return o;
 }
 export const covEntry = cov;
@@ -392,6 +449,10 @@ export async function buildPackage({ cfg, libFiles, protocol = null, now = new D
   const lf = (s) => enc.encode(String(s).replace(/\r\n?/g, "\n"));
   const text = cfgText(cfg);
   const parsed = parseCfg(text);
+  const kf = libFiles.find((f) => f.path === `designs/${String(parsed.design || "").toLowerCase()}.keys`);
+  if (!kf) throw new Error(`design ${parsed.design} is not in the library`);
+  const errs = validateCfg(parsed, kf.text !== undefined ? kf.text : dec.decode(kf.data));
+  if (errs.length) { const e = new Error(errs.join("; ")); e.problems = errs; throw e; }
   const cfgBytes = lf(text);
   const cfgSha = await sha256Hex(cfgBytes);
   const files = [];
