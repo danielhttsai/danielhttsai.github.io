@@ -1,35 +1,38 @@
 ---
 // Phenotype library as a page of its own. It reads src/data/phenotypes.ts, the
 // same data the protocol builders' "Library" modal uses, so there is one
-// source; the studies behind each entry come from phenotype-evidence.ts. Every
-// entry has a stable anchor (#slug of its name): a link such as
-// /tools/phenotypes#lennox-gastaut-syndrome-lgs scrolls to that entry and
-// briefly highlights it. ?q=… fills the search box.
+// source; the studies behind each entry come from phenotype-evidence.ts and the
+// per-coding-system lists from phenotype-systems.ts. Every entry has a stable
+// anchor (#slug of its name): /tools/phenotypes#lennox-gastaut-syndrome-lgs
+// scrolls to that entry, opens it and briefly highlights it. ?q=… fills the
+// search box; ?cs=icd9cm picks the coding system (also remembered locally).
 //
+// Four sections: diseases and health states (each tagged with the roles it can
+// play), drugs and other exposures, special populations, definition methods.
 // Entries and studies are reference data and stay in English in both
 // languages; the page around them is translated.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../../components/PageHeader.astro";
-import { PHENOTYPES, AREAS, tierOf } from "../../data/phenotypes";
-import type { Phenotype, Validation, HighImpactUse, Area } from "../../data/phenotypes";
+import { PHENOTYPES, AREAS, CODE_SYSTEMS, tierOf } from "../../data/phenotypes";
+import type { Phenotype, Validation, HighImpactUse, PheValuatorEstimate, Area, CodeList } from "../../data/phenotypes";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const NHI_DRUGS = "https://danielhttsai.github.io/nhird-data-dictionary/drugs/";
 
 const slugOf = (name: string) =>
   name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const SECTIONS = [
-  { key: "indications", en: "Conditions and populations", zh: "疾病與族群" },
-  { key: "exposures", en: "Drugs (exposure or comparator)", zh: "藥品（暴露或對照）" },
-  { key: "outcomes", en: "Outcomes", zh: "Outcome" },
+  { key: "diseases", old: ["indications", "outcomes"], en: "Diseases and health states", zh: "疾病與健康狀態" },
+  { key: "exposures", old: [], en: "Drugs and other exposures", zh: "藥物與其他暴露" },
+  { key: "populations", old: [], en: "Special populations", zh: "特殊族群" },
+  { key: "methods", old: [], en: "Definition methods", zh: "定義方法" },
 ] as const;
+const ROLE = { population: { en: "population", zh: "族群" }, covariate: { en: "covariate", zh: "共變項" }, outcome: { en: "outcome", zh: "結局" } } as const;
 
-// Within a section, entries are grouped by clinical area in the order AREAS
-// lists them; inside an area they keep the data file's order.
+const everything = Object.values(PHENOTYPES).flat();
 const areaOrder = Object.keys(AREAS) as Area[];
 const groups = SECTIONS.map((s) => {
-  const items = (PHENOTYPES as Record<string, Phenotype[]>)[s.key] ?? [];
+  const items = everything.filter((p) => p.section === s.key);
   const areas = areaOrder
     .map((a) => ({ key: a, ...AREAS[a], items: items.filter((p) => (p.area ?? "other") === a) }))
     .filter((a) => a.items.length);
@@ -39,24 +42,39 @@ const all = groups.flatMap((g) => g.items);
 const total = all.length;
 const nStudies = all.reduce((n, p) => n + (p.validations?.length ?? 0), 0);
 
-// Filter choices: countries, and databases grouped by country. A database
-// label such as "Hospital data" recurs across countries, so a row is keyed by
-// "country|database".
-type Row = Validation | HighImpactUse;
-const rowsOf = (p: Phenotype): Row[] => [...(p.validations ?? []), ...(p.highImpact ?? [])];
-const COUNTRY_ORDER = ["Taiwan", "Korea", "Japan", "Hong Kong", "China", "Singapore", "Thailand", "Malaysia", "Australia", "New Zealand"];
+// Coding systems. The picked one is shown first in every entry; its id sits on
+// the list's root element and CSS shows the matching code block.
+const SYS = CODE_SYSTEMS.flatMap((g, gi) => g.items.map((it) => ({ ...it, gi })));
+const sysLabel = Object.fromEntries(SYS.map((s) => [s.id, s.label]));
+const groupOf = Object.fromEntries(SYS.map((s) => [s.id, ["dx", "drug", "proc"][s.gi]]));
+const kindOf = (p: Phenotype) => (p.section === "exposures" && p.atc ? "drug" : p.section === "diseases" ? "dx" : "other");
+const naturalSys = (p: Phenotype) => (kindOf(p) === "drug" ? "atc" : "icd10");
+
+// Key databases (NeuroGEN and AsPEN) come first in the filter.
+const KEY_DB = ["NHIRD", "CGRD", "Taiwan Biobank", "HIRA", "Korea NHIS", "NDB", "JMDC", "JMDC Hospital", "DeSC", "MDV", "HK CDARS", "HDC",
+  "CPRD", "THIN", "UK Biobank", "PHS/ISD", "PHARMO", "FinReg", "PBS", "VLHD", "Medicare", "Medicaid"];
+type Row = Validation | HighImpactUse | PheValuatorEstimate;
+const rowsOf = (p: Phenotype): Row[] => [...(p.validations ?? []), ...(p.highImpact ?? []), ...(p.pheValuator ?? [])];
+const COUNTRY_ORDER = ["Taiwan", "Korea", "Japan", "Hong Kong", "Thailand", "Australia", "UK", "Netherlands", "Finland", "USA",
+  "China", "Singapore", "Malaysia", "New Zealand", "Canada"];
 const byCountry = new Map<string, Map<string, number>>();
+const count = (c: string, d: string) => {
+  const m = byCountry.get(c) ?? new Map<string, number>();
+  m.set(d, (m.get(d) ?? 0) + 1);
+  byCountry.set(c, m);
+};
 for (const p of all) for (const r of rowsOf(p)) {
-  const m = byCountry.get(r.country) ?? new Map<string, number>();
-  m.set(r.db, (m.get(r.db) ?? 0) + 1);
-  byCountry.set(r.country, m);
+  count(r.country, r.db);
+  const k = (r as Validation).appliedKey;
+  if (k) count(k.split("|")[0], k.split("|")[1]);
 }
 const rank = (c: string) => (COUNTRY_ORDER.includes(c) ? COUNTRY_ORDER.indexOf(c) : 100);
 const countries = [...byCountry.keys()].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+const dbRank = (d: string) => (KEY_DB.includes(d) ? KEY_DB.indexOf(d) : 100);
 const countryZh: Record<string, string> = {
   Taiwan: "台灣", Korea: "韓國", Japan: "日本", "Hong Kong": "香港", China: "中國", Singapore: "新加坡", Thailand: "泰國",
   Malaysia: "馬來西亞", Australia: "澳洲", "New Zealand": "紐西蘭", USA: "美國", Canada: "加拿大", Denmark: "丹麥",
-  Finland: "芬蘭", France: "法國", Germany: "德國", Italy: "義大利", Netherlands: "荷蘭",
+  Finland: "芬蘭", France: "法國", Germany: "德國", Italy: "義大利", Netherlands: "荷蘭", UK: "英國", Norway: "挪威",
 };
 const dbCount = (c: string) => [...(byCountry.get(c)?.values() ?? [])].reduce((a, b) => a + b, 0);
 
@@ -65,65 +83,93 @@ const linkify = (s: string) =>
   esc(s)
     .replace(/\b(10\.\d{4,9}\/[^\s;,)]+[^\s;,.)])/g, '<a href="https://doi.org/$1" target="_blank" rel="noopener">$1</a>')
     .replace(/\bPMID:? ?(\d{6,9})\b/g, '<a href="https://pubmed.ncbi.nlm.nih.gov/$1/" target="_blank" rel="noopener">PMID $1</a>');
-const rowHay = (r: Row) => Object.values(r).filter((v) => typeof v === "string").join(" ");
+const rowHay = (r: Row) => Object.entries(r).filter(([k, v]) => typeof v === "string" && !["cite", "setting", "url"].includes(k)).map(([, v]) => v).join(" ");
 const haystack = (p: Phenotype) =>
-  [p.name, p.codes, p.definition, p.notes, ...(p.atc ?? []), ...rowsOf(p).map(rowHay)].filter(Boolean).join(" ").toLowerCase();
-// Long lists show the first few studies (Taiwan first, then the region) and a
-// button for the rest; a country or database filter shows every match.
+  [p.name, p.codes, p.definition, p.notes, ...(p.atc ?? []), ...(p.roles ?? []), ...rowsOf(p).map(rowHay),
+    ...Object.values(p.systems ?? {}).map((c) => c.codes ?? "")].filter(Boolean).join(" ").toLowerCase();
+// Long lists show the first few studies (key databases first) and a button for the rest; a
+// country or database filter shows every match.
 const SHOW = 4;
 const others = (v: Validation) =>
   [v.spec && `Spec ${v.spec}`, v.npv && `NPV ${v.npv}`, v.kappa && `κ ${v.kappa}`, v.agree].filter(Boolean) as string[];
+const srcHref = (c: CodeList) => (c.doi ? `https://doi.org/${c.doi}` : c.url);
+const clip = (t: string) => (t.length > 160 ? t.slice(0, 159) + "…" : t);
+const preview = (c?: CodeList) => (c ? clip(c.codes ?? (c.n ? `${c.n} codes (linked list)` : c.label)) : "");
+const previewZh = (c?: CodeList) => (c ? clip(c.codes ?? (c.n ? `${c.n} 個代碼（見連結）` : c.labelZh)) : "");
+
+// One CSS rule per system: show the picked system's block, hide the rest.
+const sysCss = SYS.map((s) => `[data-ph-root][data-cs="${s.id}"] .cs-${s.id}{display:block}`).join("\n")
+  + "\n" + SYS.map((s) => `[data-ph-root][data-cs="${s.id}"] [data-has]:not([data-has~="${s.id}"]) > .cs-fallback{display:block}`).join("\n");
 ---
 
 <BaseLayout
   title="Phenotype library — Daniel Tsai"
   titleZh="Phenotype library｜蔡相德 Daniel Tsai"
-  description="Code sets for conditions, drugs and outcomes, ICD-10 first, with the studies that validated them in NHIRD, CGRD, Korean, Japanese, Hong Kong and other databases."
-  descriptionZh="疾病、藥品與 outcome 的代碼定義，以 ICD-10 為主，附 NHIRD、CGRD、韓國、日本、香港等資料庫的驗證研究。"
+  description="Code sets for diseases, drugs, populations and definition methods, in ICD-10, ICD-9-CM and other coding systems, with the studies that validated them in NHIRD, CGRD and other NeuroGEN and AsPEN databases."
+  descriptionZh="疾病、藥品、族群與定義方法的代碼，涵蓋 ICD-10、ICD-9-CM 等編碼系統，附 NHIRD、CGRD 及 NeuroGEN、AsPEN 各資料庫的驗證研究。"
 >
   <PageHeader
     eyebrow="RWE Tools"
     eyebrowZh="RWE 工具"
     title="Phenotype library"
     titleZh="Phenotype library"
-    description={`${total} code sets for conditions, drugs and outcomes, ICD-10 first, with ${nStudies} validation studies from Taiwan, Asia and beyond.`}
-    descriptionZh={`${total} 組疾病、藥品與 outcome 的代碼定義，以 ICD-10 為主，附台灣、亞洲及其他地區的 ${nStudies} 篇驗證研究。`}
+    description={`${total} definitions in ICD-10, ICD-9-CM and other coding systems, with ${nStudies} validation studies.`}
+    descriptionZh={`${total} 組定義，涵蓋 ICD-10、ICD-9-CM 等編碼系統，附 ${nStudies} 篇驗證研究。`}
   />
 
-  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10" data-ph-root data-cs="icd10">
     <a class="text-sm text-brand-700 hover:underline font-semibold" href={`${base}/tools`}>← <span class="l-en">RWE Tools</span><span class="l-zh">RWE 工具</span></a>
 
     <div class="mt-6 sticky top-16 z-10 bg-white/95 backdrop-blur py-3 border-b border-slate-200">
       <div class="flex flex-wrap gap-2">
-        <label class="w-full sm:w-auto sm:flex-1">
+        <label class="w-full">
           <span class="sr-only"><span class="l-en">Search the library</span><span class="l-zh">搜尋 phenotype library</span></span>
           <input
             type="search"
             data-ph-search
             autocomplete="off"
-            placeholder="Search: MI, SGLT2, I21, Cheng …"
+            placeholder="Search: MI, SGLT2, I21, 410, Cheng …"
             data-i18n-attr="placeholder"
-            data-en-placeholder="Search: MI, SGLT2, I21, Cheng …"
-            data-zh-placeholder="搜尋：MI、SGLT2、I21、Cheng …"
+            data-en-placeholder="Search: MI, SGLT2, I21, 410, Cheng …"
+            data-zh-placeholder="搜尋：MI、SGLT2、I21、410、Cheng …"
             class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base sm:text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100"
           />
         </label>
-        <label class="flex-1 sm:flex-none">
+        <label class="ph-sel">
+          <span class="sr-only"><span class="l-en">Coding system</span><span class="l-zh">編碼系統</span></span>
+          <select data-ph-cs class="ph-select">
+            {CODE_SYSTEMS.map((g) => (
+              <optgroup label={g.group.en} data-i18n-attr="label" data-en-label={g.group.en} data-zh-label={g.group.zh}>
+                {g.items.map((it) => <option value={it.id}>{it.label}</option>)}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+        <label class="ph-sel">
+          <span class="sr-only"><span class="l-en">Role</span><span class="l-zh">角色</span></span>
+          <select data-ph-role class="ph-select">
+            <option value="" data-i18n-attr="label" data-en-label="All roles" data-zh-label="所有角色" label="All roles">All roles</option>
+            {Object.entries(ROLE).map(([k, r]) => (
+              <option value={k} data-i18n-attr="label" data-en-label={`As ${r.en}`} data-zh-label={`作為${r.zh}`} label={`As ${r.en}`}>{`As ${r.en}`}</option>
+            ))}
+          </select>
+        </label>
+        <label class="ph-sel">
           <span class="sr-only"><span class="l-en">Country</span><span class="l-zh">國家</span></span>
-          <select data-ph-country class="w-full sm:w-40 rounded-lg border border-slate-300 bg-white px-2 py-2.5 text-base sm:text-sm focus:border-brand-600 focus:outline-none">
+          <select data-ph-country class="ph-select">
             <option value="" data-i18n-attr="label" data-en-label="All countries" data-zh-label="所有國家" label="All countries">All countries</option>
             {countries.map((c) => (
               <option value={c} data-i18n-attr="label" data-en-label={`${c} (${dbCount(c)})`} data-zh-label={`${countryZh[c] ?? c}（${dbCount(c)}）`} label={`${c} (${dbCount(c)})`}>{c}</option>
             ))}
           </select>
         </label>
-        <label class="flex-1 sm:flex-none">
+        <label class="ph-sel">
           <span class="sr-only"><span class="l-en">Database</span><span class="l-zh">資料庫</span></span>
-          <select data-ph-db class="w-full sm:w-48 rounded-lg border border-slate-300 bg-white px-2 py-2.5 text-base sm:text-sm focus:border-brand-600 focus:outline-none">
+          <select data-ph-db class="ph-select">
             <option value="" data-i18n-attr="label" data-en-label="All databases" data-zh-label="所有資料庫" label="All databases">All databases</option>
             {countries.map((c) => (
               <optgroup label={c} data-i18n-attr="label" data-en-label={c} data-zh-label={countryZh[c] ?? c} data-country={c}>
-                {[...(byCountry.get(c) ?? new Map()).entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([d, n]) => (
+                {[...(byCountry.get(c) ?? new Map()).entries()].sort((a, b) => dbRank(a[0]) - dbRank(b[0]) || b[1] - a[1] || a[0].localeCompare(b[0])).map(([d, n]) => (
                   <option value={`${c}|${d}`}>{`${d} (${n})`}</option>
                 ))}
               </optgroup>
@@ -131,6 +177,9 @@ const others = (v: Validation) =>
           </select>
         </label>
       </div>
+      {SYS.filter((s) => s.note).map((s) => (
+        <p class={`ph-csnote cs-${s.id} mt-1.5 text-xs text-slate-500`}><span class="l-en">{s.note!.en}</span><span class="l-zh">{s.note!.zh}</span></p>
+      ))}
       <p class="mt-1.5 text-xs text-slate-500 min-h-[1rem]" aria-live="polite" data-ph-status></p>
       <nav data-ph-nav class="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm" aria-label="Sections" data-i18n-attr="aria-label" data-en-aria-label="Sections" data-zh-aria-label="分類">
         {groups.map((g) => (
@@ -143,16 +192,11 @@ const others = (v: Validation) =>
 
     {groups.map((g) => (
       <section id={g.key} class="ph-section mt-10" data-ph-section={g.key}>
+        {g.old.map((o) => <span id={o} class="ph-section block" aria-hidden="true"></span>)}
         <h2 class="text-2xl font-black text-brand-700 border-b-2 border-brand-600 pb-1.5">
           <span class="l-en">{g.en}</span><span class="l-zh">{g.zh}</span>
           <span class="ml-1 text-base font-semibold text-slate-500" data-ph-count={g.key}>{g.items.length}</span>
         </h2>
-        {g.key === "exposures" && (
-          <p class="mt-1 text-sm text-slate-500">
-            <span class="l-en">Validation here means a study measured how accurately dispensing or prescription records capture use of the drug (against medical records, self-report or another source). For NHIRD, each class links to its NHI drug codes.</span>
-            <span class="l-zh">這裡的驗證指研究量過調劑或處方紀錄捕捉用藥的準確度（對照病歷、自述或其他來源）。每個藥品類別都連到 NHIRD 對應的健保藥品代碼。</span>
-          </p>
-        )}
         {g.areas.map((a) => (
           <div class="ph-area" data-ph-area>
             <h3 class="mt-7 text-xs font-bold uppercase tracking-widest text-slate-500"><span class="l-en">{a.en}</span><span class="l-zh">{a.zh}</span></h3>
@@ -161,32 +205,55 @@ const others = (v: Validation) =>
                 const tier = tierOf(p);
                 const vs = p.validations ?? [];
                 const hs = p.highImpact ?? [];
-                const refs = [...vs, ...hs];
+                const pvs = p.pheValuator ?? [];
+                const refs = [...vs, ...hs, ...pvs.filter((x) => x.pmid)];
+                const syss = p.systems ?? {};
+                const nat = syss[naturalSys(p)];
+                const has = Object.keys(syss).join(" ");
+                const ohdsi = Object.keys(syss).some((k) => ["icd10", "icd9cm", "read", "ctv3", "icpc2", "atc", "rxnorm"].includes(k)) || (p.ohdsi ?? []).length > 0;
                 return (
-                  <li id={slugOf(p.name)} class="ph-entry" data-ph-entry data-hay={haystack(p)}>
+                  <li id={slugOf(p.name)} class="ph-entry" data-ph-entry data-roles={(p.roles ?? []).join(" ")} data-hay={haystack(p)}>
                     <details class="ph-d" data-ph-d>
                     <summary class="ph-sum py-3.5 cursor-pointer">
                     <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                      <h4 class="ph-name text-base font-bold text-slate-900">{p.name}</h4>
+                      <h4 class="ph-name text-base font-bold text-slate-900">{p.name}
+                        {(p.roles ?? []).length > 0 && p.section === "diseases" && (p.roles ?? []).map((r) => <span class="ph-role"><span class="l-en">{ROLE[r].en}</span><span class="l-zh">{ROLE[r].zh}</span></span>)}
+                      </h4>
                       {tier === "validated" && <span class="text-[11px] font-bold tracking-wide text-brand-700"><span class="l-en uppercase">Validated · {vs.length} {vs.length === 1 ? "study" : "studies"}</span><span class="l-zh">已驗證 · {vs.length} 篇</span></span>}
+                      {tier === "phevaluator" && <span class="text-[11px] font-bold tracking-wide text-brand-700"><span class="l-en uppercase">PheValuator estimate</span><span class="l-zh">PheValuator 估計</span></span>}
                       {tier === "highImpact" && <span class="text-[11px] font-bold tracking-wide text-amber-700"><span class="l-en uppercase">Not validated · used in a study</span><span class="l-zh">未經驗證 · 已有研究使用</span></span>}
                       {tier === "none" && <span class="text-[11px] font-bold tracking-wide text-slate-500"><span class="l-en uppercase">Not validated</span><span class="l-zh">未經驗證</span></span>}
                     </div>
-                    {p.codes && <p class="ph-preview mt-1 text-[13px] text-slate-500 font-mono">{p.codes}</p>}
+                    <div class="ph-preview mt-1 text-[13px] text-slate-500 font-mono" data-has={has}>
+                      {Object.entries(syss).map(([k, c]) => <span class={`cs cs-${k}`}>{c.codes ? preview(c) : <><span class="l-en">{preview(c)}</span><span class="l-zh">{previewZh(c)}</span></>}</span>)}
+                      <span class="cs-fallback">{kindOf(p) === "other" || !nat ? (p.codes ?? "") : preview(nat)}</span>
+                    </div>
                     </summary>
                     <div class="pb-5">
-                    {p.codes && <p class="text-sm text-slate-700 leading-relaxed font-mono break-words">{p.codes}</p>}
-                    {p.definition && <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">{p.definition}</p>}
-                    {p.notes && p.notes.trim() && <p class="mt-1.5 text-sm text-slate-500 leading-relaxed" set:html={linkify(p.notes)} />}
-                    {p.atc && (
-                      <p class="mt-1.5 text-sm text-slate-500">
-                        <span class="l-en">NHI drug codes for this class:</span><span class="l-zh">這類藥品的健保藥品代碼：</span>
-                        {p.atc.map((c, i) => (<>{i > 0 && " · "}<a class="ph-link" href={`${NHI_DRUGS}?q=${c}`} target="_blank" rel="noopener">{c}</a></>))}
+                    <div class="ph-sysblock" data-has={has}>
+                      {Object.entries(syss).map(([k, c]) => (
+                        <div class={`cs cs-${k}`}>
+                          <p class="text-sm leading-relaxed"><span class="ph-tag">{sysLabel[k] ?? k}</span> {c.codes ? <span class="font-mono text-[13px] text-slate-800 break-words">{c.codes}</span> : c.url ? <a class="ph-link" href={c.url} target="_blank" rel="noopener"><span class="l-en">{c.n ? `${c.n} codes: open the list` : "open the list"}</span><span class="l-zh">{c.n ? `${c.n} 個代碼：開啟清單` : "開啟清單"}</span></a> : null}</p>
+                          <p class="mt-0.5 text-xs text-slate-500">{srcHref(c) ? <a class="hover:text-brand-700 hover:underline" href={srcHref(c)} target="_blank" rel="noopener"><span class="l-en">{c.label}</span><span class="l-zh">{c.labelZh}</span></a> : <><span class="l-en">{c.label}</span><span class="l-zh">{c.labelZh}</span></>}{c.note && <span class="block">{c.note}</span>}</p>
+                        </div>
+                      ))}
+                      <p class="cs-fallback text-xs text-slate-500">
+                        {(kindOf(p) === "other") ? null : <><span class="l-en">No codes in this coding system yet.</span><span class="l-zh">此編碼系統尚無代碼。</span></>}
+                      </p>
+                    </div>
+                    {p.codes && <p class={`text-sm text-slate-700 leading-relaxed font-mono break-words${syss.icd10?.kind === "library" ? " ph-libcodes" : ""}`}>{p.codes}</p>}
+                    {p.definition && <p class="text-sm text-slate-700 leading-relaxed">{p.definition}</p>}
+                    {p.notes && p.notes.trim() && (p.notesZh
+                      ? <p class="text-sm text-slate-500 leading-relaxed"><span class="l-en" set:html={linkify(p.notes)} /><span class="l-zh" set:html={linkify(p.notesZh)} /></p>
+                      : <p class="text-sm text-slate-500 leading-relaxed" set:html={linkify(p.notes)} />)}
+                    {(p.links ?? []).length > 0 && (
+                      <p class="text-sm text-slate-500"><span class="l-en">See also: </span><span class="l-zh">另見：</span>
+                        {(p.links ?? []).map((l, i) => (<>{i > 0 && " · "}<a class="ph-link" href={`#${slugOf(l)}`}>{l}</a></>))}
                       </p>
                     )}
 
                     {vs.length > 0 && (
-                      <table class="ph-table mt-3">
+                      <table class="ph-table">
                         <thead>
                           <tr>
                             <th><span class="l-en">Database</span><span class="l-zh">資料庫</span></th>
@@ -199,17 +266,19 @@ const others = (v: Validation) =>
                         </thead>
                         <tbody>
                           {vs.map((v, i) => (
-                            <tr data-ph-row data-key={`${v.country}|${v.db}`} data-country={v.country} class={i >= SHOW ? "ph-extra" : undefined}>
+                            <tr data-ph-row data-key={`${v.country}|${v.db}`} data-key2={v.appliedKey} data-country={v.country} data-country2={v.appliedKey?.split("|")[0]} class={i >= SHOW ? "ph-extra" : undefined}>
                               <td data-th="">
                                 <b class="text-slate-900">{v.db}</b>
                                 <span class="block text-xs text-slate-500">{[v.country, v.period].filter(Boolean).join(" · ")}</span>
+                                {v.appliedTo && <span class="block text-xs text-brand-700"><span class="l-en">{v.appliedTo}</span><span class="l-zh">{v.appliedToZh ?? v.appliedTo}</span></span>}
                               </td>
                               <td data-th="Algorithm" data-th-zh="演算法">
                                 {v.icd10 && <span class="block"><span class="ph-tag">ICD-10</span> <span class="font-mono text-[12.5px] break-words">{v.icd10}</span></span>}
                                 {v.icd9 && <span class="block"><span class="ph-tag ph-tag9">ICD-9-CM</span> <span class="font-mono text-[12.5px] break-words">{v.icd9}</span></span>}
+                                {v.sys && v.codes && <span class="block"><span class="ph-tag ph-tag9">{v.sys}</span> <span class="ph-clamp font-mono text-[12.5px] break-words" data-ph-clamp>{v.codes}</span></span>}
                                 {v.rule && <span class="block">{v.rule}</span>}
                                 {(v.setting || v.n) && <span class="ph-clamp block text-xs text-slate-500" data-ph-clamp>{[v.setting, v.n && `n: ${v.n}`].filter(Boolean).join(" · ")}</span>}
-                                {v.note && <span class="block text-xs text-amber-800">{v.note}</span>}
+                                {v.note && <span class="block text-xs text-amber-800"><span class="l-en">{v.note}</span><span class="l-zh">{v.noteZh ?? v.note}</span></span>}
                               </td>
                               <td data-th="Reference" data-th-zh="參考標準">{v.ref ?? "—"}</td>
                               <td data-th="PPV" data-th-zh="PPV" class="ph-num">{v.ppv ?? "—"}</td>
@@ -228,13 +297,43 @@ const others = (v: Validation) =>
                       </table>
                     )}
                     {vs.length > SHOW && (
-                      <button type="button" data-ph-more class="mt-1 text-xs font-semibold text-brand-700 hover:underline">
+                      <button type="button" data-ph-more class="text-xs font-semibold text-brand-700 hover:underline">
                         <span class="l-en">Show all {vs.length} studies</span><span class="l-zh">顯示全部 {vs.length} 篇</span>
                       </button>
                     )}
 
+                    {pvs.length > 0 && (
+                      <details class="ph-refs" open={vs.length === 0 ? true : undefined}>
+                        <summary class="text-xs font-semibold text-slate-500 hover:text-brand-700 cursor-pointer"><span class="l-en">PheValuator estimates ({pvs.length})</span><span class="l-zh">PheValuator 估計（{pvs.length}）</span></summary>
+                        <table class="ph-table ph-pv mt-1">
+                          <thead>
+                            <tr>
+                              <th><span class="l-en">Database</span><span class="l-zh">資料庫</span></th>
+                              <th><span class="l-en">Cohort definition</span><span class="l-zh">世代定義</span></th>
+                              <th><span class="l-en">Sens.</span><span class="l-zh">敏感度</span></th>
+                              <th><span class="l-en">Spec.</span><span class="l-zh">特異度</span></th>
+                              <th>PPV</th>
+                              <th><span class="l-en">Source</span><span class="l-zh">來源</span></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {pvs.map((x) => (
+                              <tr data-ph-row data-key={`${x.country}|${x.db}`} data-country={x.country}>
+                                <td data-th=""><b class="text-slate-900">{x.db}</b><span class="block text-xs text-slate-500">{x.country}</span></td>
+                                <td data-th="Cohort" data-th-zh="世代"><span class="ph-clamp block" data-ph-clamp>{x.cohort}</span></td>
+                                <td data-th="Sens." data-th-zh="敏感度" class="ph-num">{x.sens ?? "—"}</td>
+                                <td data-th="Spec." data-th-zh="特異度" class="ph-num">{x.spec ?? "—"}</td>
+                                <td data-th="PPV" data-th-zh="PPV" class="ph-num">{x.ppv ?? "—"}</td>
+                                <td data-th="Source" data-th-zh="來源">{x.doi ? <a class="ph-link" href={`https://doi.org/${x.doi}`} target="_blank" rel="noopener">{x.short}</a> : x.url ? <a class="ph-link" href={x.url} target="_blank" rel="noopener">{x.short}</a> : x.short}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </details>
+                    )}
+
                     {hs.length > 0 && (
-                      <table class="ph-table mt-3">
+                      <table class="ph-table">
                         <thead>
                           <tr>
                             <th><span class="l-en">Database</span><span class="l-zh">資料庫</span></th>
@@ -256,9 +355,7 @@ const others = (v: Validation) =>
                                 {h.rule && <span class="block">{h.rule}</span>}
                                 {h.setting && <span class="ph-clamp block text-xs text-slate-500" data-ph-clamp>{h.setting}</span>}
                               </td>
-                              <td data-th="Journal" data-th-zh="期刊">
-                                {h.journal}
-                              </td>
+                              <td data-th="Journal" data-th-zh="期刊">{h.journal}</td>
                               <td data-th="Study" data-th-zh="研究">
                                 {h.doi ? <a class="ph-link" href={`https://doi.org/${h.doi}`} target="_blank" rel="noopener" title={h.cite}>{h.short}</a> : <span title={h.cite}>{h.short}</span>}
                                 {h.pmid && <a class="block text-xs text-slate-500 hover:text-brand-700" href={`https://pubmed.ncbi.nlm.nih.gov/${h.pmid}/`} target="_blank" rel="noopener">PMID {h.pmid}</a>}
@@ -269,8 +366,25 @@ const others = (v: Validation) =>
                       </table>
                     )}
 
+                    {(Object.keys(syss).length > 1 || ohdsi) && (
+                      <details class="ph-refs">
+                        <summary class="text-xs font-semibold text-slate-500 hover:text-brand-700 cursor-pointer"><span class="l-en">All coding systems ({Object.keys(syss).length}) · OHDSI</span><span class="l-zh">所有編碼系統（{Object.keys(syss).length}）· OHDSI</span></summary>
+                        <dl class="mt-1 text-xs text-slate-600 space-y-1.5">
+                          {Object.entries(syss).map(([k, c]) => (
+                            <div><dt class="inline font-bold">{sysLabel[k] ?? k}: </dt><dd class="inline"><span class="l-en">{c.label}</span><span class="l-zh">{c.labelZh}</span></dd></div>
+                          ))}
+                          {ohdsi && (
+                            <div><dt class="inline font-bold">OHDSI: </dt><dd class="inline">
+                              <a class="ph-link" href={`${base}/tools/phenotypes/ohdsi/${slugOf(p.name)}.json`} target="_blank" rel="noopener"><span class="l-en">source codes per vocabulary (JSON)</span><span class="l-zh">各詞彙表來源代碼（JSON）</span></a>
+                              {(p.ohdsi ?? []).map((c) => <> · <a class="ph-link" href={c.json} target="_blank" rel="noopener">{`Phenotype Library ${c.id}`}</a></>)}
+                            </dd></div>
+                          )}
+                        </dl>
+                      </details>
+                    )}
+
                     {refs.length > 0 && (
-                      <details class="ph-refs mt-2">
+                      <details class="ph-refs">
                         <summary class="text-xs font-semibold text-slate-500 hover:text-brand-700 cursor-pointer"><span class="l-en">References ({refs.length})</span><span class="l-zh">參考文獻（{refs.length}）</span></summary>
                         <ol class="mt-1 list-decimal pl-5 text-xs text-slate-600 leading-relaxed space-y-1">
                           {refs.map((r) => (
@@ -299,18 +413,28 @@ const others = (v: Validation) =>
     </p>
   </div>
 
+  <style is:global set:html={`
+    .cs, .cs-fallback, .ph-csnote { display: none; }
+    [data-ph-root][data-cs="icd10"] .ph-libcodes { display: none; }
+    ${sysCss}
+  `}></style>
   <style is:global>
-    .ph-entry { scroll-margin-top: 13rem; margin: 0 -0.75rem; padding-left: 0.75rem; padding-right: 0.75rem; transition: background-color 1.2s ease; }
-    /* Each entry is one line (name, status, the code list cut to one line) until opened. */
+    .ph-entry { scroll-margin-top: 15rem; margin: 0 -0.75rem; padding-left: 0.75rem; padding-right: 0.75rem; transition: background-color 1.2s ease; }
+    .ph-sel { flex: 1 1 45%; }
+    @media (min-width: 640px) { .ph-sel { flex: 1 1 0; } }
+    .ph-select { width: 100%; border-radius: 0.5rem; border: 1px solid var(--color-slate-300); background: white; padding: 0.55rem 0.5rem; font-size: 14px; }
+    .ph-role { display: inline-block; margin-left: 0.4rem; font-size: 10px; font-weight: 600; color: var(--color-slate-500); border: 1px solid var(--color-slate-300); border-radius: 999px; padding: 0 6px; line-height: 15px; vertical-align: 2px; }
+    /* Each entry is one line (name, status, the picked system's codes cut to one line) until opened. */
     .ph-sum { list-style: none; }
     .ph-sum::-webkit-details-marker { display: none; }
     .ph-name::before { content: ""; display: inline-block; width: 0.45em; height: 0.45em; margin: 0 0.6em 0.12em 0.1em; border-right: 2px solid var(--color-slate-400); border-bottom: 2px solid var(--color-slate-400); transform: rotate(-45deg); transition: transform 0.15s; }
     .ph-d[open] > .ph-sum .ph-name::before { transform: rotate(45deg); }
     .ph-sum:hover .ph-name { color: var(--color-brand-700); }
-    .ph-preview { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 1.3em; }
-    .ph-d[open] > .ph-sum .ph-preview { display: none; }
+    .ph-preview { padding-left: 1.3em; }
+    .ph-preview > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ph-d[open] > .ph-sum .ph-preview { visibility: hidden; height: 0; margin: 0; }
     .ph-entry.is-target { background: var(--color-brand-50); transition: none; }
-    .ph-section { scroll-margin-top: 13rem; }
+    .ph-section { scroll-margin-top: 15rem; }
     .ph-entry a[target], .ph-link { color: var(--color-brand-700); text-decoration: underline; text-underline-offset: 2px; }
     .ph-table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.45; color: var(--color-slate-700); }
     .ph-table th { text-align: left; font-size: 11px; font-weight: 700; color: var(--color-slate-500); padding: 0 0.5rem 0.3rem 0; border-bottom: 1px solid var(--color-slate-200); white-space: nowrap; }
@@ -328,7 +452,7 @@ const others = (v: Validation) =>
     .ph-table td { padding-top: 0.7rem; padding-bottom: 0.7rem; }
     .ph-table td > .block + .block, .ph-table td > .block + .ph-clamp { margin-top: 0.55rem; }
     .ph-table td .text-xs { line-height: 1.35; }
-    .ph-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.02em; color: var(--color-brand-700); border: 1px solid currentColor; border-radius: 3px; padding: 0 3px; line-height: 14px; vertical-align: 1px; }
+    .ph-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.02em; color: var(--color-brand-700); border: 1px solid currentColor; border-radius: 3px; padding: 0 3px; line-height: 14px; vertical-align: 1px; font-family: inherit; }
     .ph-tag9 { color: var(--color-slate-500); }
     .ph-entry:not(.show-all) tr.ph-extra { display: none; }
     .ph-entry.show-all [data-ph-more] { display: none; }
@@ -352,7 +476,12 @@ const others = (v: Validation) =>
 
   <script is:inline>
     (function () {
+      // A link to one entry should land on it, not on the scroll position a reload restores.
+      if (location.hash) { try { history.scrollRestoration = "manual"; } catch (e) {} }
+      var root = document.querySelector("[data-ph-root]");
       var input = document.querySelector("[data-ph-search]");
+      var selCs = document.querySelector("[data-ph-cs]");
+      var selRole = document.querySelector("[data-ph-role]");
       var selCountry = document.querySelector("[data-ph-country]");
       var selDb = document.querySelector("[data-ph-db]");
       var entries = [].slice.call(document.querySelectorAll("[data-ph-entry]"));
@@ -372,6 +501,23 @@ const others = (v: Validation) =>
         navLabel[key] = [].map.call(a.querySelectorAll(".l-en, .l-zh"), function (x) { return x.outerHTML; }).join("");
       });
 
+      // Coding system: ?cs= first, then the remembered choice, then ICD-10.
+      function setCs(v, remember) {
+        if (!selCs.querySelector('option[value="' + v + '"]')) v = "icd10";
+        selCs.value = v;
+        root.setAttribute("data-cs", v);
+        if (remember) { try { localStorage.setItem("ph-cs", v); } catch (e) {} }
+        try {
+          var u = new URL(location.href);
+          if (v === "icd10") u.searchParams.delete("cs"); else u.searchParams.set("cs", v);
+          history.replaceState(null, "", u);
+        } catch (e) {}
+      }
+      var csStart = new URLSearchParams(location.search).get("cs");
+      if (!csStart) { try { csStart = localStorage.getItem("ph-cs"); } catch (e) {} }
+      setCs(csStart || "icd10", false);
+      selCs.addEventListener("change", function () { setCs(selCs.value, true); });
+
       // The database list follows the country choice.
       function syncDbOptions() {
         var c = selCountry.value;
@@ -382,21 +528,25 @@ const others = (v: Validation) =>
         if (c && selDb.value && selDb.value.split("|")[0] !== c) selDb.value = "";
       }
 
-      // Every word typed must appear somewhere in the entry; no syntax. A
-      // country or database choice keeps the entries with a study from it and
-      // shows only those studies.
+      // Every word typed must appear somewhere in the entry (codes of every system
+      // included); no syntax. A country or database choice keeps the entries with a
+      // study from it, counting the database an algorithm was applied to, and shows
+      // only those studies. A role keeps the diseases that can play it.
       function filter() {
         var words = norm(input.value || "").split(/\s+/).filter(Boolean);
-        var c = selCountry.value, d = selDb.value;
+        var c = selCountry.value, d = selDb.value, role = selRole.value;
         var byPlace = !!(c || d);
         var shown = 0;
         entries.forEach(function (e) {
           var hay = e.hayN || (e.hayN = norm(e.getAttribute("data-hay")));
           var ok = words.every(function (w) { return hay.indexOf(w) >= 0; });
+          if (role && (" " + e.getAttribute("data-roles") + " ").indexOf(" " + role + " ") < 0) ok = false;
           var rows = [].slice.call(e.querySelectorAll("[data-ph-row]"));
           var hit = 0;
           rows.forEach(function (r) {
-            var m = (!c || r.getAttribute("data-country") === c) && (!d || r.getAttribute("data-key") === d);
+            var mc = !c || r.getAttribute("data-country") === c || r.getAttribute("data-country2") === c;
+            var md = !d || r.getAttribute("data-key") === d || r.getAttribute("data-key2") === d;
+            var m = mc && md;
             r.hidden = !m;
             if (m) hit++;
           });
@@ -412,9 +562,9 @@ const others = (v: Validation) =>
         // or a search with a handful of matches); close again what was opened that way.
         var auto = byPlace || (words.length > 0 && shown <= 5);
         entries.forEach(function (e) {
-          var d = e.querySelector("[data-ph-d]");
-          if (auto && !e.hidden) { if (!d.open) { d.open = true; d.setAttribute("data-auto", ""); } }
-          else if (d.hasAttribute("data-auto")) { d.open = false; d.removeAttribute("data-auto"); }
+          var dd = e.querySelector("[data-ph-d]");
+          if (auto && !e.hidden) { if (!dd.open) { dd.open = true; dd.setAttribute("data-auto", ""); } }
+          else if (dd.hasAttribute("data-auto")) { dd.open = false; dd.removeAttribute("data-auto"); }
         });
         areas.forEach(function (a) { a.hidden = !a.querySelector("[data-ph-entry]:not([hidden])"); });
         sections.forEach(function (s) {
@@ -424,7 +574,7 @@ const others = (v: Validation) =>
         });
         none.hidden = shown !== 0;
         // List what matched under the search bar, by section, each name a link to its entry.
-        var filtering = words.length > 0 || byPlace;
+        var filtering = words.length > 0 || byPlace || !!role;
         hits.hidden = !filtering || shown === 0;
         nav.hidden = filtering && shown > 0;
         if (filtering) {
@@ -432,9 +582,8 @@ const others = (v: Validation) =>
           sections.forEach(function (s) {
             var es = [].slice.call(s.querySelectorAll("[data-ph-entry]:not([hidden])"));
             if (!es.length) return;
-            // Entries whose own name has the words, in bold on their own line; the
-            // entries that matched only somewhere in their studies, on a second line.
-            var named = function (e) { var n = norm(e.querySelector(".ph-name").textContent); return words.length > 0 && words.every(function (w) { return n.indexOf(w) >= 0; }); };
+            var nameOf = function (e) { return e.querySelector(".ph-name").firstChild.textContent.trim(); };
+            var named = function (e) { var n = norm(nameOf(e)); return words.length > 0 && words.every(function (w) { return n.indexOf(w) >= 0; }); };
             var main = words.length ? es.filter(named) : es;
             var rest = words.length ? es.filter(function (e) { return !named(e); }) : [];
             var block = document.createElement("div");
@@ -453,22 +602,23 @@ const others = (v: Validation) =>
                 var a = document.createElement("a");
                 a.href = "#" + e.id;
                 a.className = "hover:text-brand-700 hover:underline";
-                a.textContent = e.querySelector(".ph-name").textContent.trim();
+                a.textContent = nameOf(e);
                 p.appendChild(a);
               });
               block.appendChild(p);
             }
             line(main, "font-bold text-slate-900");
             line(rest, "text-[13px] text-slate-500",
-              '<span class="l-en">Mentioned in the studies of: </span><span class="l-zh">研究內容提到：</span>');
+              '<span class="l-en">Mentioned in the studies or codes of: </span><span class="l-zh">研究或代碼中提到：</span>');
             hits.appendChild(block);
           });
         }
         var zh = document.documentElement.lang === "zh-Hant";
-        status.textContent = words.length || byPlace ? (zh ? "符合 " + shown + " 筆，共 " + total + " 筆" : shown + " of " + total + " match") : "";
+        status.textContent = filtering ? (zh ? "符合 " + shown + " 筆，共 " + total + " 筆" : shown + " of " + total + " match") : "";
       }
       input.addEventListener("input", filter);
-      // "Show all N studies", and a click on a clamped setting line, open in place.
+      selRole.addEventListener("change", filter);
+      // "Show all N studies", and a click on a clamped line, open in place.
       document.addEventListener("click", function (ev) {
         var hit = ev.target.closest("[data-ph-hits] a");
         if (hit && hit.getAttribute("href") === location.hash) { ev.preventDefault(); goTo(); return; }
@@ -499,7 +649,7 @@ const others = (v: Validation) =>
         var id = decodeURIComponent((location.hash || "").slice(1));
         var el = id && document.getElementById(id);
         if (!el || !el.hasAttribute("data-ph-entry")) return;
-        if (el.hidden) { input.value = ""; selCountry.value = ""; selDb.value = ""; syncDbOptions(); filter(); }
+        if (el.hidden) { input.value = ""; selRole.value = ""; selCountry.value = ""; selDb.value = ""; syncDbOptions(); filter(); }
         el.querySelector("[data-ph-d]").open = true;
         scrollToEntry(el);
         el.classList.add("is-target");
@@ -512,7 +662,11 @@ const others = (v: Validation) =>
         goTo();
         window.addEventListener("load", function () {
           var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-          if (el && el.hasAttribute("data-ph-entry")) scrollToEntry(el);
+          if (el && el.hasAttribute("data-ph-entry")) {
+            scrollToEntry(el);
+            // The browser's own jump to the #fragment can land after this on a long page.
+            setTimeout(function () { scrollToEntry(el); }, 350);
+          }
         });
       }
     })();

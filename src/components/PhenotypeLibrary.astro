@@ -13,6 +13,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 // links each row to its full entry there.
 const slugOf = (name: string) =>
   name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const MODAL_SYS: Record<string, string> = { icd10: "ICD-10", icd10cm: "ICD-10-CM", kcd: "KCD", icd9cm: "ICD-9-CM", read: "Read v2", icpc2: "ICPC-2", atc: "ATC", bnf: "BNF", rxnorm: "RxNorm", yj: "YJ", hira: "HIRA" };
 const short = (p: Phenotype) => {
   const b = bestPpv(p);
   const hi = p.highImpact?.[0];
@@ -21,6 +22,11 @@ const short = (p: Phenotype) => {
     slug: slugOf(p.name), tier: tierOf(p), n: p.validations?.length ?? 0,
     best: b ? { ppv: Math.round(b.ppv * 10) / 10, db: b.study.db, country: b.study.country } : null,
     hi: hi ? { journal: hi.journal, jif: hi.jif } : null,
+    // the entry's codes in the coding systems the builders' users pick most (the page's
+    // picker is remembered in localStorage "ph-cs"; the modal shows that one when it has it)
+    sys: Object.fromEntries(Object.entries(p.systems ?? {})
+      .filter(([k, c]) => MODAL_SYS[k] && c.codes && c.codes.length <= 400)
+      .map(([k, c]) => [k, c.codes])),
     // what the search box looks through, beyond what the row shows
     hay: [...(p.validations ?? []), ...(p.highImpact ?? [])].map((v) => [v.db, v.country, v.icd10, v.icd9, v.short].join(" ")).join(" "),
   };
@@ -53,7 +59,7 @@ const FULL = `${base}/tools/phenotypes`;
   </div>
 </div>
 
-<script is:inline define:vars={{ PHENOTYPES: LIB, FULL }}>
+<script is:inline define:vars={{ PHENOTYPES: LIB, FULL, MODAL_SYS }}>
   (function () {
     const modal = document.querySelector("[data-library-modal]");
     if (!modal) return;
@@ -100,11 +106,18 @@ const FULL = `${base}/tools/phenotypes`;
         const best = it.best ? " · best PPV " + it.best.ppv + "% (" + esc(it.best.db) + ", " + esc(it.best.country) + ")" : "";
         return '<p class="mt-1.5 text-[11px] text-emerald-800 leading-relaxed"><span class="font-bold uppercase tracking-widest text-[9px]">Validated</span> · ' + n + best + "</p>";
       }
+      if (it.tier === "phevaluator") {
+        return '<p class="mt-1.5 text-[11px] text-emerald-800 leading-relaxed"><span class="font-bold uppercase tracking-widest text-[9px]">PheValuator estimate</span></p>';
+      }
       if (it.tier === "highImpact") {
         return '<p class="mt-1.5 text-[11px] text-amber-800 leading-relaxed"><span class="font-bold uppercase tracking-widest text-[9px]">Not validated</span>' + (it.hi ? " · used in a study in " + esc(it.hi.journal) : "") + "</p>";
       }
       return '<p class="mt-1.5 text-[11px] text-amber-800 leading-relaxed"><span class="font-bold uppercase tracking-widest text-[9px]">Not validated</span></p>';
     }
+    // The coding system picked on the library page, if any (ICD-10 is the default there).
+    let pickedCs = null;
+    try { pickedCs = localStorage.getItem("ph-cs"); } catch (e) {}
+    if (pickedCs === "icd10") pickedCs = null;
     function renderList() {
       const items = PHENOTYPES[current.category] || [];
       const q = (searchEl.value || "").toLowerCase().trim();
@@ -116,6 +129,7 @@ const FULL = `${base}/tools/phenotypes`;
         '<button type="button" data-idx="' + items.indexOf(it) + '" class="block w-full text-left rounded-lg border border-slate-200 p-3 pr-24 hover:border-brand-400 hover:bg-brand-50/40 transition">' +
         '<p class="text-sm font-semibold text-slate-900">' + esc(it.name) + "</p>" +
         (it.codes ? '<p class="text-xs text-slate-500 mt-0.5">' + esc(it.codes) + "</p>" : "") +
+        (pickedCs && it.sys && it.sys[pickedCs] ? '<p class="text-xs text-slate-500 mt-0.5"><span class="font-semibold">' + esc(MODAL_SYS[pickedCs]) + ":</span> " + esc(it.sys[pickedCs]) + "</p>" : "") +
         (it.definition ? '<p class="text-xs text-slate-600 mt-1">' + esc(it.definition) + "</p>" : "") +
         (it.notes && it.notes.trim() ? '<p class="text-[11px] text-slate-500 mt-1 leading-relaxed">' + esc(it.notes) + "</p>" : "") +
         tierLine(it) +
