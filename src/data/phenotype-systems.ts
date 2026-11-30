@@ -92,22 +92,22 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
  },
  "Hypertension": {
   "icd10": {
-   "codes": "I10.x-I15.x",
+   "codes": "I10-I15",
    "kind": "validation",
-   "label": "validated in NHI claims (hospital), Taiwan (Hsieh 2022)",
-   "labelZh": "於 NHI claims (hospital)（Taiwan）驗證（Hsieh 2022）",
-   "short": "Hsieh 2022",
-   "doi": "10.2147/CLEP.S353435",
-   "pmid": "35330593"
+   "label": "validated in JMDC, Japan (Hara 2018)",
+   "labelZh": "於 JMDC（Japan）驗證（Hara 2018）",
+   "short": "Hara 2018",
+   "doi": "10.1016/j.jclinepi.2018.03.004",
+   "pmid": "29548842"
   },
   "icd9cm": {
-   "codes": "401.x-405.x, 437.2",
+   "codes": "401.x-405.x",
    "kind": "validation",
-   "label": "validated in Medicare, USA (Birman-Deych 2005)",
-   "labelZh": "於 Medicare（USA）驗證（Birman-Deych 2005）",
-   "short": "Birman-Deych 2005",
-   "doi": "10.1097/01.mlr.0000160417.39497.a9",
-   "pmid": "15838413"
+   "label": "validated in NHIRD, Taiwan (Sung 2016)",
+   "labelZh": "於 NHIRD（Taiwan）驗證（Sung 2016）",
+   "short": "Sung 2016",
+   "doi": "10.1016/j.ijcard.2016.04.069",
+   "pmid": "27128546"
   },
   "icd10cm": {
    "codes": "ICD-10 I10-I15; or ≥2 dispensings of antihypertensive (ATC C02-C09) within 365 d",
@@ -128,10 +128,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
   },
   "medis": {
-   "codes": "ICD-10 I10-I15; or ≥2 dispensings of antihypertensive (ATC C02-C09) within 365 d",
-   "kind": "rule",
-   "label": "ICD-10 codes attached to MEDIS standard disease names (drop names flagged as suspected)",
-   "labelZh": "MEDIS 標準病名所附的 ICD-10 代碼（排除「疑い」病名）"
+   "codes": "I10-I15",
+   "kind": "validation",
+   "label": "validated in JMDC, Japan (Hara 2018)",
+   "labelZh": "於 JMDC（Japan）驗證（Hara 2018）",
+   "short": "Hara 2018",
+   "doi": "10.1016/j.jclinepi.2018.03.004",
+   "pmid": "29548842"
   },
   "snomed": {
    "n": 117,
@@ -169,22 +172,22 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
  },
  "Atrial fibrillation": {
   "icd10": {
-   "codes": "I48.x",
+   "codes": "I48.0, I48.1, I48.2, I48.3, I48.4, I48.9 (ICD-10-AM 8th ed.)",
    "kind": "validation",
-   "label": "validated in NHI claims (hospital), Taiwan (Hsieh 2022)",
-   "labelZh": "於 NHI claims (hospital)（Taiwan）驗證（Hsieh 2022）",
-   "short": "Hsieh 2022",
-   "doi": "10.2147/CLEP.S353435",
-   "pmid": "35330593"
+   "label": "validated in NZ hospital data, New Zealand (Chan 2024)",
+   "labelZh": "於 NZ hospital data（New Zealand）驗證（Chan 2024）",
+   "short": "Chan 2024",
+   "doi": "10.1016/j.hlc.2024.03.015",
+   "pmid": "38760188"
   },
   "icd9cm": {
-   "codes": "427.31, 427.32",
+   "codes": "427.31",
    "kind": "validation",
-   "label": "validated in Italian regional databases, Italy (Cozzolino 2019)",
-   "labelZh": "於 Italian regional databases（Italy）驗證（Cozzolino 2019）",
-   "short": "Cozzolino 2019",
-   "doi": "10.1371/journal.pone.0218919",
-   "pmid": "31283787"
+   "label": "validated in NHIRD, Taiwan (Sung 2016)",
+   "labelZh": "於 NHIRD（Taiwan）驗證（Sung 2016）",
+   "short": "Sung 2016",
+   "doi": "10.1016/j.ijcard.2016.04.069",
+   "pmid": "27128546"
   },
   "icd10cm": {
    "codes": "ICD-10 I48.*; PPV ~90% in claims when from inpatient primary diagnosis",
@@ -246,10 +249,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
  },
  "Heart failure": {
   "icd10": {
-   "codes": "ICD-10 I50.*; or I11.0 / I13.0 / I13.2 (hypertensive HF)",
-   "kind": "library",
-   "label": "library definition, not validated",
-   "labelZh": "本庫定義，未經驗證"
+   "codes": "I50, I11.0, I13.0, I13.2 (definitive codes only; suspected codes excluded)",
+   "kind": "validation",
+   "label": "validated in Hospital claims / EMR, Japan (Fujihara 2021)",
+   "labelZh": "於 Hospital claims / EMR（Japan）驗證（Fujihara 2021）",
+   "short": "Fujihara 2021",
+   "doi": "10.1002/pds.5213",
+   "pmid": "33629363"
   },
   "icd9cm": {
    "codes": "428",
@@ -279,10 +285,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
   },
   "medis": {
-   "codes": "ICD-10 I50.*; or I11.0 / I13.0 / I13.2 (hypertensive HF)",
-   "kind": "rule",
-   "label": "ICD-10 codes attached to MEDIS standard disease names (drop names flagged as suspected)",
-   "labelZh": "MEDIS 標準病名所附的 ICD-10 代碼（排除「疑い」病名）"
+   "codes": "I50, I11.0, I13.0, I13.2 (definitive codes only; suspected codes excluded)",
+   "kind": "validation",
+   "label": "validated in Hospital claims / EMR, Japan (Fujihara 2021)",
+   "labelZh": "於 Hospital claims / EMR（Japan）驗證（Fujihara 2021）",
+   "short": "Fujihara 2021",
+   "doi": "10.1002/pds.5213",
+   "pmid": "33629363"
   },
   "snomed": {
    "n": 42,
@@ -758,12 +767,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "labelZh": "本庫定義，未經驗證"
   },
   "icd9cm": {
-   "codes": "733.0x",
-   "kind": "map",
-   "label": "mapped with CMS GEMs 2018, not validated",
-   "labelZh": "以 CMS GEMs 2018 對照，未經驗證",
-   "note": "GEMs also point to broader ICD-9-CM codes, left out: 733.10 (Pathologic fracture, unspecified site), 733.11 (Pathologic fracture of humerus), 733.12 (Pathologic fracture of distal radius and), 733.13 (Pathologic fracture of vertebrae), 733.14 (Pathologic fracture of neck of femur), 733.15 (Pathologic fracture of other specified p), 733.16 (Pathologic fracture of tibia or fibula), 733.19 (Pathologic fracture of other specified s), 733.81 (Malunion of fracture), 733.82 (Nonunion of fracture), 905.1 (Late effect of fracture of spine and tru), 905.2 (Late effect of fracture of upper extremi), 905.3 (Late effect of fracture of neck of femur), 905.4 (Late effect of fracture of lower extremi), 905.5 (Late effect of fracture of multiple and ), V54.21 (Aftercare for healing pathologic fractur), V54.22 (Aftercare for healing pathologic fractur), V54.23 (Aftercare for healing pathologic fractur), V54.26 (Aftercare for healing pathologic fractur), V54.27 (Aftercare for healing pathologic fractur), V54.29 (Aftercare for healing pathologic fractur)",
-   "url": "https://www.cms.gov/Medicare/Coding/ICD10/2018-ICD-10-CM-and-GEMs"
+   "codes": "733.01-733.09 (hospital); 733 (physician)",
+   "kind": "validation",
+   "label": "validated in Manitoba, Canada (Leslie 2011)",
+   "labelZh": "於 Manitoba（Canada）驗證（Leslie 2011）",
+   "short": "Leslie 2011",
+   "doi": "10.1007/s00198-010-1225-2",
+   "pmid": "20458577"
   },
   "icd10cm": {
    "codes": "ICD-10 M80.*, M81.*",
@@ -861,31 +871,31 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
  },
  "Diabetes (any type)": {
   "icd10": {
-   "codes": "E10x, E11x, E12x, E13x, E14x",
+   "codes": "E10-E14",
    "kind": "validation",
-   "label": "validated in DPC, Japan (Kanehara 2023)",
-   "labelZh": "於 DPC（Japan）驗證（Kanehara 2023）",
-   "short": "Kanehara 2023",
-   "doi": "10.2188/jea.JE20210024",
-   "pmid": "34275972"
+   "label": "validated in JMDC, Japan (Hara 2018)",
+   "labelZh": "於 JMDC（Japan）驗證（Hara 2018）",
+   "short": "Hara 2018",
+   "doi": "10.1016/j.jclinepi.2018.03.004",
+   "pmid": "29548842"
   },
   "icd9cm": {
    "codes": "250.x",
    "kind": "validation",
-   "label": "validated in Medicare, USA (Birman-Deych 2005)",
-   "labelZh": "於 Medicare（USA）驗證（Birman-Deych 2005）",
-   "short": "Birman-Deych 2005",
-   "doi": "10.1097/01.mlr.0000160417.39497.a9",
-   "pmid": "15838413"
+   "label": "validated in NHIRD, Taiwan (Sung 2016)",
+   "labelZh": "於 NHIRD（Taiwan）驗證（Sung 2016）",
+   "short": "Sung 2016",
+   "doi": "10.1016/j.ijcard.2016.04.069",
+   "pmid": "27128546"
   },
   "icd10cm": {
-   "codes": "E10x, E11x, E12x, E13x, E14x",
+   "codes": "E10-E14",
    "kind": "rule",
    "label": "ICD-10 codes; ICD-10-CM keeps these categories, so match by prefix",
    "labelZh": "ICD-10 代碼；ICD-10-CM 沿用相同類目，以字首比對"
   },
   "kcd": {
-   "codes": "E10x, E11x, E12x, E13x, E14x",
+   "codes": "E10-E14",
    "kind": "rule",
    "label": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
    "labelZh": "ICD-10 代碼；KCD 另有韓國細分碼，以字首比對"
@@ -900,13 +910,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "pmid": "38192568"
   },
   "medis": {
-   "codes": "E10x, E11x, E12x, E13x, E14x",
+   "codes": "E10-E14",
    "kind": "validation",
-   "label": "validated in DPC, Japan (Kanehara 2023)",
-   "labelZh": "於 DPC（Japan）驗證（Kanehara 2023）",
-   "short": "Kanehara 2023",
-   "doi": "10.2188/jea.JE20210024",
-   "pmid": "34275972"
+   "label": "validated in JMDC, Japan (Hara 2018)",
+   "labelZh": "於 JMDC（Japan）驗證（Hara 2018）",
+   "short": "Hara 2018",
+   "doi": "10.1016/j.jclinepi.2018.03.004",
+   "pmid": "29548842"
   },
   "snomed": {
    "n": 87,
@@ -1024,45 +1034,49 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
  },
  "Dyslipidaemia": {
   "icd10": {
-   "codes": "E78.x",
+   "codes": "E78",
    "kind": "validation",
-   "label": "validated in NHI claims (hospital), Taiwan (Hsieh 2022)",
-   "labelZh": "於 NHI claims (hospital)（Taiwan）驗證（Hsieh 2022）",
-   "short": "Hsieh 2022",
-   "doi": "10.2147/CLEP.S353435",
-   "pmid": "35330593"
+   "label": "validated in JMDC, Japan (Hara 2018)",
+   "labelZh": "於 JMDC（Japan）驗證（Hara 2018）",
+   "short": "Hara 2018",
+   "doi": "10.1016/j.jclinepi.2018.03.004",
+   "pmid": "29548842"
   },
   "icd9cm": {
-   "codes": "272.0, 272.1, 272.2, 272.3, 272.4, 272.5, 272.8, 272.9",
-   "kind": "map",
-   "label": "mapped with CMS GEMs 2018, not validated",
-   "labelZh": "以 CMS GEMs 2018 對照，未經驗證",
-   "note": "GEMs also point to broader ICD-9-CM codes, left out: 759.89 (Other specified congenital anomalies)",
-   "url": "https://www.cms.gov/Medicare/Coding/ICD10/2018-ICD-10-CM-and-GEMs"
+   "codes": "272.0, 272.1, 272.2, 272.3, 272.4, 272.9",
+   "kind": "validation",
+   "label": "validated in NHIRD, Taiwan (Sung 2016)",
+   "labelZh": "於 NHIRD（Taiwan）驗證（Sung 2016）",
+   "short": "Sung 2016",
+   "doi": "10.1016/j.ijcard.2016.04.069",
+   "pmid": "27128546"
   },
   "icd10cm": {
-   "codes": "E78.x",
+   "codes": "E78",
    "kind": "rule",
    "label": "ICD-10 codes; ICD-10-CM keeps these categories, so match by prefix",
    "labelZh": "ICD-10 代碼；ICD-10-CM 沿用相同類目，以字首比對"
   },
   "kcd": {
-   "codes": "E78.x",
+   "codes": "E78",
    "kind": "rule",
    "label": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
    "labelZh": "ICD-10 代碼；KCD 另有韓國細分碼，以字首比對"
   },
   "icd10tm": {
-   "codes": "E78.x",
+   "codes": "E78",
    "kind": "rule",
    "label": "ICD-10 codes; ICD-10-TM adds Thai 5th–6th characters, so match by prefix",
    "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
   },
   "medis": {
-   "codes": "E78.x",
-   "kind": "rule",
-   "label": "ICD-10 codes attached to MEDIS standard disease names (drop names flagged as suspected)",
-   "labelZh": "MEDIS 標準病名所附的 ICD-10 代碼（排除「疑い」病名）"
+   "codes": "E78",
+   "kind": "validation",
+   "label": "validated in JMDC, Japan (Hara 2018)",
+   "labelZh": "於 JMDC（Japan）驗證（Hara 2018）",
+   "short": "Hara 2018",
+   "doi": "10.1016/j.jclinepi.2018.03.004",
+   "pmid": "29548842"
   },
   "snomed": {
    "n": 93,
@@ -1442,7 +1456,7 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "pmid": "27273925"
   },
   "icd9cm": {
-   "codes": "345",
+   "codes": "345.xx",
    "kind": "validation",
    "label": "validated in NHIRD, Taiwan (Chen 2012)",
    "labelZh": "於 NHIRD（Taiwan）驗證（Chen 2012）",
@@ -1780,13 +1794,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
  },
  "Inflammatory bowel disease": {
   "icd10": {
-   "codes": "K50, K51",
+   "codes": "K50.x, K51.x",
    "kind": "validation",
-   "label": "validated in Alberta, Canada (Rezaie 2012)",
-   "labelZh": "於 Alberta（Canada）驗證（Rezaie 2012）",
-   "short": "Rezaie 2012",
-   "doi": "10.1155/2012/278495",
-   "pmid": "23061064"
+   "label": "validated in Hospital EMR, Korea (Lee 2020)",
+   "labelZh": "於 Hospital EMR（Korea）驗證（Lee 2020）",
+   "short": "Lee 2020",
+   "doi": "10.1111/jgh.14855",
+   "pmid": "31498502"
   },
   "icd9cm": {
    "codes": "555, 556",
@@ -1798,19 +1812,22 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "pmid": "23061064"
   },
   "icd10cm": {
-   "codes": "K50, K51",
+   "codes": "K50.x, K51.x",
    "kind": "rule",
    "label": "ICD-10 codes; ICD-10-CM keeps these categories, so match by prefix",
    "labelZh": "ICD-10 代碼；ICD-10-CM 沿用相同類目，以字首比對"
   },
   "kcd": {
-   "codes": "K50, K51",
-   "kind": "rule",
-   "label": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
-   "labelZh": "ICD-10 代碼；KCD 另有韓國細分碼，以字首比對"
+   "codes": "K50.x, K51.x",
+   "kind": "validation",
+   "label": "validated in Hospital EMR, Korea (Lee 2020)",
+   "labelZh": "於 Hospital EMR（Korea）驗證（Lee 2020）",
+   "short": "Lee 2020",
+   "doi": "10.1111/jgh.14855",
+   "pmid": "31498502"
   },
   "icd10tm": {
-   "codes": "K50, K51",
+   "codes": "K50.x, K51.x",
    "kind": "rule",
    "label": "ICD-10 codes; ICD-10-TM adds Thai 5th–6th characters, so match by prefix",
    "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
@@ -1860,13 +1877,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
  },
  "Rheumatoid arthritis": {
   "icd10": {
-   "codes": "M05.3, M05.8, M05.9, M06.3, M06.8, M06.9 (written M0[56].[389])",
+   "codes": "M05.xx (seropositive RA)",
    "kind": "validation",
-   "label": "validated in Yinzhou, China (Yang 2025)",
-   "labelZh": "於 Yinzhou（China）驗證（Yang 2025）",
-   "short": "Yang 2025",
-   "doi": "10.3389/fimmu.2025.1541203",
-   "pmid": "40276516"
+   "label": "validated in HIRA, Korea (Cho 2013)",
+   "labelZh": "於 HIRA（Korea）驗證（Cho 2013）",
+   "short": "Cho 2013",
+   "doi": "10.1007/s00296-013-2833-x",
+   "pmid": "23918169"
   },
   "icd9cm": {
    "codes": "714",
@@ -1878,25 +1895,28 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "pmid": "21345216"
   },
   "icd10cm": {
-   "codes": "M05.3, M05.8, M05.9, M06.3, M06.8, M06.9 (written M0[56].[389])",
+   "codes": "M05.xx (seropositive RA)",
    "kind": "rule",
    "label": "ICD-10 codes; ICD-10-CM keeps these categories, so match by prefix",
    "labelZh": "ICD-10 代碼；ICD-10-CM 沿用相同類目，以字首比對"
   },
   "kcd": {
-   "codes": "M05.3, M05.8, M05.9, M06.3, M06.8, M06.9 (written M0[56].[389])",
-   "kind": "rule",
-   "label": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
-   "labelZh": "ICD-10 代碼；KCD 另有韓國細分碼，以字首比對"
+   "codes": "M05.xx (seropositive RA)",
+   "kind": "validation",
+   "label": "validated in HIRA, Korea (Cho 2013)",
+   "labelZh": "於 HIRA（Korea）驗證（Cho 2013）",
+   "short": "Cho 2013",
+   "doi": "10.1007/s00296-013-2833-x",
+   "pmid": "23918169"
   },
   "icd10tm": {
-   "codes": "M05.3, M05.8, M05.9, M06.3, M06.8, M06.9 (written M0[56].[389])",
+   "codes": "M05.xx (seropositive RA)",
    "kind": "rule",
    "label": "ICD-10 codes; ICD-10-TM adds Thai 5th–6th characters, so match by prefix",
    "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
   },
   "medis": {
-   "codes": "M05.3, M05.8, M05.9, M06.3, M06.8, M06.9 (written M0[56].[389])",
+   "codes": "M05.xx (seropositive RA)",
    "kind": "rule",
    "label": "ICD-10 codes attached to MEDIS standard disease names (drop names flagged as suspected)",
    "labelZh": "MEDIS 標準病名所附的 ICD-10 代碼（排除「疑い」病名）"
@@ -2008,14 +2028,50 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
   }
  },
  "Ankylosing spondylitis": {
+  "icd10": {
+   "codes": "M45 (ICD-10-CM)",
+   "kind": "validation",
+   "label": "validated in Hospital EMR, Taiwan (Gau 2024)",
+   "labelZh": "於 Hospital EMR（Taiwan）驗證（Gau 2024）",
+   "short": "Gau 2024",
+   "doi": "10.1111/1756-185X.15041",
+   "pmid": "38287537"
+  },
   "icd9cm": {
    "codes": "720.0",
    "kind": "validation",
-   "label": "validated in VA (VHA), USA (Walsh 2018)",
-   "labelZh": "於 VA (VHA)（USA）驗證（Walsh 2018）",
-   "short": "Walsh 2018",
-   "doi": "10.1186/s12891-018-2211-7",
-   "pmid": "30185185"
+   "label": "validated in Hospital EMR, Taiwan (Gau 2024)",
+   "labelZh": "於 Hospital EMR（Taiwan）驗證（Gau 2024）",
+   "short": "Gau 2024",
+   "doi": "10.1111/1756-185X.15041",
+   "pmid": "38287537"
+  },
+  "icd10cm": {
+   "codes": "M45 (ICD-10-CM)",
+   "kind": "validation",
+   "label": "validated in Hospital EMR, Taiwan (Gau 2024)",
+   "labelZh": "於 Hospital EMR（Taiwan）驗證（Gau 2024）",
+   "short": "Gau 2024",
+   "doi": "10.1111/1756-185X.15041",
+   "pmid": "38287537"
+  },
+  "kcd": {
+   "codes": "M45 (ICD-10-CM)",
+   "kind": "rule",
+   "label": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "labelZh": "ICD-10 代碼；KCD 另有韓國細分碼，以字首比對"
+  },
+  "icd10tm": {
+   "codes": "M45 (ICD-10-CM)",
+   "kind": "rule",
+   "label": "ICD-10 codes; ICD-10-TM adds Thai 5th–6th characters, so match by prefix",
+   "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
+  },
+  "medis": {
+   "codes": "M45 (ICD-10-CM)",
+   "kind": "rule",
+   "label": "ICD-10 codes attached to MEDIS standard disease names (drop names flagged as suspected)",
+   "labelZh": "MEDIS 標準病名所附的 ICD-10 代碼（排除「疑い」病名）"
   },
   "read": {
    "codes": "N100.00",
@@ -2342,7 +2398,7 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "pmid": "41869270"
   },
   "icd9cm": {
-   "codes": "250.xx combined with 362.53",
+   "codes": "250.xx AND 362.53 (DME algorithm); comparison algorithms: 250.xx without 362.53/362.01/362.02; 362.01 without 362.53; 362.02 without 362.53",
    "kind": "validation",
    "label": "validated in US claims / EHR, USA (Bearelly 2008)",
    "labelZh": "於 US claims / EHR（USA）驗證（Bearelly 2008）",
@@ -3482,13 +3538,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "pmid": "33061648"
   },
   "icd9cm": {
-   "codes": "433, 434, 436",
+   "codes": "433.xx, 434.xx",
    "kind": "validation",
-   "label": "validated in CGRD, Taiwan (Chan 2018)",
-   "labelZh": "於 CGRD（Taiwan）驗證（Chan 2018）",
-   "short": "Chan 2018",
-   "doi": "10.1161/JAHA.117.008150",
-   "pmid": "29622587"
+   "label": "validated in NHIRD, Taiwan (Cheng 2011)",
+   "labelZh": "於 NHIRD（Taiwan）驗證（Cheng 2011）",
+   "short": "Cheng 2011",
+   "doi": "10.1002/pds.2087",
+   "pmid": "21351304"
   },
   "icd10cm": {
    "codes": "ICD-10 I63.*, I64.* (primary discharge diagnosis)",
@@ -3512,13 +3568,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
   },
   "medis": {
-   "codes": "I63",
+   "codes": "G08, I63.3, I63.4, I63.5, I63.6, I63.8, I63.9, I66.0, I66.9",
    "kind": "validation",
-   "label": "validated in RWD Co., Japan (Ono 2020)",
-   "labelZh": "於 RWD Co.（Japan）驗證（Ono 2020）",
-   "short": "Ono 2020",
-   "doi": "10.2147/CLEP.S245555",
-   "pmid": "32308492"
+   "label": "validated in MID-NET, Japan (Tanigawa 2022)",
+   "labelZh": "於 MID-NET（Japan）驗證（Tanigawa 2022）",
+   "short": "Tanigawa 2022",
+   "doi": "10.1002/pds.5423",
+   "pmid": "35224801"
   },
   "snomed": {
    "n": 225,
@@ -3620,10 +3676,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "pmid": "33606202"
   },
   "icd10cm": {
-   "codes": "Composite: ICD-10 I21.*, I22.* (MI); I63.*, I64.* (stroke); cause-of-death I00-I99 (CV death)",
-   "kind": "rule",
-   "label": "ICD-10 codes; ICD-10-CM keeps these categories, so match by prefix",
-   "labelZh": "ICD-10 代碼；ICD-10-CM 沿用相同類目，以字首比對"
+   "codes": "Cardiac death: I46.2; acute cardiac event: I20.0, I25.110, I21.0, I21.01, I21.02, I21.09, I21.1, I21.11, I21.19, I21.2, I21.21, I21.29, I21.3, I21.4, I21.9, I21.A, I24.9, I22, I22.0, I22.1, I22.2, I22.8, I22.9, I25.700, I25.709, I25.710, I25.719, I25.720, I25.729, I25.730, I25.739, I25.750, I25.759, I25.760, I25.769, I25.790, I25.799; stroke: I63 and all subcodes I63.0-I63.9 (I63.00-I63.59 incl. 6-character laterality codes, I63.6, I63.8, I63.81, I63.89, I63.9)",
+   "kind": "validation",
+   "label": "validated in US claims / EHR, USA (Nassereldine 2026)",
+   "labelZh": "於 US claims / EHR（USA）驗證（Nassereldine 2026）",
+   "short": "Nassereldine 2026",
+   "doi": "10.1016/j.jvs.2026.03.614",
+   "pmid": "41966458"
   },
   "kcd": {
    "codes": "Composite: ICD-10 I21.*, I22.* (MI); I63.*, I64.* (stroke); cause-of-death I00-I99 (CV death)",
@@ -3748,10 +3807,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
  },
  "Diabetic ketoacidosis (DKA)": {
   "icd10": {
-   "codes": "ICD-10 E10.1, E11.1, E13.1, E14.1 (primary discharge diagnosis)",
-   "kind": "library",
-   "label": "library definition, not validated",
-   "labelZh": "本庫定義，未經驗證"
+   "codes": "E10.10, E11.10, E13.10, E14.10",
+   "kind": "validation",
+   "label": "validated in GEMINI, Canada (Hodzic-Santor 2024)",
+   "labelZh": "於 GEMINI（Canada）驗證（Hodzic-Santor 2024）",
+   "short": "Hodzic-Santor 2024",
+   "doi": "10.1016/j.jcjd.2024.01.006",
+   "pmid": "38262528"
   },
   "icd9cm": {
    "codes": "250.1",
@@ -3821,13 +3883,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "pmid": "24655318"
   },
   "icd9cm": {
-   "codes": "73314, 82003, 82009, 82020, 82021, 82022, 8208",
+   "codes": "820",
    "kind": "validation",
-   "label": "validated in NHI claims (hospital), Taiwan (Lai 2022)",
-   "labelZh": "於 NHI claims (hospital)（Taiwan）驗證（Lai 2022）",
-   "short": "Lai 2022",
-   "doi": "10.1007/s00198-021-06291-w",
-   "pmid": "35032187"
+   "label": "validated in HK CDARS, Hong Kong (Sing 2017)",
+   "labelZh": "於 HK CDARS（Hong Kong）驗證（Sing 2017）",
+   "short": "Sing 2017",
+   "doi": "10.1002/pds.4208",
+   "pmid": "28371079"
   },
   "icd10cm": {
    "codes": "ICD-10 S72.0, S72.1, S72.2 (primary discharge diagnosis); paired with surgical procedure code for highest PPV",
@@ -3901,13 +3963,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "pmid": "37750092"
   },
   "icd9cm": {
-   "codes": "733.1, 802, 804, 805, 806, 807, 808 (inpatient/ED only), 810-817, 820-826, 829, E887",
+   "codes": "805 (spine), 812 (humerus), 813-814 (forearm/wrist), 820 (hip)",
    "kind": "validation",
-   "label": "validated in VA (VHA), USA (Horton 2023)",
-   "labelZh": "於 VA (VHA)（USA）驗證（Horton 2023）",
-   "short": "Horton 2023",
-   "doi": "10.1002/pds.5662",
-   "pmid": "37363939"
+   "label": "validated in HK CDARS, Hong Kong (Sing 2017)",
+   "labelZh": "於 HK CDARS（Hong Kong）驗證（Sing 2017）",
+   "short": "Sing 2017",
+   "doi": "10.1002/pds.4208",
+   "pmid": "28371079"
   },
   "icd10cm": {
    "codes": "M48.4, M80, M84, S02, S12, S22, S32 (inpatient/ED only), S42, S52, S62, S72, S82, S92",
@@ -3919,13 +3981,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "pmid": "37363939"
   },
   "kcd": {
-   "codes": "M48.4, M48.5, M49.5, M80.8, S22.0, S22.1, S32.0, S32.7, T08.0",
+   "codes": "S52.5, S52.6",
    "kind": "validation",
-   "label": "validated in Hospital claims, Korea (Yu 2022)",
-   "labelZh": "於 Hospital claims（Korea）驗證（Yu 2022）",
-   "short": "Yu 2022",
-   "doi": "10.3346/jkms.2022.37.e249",
-   "pmid": "35971763"
+   "label": "validated in Hospital claims, Korea (Lee 2021)",
+   "labelZh": "於 Hospital claims（Korea）驗證（Lee 2021）",
+   "short": "Lee 2021",
+   "doi": "10.1016/j.jhsa.2021.03.001",
+   "pmid": "33867200"
   },
   "icd10tm": {
    "codes": "ICD-10 S02 (skull), S12 (neck), S22 (rib), S32 (lumbar/pelvis), S42 (shoulder), S52 (forearm), S62 (hand), S72 (femur), S82 (leg), S92 (foot)",
@@ -4433,6 +4495,15 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
   }
  },
  "Acute coronary syndrome": {
+  "icd10": {
+   "codes": "I20.0, I21.0, I21.1, I21.2, I21.3, I21.4, I21.9, I22.0, I22.1, I22.8, I22.9 (ICD-10-AM 8th ed.)",
+   "kind": "validation",
+   "label": "validated in NZ hospital data, New Zealand (Chan 2024)",
+   "labelZh": "於 NZ hospital data（New Zealand）驗證（Chan 2024）",
+   "short": "Chan 2024",
+   "doi": "10.1016/j.hlc.2024.03.015",
+   "pmid": "38760188"
+  },
   "icd9cm": {
    "codes": "410",
    "kind": "validation",
@@ -4441,6 +4512,30 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "short": "Varas-Lorenzo 2008",
    "doi": "10.1002/pds.1619",
    "pmid": "18498081"
+  },
+  "icd10cm": {
+   "codes": "I20.0, I21.0, I21.1, I21.2, I21.3, I21.4, I21.9, I22.0, I22.1, I22.8, I22.9 (ICD-10-AM 8th ed.)",
+   "kind": "rule",
+   "label": "ICD-10 codes; ICD-10-CM keeps these categories, so match by prefix",
+   "labelZh": "ICD-10 代碼；ICD-10-CM 沿用相同類目，以字首比對"
+  },
+  "kcd": {
+   "codes": "I20.0, I21.0, I21.1, I21.2, I21.3, I21.4, I21.9, I22.0, I22.1, I22.8, I22.9 (ICD-10-AM 8th ed.)",
+   "kind": "rule",
+   "label": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "labelZh": "ICD-10 代碼；KCD 另有韓國細分碼，以字首比對"
+  },
+  "icd10tm": {
+   "codes": "I20.0, I21.0, I21.1, I21.2, I21.3, I21.4, I21.9, I22.0, I22.1, I22.8, I22.9 (ICD-10-AM 8th ed.)",
+   "kind": "rule",
+   "label": "ICD-10 codes; ICD-10-TM adds Thai 5th–6th characters, so match by prefix",
+   "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
+  },
+  "medis": {
+   "codes": "I20.0, I21.0, I21.1, I21.2, I21.3, I21.4, I21.9, I22.0, I22.1, I22.8, I22.9 (ICD-10-AM 8th ed.)",
+   "kind": "rule",
+   "label": "ICD-10 codes attached to MEDIS standard disease names (drop names flagged as suspected)",
+   "labelZh": "MEDIS 標準病名所附的 ICD-10 代碼（排除「疑い」病名）"
   },
   "read": {
    "codes": "G30X000, G307100, 323..00, 3233, 3234, 3235, 3236, 323Z.00, 889A.00, G30..00, G30..12, G30..13, G30..15, G30..16, G300.00, G301.00, G301000, G301100, G301z00, G302.00, G303.00, G304.00, G305.00, G306.00, G307.00, G307000, G308.00, G309.00, G30B.00, G30X.00, G30y.00, G30y000, G30y100, G30y200, G30yz00, G30z.00, G31y100, G38..00, G380.00, G381.00, G384.00, G38z.00, Gyu3400, G35..00, G350.00, G351.00, G353.00, G35X.00, 662K300, G311300, G311400, G311.00, G311.11, G311.12, G311.13, G311.14, G311100, G311200, G311z00, G312.00, G31y000, G33z000, G311500",
@@ -4692,44 +4787,45 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
  },
  "Cardiogenic shock": {
   "icd10": {
-   "codes": "R57.0 or cardiac disease codes",
+   "codes": "R57.0 (cardiogenic shock), or cardiac causes I01-I02, I05-I09, I11, I13, I20-I28, I30-I32, I40-I52, I97.0",
    "kind": "validation",
-   "label": "validated in Korea NHIS, Korea (Choi 2026)",
-   "labelZh": "於 Korea NHIS（Korea）驗證（Choi 2026）",
+   "label": "validated in Hospital registry, Korea (Choi 2026)",
+   "labelZh": "於 Hospital registry（Korea）驗證（Choi 2026）",
    "short": "Choi 2026",
    "doi": "10.1097/CCM.0000000000007380",
    "pmid": "42831735"
   },
   "icd9cm": {
-   "codes": "785.51",
+   "codes": "391.x, 392.x, 393, 394.x, 395.x, 396.x, 397.x, 398.x, 402.x, 404.x, 410.x, 411.x, 412, 413.x, 414.x, 415.0, 415.12, 415.13, 415.19, 416.x, 417.x, 420.x, 422.x, 423.x, 425.x, 426.x, 427.x, 428.x, 429.0, 429.1, 429.2, 429.3, 429.5, 429.6, 429.7x, 429.8x, 429.9, 745.4, 785.51",
    "kind": "map",
    "label": "mapped with CMS GEMs 2018, not validated",
    "labelZh": "以 CMS GEMs 2018 對照，未經驗證",
+   "note": "GEMs also point to broader ICD-9-CM codes, left out: 429.4 (Functional disturbances following cardia)",
    "url": "https://www.cms.gov/Medicare/Coding/ICD10/2018-ICD-10-CM-and-GEMs"
   },
   "icd10cm": {
-   "codes": "R57.0 or cardiac disease codes",
+   "codes": "R57.0 (cardiogenic shock), or cardiac causes I01-I02, I05-I09, I11, I13, I20-I28, I30-I32, I40-I52, I97.0",
    "kind": "rule",
    "label": "ICD-10 codes; ICD-10-CM keeps these categories, so match by prefix",
    "labelZh": "ICD-10 代碼；ICD-10-CM 沿用相同類目，以字首比對"
   },
   "kcd": {
-   "codes": "R57.0 or cardiac disease codes",
+   "codes": "R57.0 (cardiogenic shock), or cardiac causes I01-I02, I05-I09, I11, I13, I20-I28, I30-I32, I40-I52, I97.0",
    "kind": "validation",
-   "label": "validated in Korea NHIS, Korea (Choi 2026)",
-   "labelZh": "於 Korea NHIS（Korea）驗證（Choi 2026）",
+   "label": "validated in Hospital registry, Korea (Choi 2026)",
+   "labelZh": "於 Hospital registry（Korea）驗證（Choi 2026）",
    "short": "Choi 2026",
    "doi": "10.1097/CCM.0000000000007380",
    "pmid": "42831735"
   },
   "icd10tm": {
-   "codes": "R57.0 or cardiac disease codes",
+   "codes": "R57.0 (cardiogenic shock), or cardiac causes I01-I02, I05-I09, I11, I13, I20-I28, I30-I32, I40-I52, I97.0",
    "kind": "rule",
    "label": "ICD-10 codes; ICD-10-TM adds Thai 5th–6th characters, so match by prefix",
    "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
   },
   "medis": {
-   "codes": "R57.0 or cardiac disease codes",
+   "codes": "R57.0 (cardiogenic shock), or cardiac causes I01-I02, I05-I09, I11, I13, I20-I28, I30-I32, I40-I52, I97.0",
    "kind": "rule",
    "label": "ICD-10 codes attached to MEDIS standard disease names (drop names flagged as suspected)",
    "labelZh": "MEDIS 標準病名所附的 ICD-10 代碼（排除「疑い」病名）"
@@ -5549,6 +5645,15 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
   }
  },
  "GI perforation": {
+  "icd10": {
+   "codes": "K25.1, K25.2, K25.5, K25.6, K26.1, K26.2, K26.5, K26.6, K27.1, K27.2, K27.5, K27.6, K28.1, K28.2, K28.5, K28.6, K57.0, K57.2, K57.4, K57.5, K57.8, K63.0, K63.1, K63.2, P78.0, S36.3, S36.4, S36.5, S36.6, S36.7, S36.9 (each also with (0)/(1) open-wound subcodes) - 43 codes",
+   "kind": "validation",
+   "label": "validated in MID-NET, Japan (Tanigawa 2024)",
+   "labelZh": "於 MID-NET（Japan）驗證（Tanigawa 2024）",
+   "short": "Tanigawa 2024",
+   "doi": "10.1007/s43441-024-00619-4",
+   "pmid": "38644459"
+  },
   "icd9cm": {
    "codes": "530.4; 531.1, 531.2, 531.5, 531.6; 532.1, 532.2, 532.5, 532.6; 533.1, 533.2, 533.5, 533.6; 534.1, 534.2, 534.5, 534.6; 540; 569.83; or 557.0/557.1/557.9/562.0/562.1 plus CPT-4 intestinal suture/resection codes",
    "kind": "validation",
@@ -5557,6 +5662,33 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "short": "Curtis 2011",
    "doi": "10.1002/pds.2215",
    "pmid": "22020901"
+  },
+  "icd10cm": {
+   "codes": "K25.1, K25.2, K25.5, K25.6, K26.1, K26.2, K26.5, K26.6, K27.1, K27.2, K27.5, K27.6, K28.1, K28.2, K28.5, K28.6, K57.0, K57.2, K57.4, K57.5, K57.8, K63.0, K63.1, K63.2, P78.0, S36.3, S36.4, S36.5, S36.6, S36.7, S36.9 (each also with (0)/(1) open-wound subcodes) - 43 codes",
+   "kind": "rule",
+   "label": "ICD-10 codes; ICD-10-CM keeps these categories, so match by prefix",
+   "labelZh": "ICD-10 代碼；ICD-10-CM 沿用相同類目，以字首比對"
+  },
+  "kcd": {
+   "codes": "K25.1, K25.2, K25.5, K25.6, K26.1, K26.2, K26.5, K26.6, K27.1, K27.2, K27.5, K27.6, K28.1, K28.2, K28.5, K28.6, K57.0, K57.2, K57.4, K57.5, K57.8, K63.0, K63.1, K63.2, P78.0, S36.3, S36.4, S36.5, S36.6, S36.7, S36.9 (each also with (0)/(1) open-wound subcodes) - 43 codes",
+   "kind": "rule",
+   "label": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "labelZh": "ICD-10 代碼；KCD 另有韓國細分碼，以字首比對"
+  },
+  "icd10tm": {
+   "codes": "K25.1, K25.2, K25.5, K25.6, K26.1, K26.2, K26.5, K26.6, K27.1, K27.2, K27.5, K27.6, K28.1, K28.2, K28.5, K28.6, K57.0, K57.2, K57.4, K57.5, K57.8, K63.0, K63.1, K63.2, P78.0, S36.3, S36.4, S36.5, S36.6, S36.7, S36.9 (each also with (0)/(1) open-wound subcodes) - 43 codes",
+   "kind": "rule",
+   "label": "ICD-10 codes; ICD-10-TM adds Thai 5th–6th characters, so match by prefix",
+   "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
+  },
+  "medis": {
+   "codes": "K25.1, K25.2, K25.5, K25.6, K26.1, K26.2, K26.5, K26.6, K27.1, K27.2, K27.5, K27.6, K28.1, K28.2, K28.5, K28.6, K57.0, K57.2, K57.4, K57.5, K57.8, K63.0, K63.1, K63.2, P78.0, S36.3, S36.4, S36.5, S36.6, S36.7, S36.9 (each also with (0)/(1) open-wound subcodes) - 43 codes",
+   "kind": "validation",
+   "label": "validated in MID-NET, Japan (Tanigawa 2024)",
+   "labelZh": "於 MID-NET（Japan）驗證（Tanigawa 2024）",
+   "short": "Tanigawa 2024",
+   "doi": "10.1007/s43441-024-00619-4",
+   "pmid": "38644459"
   },
   "drg": {
    "codes": "380, 381, 382, 393, 394, 395",
@@ -5848,6 +5980,15 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
   }
  },
  "Anaphylaxis": {
+  "icd10": {
+   "codes": "T78.00XA-T78.09XA, T78.2XXA, T80.51XA, T80.52XA, T80.59XA, T88.6XXA (ICD-10-CM)",
+   "kind": "validation",
+   "label": "validated in CGRD, Taiwan (Chang 2023)",
+   "labelZh": "於 CGRD（Taiwan）驗證（Chang 2023）",
+   "short": "Chang 2023",
+   "doi": "10.1007/s10916-023-01989-2",
+   "pmid": "37695529"
+  },
   "icd9cm": {
    "codes": "995.0, 999.4",
    "kind": "validation",
@@ -5856,6 +5997,33 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "short": "Walsh 2013",
    "doi": "10.1002/pds.3505",
    "pmid": "24038742"
+  },
+  "icd10cm": {
+   "codes": "T78.00XA-T78.09XA, T78.2XXA, T80.51XA, T80.52XA, T80.59XA, T88.6XXA (ICD-10-CM)",
+   "kind": "validation",
+   "label": "validated in CGRD, Taiwan (Chang 2023)",
+   "labelZh": "於 CGRD（Taiwan）驗證（Chang 2023）",
+   "short": "Chang 2023",
+   "doi": "10.1007/s10916-023-01989-2",
+   "pmid": "37695529"
+  },
+  "kcd": {
+   "codes": "T78.00XA-T78.09XA, T78.2XXA, T80.51XA, T80.52XA, T80.59XA, T88.6XXA (ICD-10-CM)",
+   "kind": "rule",
+   "label": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "labelZh": "ICD-10 代碼；KCD 另有韓國細分碼，以字首比對"
+  },
+  "icd10tm": {
+   "codes": "T78.00XA-T78.09XA, T78.2XXA, T80.51XA, T80.52XA, T80.59XA, T88.6XXA (ICD-10-CM)",
+   "kind": "rule",
+   "label": "ICD-10 codes; ICD-10-TM adds Thai 5th–6th characters, so match by prefix",
+   "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
+  },
+  "medis": {
+   "codes": "T78.00XA-T78.09XA, T78.2XXA, T80.51XA, T80.52XA, T80.59XA, T88.6XXA (ICD-10-CM)",
+   "kind": "rule",
+   "label": "ICD-10 codes attached to MEDIS standard disease names (drop names flagged as suspected)",
+   "labelZh": "MEDIS 標準病名所附的 ICD-10 代碼（排除「疑い」病名）"
   },
   "snomed": {
    "n": 13,
@@ -5902,13 +6070,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
  },
  "Adverse drug events": {
   "icd10": {
-   "codes": "ICD-10-CM T codes (e.g. T36, T42)",
+   "codes": "Y40-Y59 (ICD-10-AM external cause: drugs causing adverse effects in therapeutic use)",
    "kind": "validation",
-   "label": "validated in NHI claims (hospital), Taiwan (Cheng 2021)",
-   "labelZh": "於 NHI claims (hospital)（Taiwan）驗證（Cheng 2021）",
-   "short": "Cheng 2021",
-   "doi": "10.1111/jcpt.13308",
-   "pmid": "33210301"
+   "label": "validated in Hospital data, Australia (Parameswaran 2018)",
+   "labelZh": "於 Hospital data（Australia）驗證（Parameswaran 2018）",
+   "short": "Parameswaran 2018",
+   "doi": "10.1002/pds.4667",
+   "pmid": "30264866"
   },
   "icd9cm": {
    "codes": "Drug allergy ICD-9-CM codes (e.g. 693.0, 995.2, 995.0) and E930-E949",
@@ -5920,7 +6088,7 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "pmid": "26372539"
   },
   "icd10cm": {
-   "codes": "ICD-10-CM T codes (e.g. T36, T42)",
+   "codes": "T36, T37, T39, T42, T50 (ICD-10-CM chapter 19) and L51 (erythema multiforme incl. SJS/TEN)",
    "kind": "validation",
    "label": "validated in NHI claims (hospital), Taiwan (Cheng 2021)",
    "labelZh": "於 NHI claims (hospital)（Taiwan）驗證（Cheng 2021）",
@@ -5929,19 +6097,19 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "pmid": "33210301"
   },
   "kcd": {
-   "codes": "ICD-10-CM T codes (e.g. T36, T42)",
+   "codes": "Y40-Y59 (ICD-10-AM external cause: drugs causing adverse effects in therapeutic use)",
    "kind": "rule",
    "label": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
    "labelZh": "ICD-10 代碼；KCD 另有韓國細分碼，以字首比對"
   },
   "icd10tm": {
-   "codes": "ICD-10-CM T codes (e.g. T36, T42)",
+   "codes": "Y40-Y59 (ICD-10-AM external cause: drugs causing adverse effects in therapeutic use)",
    "kind": "rule",
    "label": "ICD-10 codes; ICD-10-TM adds Thai 5th–6th characters, so match by prefix",
    "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
   },
   "medis": {
-   "codes": "ICD-10-CM T codes (e.g. T36, T42)",
+   "codes": "Y40-Y59 (ICD-10-AM external cause: drugs causing adverse effects in therapeutic use)",
    "kind": "rule",
    "label": "ICD-10 codes attached to MEDIS standard disease names (drop names flagged as suspected)",
    "labelZh": "MEDIS 標準病名所附的 ICD-10 代碼（排除「疑い」病名）"

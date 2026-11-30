@@ -37,6 +37,7 @@ export interface Validation {
   appliedKey?: string;   // "country|db" of appliedTo, so the database filter finds the row
   sys?: string;          // another coding system validated (Read v2, ICPC-2, KCD-7 ...) ...
   codes?: string;        // ... and its codes (never SNOMED CT: licence)
+  codesSrc?: string;     // where the code list was read when not the main text (e.g. "supplement Table S1")
   ppvN?: number; sensN?: number; specN?: number; npvN?: number; // leading figure in percent, for tools
   cite: string; short: string; doi?: string; pmid?: string;
 }
