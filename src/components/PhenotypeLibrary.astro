@@ -85,8 +85,8 @@ const FULL = `${base}/tools/phenotypes`;
     // Whether a definition has ever been measured against a reference standard
     // is the single most important thing about it, so every row says which of
     // three tiers it is in, at the moment of picking: validated (with how many
-    // studies and the best PPV found, and where), used in a high-impact study
-    // (not validated), or no published source. The studies themselves are on
+    // studies and the best PPV found, and where), or not validated (with the study
+    // that used it, if any). The studies themselves are on
     // the library page; each row links to its full entry there. The link sits
     // beside the row's button, not inside it, so a click on it never fills the
     // form.
@@ -101,9 +101,9 @@ const FULL = `${base}/tools/phenotypes`;
         return '<p class="mt-1.5 text-[11px] text-emerald-800 leading-relaxed"><span class="font-bold uppercase tracking-widest text-[9px]">Validated</span> · ' + n + best + "</p>";
       }
       if (it.tier === "highImpact") {
-        return '<p class="mt-1.5 text-[11px] text-amber-800 leading-relaxed"><span class="font-bold uppercase tracking-widest text-[9px]">Used in a high-impact study (not validated)</span>' + (it.hi ? " · " + esc(it.hi.journal) + ", JIF " + esc(it.hi.jif) : "") + "</p>";
+        return '<p class="mt-1.5 text-[11px] text-amber-800 leading-relaxed"><span class="font-bold uppercase tracking-widest text-[9px]">Not validated</span>' + (it.hi ? " · used in a study in " + esc(it.hi.journal) : "") + "</p>";
       }
-      return '<p class="mt-1.5 text-[11px] text-amber-800 leading-relaxed"><span class="font-bold uppercase tracking-widest text-[9px]">No published source</span> · Nothing here measures how accurately this definition finds what it names. Check or validate it before use.</p>';
+      return '<p class="mt-1.5 text-[11px] text-amber-800 leading-relaxed"><span class="font-bold uppercase tracking-widest text-[9px]">Not validated</span></p>';
     }
     function renderList() {
       const items = PHENOTYPES[current.category] || [];

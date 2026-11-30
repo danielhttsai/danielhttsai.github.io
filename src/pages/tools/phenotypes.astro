@@ -37,9 +37,6 @@ const groups = SECTIONS.map((s) => {
 });
 const all = groups.flatMap((g) => g.items);
 const total = all.length;
-const nValidated = all.filter((p) => tierOf(p) === "validated").length;
-const nHigh = all.filter((p) => tierOf(p) === "highImpact").length;
-const nNone = total - nValidated - nHigh;
 const nStudies = all.reduce((n, p) => n + (p.validations?.length ?? 0), 0);
 
 // Filter choices: countries, and databases grouped by country. A database
@@ -96,12 +93,7 @@ const others = (v: Validation) =>
   <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10">
     <a class="text-sm text-brand-700 hover:underline font-semibold" href={`${base}/tools`}>← <span class="l-en">RWE Tools</span><span class="l-zh">RWE 工具</span></a>
 
-    <p class="mt-6 text-sm text-slate-700 leading-relaxed max-w-3xl">
-      <span class="l-en"><b class="text-brand-700">Validated ({nValidated})</b>: compared with a reference standard such as chart review, accuracy measured. <b class="text-amber-700">Used in a high-impact study ({nHigh})</b>: a definition from a journal with impact factor ≥ 15, not validated. <b class="text-slate-600">No published source ({nNone})</b>: check or validate before use.</span>
-      <span class="l-zh"><b class="text-brand-700">已驗證（{nValidated}）</b>：與病歷審查等參考標準比對，量過準確度。<b class="text-amber-700">高影響力期刊研究使用（{nHigh}）</b>：影響係數 ≥ 15 期刊用過的定義，未經驗證。<b class="text-slate-600">無公開來源（{nNone}）</b>：使用前請先檢查或驗證。</span>
-    </p>
-
-    <div class="mt-4 sticky top-16 z-10 bg-white/95 backdrop-blur py-3 border-b border-slate-200">
+    <div class="mt-6 sticky top-16 z-10 bg-white/95 backdrop-blur py-3 border-b border-slate-200">
       <div class="flex flex-wrap gap-2">
         <label class="w-full sm:w-auto sm:flex-1">
           <span class="sr-only"><span class="l-en">Search the library</span><span class="l-zh">搜尋 phenotype library</span></span>
@@ -175,8 +167,8 @@ const others = (v: Validation) =>
                         <a href={`#${slugOf(p.name)}`} class="hover:text-brand-700">{p.name}</a>
                       </h4>
                       {tier === "validated" && <span class="text-[11px] font-bold tracking-wide text-brand-700"><span class="l-en uppercase">Validated · {vs.length} {vs.length === 1 ? "study" : "studies"}</span><span class="l-zh">已驗證 · {vs.length} 篇</span></span>}
-                      {tier === "highImpact" && <span class="text-[11px] font-bold tracking-wide text-amber-700"><span class="l-en uppercase">Used in a high-impact study (not validated)</span><span class="l-zh">高影響力期刊研究使用（未經驗證）</span></span>}
-                      {tier === "none" && <span class="text-[11px] font-bold tracking-wide text-slate-500"><span class="l-en uppercase">No published source</span><span class="l-zh">無公開來源</span></span>}
+                      {tier === "highImpact" && <span class="text-[11px] font-bold tracking-wide text-amber-700"><span class="l-en uppercase">Not validated · used in a study</span><span class="l-zh">未經驗證 · 已有研究使用</span></span>}
+                      {tier === "none" && <span class="text-[11px] font-bold tracking-wide text-slate-500"><span class="l-en uppercase">Not validated</span><span class="l-zh">未經驗證</span></span>}
                     </div>
                     {p.codes && <p class="mt-1.5 text-sm text-slate-700 leading-relaxed font-mono break-words">{p.codes}</p>}
                     {p.definition && <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">{p.definition}</p>}
@@ -261,7 +253,6 @@ const others = (v: Validation) =>
                               </td>
                               <td data-th="Journal" data-th-zh="期刊">
                                 {h.journal}
-                                <a class="block text-xs text-slate-500 hover:text-brand-700" href={h.jifSource} target="_blank" rel="noopener">JIF {h.jif} ({h.jifYear})</a>
                               </td>
                               <td data-th="Study" data-th-zh="研究">
                                 {h.doi ? <a class="ph-link" href={`https://doi.org/${h.doi}`} target="_blank" rel="noopener" title={h.cite}>{h.short}</a> : <span title={h.cite}>{h.short}</span>}
