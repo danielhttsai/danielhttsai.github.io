@@ -755,16 +755,20 @@
         "run;", "");
     }
     // Period split, HWDC naming: opdte/opdto monthly with _10 (western medicine),
-    // ipdte yearly, ipdto and enrol monthly, death yearly; ROC years. In the legacy
-    // layout FEE_YM, SEQ_NO and PREM_YM are text, and become numeric from ROC 107
-    // (2018) as the dictionary notes say; the 2025-06-24 layout has them numeric.
-    const ymEq = (v) => (post ? v + "=&y&mm" : v + "=\"&y&mm\"");
-    const yEq = post ? "int(FEE_YM/100)=&y" : "substr(FEE_YM,1,4)=\"&y\"";
+    // ipdte yearly, ipdto and enrol monthly, death yearly; ROC years. The periods
+    // are read from the data rather than from the settings: an admission that
+    // starts in late December is billed (FEE_YM) the following January, so the
+    // inpatient files run one period past the last study year. In the legacy
+    // layout FEE_YM, SEQ_NO and PREM_YM are text and become numeric from ROC 107
+    // (2018), as the dictionary notes say; the 2025-06-24 layout has them numeric.
+    const ym = (v) => (post ? "put(" + v + ",6.)" : "substr(" + v + ",1,6)");
+    const yy = (v) => (post ? "substr(put(" + v + ",6.),1,4)" : "substr(" + v + ",1,4)");
+    const n1 = post ? "" : "FEE_YM SEQ_NO", n2 = post ? "" : "PREM_YM";
     out.push(
       "%macro _one(src=, name=, where=, num=);",
       "  %local _order _i;",
       "  %if %length(&num) %then %do;",
-      "    data _sub / view=_sub; set sim.&src (where=(&where)); run;",
+      "    data _sub / view=_sub; set sim.&src (where=(%unquote(&where))); run;",
       "    proc sql noprint; select name into :_order separated by ' ' from dictionary.columns",
       "      where libname='SIM' and memname=%upcase(\"&src\") order by varnum; quit;",
       "    data sim.&name (label=\"SIMULATED &name\");",
@@ -773,24 +777,26 @@
       "      %do _i=1 %to %sysfunc(countw(&num)); %scan(&num,&_i) = input(_c&_i, 8.); drop _c&_i; %end;",
       "    run;",
       "  %end;",
-      "  %else %do; data sim.&name (label=\"SIMULATED &name\"); set sim.&src (where=(&where)); run; %end;",
+      "  %else %do; data sim.&name (label=\"SIMULATED &name\"); set sim.&src (where=(%unquote(&where))); run; %end;",
+      "%mend;",
+      "%macro _per(src=, stem=, suffix=, expr=, unit=, num=);",
+      "  %local plist k p y nm n;",
+      "  proc sql noprint; select distinct &expr into :plist separated by ' ' from sim.&src where not missing(&expr); quit;",
+      "  %do k=1 %to %sysfunc(countw(&plist, %str( )));",
+      "    %let p=%scan(&plist, &k, %str( )); %let y=%substr(&p,1,4);",
+      "    %if &unit=M %then %let nm=&stem.%eval(&y-1911)%substr(&p,5,2)&suffix; %else %let nm=&stem.%eval(&y-1911)&suffix;",
+      "    %let n=; %if &y >= 2018 %then %let n=&num;",
+      "    %_one(src=&src, name=&nm, where=%bquote(&expr=\"&p\"), num=&n);",
+      "  %end;",
       "%mend;",
       "%macro _split;",
       "  %if %upcase(&split) ne Y %then %return;",
-      "  %do y=" + o.startYear + " %to " + o.endYear + ";",
-      "    %let roc=%eval(&y-1911);",
-      "    %let n1=; %let n2=;",
-      post ? "" : "    %if &y >= 2018 %then %do; %let n1=FEE_YM SEQ_NO; %let n2=PREM_YM; %end;",
-      "    %_one(src=ipdte_all, name=h_nhi_ipdte&roc, where=%str(" + yEq + "), num=&n1);",
-      "    %_one(src=death_all, name=h_ost_death&roc, where=%str(substr(D_DATE,1,4)=\"&y\"), num=);",
-      "    %do m=1 %to 12;",
-      "      %let mm=%sysfunc(putn(&m,z2.));",
-      "      %_one(src=opdte_all, name=h_nhi_opdte&roc&mm._10, where=%str(" + ymEq("FEE_YM") + "), num=&n1);",
-      "      %_one(src=opdto_all, name=h_nhi_opdto&roc&mm._10, where=%str(" + ymEq("FEE_YM") + "), num=&n1);",
-      "      %_one(src=ipdto_all, name=h_nhi_ipdto&roc&mm, where=%str(" + ymEq("FEE_YM") + "), num=&n1);",
-      "      %_one(src=enrol_all, name=h_nhi_enrol&roc&mm, where=%str(" + ymEq("PREM_YM") + "), num=&n2);",
-      "    %end;",
-      "  %end;",
+      "  %_per(src=ipdte_all, stem=h_nhi_ipdte, suffix=, expr=%str(" + yy("FEE_YM") + "), unit=Y, num=" + n1 + ");",
+      "  %_per(src=death_all, stem=h_ost_death, suffix=, expr=%str(substr(D_DATE,1,4)), unit=Y, num=);",
+      "  %_per(src=opdte_all, stem=h_nhi_opdte, suffix=_10, expr=%str(" + ym("FEE_YM") + "), unit=M, num=" + n1 + ");",
+      "  %_per(src=opdto_all, stem=h_nhi_opdto, suffix=_10, expr=%str(" + ym("FEE_YM") + "), unit=M, num=" + n1 + ");",
+      "  %_per(src=ipdto_all, stem=h_nhi_ipdto, suffix=, expr=%str(" + ym("FEE_YM") + "), unit=M, num=" + n1 + ");",
+      "  %_per(src=enrol_all, stem=h_nhi_enrol, suffix=, expr=%str(" + ym("PREM_YM") + "), unit=M, num=" + n2 + ");",
       "%mend;",
       "%_split;",
       "",
