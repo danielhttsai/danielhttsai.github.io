@@ -401,10 +401,11 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Nedkoff 2022",
    "doi": "10.1016/j.hlc.2021.11.014",
    "pmid": "35065895",
-   "note": "6% (95% CI 67.8-77.1); the abstract's 68.1-76.4% is the 2003-2013 range. Sensitivity rose from 80.2% (2003) to 89.5% (2013). PPV not estimable (equal-size sampling of subtypes). Of coded STEMI, 70.4% met clinical STEMI criteria, 26.1% were clinical NSTEMI.",
+   "note": "Overall STEMI specificity 72.6%. Sensitivity rose from 80.2% (2003) to 89.5% (2013). Of coded STEMI, 70.4% were clinical STEMI and 26.1% clinical NSTEMI. PPV could not be estimated.",
    "icd10": "STEMI I21.0-I21.3 (ICD-10-AM); compared against NSTEMI I21.4 and unspecified I21.9; I22 excluded",
    "sensN": 86.3,
-   "specN": 72.6
+   "specN": 72.6,
+   "noteZh": "整體 STEMI 特異度 72.6%。敏感度由 80.2%（2003）升到 89.5%（2013）。有 STEMI 代碼者 70.4% 為臨床 STEMI，26.1% 為臨床 NSTEMI。無法估計 PPV。"
   },
   {
    "db": "WA HMDS",
@@ -420,10 +421,11 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Nedkoff 2022",
    "doi": "10.1016/j.hlc.2021.11.014",
    "pmid": "35065895",
-   "note": "Sensitivity rose from 51.2% (2003) to 73.8% (2013). Of coded NSTEMI, 86.8% met clinical NSTEMI criteria. PPV not estimable.",
+   "note": "Sensitivity rose from 51.2% (2003) to 73.8% (2013). 86.8% of coded NSTEMI met clinical NSTEMI criteria. PPV could not be estimated.",
    "icd10": "NSTEMI I21.4 (ICD-10-AM); unspecified I21.9 sampled with NSTEMI; I22 excluded",
    "sensN": 66.7,
-   "specN": 88.2
+   "specN": 88.2,
+   "noteZh": "敏感度由 51.2%（2003）升到 73.8%（2013）。有 NSTEMI 代碼者 86.8% 符合臨床 NSTEMI 標準。無法估計 PPV。"
   },
   {
    "db": "HES (England)",
@@ -490,9 +492,10 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Chan 2024",
    "doi": "10.1016/j.hlc.2024.03.015",
    "pmid": "38760188",
-   "note": "PPV lower for Maori (72%) and non-cardiology discharges. Sensitivity not estimable.",
+   "note": "PPV was lower for Maori (72%) and for discharges outside cardiology. Sensitivity could not be estimated.",
    "icd10": "I20.0, I21.0, I21.1, I21.2, I21.3, I21.4, I21.9, I22.0, I22.1, I22.8, I22.9 (ICD-10-AM 8th ed.)",
-   "ppvN": 93.0
+   "ppvN": 93.0,
+   "noteZh": "毛利人（72%）與非心臟科出院者的 PPV 較低。無法估計敏感度。"
   },
   {
    "db": "Saskatchewan",
@@ -688,9 +691,10 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Chan 2024",
    "doi": "10.1016/j.hlc.2024.03.015",
    "pmid": "38760188",
-   "note": "Main false positives: past HF without documented decompensation (7/14).",
+   "note": "Main false positives: past heart failure without a documented decompensation (7 of 14).",
    "icd10": "I50.0, I50.1, I50.9, I11.0, I13.0, I13.2 (ICD-10-AM 8th ed.)",
-   "ppvN": 93.0
+   "ppvN": 93.0,
+   "noteZh": "主要偽陽性：過去有心衰竭但這次沒有失代償紀錄（14 例中 7 例）。"
   }
  ],
  "Atrial fibrillation": [
@@ -706,7 +710,7 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Sung 2016",
    "doi": "10.1016/j.ijcard.2016.04.069",
    "pmid": "27128546",
-   "note": "Prescription codes tested (B01AA, B01AE, B01AF, C01BC03, C01BD01) did not improve agreement. Authors' suggested simple choice is algorithm 16 (index hospitalisation or >=1 inpatient or >=2 outpatient claims in 1 year). Full results for 27 algorithms in supplementary Tables 3-7.",
+   "note": "Adding anticoagulant or antiarrhythmic prescriptions did not improve agreement. The authors suggest algorithm 16: the index admission, or 1 inpatient or 2 outpatient claims in a year.",
    "icd9": "427.31",
    "period": "Jan 2008-Dec 2010",
    "sens": "72.8% (95% CI 69.2-76.2)",
@@ -716,7 +720,8 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "ppvN": 71.1,
    "sensN": 72.8,
    "specN": 96.7,
-   "npvN": 96.9
+   "npvN": 96.9,
+   "noteZh": "加入抗凝血或抗心律不整處方並未提高一致性。作者建議演算法 16：本次住院，或一年內 1 次住院或 2 次門診申報。"
   },
   {
    "db": "CPRD",
@@ -1109,9 +1114,10 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Cheng 2011",
    "doi": "10.1002/pds.2087",
    "pmid": "21351304",
-   "note": "Of the 364 confirmed cases, 344 (94.51%) carried 433/434 as principal diagnosis. Sensitivity not estimable (unlinked cases could not be traced). The paper also reports PPV of comorbidity codes (e.g. diabetes 250 PPV 0.90, hypertension 401-405 PPV 0.94) and aspirin claims (PPV 0.88 inpatient, 0.94 first post-discharge visit).",
+   "note": "344 of the 364 confirmed cases (94.5%) had 433/434 as principal diagnosis; the extraction used any of the 5 diagnosis fields. Sensitivity could not be estimated. The paper also gives PPVs for comorbidities (diabetes 0.90, hypertension 0.94) and aspirin claims (0.88 inpatient).",
    "icd9": "433.xx, 434.xx",
-   "ppvN": 97.8
+   "ppvN": 97.8,
+   "noteZh": "364 位確認個案中 344 位（94.5%）以 433/434 為主診斷；擷取時使用 5 個診斷欄位中任一個。無法估計敏感度。論文也列出共病的 PPV（糖尿病 0.90、高血壓 0.94）與 aspirin 申報（住院 0.88）。"
   },
   {
    "db": "NHIRD",
@@ -1381,10 +1387,11 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Tanigawa 2022",
    "doi": "10.1002/pds.5423",
    "pmid": "35224801",
-   "note": "Drug and procedure codes are in supplementary Tables S2-S3; specificity and NPV not estimable. Code-level PPV in compulsory DPC positions: I63.3 0.895, I63.4 0.889, I63.5 0.913, I63.8 0.923, I63.9 0.784, G45.9 0.765, I65.2 0.098.",
+   "note": "Specificity and NPV could not be estimated. PPV by code: I63.3 0.895, I63.4 0.889, I63.5 0.913, I63.8 0.923, I63.9 0.784, G45.9 0.765, I65.2 0.098.",
    "sens": "1.000 (Definition 1) down to 0.189 (Definition 6), Site-X only, relative to Definition-1 cases",
    "ppvN": 61.8,
-   "sensN": 100.0
+   "sensN": 100.0,
+   "noteZh": "無法估計特異度與 NPV。依代碼 PPV：I63.3 0.895、I63.4 0.889、I63.5 0.913、I63.8 0.923、I63.9 0.784、G45.9 0.765、I65.2 0.098。"
   },
   {
    "db": "MID-NET",
@@ -1606,10 +1613,11 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Ryan 2021",
    "doi": "10.1016/j.jstrokecerebrovasdis.2020.105469",
    "pmid": "33253990",
-   "note": "Specificity not estimable. 47.5% of missed ischaemic strokes were coded I64. Adding all secondary positions raised overall concordance only from 73.2% to 75.7%. Other types (principal code): ICH sens 76.7%, PPV 91.4%; TIA sens 80.2%, PPV 87.5%; unspecified sens 50.8%, PPV 21.9%.",
+   "note": "Specificity could not be estimated. 47.5% of missed ischaemic strokes were coded I64. Adding all secondary positions raised agreement only from 73.2% to 75.7%.",
    "ppv": "95.7% (TP 6,693, FP 302) for ischaemic stroke, principal code",
    "ppvN": 95.7,
-   "sensN": 72.2
+   "sensN": 72.2,
+   "noteZh": "無法估計特異度。漏抓的缺血性中風有 47.5% 被編為 I64。加入所有次要診斷位置，一致率只由 73.2% 升到 75.7%。"
   }
  ],
  "Intracranial haemorrhage": [
@@ -2047,8 +2055,10 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Sing 2017",
    "doi": "10.1002/pds.4208",
    "pmid": "28371079",
+   "note": "Validated in one hospital (Queen Mary Hospital) using CDARS records, not territory-wide.",
    "icd9": "820",
-   "ppvN": 100.0
+   "ppvN": 100.0,
+   "noteZh": "以 CDARS 紀錄在單一醫院（瑪麗醫院）驗證，不是全港。"
   },
   {
    "db": "FinReg",
@@ -2289,12 +2299,13 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Skull 2008",
    "doi": "10.1017/S0950268807008564",
    "pmid": "17445319",
-   "note": "J18.9 made up 91.5% of coded cases; 50.8% of codes in diagnosis position 1. Against the CXR report comparator, kappa was 0.52; against CXR plus notation, 0.60 (other figures for these comparators are in Table 1, an image not readable as text).",
+   "note": "J18.9 made up 91.5% of coded cases; half were in the first diagnosis position. Against chest X-ray reports, kappa 0.52; with X-ray plus notes, 0.60.",
    "rule": "J10-J18 in any of the 14 diagnosis positions of the hospital separation; first presentation only; non-Victorian residents and short-stay dialysis/chemotherapy admissions (Z49.1, Z49.2, Z51.1) excluded",
    "ppvN": 96.2,
    "sensN": 97.8,
    "specN": 96.9,
-   "npvN": 98.2
+   "npvN": 98.2,
+   "noteZh": "J18.9 占有代碼個案的 91.5%；一半在第一診斷位置。對照胸部 X 光報告，kappa 0.52；X 光加病歷紀錄，0.60。"
   }
  ],
  "Sepsis": [
@@ -2541,11 +2552,12 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Ko 2018",
    "doi": "10.1111/imj.13729",
    "pmid": "29283473",
-   "note": "Same paper validates CKD codes (N18.1-9, E10.2, E11.2, E13.2, E14.2, I12, I13, I15, N00-N08, N11, N12, N14-N16, N18, N19, N25-N28, N39.1, N39.2, E85.1, D59.3, B52, Q60-Q63): sensitivity 54.1%, specificity 90.2%.",
+   "note": "The same paper validated a broad CKD code list: sensitivity 54.1%, specificity 90.2%.",
    "icd10": "N17.0-N17.9, N00, N10, E10.29, E11.29, E13.29, E14.29 (ICD-10-AM; per AIHW AKI national snapshot)",
    "rule": "Any AKI code on the inpatient episode",
    "sensN": 59.5,
-   "specN": 86.2
+   "specN": 86.2,
+   "noteZh": "同一篇論文也驗證較寬的 CKD 代碼清單：敏感度 54.1%，特異度 90.2%。"
   },
   {
    "db": "US claims / EHR",
@@ -2610,11 +2622,12 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Otani-Kono 2026",
    "doi": "10.1007/s10157-026-02815-y",
    "pmid": "41525008",
-   "note": "Code-level PPV >80% for N183, N184, N185, N189 (>90% for N183-N185) and I120 (n=33); <50% for E102, E112, E142. TP/FP: N183 2,373/197; N184 1,765/16; N185 1,286/72; N189 21,925/5,186; N19 9,949/3,080; E102 97/229; E112 3,840/4,381; E142 6,622/13,867; I120 30/3. PPV by age: <65 33.0%, 65-74 55.6%, >=75 77.7%.",
+   "note": "By code, PPV was over 80% for N18.3, N18.4, N18.5, N18.9 and I12.0, but under 50% for E10.2, E11.2 and E14.2. PPV rose with age: under 65 33.0%, 65-74 55.6%, 75 and over 77.7%.",
    "ppvN": 57.9,
    "sensN": 19.8,
    "specN": 94.4,
-   "npvN": 75.2
+   "npvN": 75.2,
+   "noteZh": "依代碼：N18.3、N18.4、N18.5、N18.9 與 I12.0 的 PPV 超過 80%，E10.2、E11.2、E14.2 低於 50%。PPV 隨年齡上升：65 歲以下 33.0%、65–74 歲 55.6%、75 歲以上 77.7%。"
   },
   {
    "db": "THIN",
@@ -2885,8 +2898,9 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Cheng 2021",
    "doi": "10.1111/jcpt.13308",
    "pmid": "33210301",
-   "note": "Hospital not named in the text; the study was funded by Chang Gung Memorial Hospital. Sensitivity and specificity not evaluated. T39 row in Table 2 prints TP 21 and FP 73 against 64 flagged.",
-   "ppvN": 57.0
+   "note": "The hospital is not named; the study was funded by Chang Gung Memorial Hospital. Sensitivity and specificity were not evaluated. The paper's T39 row does not add up (TP 21, FP 73, 64 flagged).",
+   "ppvN": 57.0,
+   "noteZh": "論文未寫醫院名稱；研究由長庚醫院資助。未評估敏感度與特異度。論文中 T39 那一列數字對不起來（TP 21、FP 73、標記 64）。"
   },
   {
    "db": "Hospital data",
@@ -2900,11 +2914,12 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Parameswaran 2018",
    "doi": "10.1002/pds.4667",
    "pmid": "30264866",
-   "note": "Sensitivity not reported as such; coding captured 18 of the 115 prospectively identified ADR admissions.",
+   "note": "Coding captured 18 of the 115 adverse-drug-reaction admissions found prospectively.",
    "icd10": "Y40-Y59 (ICD-10-AM external cause: drugs causing adverse effects in therapeutic use)",
    "period": "March 2014-March 2015",
    "agree": "Coding identified 2.7% of patients vs 15.0% by prospective review; 118 patients identified by either method",
-   "ppvN": 85.7
+   "ppvN": 85.7,
+   "noteZh": "前瞻找到的 115 次藥物不良反應住院中，代碼只抓到 18 次。"
   },
   {
    "db": "US claims / EHR",
@@ -3148,7 +3163,7 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Kao 2018",
    "doi": "10.1002/pds.4267",
    "pmid": "28815803",
-   "note": "NHI diagnosis date lags NCR (pathology date) by median 17 days for lung cancer. Carcinoma in situ excluded from NCR.",
+   "note": "The NHI diagnosis date came a median 17 days after the registry (pathology) date for lung cancer. Carcinoma in situ was excluded from the registry.",
    "n": "101,094 NHI-recorded lung cancers; 110,367 in NCR",
    "sens": "86.98% (95% CI 86.72-87.12)",
    "spec": "99.98% (95% CI 99.98-99.98)",
@@ -3156,7 +3171,8 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "ppvN": 94.9,
    "sensN": 87.0,
    "specN": 100.0,
-   "npvN": 100.0
+   "npvN": 100.0,
+   "noteZh": "肺癌的健保診斷日期比癌登（病理）日期晚，中位數 17 天。癌登不含原位癌。"
   },
   {
    "db": "Medicare",
@@ -3482,7 +3498,8 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Booth 2013",
    "doi": "10.1002/pds.3537",
    "pmid": "24243711",
-   "note": "Population-level agreement of age/sex-standardised prevalence, not individual-level validation. After LOCF/NOCB 7.5% of male and 3.1% of female person-time still lacked smoking status."
+   "note": "Agreement of standardised prevalence at population level, not individual validation. Even after carrying values forward and back, 7.5% of men's and 3.1% of women's follow-up lacked smoking status.",
+   "noteZh": "比較的是族群層級的標準化盛行率，不是個人層級驗證。即使前後補值，男性仍有 7.5%、女性 3.1% 的追蹤時間缺吸菸狀態。"
   },
   {
    "db": "THIN",
@@ -3698,8 +3715,9 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Cattaruzzi 1999",
    "doi": "10.1016/s0895-4356(99)00004-9",
    "pmid": "10408987",
-   "note": "PPV for confirmed site: 531 89%, 532 83%, 534 38%. Coding errors found in only 7% of reviewed charts.",
-   "period": "Jan 1991-Jun 1995"
+   "note": "PPV for the confirmed site: 531 89%, 532 83%, 534 38%; nonspecific 578 subcodes 54-67%. 661 charts were reviewed; coding errors in only 7%.",
+   "period": "Jan 1991-Jun 1995",
+   "noteZh": "確認部位的 PPV：531 89%、532 83%、534 38%；非特定 578 子碼 54–67%。審查 661 份病歷，只有 7% 有編碼錯誤。"
   },
   {
    "db": "Italian regional databases",
@@ -3714,8 +3732,9 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Pisa 2013",
    "doi": "10.1002/pds.3504",
    "pmid": "23959537",
-   "note": "PPV for the site of lesion: 532 91.5%, 531 66.1%, 533 74.4%, 534 33.1%, nonspecific 9.0%. About 83% of confirmed cases were confirmed by endoscopy, surgery, radiology and/or autopsy.",
-   "n": "2,024 charts obtained for primary codes (random sample of 531/532, all 533/534/578)"
+   "note": "PPV for the site of the lesion: 532 91.5%, 531 66.1%, 533 74.4%, 534 33.1%, nonspecific 9.0%. About 83% of cases were confirmed by endoscopy, surgery, imaging or autopsy.",
+   "n": "2,024 charts obtained for primary codes (random sample of 531/532, all 533/534/578)",
+   "noteZh": "病灶部位的 PPV：532 91.5%、531 66.1%、533 74.4%、534 33.1%、非特定 9.0%。約 83% 個案經內視鏡、手術、影像或解剖確認。"
   }
  ],
  "Major bleeding": [
@@ -3767,13 +3786,14 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Yap 2024",
    "doi": "10.1002/pds.5875",
    "pmid": "39090800",
-   "note": "97' is pooled; for major bleeding, diagnosis codes alone gave PPV 1.00 and specificity 1.00 in validation (development cohort PPV 0.86). Clinically relevant bleeding, codes alone: sens 0.24 (0.17-0.32), spec 1.00, PPV 0.97 (0.91-1.00), NPV 0.89 (0.88-0.91).",
+   "note": "The abstract's figure is pooled. For major bleeding, codes alone gave PPV 1.00 in validation (0.86 in the development cohort). For clinically relevant bleeding, codes alone: sensitivity 0.24, PPV 0.97.",
    "icd10": "Bleeding-related SNOMED-CT diagnosis codes (all child codes; mapped ICD-10-AM codes provided) listed in Supporting Information S2, not in main text",
    "npv": "0.96 (95% CI 0.95-0.97)",
    "ppvN": 100.0,
    "sensN": 16.0,
    "specN": 100.0,
-   "npvN": 96.0
+   "npvN": 96.0,
+   "noteZh": "摘要中的數字是合併值。大出血只用代碼時，驗證組 PPV 1.00（建模組 0.86）。具臨床意義的出血只用代碼：敏感度 0.24，PPV 0.97。"
   },
   {
    "db": "Singapore public EHR",
@@ -3966,7 +3986,7 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Cho 2013",
    "doi": "10.1007/s00296-013-2833-x",
    "pmid": "23918169",
-   "note": "4% accuracy does not match Table 5, which gives 91.20% for the best algorithm. The study population includes only patients carrying M05, so specificity is among M05-coded patients.",
+   "note": "The abstract's 91.4% accuracy differs from the table (91.2%). Only patients with an M05 code were studied, so specificity is among them.",
    "icd10": "M05.xx (seropositive RA)",
    "period": "M05 claims July-December 2009 (all 2009 claims)",
    "sens": "96.49%",
@@ -3976,7 +3996,8 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "ppvN": 93.3,
    "sensN": 96.5,
    "specN": 62.0,
-   "npvN": 76.2
+   "npvN": 76.2,
+   "noteZh": "摘要的準確度 91.4% 與表格（91.2%）不同。只研究有 M05 代碼的病人，所以特異度是在這群人中計算。"
   },
   {
    "db": "HIRA",
@@ -3996,11 +4017,12 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "ppv": "92.35%",
    "npv": "76.22%",
    "agree": "Accuracy 90.33%",
-   "note": "The Results text elsewhere gives this algorithm as sensitivity 94.5%, PPV 92.4%, accuracy 90.3%; Table 5 and the Discussion give 96.46/92.35/90.33.",
+   "note": "The paper's text and table differ slightly: sensitivity 94.5% vs 96.5%, PPV 92.4% vs 92.35%.",
    "ppvN": 92.3,
    "sensN": 96.5,
    "specN": 58.7,
-   "npvN": 76.2
+   "npvN": 76.2,
+   "noteZh": "論文正文與表格略有出入：敏感度 94.5% 對 96.5%，PPV 92.4% 對 92.35%。"
   },
   {
    "db": "Medicare",
@@ -4263,6 +4285,7 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Hara 2018",
    "doi": "10.1016/j.jclinepi.2018.03.004",
    "pmid": "29548842",
+   "note": "The diabetes analysis included 52,014 of the 523,267 people in the source population.",
    "icd10": "E10-E14",
    "period": "FY2013-FY2015 (claims FY2014; screening FY2013-FY2014)",
    "ppv": "94.2% (95% CI 93.4-94.9)",
@@ -4270,7 +4293,8 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "ppvN": 94.2,
    "sensN": 78.6,
    "specN": 99.6,
-   "npvN": 98.1
+   "npvN": 98.1,
+   "noteZh": "糖尿病分析納入 523,267 人來源族群中的 52,014 人。"
   },
   {
    "db": "JMDC",
@@ -4774,8 +4798,9 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Iwamoto 2015",
    "doi": "10.1093/jjco/hyv130",
    "pmid": "26358712",
-   "note": "Aggregate (population-level) agreement only; individual-level accuracy not assessed. About half the discrepancy came from data-entry errors. Supplementary claims code list is a ZIP file (not downloaded).",
-   "n": "1,158 cancer patients (aggregate hospital-level comparison)"
+   "note": "Agreement at population level only; individual accuracy was not assessed. About half of the difference came from data-entry errors.",
+   "n": "1,158 cancer patients (aggregate hospital-level comparison)",
+   "noteZh": "只比較族群層級的一致性，未評估個人層級準確度。約一半的差異來自資料輸入錯誤。"
   }
  ],
  "NSAIDs": [
@@ -4826,12 +4851,13 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "ref": "Self-reported use 'for most of the last 4 weeks' (questionnaire); PBS dispensing treated as gold standard in the paper",
    "n": "500 participants (231 with PBS C10 dispensing; 225 self-reported)",
    "agree": "Self-report vs PBS, ATC C10 lipid-modifying agents: sensitivity 94.4% (95% CI 90.6-97.0), PPV 96.9% (95% CI 93.7-98.7); atorvastatin (7-digit): sensitivity 94.5% (88.4-98.5), PPV 92.0% (85.3-96.3)",
-   "note": "Claims were the reference: figures describe how well self-report agrees with dispensing. C10 includes non-statin lipid agents. Results with 30- and 60-day windows did not differ. Specificity (3-digit) ranged 96.5-100% (Supplementary Table 3).",
+   "note": "Dispensing claims were the reference, so the figures show agreement of self-report with claims. The figure is for all lipid-lowering drugs (C10). 30- and 60-day windows gave the same result; specificity 96.5-100%.",
    "cite": "Gnjidic D, Du W, Pearson SA, Hilmer SN, Banks E. Ascertainment of self-reported prescription medication use compared with pharmaceutical claims data. Public Health Res Pract 2017;27(4):27341702.",
    "short": "Gnjidic 2017",
    "doi": "10.17061/phrp27341702",
    "pmid": "29114718",
-   "period": "45 and Up baseline questionnaires Feb 2006-Apr 2009; PBS data 2004-2011"
+   "period": "45 and Up baseline questionnaires Feb 2006-Apr 2009; PBS data 2004-2011",
+   "noteZh": "以調劑申報為參考標準，數字反映自述與申報的一致程度；涵蓋所有降血脂藥（C10）。30 天與 60 天期間結果相同；特異度 96.5–100%。"
   },
   {
    "db": "FinReg",
@@ -4956,12 +4982,13 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "ref": "Self-reported use 'for most of the last 4 weeks' (questionnaire); PBS dispensing treated as gold standard in the paper",
    "n": "500 participants (252 with PBS C09 dispensing)",
    "agree": "Self-report vs PBS, ATC C09 renin-angiotensin agents (ACE inhibitors and ARBs together): sensitivity 92.5% (95% CI 88.5-95.4), PPV 97.5% (95% CI 94.6-99.1); perindopril alone sensitivity 15.2% (95% CI 5.1-31.9)",
-   "note": "Claims were the reference. The class figure combines ACE inhibitors and ARBs. The Coversyl/Coversyl Plus check-box item was analysed at the 3-digit level only.",
+   "note": "Dispensing claims were the reference. The figure covers ACE inhibitors and ARBs together; the Coversyl item was analysed only at the class level.",
    "cite": "Gnjidic D, Du W, Pearson SA, Hilmer SN, Banks E. Ascertainment of self-reported prescription medication use compared with pharmaceutical claims data. Public Health Res Pract 2017;27(4):27341702.",
    "short": "Gnjidic 2017",
    "doi": "10.17061/phrp27341702",
    "pmid": "29114718",
-   "period": "45 and Up baseline questionnaires Feb 2006-Apr 2009; PBS data 2004-2011"
+   "period": "45 and Up baseline questionnaires Feb 2006-Apr 2009; PBS data 2004-2011",
+   "noteZh": "以調劑申報為參考標準。數字是 ACEI 與 ARB 合併計算；Coversyl 只在類別層級分析。"
   },
   {
    "db": "FinReg",
@@ -5006,12 +5033,13 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "ref": "Self-reported use 'for most of the last 4 weeks' (questionnaire); PBS dispensing treated as gold standard in the paper",
    "n": "500 participants (252 with PBS C09 dispensing)",
    "agree": "Self-report vs PBS, ATC C09 renin-angiotensin agents (ACE inhibitors and ARBs together): sensitivity 92.5% (95% CI 88.5-95.4), PPV 97.5% (95% CI 94.6-99.1); irbesartan alone sensitivity 11.5% (95% CI 4.4-23.4)",
-   "note": "Claims were the reference. The class figure combines ACE inhibitors and ARBs. The Avapro/Karvea check-box item was analysed at the 3-digit level only.",
+   "note": "Dispensing claims were the reference. The figure covers ACE inhibitors and ARBs together; the Avapro/Karvea item was analysed only at the class level.",
    "cite": "Gnjidic D, Du W, Pearson SA, Hilmer SN, Banks E. Ascertainment of self-reported prescription medication use compared with pharmaceutical claims data. Public Health Res Pract 2017;27(4):27341702.",
    "short": "Gnjidic 2017",
    "doi": "10.17061/phrp27341702",
    "pmid": "29114718",
-   "period": "45 and Up baseline questionnaires Feb 2006-Apr 2009; PBS data 2004-2011"
+   "period": "45 and Up baseline questionnaires Feb 2006-Apr 2009; PBS data 2004-2011",
+   "noteZh": "以調劑申報為參考標準。數字是 ACEI 與 ARB 合併計算；Avapro/Karvea 只在類別層級分析。"
   },
   {
    "db": "FinReg",
@@ -5108,8 +5136,9 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Salmasi 2022",
    "doi": "10.1093/aje/kwab295",
    "pmid": "35015808",
-   "note": "First 4 months of therapy: r 0.84, ICC 0.85, RMSE 15.06 days. Uses future refills to estimate the average dose. AF and exclusion codes in Web Table 1 (PDF web material).",
-   "n": "779 patients, 60,266 warfarin prescriptions (random 1,000 with >=5 refills)"
+   "note": "In the first 4 months of therapy: r 0.84, ICC 0.85, error 15 days. The method uses later refills to estimate the average dose.",
+   "n": "779 patients, 60,266 warfarin prescriptions (random 1,000 with >=5 refills)",
+   "noteZh": "治療前 4 個月：r 0.84，ICC 0.85，誤差 15 天。此方法用之後的續領來估計平均劑量。"
   },
   {
    "db": "Group Health",
@@ -5302,8 +5331,9 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Haukka 2007",
    "doi": "10.1007/s00228-007-0349-6",
    "pmid": "17712552",
-   "note": "Kappa for other classes: lithium 0.96, antidepressants 0.77, benzodiazepines 0.42. Low-cost drugs below the reimbursement threshold (8.41 EUR in 2002) may be missing from the register.",
-   "period": "Prescription data 1 Jan 1996-31 Dec 2005"
+   "note": "Kappa for other classes: lithium 0.96, antidepressants 0.77, benzodiazepines 0.42. Cheap drugs below the reimbursement threshold may be missing from the register.",
+   "period": "Prescription data 1 Jan 1996-31 Dec 2005",
+   "noteZh": "其他藥物類別的 kappa：鋰鹽 0.96、抗憂鬱藥 0.77、苯二氮平類 0.42。低於給付門檻的便宜藥品可能不在登記中。"
   },
   {
    "db": "Medicare",
@@ -5340,11 +5370,12 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Huan 2025",
    "doi": "10.1016/j.jamda.2025.105538",
    "pmid": "40158531",
-   "note": "Direction: the MDS is the test and Part D PDE claims are the reference, so figures describe how well MDS matches claims. Antidepressants: sens 84.5%, spec 96.7%, PPV 91.1%, NPV 94.0%, kappa 0.83. Hypnotics kappa 0.1 (MDS 3.7% vs PDE 32.6%); hypnotic+antianxiety combined kappa 0.74.",
+   "note": "Here the nursing-home assessment (MDS) was tested against Part D claims, so the figures show how well MDS matches claims. Antidepressants: sensitivity 84.5%, PPV 91.1%, kappa 0.83. Hypnotics agreed poorly (kappa 0.1).",
    "ppvN": 96.3,
    "sensN": 96.7,
    "specN": 92.8,
-   "npvN": 93.6
+   "npvN": 93.6,
+   "noteZh": "這裡以 Part D 申報為參考標準檢驗護理之家評估（MDS），數字反映 MDS 與申報的一致程度。抗憂鬱藥：敏感度 84.5%，PPV 91.1%，kappa 0.83。安眠藥一致性差（kappa 0.1）。"
   },
   {
    "db": "Medicaid",
@@ -5577,14 +5608,15 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Leslie 2011",
    "doi": "10.1007/s00198-010-1225-2",
    "pmid": "20458577",
-   "note": "AUC 0.733. Physician claims carry only 3-digit 733, which also covers pathologic fracture and other bone disorders. In women without prior major fracture or chronic corticosteroid use, accuracy exceeded 90% vs normal BMD.",
+   "note": "AUC 0.733. Physician claims carry only the 3-digit code 733, which also covers pathologic fractures and other bone disorders. In women without a prior major fracture or long-term steroids, accuracy was over 90%.",
    "icd9": "733.01-733.09 in hospital abstracts; 733 (3-digit only) in physician claims",
    "ppv": "49.4% (all non-cases); 89.8% excluding osteopenia",
    "npv": "92.1% / 89.2%",
    "ppvN": 49.4,
    "sensN": 89.4,
    "specN": 57.2,
-   "npvN": 92.1
+   "npvN": 92.1,
+   "noteZh": "AUC 0.733。醫師申報只有三碼 733，也涵蓋病理性骨折等其他骨骼疾病。沒有重大骨折史且未長期用類固醇的女性，準確度超過 90%。"
   },
   {
    "db": "Manitoba",
@@ -5602,11 +5634,12 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "spec": "70.7% / 95.3% excl. osteopenia",
    "ppv": "55.5% / 93.1%",
    "npv": "87.6% / 80.8%",
-   "note": "AUC 0.746",
+   "note": "AUC 0.746.",
    "ppvN": 55.5,
    "sensN": 78.5,
    "specN": 70.7,
-   "npvN": 87.6
+   "npvN": 87.6,
+   "noteZh": "AUC 0.746。"
   },
   {
    "db": "Manitoba",
@@ -5625,11 +5658,12 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "spec": "69.0% / 94.5%",
    "ppv": "51.1% / 91.8%",
    "npv": "82.9% / 79.5%",
-   "note": "AUC 0.692",
+   "note": "AUC 0.692.",
    "ppvN": 51.1,
    "sensN": 69.4,
    "specN": 69.0,
-   "npvN": 82.9
+   "npvN": 82.9,
+   "noteZh": "AUC 0.692。"
   },
   {
    "db": "Manitoba",
@@ -5648,11 +5682,12 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "spec": "91.4% / 99.7%",
    "ppv": "64.9% / 98.9%",
    "npv": "74.8% / 63.8%",
-   "note": "AUC 0.627",
+   "note": "AUC 0.627.",
    "ppvN": 64.9,
    "sensN": 34.1,
    "specN": 91.4,
-   "npvN": 74.8
+   "npvN": 74.8,
+   "noteZh": "AUC 0.627。"
   },
   {
    "db": "Manitoba",
@@ -5671,11 +5706,12 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "spec": "72.0% / 96.4%",
    "ppv": "56.4% / 94.6%",
    "npv": "87.4% / 80.3%",
-   "note": "AUC 0.749; highest accuracy (73.8%) at study prevalence",
+   "note": "AUC 0.749; accuracy was highest (73.8%) at the study prevalence.",
    "ppvN": 56.4,
    "sensN": 77.7,
    "specN": 72.0,
-   "npvN": 87.4
+   "npvN": 87.4,
+   "noteZh": "AUC 0.749；在研究盛行率下準確度最高（73.8%）。"
   },
   {
    "db": "Manitoba",
@@ -5694,11 +5730,12 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "spec": "50.8% / 86.8%",
    "ppv": "47.0% / 85.7%",
    "npv": "94.3% / 92.7%",
-   "note": "AUC 0.721",
+   "note": "AUC 0.721.",
    "ppvN": 47.0,
    "sensN": 93.3,
    "specN": 50.8,
-   "npvN": 94.3
+   "npvN": 94.3,
+   "noteZh": "AUC 0.721。"
   },
   {
    "db": "US claims / EHR",
@@ -5926,11 +5963,12 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "doi": "10.1016/j.jvs.2026.03.614",
    "pmid": "41966458",
    "codesSrc": "supplement Supplementary Table II (online-only appendix, read in the article HTML)",
-   "note": "The MACE diagnosis list contains only cerebral-infarction codes (I63) for stroke - no haemorrhagic stroke codes - despite 'nontraumatic stroke' in the text. MACE intervention CPT codes (Supplementary Table I): 33510-33514, 33516, 33533-33536 (CABG), 92920, 92921, 92924, 92925, 92928, 92929, 92933, 92934, 92937, 92938, 92941, 92943, 92944, 92973, 92975, 92977 (PCI/thrombolysis), 61645, 61650, 93454; adding CPT codes did not improve MACE identification. The existing note 'Suppl. Table II, not read' can be replaced.",
+   "note": "The MACE list has only cerebral-infarction codes (I63) for stroke, no haemorrhagic stroke codes. Adding CABG and PCI procedure codes did not improve MACE identification.",
    "ppvN": 61.0,
    "sensN": 59.5,
    "specN": 94.5,
-   "npvN": 94.1
+   "npvN": 94.1,
+   "noteZh": "MACE 清單的中風只有腦梗塞代碼（I63），沒有出血性中風代碼。加入 CABG 與 PCI 處置代碼並未改善 MACE 的辨識。"
   }
  ],
  "4-point MACE": [
@@ -5990,11 +6028,12 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Hodzic-Santor 2024",
    "doi": "10.1016/j.jcjd.2024.01.006",
    "pmid": "38262528",
-   "note": "Optimistic scenario: sensitivity 100%, NPV 100%. By code: E10.10 PPV 71.8%, sens 61.0%; E11.10 PPV 64.8%, sens 60.2%; E14.10 PPV 66.8%; E13.10 PPV 45.1%.",
+   "note": "In the optimistic scenario sensitivity and NPV are 100%. By code: E10.10 PPV 71.8%; E11.10 64.8%; E14.10 66.8%; E13.10 45.1%.",
    "ppvN": 67.0,
    "sensN": 74.9,
    "specN": 99.6,
-   "npvN": 99.7
+   "npvN": 99.7,
+   "noteZh": "樂觀情境下敏感度與 NPV 為 100%。依代碼：E10.10 PPV 71.8%；E11.10 64.8%；E14.10 66.8%；E13.10 45.1%。"
   },
   {
    "db": "GEMINI",
@@ -6054,9 +6093,10 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Gross 2026",
    "doi": "10.1007/s00391-026-02663-1",
    "pmid": "42844418",
-   "note": "Full code-by-code cumulative PPVs (1-4 character levels) are in supplementary Tables A (HO) and B (ED).",
+   "note": "PPVs for every code (1 to 4 characters) are in the paper's supplementary Tables A and B.",
    "period": "1 Jan-31 Dec 2019",
-   "ppvN": 92.0
+   "ppvN": 92.0,
+   "noteZh": "每個代碼（1 至 4 碼）的 PPV 見論文補充表 A 與 B。"
   },
   {
    "db": "Hospital EHR",
@@ -6316,7 +6356,7 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Sung 2016",
    "doi": "10.1016/j.ijcard.2016.04.069",
    "pmid": "27128546",
-   "note": "Antihypertensive drug codes (C02, C03, C07, C08, C09) did not improve agreement.",
+   "note": "Adding antihypertensive drug codes (C02, C03, C07, C08, C09) did not improve agreement.",
    "icd9": "401.x-405.x",
    "period": "Jan 2008-Dec 2010",
    "sens": "92.4% (95% CI 91.7-93.2)",
@@ -6326,7 +6366,8 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "ppvN": 88.5,
    "sensN": 92.4,
    "specN": 59.9,
-   "npvN": 70.4
+   "npvN": 70.4,
+   "noteZh": "加入降血壓藥代碼（C02、C03、C07、C08、C09）並未提高一致性。"
   },
   {
    "db": "JMDC",
@@ -6341,6 +6382,7 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Hara 2018",
    "doi": "10.1016/j.jclinepi.2018.03.004",
    "pmid": "29548842",
+   "note": "The hypertension analysis included 286,139 people.",
    "icd10": "I10-I15",
    "period": "FY2013-FY2015 (claims FY2014; screening FY2013-FY2014)",
    "ppv": "92.9% (95% CI 92.7-93.1)",
@@ -6348,7 +6390,8 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "ppvN": 92.9,
    "sensN": 74.5,
    "specN": 98.2,
-   "npvN": 92.5
+   "npvN": 92.5,
+   "noteZh": "高血壓分析納入 286,139 人。"
   },
   {
    "db": "JMDC",
@@ -6514,6 +6557,7 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Hara 2018",
    "doi": "10.1016/j.jclinepi.2018.03.004",
    "pmid": "29548842",
+   "note": "The dyslipidaemia analysis included 277,707 people.",
    "icd10": "E78",
    "period": "FY2013-FY2015 (claims FY2014; screening FY2013-FY2014)",
    "ppv": "89.0% (95% CI 88.7-89.3)",
@@ -6521,7 +6565,8 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "ppvN": 89.0,
    "sensN": 34.5,
    "specN": 97.2,
-   "npvN": 69.5
+   "npvN": 69.5,
+   "noteZh": "血脂異常分析納入 277,707 人。"
   },
   {
    "db": "JMDC",
@@ -6828,14 +6873,15 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Kao 2018",
    "doi": "10.1002/pds.4267",
    "pmid": "28815803",
-   "note": "NHI diagnosis date lags NCR by median 15 days (IQR 8-28). Site-specific PPV: breast 91.86, oral/pharynx 94.40, prostate 93.29, colorectal 94.38, oesophagus 94.45, cervix 81.73, stomach 91.84, lung 94.90, liver 93.03, pancreas 90.39 (%).",
+   "note": "The NHI diagnosis date came a median 15 days after the registry date. PPV by site was 82% (cervix) to 95% (lung).",
    "sens": "91.47% (95% CI 91.41-91.53)",
    "spec": "99.79% (95% CI 99.79-99.79)",
    "npv": "99.72% (95% CI 99.71-99.72)",
    "ppvN": 93.6,
    "sensN": 91.5,
    "specN": 99.8,
-   "npvN": 99.7
+   "npvN": 99.7,
+   "noteZh": "健保診斷日期比癌登日期晚，中位數 15 天。各部位 PPV 由子宮頸 82% 到肺 95%。"
   },
   {
    "db": "Korea NHIS",
@@ -7035,8 +7081,9 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Ye 2022",
    "doi": "10.1002/pds.5421",
    "pmid": "35218107",
-   "note": "Specialist outpatient clinic cases at one hospital. Text says 269 cases validated; Table 2 total row lists 262 available.",
-   "ppvN": 79.0
+   "note": "Specialist outpatient cases at one hospital. The text says 269 cases were validated; the table lists 262.",
+   "ppvN": 79.0,
+   "noteZh": "單一醫院專科門診個案。正文寫驗證 269 例，表格列 262 例。"
   },
   {
    "db": "CPRD",
@@ -7084,13 +7131,14 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Kataoka 2026",
    "doi": "10.1016/j.rmed.2026.109073",
    "pmid": "42551714",
-   "note": "Targets idiopathic interstitial pneumonias and drug-induced ILD only. Sensitivity assumes the supplemental population (ILD code + CT) holds nearly all true cases.",
+   "note": "Covers idiopathic interstitial pneumonias and drug-induced ILD only. Sensitivity assumes nearly all true cases have an ILD code plus a CT.",
    "spec": ">99% at both sites (Table S2)",
    "npv": ">98% at both sites",
    "ppvN": 87.0,
    "sensN": 30.4,
    "specN": 99.0,
-   "npvN": 98.0
+   "npvN": 98.0,
+   "noteZh": "只涵蓋特發性間質性肺炎與藥物引起的間質性肺病。敏感度假設幾乎所有真個案都有間質性肺病代碼加電腦斷層。"
   },
   {
    "db": "Hospital claims / EMR",
@@ -7196,9 +7244,10 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Eisenberg 2012",
    "doi": "10.1002/pds.3276",
    "pmid": "22539145",
-   "note": "8% (1.02-12.57), not 4.11%. Erythema multiforme was the commonest true diagnosis (59%).",
+   "note": "The rule is 1 or more medical claims; first-position inpatient PPV is 6.8%. Erythema multiforme was the commonest true diagnosis (59%).",
    "kappa": "0.496 (95% CI -0.104 to 1.00) between dermatologists",
-   "ppvN": 2.5
+   "ppvN": 2.5,
+   "noteZh": "規則為 1 次以上的醫療申報；第一診斷位置住院 PPV 為 6.8%。最常見的真正診斷是多形性紅斑（59%）。"
   }
  ],
  "All-cause mortality": [
@@ -7215,9 +7264,10 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Cheng 2015",
    "doi": "10.1016/j.ijcard.2015.07.075",
    "pmid": "26292275",
-   "note": "Adding NHI disenrollment within 3 days of discharge: code 4 + disenrollment 1.00 (287/287); A + disenrollment 0.89 (144/162); 5 + disenrollment 0.70 (80/114). Catastrophic Illness Registry death vs EMR: percentage positive agreement 76% (364 deaths).",
+   "note": "Adding NHI disenrolment within 3 days of discharge: discharge code 4 plus disenrolment 1.00 (287/287); code A 0.89 (144/162); code 5 0.70 (80/114). Deaths in the Catastrophic Illness Registry agreed with the EMR in 76% (364 deaths).",
    "icd9": "Cohort: principal diagnosis 410.xx (AMI), 430-432 (haemorrhagic stroke), 433-434 (ischaemic stroke)",
-   "ppvN": 79.0
+   "ppvN": 79.0,
+   "noteZh": "加上出院後 3 天內退保：出院代碼 4 加退保 1.00（287/287）；代碼 A 0.89（144/162）；代碼 5 0.70（80/114）。重大傷病登記的死亡與 EMR 的一致率為 76%（364 位死亡）。"
   },
   {
    "db": "NHIRD",
@@ -7449,7 +7499,7 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Lee 2020",
    "doi": "10.1111/jgh.14855",
    "pmid": "31498502",
-   "note": "Accuracy was measured in the participating hospitals' EMR data, not in NHIS claims: the paper states the EMR data used for validation were not directly linked to the NHIS database used to develop the algorithms. Error rate 4.2% (3.3-5.3). Negative controls were patients with colorectal cancer or infectious colitis codes, not the general population. RID registration codes V150 (CD), V151 (UC).",
+   "note": "Accuracy was measured in the hospitals' EMR data, which were not linked to the NHIS claims the algorithm was built for. Error rate 4.2% (3.3-5.3). Controls were patients with colorectal cancer or infectious colitis codes, not the general population. Rare-disease registration codes: V150 (Crohn's), V151 (UC).",
    "icd10": "K50.x (Crohn's disease), K51.x (ulcerative colitis)",
    "period": "Index year 2011 (algorithms developed on NHIS 2006-2015)",
    "appliedTo": "For use in Korea NHIS",
@@ -7458,7 +7508,8 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "ppvN": 97.5,
    "sensN": 93.1,
    "specN": 98.1,
-   "npvN": 94.5
+   "npvN": 94.5,
+   "noteZh": "準確度是在各醫院 EMR 資料中測量，這些資料未與建立演算法的 NHIS 申報連結。錯誤率 4.2%（3.3–5.3）。對照組為有大腸直腸癌或感染性結腸炎代碼的病人，而非一般族群。罕病登記代碼：V150（克隆氏症）、V151（潰瘍性結腸炎）。"
   },
   {
    "db": "Hospital EMR",
@@ -7679,12 +7730,13 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Thirumurthi 2010",
    "doi": "10.1007/s10620-009-1074-z",
    "pmid": "20033847",
-   "note": "555.x alone PPV 88%; 556.x alone PPV 82% (Horvitz-Thompson weighted).",
+   "note": "Crohn's disease PPV is 92% (34/37); one VA centre, not national. Code 555.x alone PPV 88%; 556.x alone 82% (weighted).",
    "period": "Test cohort 2000-2004; validation cohort 2005-2006",
    "sens": "555.x 92%, 556.x 84% (test cohort); UC algorithm 80.80% (75.27-86.34)",
    "spec": "555.x 99%, 556.x 99%; UC algorithm 99.94% (99.91-99.96)",
    "npv": "555.x 99%; 556.x 99%; UC algorithm 99.89%",
-   "ppvN": 92.0
+   "ppvN": 92.0,
+   "noteZh": "克隆氏症 PPV 為 92%（34/37）；單一 VA 中心，非全國。只用 555.x 的 PPV 88%；只用 556.x 為 82%（加權）。"
   }
  ],
  "COVID-19": [
@@ -7762,11 +7814,12 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "doi": "10.1007/s43441-024-00619-4",
    "pmid": "38644459",
    "codesSrc": "ICD-10 list: main text Table 1 and supplement Table S1 (43441_2024_619_MOESM1_ESM.docx); procedure codes: supplement Table S3 (43441_2024_619_MOESM3_ESM.docx)",
-   "note": "Procedure and drug codes in supplementary Tables S2-S3 (CT 170011810, 170028610, 170033410, 170034910, 170011710, 170015410; CT-IP 170019950; gastric intubation 733230000, 710010074, 710010075, 733300000, 733320000, 733310000, 733330000, 710010144, 710010145, 710010151, 710010153, 710010152; OPE-3 sutures 150163010, 150271650, 150180010; 80 OPE-2 codes listed in S3). Kappa 0.59-1.00 by site.",
+   "note": "CT, gastric tube and surgery codes are in the paper's supplementary Tables S2-S3. Kappa 0.59-1.00 by site.",
    "icd10": "K25.1, K25.2, K25.5, K25.6, K26.1, K26.2, K26.5, K26.6, K27.1, K27.2, K27.5, K27.6, K28.1, K28.2, K28.5, K28.6, K57.0, K57.2, K57.4, K57.5, K57.8, K63.0, K63.1, K63.2, P78.0, S36.3, S36.4, S36.5, S36.6, S36.7, S36.9 (each also with (0)/(1) open-wound subcodes) - 43 codes",
    "period": "Apr 2011-Dec 2016 (2 sites); Jul 2010-Feb 2018 (1 site)",
    "ppvN": 61.6,
-   "sensN": 92.4
+   "sensN": 92.4,
+   "noteZh": "電腦斷層、胃管與手術代碼見論文補充表 S2–S3。各醫院 kappa 0.59–1.00。"
   },
   {
    "db": "MID-NET",
@@ -7848,9 +7901,10 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Sing 2017",
    "doi": "10.1002/pds.4208",
    "pmid": "28371079",
-   "note": "All 14 spine non-confirmations were prevalent (old) fractures; no false positives otherwise.",
+   "note": "Validated in one hospital (Queen Mary Hospital) using CDARS records, not territory-wide. All 14 spine cases not confirmed were old fractures.",
    "icd9": "805 (spine), 812 (humerus), 813-814 (forearm/wrist), 820 (hip)",
-   "ppvN": 96.8
+   "ppvN": 96.8,
+   "noteZh": "以 CDARS 紀錄在單一醫院（瑪麗醫院）驗證，不是全港。14 例未確認的脊椎骨折都是舊骨折。"
   },
   {
    "db": "FinReg",
@@ -7925,12 +7979,13 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "appliedTo": "For use in Korea NHIS",
    "appliedToZh": "供 Korea NHIS 使用",
    "appliedKey": "Korea|Korea NHIS",
-   "note": "8 (Table 3), not 98.8. Accuracy was measured in one hospital's own claims submissions, not in the national NHIS database. Pre-selection on immobilisation codes raises pretest probability.",
+   "note": "Accuracy was measured in one hospital's own claims, not in the national NHIS database. Selecting patients with immobilisation codes raises the pretest probability.",
    "icd10": "S52.5, S52.6",
    "agree": "Accuracy 93.8% (95% CI 92-95.7)",
    "ppvN": 98.2,
    "sensN": 88.2,
-   "specN": 98.6
+   "specN": 98.6,
+   "noteZh": "準確度是在單一醫院自己的申報中測量，不是在全國 NHIS 資料庫。先挑有固定處置代碼的病人，會提高檢驗前機率。"
   },
   {
    "db": "Hospital claims",
@@ -8239,10 +8294,11 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Chen 2012",
    "doi": "10.1111/j.1528-1167.2011.03332.x",
    "pmid": "22126307",
-   "note": "91%, but the Results text and Table 3 give 81.39% (35/43). Table 3: NHI+/survey+ 35, NHI+/survey- 21, NHI-/survey+ 8, NHI-/survey- 12,649.",
+   "note": "The abstract gives sensitivity 83.9%, but the results and table give 81.4% (35/43).",
    "n": "12,713 survey participants alive and resident (43 epilepsy cases); NHI flagged 56",
    "sensN": 81.4,
-   "specN": 99.8
+   "specN": 99.8,
+   "noteZh": "摘要寫敏感度 83.9%，但結果與表格為 81.4%（35/43）。"
   },
   {
    "db": "HIRA",
@@ -8365,14 +8421,15 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Choi 2026",
    "doi": "10.1097/CCM.0000000000007380",
    "pmid": "42831735",
-   "note": "Accuracy was measured in hospital registry data (claims-type billing codes of the registry hospitals), not in the NHIS database itself; the algorithm was then applied to NHIS (207,419 CS patients). PPV/NPV shown only in Figure 1C. RESCUE includes only confirmed CS, so only sensitivity is estimable there.",
+   "note": "Accuracy was measured in hospital registry billing data, not in NHIS itself; the algorithm was then applied to NHIS (207,419 patients). PPV and NPV appear only in a figure. The RESCUE registry has confirmed cases only, so only sensitivity can be estimated there.",
    "period": "CICU registry Feb 2011-Dec 2020; RESCUE registry Jan 2014-Dec 2018; national application 2012-2022",
    "agree": "Overall accuracy 0.90 (95% CI 0.90-0.91) CICU",
    "appliedTo": "Then applied to Korea NHIS (207,419 patients)",
    "appliedToZh": "再套用到 Korea NHIS（207,419 位病人）",
    "appliedKey": "Korea|Korea NHIS",
    "sensN": 89.0,
-   "specN": 90.0
+   "specN": 90.0,
+   "noteZh": "準確度是在醫院登錄的申報資料中測量，不是在 NHIS 本身；演算法之後套用到 NHIS（207,419 位病人）。PPV 與 NPV 只見於圖中。RESCUE 登錄只含確診個案，因此只能估計敏感度。"
   }
  ],
  "Bronchiectasis": [
@@ -8390,8 +8447,9 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Kwok 2023",
    "doi": "10.1002/pds.5638",
    "pmid": "37169360",
-   "note": "Main false positives: ILD with traction bronchiectasis (17), post-inflammatory fibrosis (11), lung nodules (8). Adult Chinese patients only.",
-   "ppvN": 92.7
+   "note": "Main false positives: ILD with traction bronchiectasis, post-inflammatory fibrosis, lung nodules. Adult Chinese patients only.",
+   "ppvN": 92.7,
+   "noteZh": "主要偽陽性：合併牽引性支氣管擴張的間質性肺病、發炎後纖維化、肺結節。只含成年華人病人。"
   }
  ],
  "Gout": [
@@ -8648,8 +8706,9 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Lu 2000",
    "doi": "10.1093/ije/29.2.336",
    "pmid": "10817134",
-   "note": "This validates coding of the UCD from the certificate, not the accuracy of the certified diagnosis. False-positive (overcoding) rates: liver cancer 20.4%, cerebral infarction 29.4%, nephrotic 34.4%, hypertension-related 29.2%, diabetes 19.4%. Age-adjusted mortality rate ratios (reviewer:coder) significant only for male liver cancer 0.82 (0.67-0.99) and male nephrotic diseases 0.69 (0.47-0.99).",
-   "period": "1994"
+   "note": "This checks how death certificates were coded, not whether the certified cause was right. Overcoding was highest for nephrotic disease (34.4%) and cerebral infarction (29.4%).",
+   "period": "1994",
+   "noteZh": "這裡檢查的是死亡證明的編碼，不是死因本身是否正確。過度編碼以腎病症候群（34.4%）與腦梗塞（29.4%）最高。"
   },
   {
    "db": "Death registry",
@@ -8771,11 +8830,12 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Coady 2001",
    "doi": "10.1016/s0895-4356(00)00272-9",
    "pmid": "11165467",
-   "note": "Restricting to UCOD 410: sensitivity 0.41 (0.39-0.43), PPV 0.73 (0.71-0.75). Comparability ratio <1 in hospital (CHD under-counted) and >1 out of hospital (over-counted). Specificity is not truly defined because only selected UCOD codes were sampled.",
+   "note": "Restricting to underlying cause 410: sensitivity 0.41, PPV 0.73. Coronary deaths were undercounted in hospital and overcounted outside it.",
    "n": "5,752 deaths (Washington Co. excluded) of 6,316 eligible reviewed (2,916 in-hospital, 3,400 out-of-hospital); weighted for sampling",
    "ppvN": 67.0,
    "sensN": 81.0,
-   "specN": 28.0
+   "specN": 28.0,
+   "noteZh": "只用根本死因 410：敏感度 0.41，PPV 0.73。冠心病死亡在院內被低估、院外被高估。"
   },
   {
    "db": "US claims / EHR",
@@ -8794,11 +8854,12 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Goraya 2000",
    "doi": "10.4065/75.7.681",
    "pmid": "10907382",
-   "note": "For validated sudden cardiac death (<24 h from symptom onset): sensitivity 89%, PPV 77%; with <1 h definition PPV 52%. Death certificates underestimated true CHD rates by about 5% and overestimated SCD by 16%.",
+   "note": "For sudden cardiac death within 24 h of symptoms: sensitivity 89%, PPV 77%; within 1 h, PPV 52%. Death certificates undercounted coronary deaths by about 5% and overcounted sudden cardiac death by 16%.",
    "ppvN": 96.0,
    "sensN": 91.0,
    "specN": 86.0,
-   "npvN": 72.0
+   "npvN": 72.0,
+   "noteZh": "症狀後 24 小時內的心因性猝死：敏感度 89%，PPV 77%；1 小時內 PPV 52%。死亡證明低估冠心病死亡約 5%，高估心因性猝死 16%。"
   }
  ],
  "Asthma exacerbation": [
@@ -9194,7 +9255,7 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Kao 2018",
    "doi": "10.1002/pds.4267",
    "pmid": "28815803",
-   "note": "Carcinoma in situ was excluded from the NCR reference.",
+   "note": "Carcinoma in situ was excluded from the cancer registry reference.",
    "n": "25,223 NHI-recorded cervical cancers; 23,304 in NCR (in situ excluded)",
    "sens": "88.47% (95% CI 88.05-88.87)",
    "spec": "99.98% (95% CI 99.98-99.98)",
@@ -9202,7 +9263,8 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "ppvN": 81.7,
    "sensN": 88.5,
    "specN": 100.0,
-   "npvN": 100.0
+   "npvN": 100.0,
+   "noteZh": "參考標準的癌症登記不含原位癌。"
   },
   {
    "db": "US claims / EHR",
@@ -9520,8 +9582,9 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "doi": "10.1007/s10916-023-01989-2",
    "pmid": "37695529",
    "codesSrc": "supplement Table S1 (10916_2023_1989_MOESM1_ESM.docx)",
-   "note": "PPV with epinephrine injection 86.9%; food-related codes 60.3% (47.6-73.0); T88.6XXA (drug) 53.1% (35.6-70.7); T78.00XA 74.3%. No Group 1 cases came from outpatient settings.",
-   "ppvN": 79.4
+   "note": "PPV with an epinephrine injection 86.9%; food-related codes 60.3%; drug code T88.6XXA 53.1%. No Group 1 case came from outpatient care.",
+   "ppvN": 79.4,
+   "noteZh": "有使用腎上腺素注射時 PPV 86.9%；食物相關代碼 60.3%；藥物代碼 T88.6XXA 53.1%。第一組個案都不是來自門診。"
   },
   {
    "db": "CGRD",
@@ -9539,7 +9602,8 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "pmid": "37695529",
    "codesSrc": "supplement Tables S2-S3 (10916_2023_1989_MOESM1_ESM.docx)",
    "note": "Main false positives: urticaria, angioedema, drug adverse effects.",
-   "ppvN": 17.9
+   "ppvN": 17.9,
+   "noteZh": "主要偽陽性：蕁麻疹、血管性水腫、藥物不良反應。"
   },
   {
    "db": "Sentinel",
@@ -9590,10 +9654,11 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Gau 2024",
    "doi": "10.1111/1756-185X.15041",
    "pmid": "38287537",
-   "note": "Validation used the hospital's EMR diagnosis records, not NHI claims. Sensitivity/specificity not estimable (no non-AS group).",
+   "note": "Of 480 patients sampled, 387 could be evaluated. Validated against the hospital's EMR diagnoses, not NHI claims. Sensitivity and specificity could not be estimated (no non-AS group).",
    "icd9": "720.0",
    "icd10": "M45 (ICD-10-CM)",
-   "ppvN": 72.8
+   "ppvN": 72.8,
+   "noteZh": "抽樣 480 人，其中 387 人可評估。對照醫院 EMR 診斷驗證，而非健保申報。沒有非 AS 對照組，無法估計敏感度與特異度。"
   },
   {
    "db": "Hospital EMR",
@@ -9607,10 +9672,11 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Gau 2024",
    "doi": "10.1111/1756-185X.15041",
    "pmid": "38287537",
-   "note": "Tier 3 with >=1 OPD or >=1 inpatient: PPV 63.84% (58.47-69.22), n=307; >=2 OPD: 71.70% (66.27-77.12), n=265.",
+   "note": "Tier 3 with 1 outpatient or 1 inpatient code: PPV 63.8%, n=307; with 2 outpatient codes: 71.7%, n=265.",
    "icd9": "720.0",
    "icd10": "M45 (ICD-10-CM)",
-   "ppvN": 85.6
+   "ppvN": 85.6,
+   "noteZh": "第三層級以 1 次門診或 1 次住院代碼：PPV 63.8%，n=307；2 次門診代碼：71.7%，n=265。"
   },
   {
    "db": "Hospital EMR",
@@ -9794,9 +9860,10 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Li 2026",
    "doi": "10.1007/s40264-026-01735-w",
    "pmid": "42842185",
-   "note": "Cumulative sensitivity by step: 65.20, 83.14, 95.75, 95.76, 96.03%. Annual PPV 88.34-99.61% (low in 2012 and 2014). Unlinked infants over-represent low birth weight and low Apgar scores.",
+   "note": "Sensitivity built up over the linkage steps to 96.0%. Yearly PPV 88.3-99.6% (lower in 2012 and 2014). Unlinked infants more often had low birth weight and low Apgar scores.",
    "ppvN": 97.0,
-   "sensN": 96.0
+   "sensN": 96.0,
+   "noteZh": "敏感度隨連結步驟累積至 96.0%。每年 PPV 88.3–99.6%（2012 與 2014 年較低）。未連結的嬰兒較常有低出生體重與低 Apgar 分數。"
   },
   {
    "db": "NHIRD",
@@ -9827,9 +9894,10 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "n": "1,510,578 reference father-infant pairs; 1,036,980 algorithm pairs",
    "ppv": "93.64% (95% CI 93.59-93.69)",
    "sens": "64.28% (95% CI 64.21-64.36)",
-   "note": "Annual sensitivity 57.74-67.29%, declining about 1.3 points/year; higher-income fathers under-linked.",
+   "note": "Yearly sensitivity 57.7-67.3%, falling about 1.3 points a year; fathers with higher income were linked less often.",
    "ppvN": 93.6,
-   "sensN": 64.3
+   "sensN": 64.3,
+   "noteZh": "每年敏感度 57.7–67.3%，每年約下降 1.3 個百分點；高收入父親較少被連結。"
   },
   {
    "db": "NHIRD",
@@ -9844,9 +9912,10 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "rule": "Mother-father-infant triad: infant linked to mother (5-step) and father (1-step)",
    "ppv": "95.74% (95% CI 95.70-95.78)",
    "sens": "62.17% (95% CI 62.09-62.24)",
-   "note": "Reported in ESM Table S8 and main text.",
+   "note": "Reported in the supplementary Table S8 and the main text.",
    "ppvN": 95.7,
-   "sensN": 62.2
+   "sensN": 62.2,
+   "noteZh": "見補充表 S8 與正文。"
   }
  ],
  "Preterm birth / gestational age": [
@@ -10102,11 +10171,12 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Bearelly 2008",
    "doi": "10.1001/archopht.126.7.986",
    "pmid": "18625948",
-   "note": "For clinically significant DME: sensitivity 0.86 (0.75-0.94), specificity 0.84 (0.78-0.90), kappa 0.64 (0.53-0.75). Specificity is measured among records selected by the other three algorithms.",
+   "note": "For clinically significant DME: sensitivity 0.86, specificity 0.84, kappa 0.64. Specificity was measured among records picked by the other algorithms.",
    "period": "Visits 1 Jan 2001-31 Jul 2003",
    "n": "225 medical records (76 DME-algorithm positive; 80 with documented DME)",
    "sensN": 88.0,
-   "specN": 96.0
+   "specN": 96.0,
+   "noteZh": "具臨床意義的糖尿病黃斑水腫：敏感度 0.86，特異度 0.84，kappa 0.64。特異度是在其他演算法選出的紀錄中測量。"
   }
  ],
  "Infective endocarditis": [
@@ -10618,7 +10688,8 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Quan 2011",
    "doi": "10.1093/aje/kwq433",
    "pmid": "21330339",
-   "note": "736) than the 12 updated ones (0.731); the existing row's 0.727 vs 0.723 compares scores."
+   "note": "In the Japanese data the 17 original Charlson conditions discriminated slightly better (0.736) than the 12 updated ones (0.731).",
+   "noteZh": "在日本資料中，原本 17 項 Charlson 共病的區辨力（0.736）略優於更新的 12 項（0.731）。"
   }
  ],
  "Elixhauser comorbidity index": [
@@ -10723,7 +10794,8 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Preen 2006",
    "doi": "10.1016/j.jclinepi.2005.12.013",
    "pmid": "16895817",
-   "note": "Comorbidity ICD-9-CM code list published online (www.publichealth.uwa.edu.au/welcome/reports/appendices/holman2005a), not in the article."
+   "note": "The comorbidity ICD-9-CM code list is published online by the authors' institution, not in the article.",
+   "noteZh": "共病的 ICD-9-CM 代碼清單由作者單位另行公布於網路，不在文章中。"
   },
   {
    "db": "Optum",
@@ -10737,7 +10809,8 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Nakasian 2017",
    "doi": "10.1002/pds.4210",
    "pmid": "28397352",
-   "note": "Median available look-back 2.75-3.72 years across studies."
+   "note": "Median available look-back 2.75-3.72 years across the studies.",
+   "noteZh": "各研究可用回溯期中位數 2.75–3.72 年。"
   }
  ],
  "Diabetes Complications Severity Index (DCSI)": [
@@ -10841,9 +10914,10 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Ammann 2018",
    "doi": "10.1002/pds.4617",
    "pmid": "30003617",
-   "note": "By coding era: obesity sensitivity 21.8% (ICD-9) vs 30.2% (ICD-10), PPV 92.0% vs 92.9%; overweight PPV 69.9% vs 76.5%. Restricting to codes within 60 days of the BMI measurement: PPV obesity 94.3%, overweight 77.9%, normal 93.9%, underweight 52.5%.",
+   "note": "By coding era: obesity sensitivity 21.8% (ICD-9) vs 30.2% (ICD-10), PPV 92.0% vs 92.9%. Using only codes within 60 days of the BMI measurement: PPV for obesity 94.3%, overweight 77.9%, underweight 52.5%.",
    "ppvN": 92.4,
-   "sensN": 25.2
+   "sensN": 25.2,
+   "noteZh": "依編碼年代：肥胖敏感度 21.8%（ICD-9）對 30.2%（ICD-10），PPV 92.0% 對 92.9%。只用 BMI 測量前後 60 天內的代碼：肥胖 PPV 94.3%、過重 77.9%、過輕 52.5%。"
   }
  ],
  "Alcohol use": [
@@ -10876,8 +10950,9 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Devlin 2026",
    "doi": "10.1097/ADM.0000000000001579",
    "pmid": "40955910",
-   "note": "31x CI is 86.3-100.0, not 80.9-99.5. Of 30 uncoded pregnancies, 1 (3.3%) had documented alcohol use. Codes from hospital billing alone had 0/10 documented use.",
-   "ppvN": 99.3
+   "note": "O99.31x CI is 86.3-100.0. Of 30 uncoded pregnancies, 1 had documented alcohol use; hospital billing codes alone found 0 of 10.",
+   "ppvN": 99.3,
+   "noteZh": "O99.31x 的 CI 為 86.3–100.0。30 個沒有代碼的懷孕中 1 個有飲酒紀錄；只用醫院申報代碼則 10 個中找到 0 個。"
   }
  ],
  "Claims-based frailty index": [
@@ -10909,7 +10984,8 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Kim 2018",
    "doi": "10.1093/gerona/glx229",
    "pmid": "29244057",
-   "note": "Variable list in supplementary tables (not read); a published online CFI calculator/code is referenced in later work, not here."
+   "note": "The variable list is in supplementary tables not read here.",
+   "noteZh": "變項清單在補充表中，此處未讀取。"
   },
   {
    "db": "Medicare",
@@ -11113,11 +11189,12 @@ export const VALIDATIONS: Record<string, Validation[]> = {
    "short": "Otani-Kono 2026",
    "doi": "10.1007/s10157-026-02815-y",
    "pmid": "41525008",
-   "note": "Code-level PPV >80% for N183, N184, N185, N189 (>90% for N183-N185) and I120 (n=33); <50% for E102, E112, E142. TP/FP: N183 2,373/197; N184 1,765/16; N185 1,286/72; N189 21,925/5,186; N19 9,949/3,080; E102 97/229; E112 3,840/4,381; E142 6,622/13,867; I120 30/3. PPV by age: <65 33.0%, 65-74 55.6%, >=75 77.7%.",
+   "note": "By code, PPV was over 80% for N18.3, N18.4, N18.5, N18.9 and I12.0, but under 50% for E10.2, E11.2 and E14.2. PPV rose with age: under 65 33.0%, 65-74 55.6%, 75 and over 77.7%.",
    "ppvN": 57.9,
    "sensN": 19.8,
    "specN": 94.4,
-   "npvN": 75.2
+   "npvN": 75.2,
+   "noteZh": "依代碼：N18.3、N18.4、N18.5、N18.9 與 I12.0 的 PPV 超過 80%，E10.2、E11.2、E14.2 低於 50%。PPV 隨年齡上升：65 歲以下 33.0%、65–74 歲 55.6%、75 歲以上 77.7%。"
   },
   {
    "db": "JMDC Hospital",
