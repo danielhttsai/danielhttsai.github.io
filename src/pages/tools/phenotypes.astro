@@ -161,16 +161,19 @@ const others = (v: Validation) =>
                 const hs = p.highImpact ?? [];
                 const refs = [...vs, ...hs];
                 return (
-                  <li id={slugOf(p.name)} class="ph-entry py-4" data-ph-entry data-hay={haystack(p)}>
+                  <li id={slugOf(p.name)} class="ph-entry" data-ph-entry data-hay={haystack(p)}>
+                    <details class="ph-d" data-ph-d>
+                    <summary class="ph-sum py-3.5 cursor-pointer">
                     <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                      <h4 class="text-base font-bold text-slate-900">
-                        <a href={`#${slugOf(p.name)}`} class="hover:text-brand-700">{p.name}</a>
-                      </h4>
+                      <h4 class="ph-name text-base font-bold text-slate-900">{p.name}</h4>
                       {tier === "validated" && <span class="text-[11px] font-bold tracking-wide text-brand-700"><span class="l-en uppercase">Validated · {vs.length} {vs.length === 1 ? "study" : "studies"}</span><span class="l-zh">已驗證 · {vs.length} 篇</span></span>}
                       {tier === "highImpact" && <span class="text-[11px] font-bold tracking-wide text-amber-700"><span class="l-en uppercase">Not validated · used in a study</span><span class="l-zh">未經驗證 · 已有研究使用</span></span>}
                       {tier === "none" && <span class="text-[11px] font-bold tracking-wide text-slate-500"><span class="l-en uppercase">Not validated</span><span class="l-zh">未經驗證</span></span>}
                     </div>
-                    {p.codes && <p class="mt-1.5 text-sm text-slate-700 leading-relaxed font-mono break-words">{p.codes}</p>}
+                    {p.codes && <p class="ph-preview mt-1 text-[13px] text-slate-500 font-mono">{p.codes}</p>}
+                    </summary>
+                    <div class="pb-5">
+                    {p.codes && <p class="text-sm text-slate-700 leading-relaxed font-mono break-words">{p.codes}</p>}
                     {p.definition && <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">{p.definition}</p>}
                     {p.notes && p.notes.trim() && <p class="mt-1.5 text-sm text-slate-500 leading-relaxed" set:html={linkify(p.notes)} />}
                     {p.atc && (
@@ -278,6 +281,8 @@ const others = (v: Validation) =>
                         </ol>
                       </details>
                     )}
+                    </div>
+                    </details>
                   </li>
                 );
               })}
@@ -294,6 +299,14 @@ const others = (v: Validation) =>
 
   <style is:global>
     .ph-entry { scroll-margin-top: 13rem; margin: 0 -0.75rem; padding-left: 0.75rem; padding-right: 0.75rem; transition: background-color 1.2s ease; }
+    /* Each entry is one line (name, status, the code list cut to one line) until opened. */
+    .ph-sum { list-style: none; }
+    .ph-sum::-webkit-details-marker { display: none; }
+    .ph-name::before { content: ""; display: inline-block; width: 0.45em; height: 0.45em; margin: 0 0.6em 0.12em 0.1em; border-right: 2px solid var(--color-slate-400); border-bottom: 2px solid var(--color-slate-400); transform: rotate(-45deg); transition: transform 0.15s; }
+    .ph-d[open] > .ph-sum .ph-name::before { transform: rotate(45deg); }
+    .ph-sum:hover .ph-name { color: var(--color-brand-700); }
+    .ph-preview { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 1.3em; }
+    .ph-d[open] > .ph-sum .ph-preview { display: none; }
     .ph-entry.is-target { background: var(--color-brand-50); transition: none; }
     .ph-section { scroll-margin-top: 13rem; }
     .ph-entry a[target], .ph-link { color: var(--color-brand-700); text-decoration: underline; text-underline-offset: 2px; }
@@ -374,6 +387,14 @@ const others = (v: Validation) =>
           e.hidden = !ok;
           if (ok) shown++;
         });
+        // Open the entries by themselves when the choice narrows the list (a database,
+        // or a search with a handful of matches); close again what was opened that way.
+        var auto = byPlace || (words.length > 0 && shown <= 5);
+        entries.forEach(function (e) {
+          var d = e.querySelector("[data-ph-d]");
+          if (auto && !e.hidden) { if (!d.open) { d.open = true; d.setAttribute("data-auto", ""); } }
+          else if (d.hasAttribute("data-auto")) { d.open = false; d.removeAttribute("data-auto"); }
+        });
         areas.forEach(function (a) { a.hidden = !a.querySelector("[data-ph-entry]:not([hidden])"); });
         sections.forEach(function (s) {
           var n = s.querySelectorAll("[data-ph-entry]:not([hidden])").length;
@@ -415,6 +436,7 @@ const others = (v: Validation) =>
         var el = id && document.getElementById(id);
         if (!el || !el.hasAttribute("data-ph-entry")) return;
         if (el.hidden) { input.value = ""; selCountry.value = ""; selDb.value = ""; syncDbOptions(); filter(); }
+        el.querySelector("[data-ph-d]").open = true;
         scrollToEntry(el);
         el.classList.add("is-target");
         setTimeout(function () { el.classList.remove("is-target"); }, 2500);
