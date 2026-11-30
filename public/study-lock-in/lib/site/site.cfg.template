@@ -1,0 +1,47 @@
+# Study Lock-in site configuration. Keep this file OUTSIDE the package folder.
+# It says where this site's data are and where the release folder goes.
+# It cannot change the analysis: every study parameter is in the sealed config.
+
+site_id = SITE01
+data_model = NHIRD
+expected_lock_sha256 = PASTE-THE-REGISTERED-SHA-256-OF-LOCK.json
+output_dir = D:\lockin\release
+
+# Optional: raise the small-cell threshold above the study's min_cell
+# (it can only be raised). Taiwan HWDC: counts below 3 may not leave.
+min_cell = 3
+
+# Self-test only: none, or one of inputs dq adapter cohort covariates ps
+# balance outcome release. Forces a failure at that step.
+fault_injection = none
+
+# --- SAS: libraries and tables (a trailing colon takes every yearly file) ---
+sas.lib.nhird = D:\HWDC\data
+sas.cd = nhird.H_NHI_OPDTE:
+sas.oo = nhird.H_NHI_OPDTO:
+sas.dd = nhird.H_NHI_IPDTE:
+sas.gd = nhird.H_NHI_DRUGE:
+sas.go = nhird.H_NHI_DRUGO:
+sas.enrol = nhird.H_NHI_ENROL:
+sas.death = nhird.H_OST_DEATH:
+
+# --- R: CSV files (wildcards allowed) ---
+r.cd = D:/data/H_NHI_OPDTE*.csv
+r.oo = D:/data/H_NHI_OPDTO*.csv
+r.dd = D:/data/H_NHI_IPDTE*.csv
+r.gd = D:/data/H_NHI_DRUGE*.csv
+r.go = D:/data/H_NHI_DRUGO*.csv
+r.enrol = D:/data/H_NHI_ENROL*.csv
+r.death = D:/data/H_OST_DEATH*.csv
+
+# --- OMOP CDM v5.4 instead (data_model = OMOP) ---
+# sas.lib.cdm = D:\omop\cdm
+# sas.person = cdm.person
+# sas.observation_period = cdm.observation_period
+# sas.visit_occurrence = cdm.visit_occurrence
+# sas.condition_occurrence = cdm.condition_occurrence
+# sas.drug_exposure = cdm.drug_exposure
+# sas.death = cdm.death
+# sas.concept = cdm.concept
+# sas.concept_ancestor = cdm.concept_ancestor
+# r.person = D:/omop/person.csv   (and so on for each table)

@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0",
+  "files": [
+    "README.txt",
+    "designs/acnu.keys",
+    "dq/nhird_rules.csv",
+    "dq/omop_rules.csv",
+    "r/designs/acnu.R",
+    "r/gatekeeper.R",
+    "r/lk_data.R",
+    "r/lk_release.R",
+    "r/lk_util.R",
+    "r/lk_verify.R",
+    "r/run_gatekeeper.R",
+    "sas/designs/acnu.sas",
+    "sas/gatekeeper.sas",
+    "sas/lk_config.sas",
+    "sas/lk_data.sas",
+    "sas/lk_release.sas",
+    "sas/lk_sha256.sas",
+    "sas/lk_util.sas",
+    "sas/lk_verify.sas",
+    "sas/run_gatekeeper.sas",
+    "site/site.cfg.template"
+  ]
+}

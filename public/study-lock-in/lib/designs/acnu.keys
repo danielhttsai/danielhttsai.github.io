@@ -1,0 +1,63 @@
+# Study Lock-in - parameter specification for design ACNU
+# (active-comparator new-user cohort, target trial emulation).
+# Both the SAS and the R gatekeeper validate study.cfg against this file
+# before any data are touched. One line per key: key|type
+# Types: text, id, int, num, date, yesno, list, codes, window, enum:a,b,c
+# <x> stands for every name listed under the key that names the family.
+cfg_format|enum:1
+design|enum:ACNU
+study_id|id
+version|id
+title|text
+study_start|date
+study_end|date
+data_end|date
+age_min|int
+age_max|int
+sex|enum:both,male,female
+washout_days|int
+min_enroll_days|int
+indication.label|text
+indication.dx|codes
+indication.dx9|codes
+indication.window|window
+exposure.label|text
+exposure.atc|codes
+exposure.nhi|codes
+comparator.label|text
+comparator.atc|codes
+comparator.nhi|codes
+grace_days|int
+exclusions|list
+excl.<x>.label|text
+excl.<x>.dx|codes
+excl.<x>.dx9|codes
+excl.<x>.window|window
+outcome.label|text
+outcome.dx|codes
+outcome.dx9|codes
+outcome.setting|enum:inpatient,any
+outcome.position|enum:primary,any
+outcome.death_icd10|codes
+outcome.exclude_prior_days|int
+competing_risk|enum:death,none
+followup_max_days|int
+estimands|list
+covariates|list
+cov.<x>.label|text
+cov.<x>.type|enum:age,male,index_year,dx,drug,n_op_visits,n_ip_admissions
+cov.<x>.dx|codes
+cov.<x>.dx9|codes
+cov.<x>.atc|codes
+cov.<x>.nhi|codes
+cov.<x>.window|window
+ps.methods|list
+ps.match_ratio|int
+ps.caliper_sd|num
+ps.iptw_weights|enum:ate,att,overlap
+ps.iptw_stabilize|yesno
+ps.iptw_truncate_pct|num
+smd_threshold|num
+km_days|list
+min_cell|int
+dq.fail_pct|num

@@ -1,0 +1,5 @@
+# Study Lock-in: the analysis library is hashed byte for byte, so the copy in
+# the working tree must be the copy GitHub Pages serves. LF everywhere, even on
+# a Windows checkout with core.autocrlf=true.
+public/study-lock-in/** text eol=lf
+public/study-lock-in/**/*.png binary
