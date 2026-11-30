@@ -1,0 +1,171 @@
+---
+// A looping concept animation for the featured BJPsych paper (antipsychotic augmentation
+// vs a third antidepressant in treatment-resistant depression).
+//   Scene 1, time-lag bias: antipsychotic users start follow-up later in the illness than
+//            third-antidepressant users, so the arms are compared at different times.
+//   Scene 2, clone-censor-weight: at day 0 (meets TRD criteria) each patient is cloned into
+//            both arms; when the patient starts an antipsychotic, the clone in the other arm
+//            is censored, and the remaining clone is weighted up to stand in for it.
+// Pure SVG + CSS, 16 s loop. The SVG attributes draw the last frame of scene 2, and all
+// motion is added only under prefers-reduced-motion: no-preference, so with reduced motion
+// the picture is the finished clone-censor-weight diagram.
+---
+<svg viewBox="0 0 400 236" class="cc w-full h-auto" role="img" aria-labelledby="cc-title">
+  <title id="cc-title">Concept: time-lag bias, and how clone-censor-weight starts both arms on the same day</title>
+
+  <!-- Shared frame: lanes, day 0, time axis -->
+  <g class="frame">
+    <text x="104" y="88" text-anchor="end" class="lane ap l-en">Antipsychotic</text>
+    <text x="104" y="88" text-anchor="end" class="lane ap l-zh">抗精神病藥</text>
+    <text x="104" y="138" text-anchor="end" class="lane ad l-en">3rd antidepressant</text>
+    <text x="104" y="138" text-anchor="end" class="lane ad l-zh">第三種抗憂鬱劑</text>
+    <line x1="110" y1="84" x2="388" y2="84" class="rail" />
+    <line x1="110" y1="134" x2="388" y2="134" class="rail" />
+    <line x1="110" y1="50" x2="110" y2="166" class="zero" />
+    <line x1="110" y1="166" x2="388" y2="166" class="axis" />
+    <path d="M384 162 L390 166 L384 170" class="axis" fill="none" />
+    <text x="110" y="180" text-anchor="middle" class="small l-en">Meets TRD criteria</text>
+    <text x="110" y="180" text-anchor="middle" class="small l-zh">符合 TRD</text>
+    <text x="388" y="180" text-anchor="end" class="small l-en">time</text>
+    <text x="388" y="180" text-anchor="end" class="small l-zh">時間</text>
+  </g>
+
+  <!-- Scene 1: time-lag bias -->
+  <g class="sA">
+    <text x="12" y="26" class="ttl l-en">Time-lag bias</text>
+    <text x="12" y="26" class="ttl l-zh">Time-lag bias（時間落差偏誤）</text>
+    <rect x="110" y="72" width="120" height="24" rx="4" class="lag" />
+    <text x="170" y="64" text-anchor="middle" class="small lagt l-en">time lag</text>
+    <text x="170" y="64" text-anchor="middle" class="small lagt l-zh">時間落差</text>
+    <line x1="128" y1="134" x2="388" y2="134" pathLength="1" class="bar ad aAdBar" />
+    <circle cx="128" cy="134" r="5.5" class="dot ad aAdDot" />
+    <line x1="230" y1="84" x2="388" y2="84" pathLength="1" class="bar ap aApBar" />
+    <circle cx="230" cy="84" r="5.5" class="dot ap aApDot" />
+    <text x="12" y="208" class="cap l-en">Antipsychotic users start follow-up later in the illness,</text>
+    <text x="12" y="224" class="cap l-en">so the two arms are compared at different times.</text>
+    <text x="12" y="208" class="cap l-zh">抗精神病藥組較晚才開始追蹤，</text>
+    <text x="12" y="224" class="cap l-zh">兩組其實是在病程的不同時間點比較。</text>
+  </g>
+
+  <!-- Scene 2: clone, censor, weight (attributes = final frame) -->
+  <g class="sB">
+    <text x="12" y="26" class="ttl l-en">Clone, censor, weight</text>
+    <text x="12" y="26" class="ttl l-zh">Clone–censor–weight</text>
+    <line x1="110" y1="84" x2="380" y2="84" pathLength="1" class="bar ap bApTrail" />
+    <line x1="110" y1="134" x2="230" y2="134" pathLength="1" class="bar ad bAdTrail" />
+    <g class="bStart">
+      <line x1="230" y1="76" x2="230" y2="92" class="tick" />
+      <text x="230" y="64" text-anchor="middle" class="small l-en">starts antipsychotic</text>
+      <text x="230" y="64" text-anchor="middle" class="small l-zh">開始用抗精神病藥</text>
+    </g>
+    <circle cx="110" cy="109" r="6" class="dot person bPerson" />
+    <circle cx="230" cy="134" r="5.5" class="dot ad bAdClone" />
+    <g class="bCut">
+      <path d="M224 140 L236 152 M236 140 L224 152" class="cross" />
+      <text x="244" y="152" class="small cut l-en">censored</text>
+      <text x="244" y="152" class="small cut l-zh">設限</text>
+    </g>
+    <g class="bApClone">
+      <circle cx="380" cy="84" r="8" class="dot ap bGrow" />
+      <text x="380" y="68" text-anchor="middle" class="small wt bW">× w</text>
+    </g>
+    <text x="12" y="208" class="cap l-en">Day 0 for everyone: each patient is cloned into both arms;</text>
+    <text x="12" y="224" class="cap l-en">clones that stop matching are censored, the rest weighted.</text>
+    <text x="12" y="208" class="cap l-zh">所有人都從第 0 天起算：每位病人複製到兩組，</text>
+    <text x="12" y="224" class="cap l-zh">治療不符的 clone 設限，留下的以權重校正。</text>
+  </g>
+</svg>
+
+<style>
+  .cc { font-family: var(--font-sans); }
+  .ttl { font-size: 14px; font-weight: 700; fill: var(--color-brand-700); }
+  .lane { font-size: 11px; font-weight: 600; }
+  .lane.ap { fill: #2e5a52; }
+  .lane.ad { fill: #4f8370; }
+  .small { font-size: 10.5px; fill: #64748b; }
+  .cap { font-size: 11.5px; fill: #475569; }
+  .rail { stroke: #e2e8f0; stroke-width: 6; stroke-linecap: round; }
+  .zero { stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .axis { stroke: #94a3b8; stroke-width: 1.2; }
+  .bar { stroke-width: 6; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+  .bar.ap { stroke: #2e5a52; }
+  .bar.ad { stroke: #8dbba7; }
+  .dot { stroke: #fff; stroke-width: 2; }
+  .dot.ap { fill: #2e5a52; }
+  .dot.ad { fill: #8dbba7; }
+  .dot.person { fill: #21443e; }
+  .lag { fill: #c8dfd8; opacity: 0.55; }
+  .lagt { fill: #21443e; font-weight: 600; }
+  .tick { stroke: #2e5a52; stroke-width: 1.5; }
+  .cross { stroke: #9ca3af; stroke-width: 2.2; stroke-linecap: round; fill: none; }
+  .cut { fill: #6b7280; }
+  .wt { fill: #2e5a52; font-weight: 700; font-size: 11.5px; }
+
+  /* Final frame of scene 2 (also the reduced-motion picture). */
+  .sA { opacity: 0; }
+  .bPerson { opacity: 0; }
+  .bAdClone { opacity: 0.35; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cc * { animation-duration: 16s; animation-iteration-count: infinite; animation-timing-function: linear; }
+    .sA { animation-name: cc-sA; }
+    .sB { animation-name: cc-sB; }
+    .aAdDot { animation-name: cc-aAdDot; }
+    .aAdBar { animation-name: cc-aAdBar; }
+    .lag { animation-name: cc-lag; transform-box: fill-box; transform-origin: left center; }
+    .lagt { animation-name: cc-lagt; }
+    .aApDot { animation-name: cc-aApDot; }
+    .aApBar { animation-name: cc-aApBar; }
+    .bPerson { animation-name: cc-bPerson; }
+    .bApTrail { animation-name: cc-bApTrail; }
+    .bAdTrail { animation-name: cc-bAdTrail; }
+    .bStart { animation-name: cc-bStart; }
+    .bApClone { animation-name: cc-bApClone; }
+    .bGrow { animation-name: cc-bGrow; transform-box: fill-box; transform-origin: center; }
+    .bW { animation-name: cc-bW; }
+    .bAdClone { animation-name: cc-bAdClone; }
+    .bCut { animation-name: cc-bCut; }
+  }
+
+  /* Scene switching */
+  @keyframes cc-sA { 0% { opacity: 1 } 44% { opacity: 1 } 47% { opacity: 0 } 97% { opacity: 0 } 100% { opacity: 1 } }
+  @keyframes cc-sB { 0% { opacity: 0 } 48% { opacity: 0 } 51% { opacity: 1 } 94% { opacity: 1 } 97% { opacity: 0 } 100% { opacity: 0 } }
+
+  /* Scene 1 (0-47%) */
+  @keyframes cc-aAdDot { 0% { opacity: 0 } 5% { opacity: 0 } 7% { opacity: 1 } 46% { opacity: 1 } 47% { opacity: 0 } 100% { opacity: 0 } }
+  @keyframes cc-aAdBar { 0% { stroke-dashoffset: 1 } 8% { stroke-dashoffset: 1 } 28% { stroke-dashoffset: 0 } 46% { stroke-dashoffset: 0 } 47% { stroke-dashoffset: 1 } 100% { stroke-dashoffset: 1 } }
+  @keyframes cc-lag { 0% { transform: scaleX(0) } 8% { transform: scaleX(0) } 21% { transform: scaleX(1) } 46% { transform: scaleX(1) } 47% { transform: scaleX(0) } 100% { transform: scaleX(0) } }
+  @keyframes cc-lagt { 0% { opacity: 0 } 20% { opacity: 0 } 24% { opacity: 1 } 46% { opacity: 1 } 47% { opacity: 0 } 100% { opacity: 0 } }
+  @keyframes cc-aApDot { 0% { opacity: 0 } 21% { opacity: 0 } 23% { opacity: 1 } 46% { opacity: 1 } 47% { opacity: 0 } 100% { opacity: 0 } }
+  @keyframes cc-aApBar { 0% { stroke-dashoffset: 1 } 24% { stroke-dashoffset: 1 } 40% { stroke-dashoffset: 0 } 46% { stroke-dashoffset: 0 } 47% { stroke-dashoffset: 1 } 100% { stroke-dashoffset: 1 } }
+
+  /* Scene 2 (48-97%): one patient at day 0, split into two clones, which move right together;
+     at the antipsychotic start (x = 230) the other clone is censored, the kept one grows. */
+  @keyframes cc-bPerson { 0% { opacity: 0 } 51% { opacity: 0 } 53% { opacity: 1 } 56% { opacity: 1 } 57% { opacity: 0 } 100% { opacity: 0 } }
+  @keyframes cc-bApClone {
+    0% { transform: translate(-270px, 25px); opacity: 0 }
+    56% { transform: translate(-270px, 25px); opacity: 0 }
+    57% { transform: translate(-270px, 25px); opacity: 1 }
+    60% { transform: translate(-270px, 0); opacity: 1 }
+    70% { transform: translate(-150px, 0); opacity: 1 }
+    74% { transform: translate(-150px, 0); opacity: 1 }
+    90% { transform: translate(0, 0); opacity: 1 }
+    100% { transform: translate(0, 0); opacity: 1 }
+  }
+  @keyframes cc-bGrow { 0% { transform: scale(0.7) } 74% { transform: scale(0.7) } 80% { transform: scale(1) } 100% { transform: scale(1) } }
+  @keyframes cc-bW { 0% { opacity: 0 } 76% { opacity: 0 } 80% { opacity: 1 } 100% { opacity: 1 } }
+  @keyframes cc-bAdClone {
+    0% { transform: translate(-120px, -25px); opacity: 0 }
+    56% { transform: translate(-120px, -25px); opacity: 0 }
+    57% { transform: translate(-120px, -25px); opacity: 1 }
+    60% { transform: translate(-120px, 0); opacity: 1 }
+    70% { transform: translate(0, 0); opacity: 1 }
+    72% { transform: translate(0, 0); opacity: 1 }
+    76% { transform: translate(0, 0); opacity: 0.35 }
+    100% { transform: translate(0, 0); opacity: 0.35 }
+  }
+  @keyframes cc-bApTrail { 0% { stroke-dashoffset: 1 } 60% { stroke-dashoffset: 1 } 70% { stroke-dashoffset: 0.556 } 74% { stroke-dashoffset: 0.556 } 90% { stroke-dashoffset: 0 } 100% { stroke-dashoffset: 0 } }
+  @keyframes cc-bAdTrail { 0% { stroke-dashoffset: 1 } 60% { stroke-dashoffset: 1 } 70% { stroke-dashoffset: 0 } 100% { stroke-dashoffset: 0 } }
+  @keyframes cc-bStart { 0% { opacity: 0 } 68% { opacity: 0 } 70% { opacity: 1 } 100% { opacity: 1 } }
+  @keyframes cc-bCut { 0% { opacity: 0 } 71% { opacity: 0 } 73% { opacity: 1 } 100% { opacity: 1 } }
+</style>

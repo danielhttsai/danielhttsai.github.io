@@ -7,6 +7,7 @@ import social from "../data/social-posts.json";
 import { MAP_STATS } from "../data/research";
 import { toolsList } from "../data/tools";
 import StatsBar from "../components/StatsBar.astro";
+import CloneConcept from "../components/CloneConcept.astro";
 import { tagsOf } from "../data/research";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -200,17 +201,10 @@ const nTTE = (pubs as Pub[]).filter((p) => tagsOf(p.doi).design.includes("tte"))
           <a href={`${base}/publications`} class="text-sm font-semibold text-brand-700 hover:underline"><span class="l-en">All publications</span><span class="l-zh">所有論文</span> →</a>
         </div>
         <div class="flex flex-col sm:flex-row gap-6 items-start">
-          <a href={`https://doi.org/${featured.doi}`} target="_blank" rel="noopener" class="block w-full sm:w-96 shrink-0 self-start">
-            <!-- The journal line and the title band of the first page, cropped from the published PDF
-                 (the frame around the journal line, the section label and the abstract left out). -->
-            <img
-              src={`${base}/images/papers/trd-ap-title.jpg`}
-              alt="BJPsych, The British Journal of Psychiatry (2025): Antipsychotic therapy and suicide risk in patients with treatment-resistant depression: target trial emulation framework study"
-              width="1200" height="446"
-              loading="lazy"
-              class="w-full h-auto rounded-lg ring-1 ring-slate-200 bg-white hover:ring-brand-400 transition"
-            />
-          </a>
+          <!-- Concept animation of the paper's design (time-lag bias, then clone-censor-weight). -->
+          <div class="w-full sm:w-96 shrink-0 self-start rounded-lg ring-1 ring-slate-200 bg-white p-2">
+            <CloneConcept />
+          </div>
           <div class="flex-1 min-w-0">
             <p class="text-slate-700 leading-relaxed">
               <span class="l-en">Latest study in the <strong class="text-slate-900">British Journal of Psychiatry</strong></span>
