@@ -233,6 +233,11 @@ function compress(codes) {
 export function icd10Codes(text) {
   const s = stripVocab(String(text || "").toUpperCase()).replace(/\.(?:X|\*)+/g, "");
   const out = [];
+  // A plain code list may hold whole chapters ("I" = I00-I99, "C", "O"); in
+  // free text a lone letter is a word, so it counts only when every token is a code.
+  const toks = s.split(/[\s,;]+/).filter(Boolean);
+  if (toks.length && toks.every((t) => /^[A-Z](\d{2}[0-9A-Z.]*)?(\*)?([-–][A-Z]?\d{2}[0-9A-Z.]*)?$/.test(t)))
+    for (const t of toks) if (/^[A-Z]\*?$/.test(t)) out.push(t[0]);
   const re = /([A-Z]\d{2}(?:\.?[0-9A-Z]{1,4})?)\s*(?:[-–]\s*([A-Z]?\d{2}(?:\.?[0-9A-Z]{1,4})?))?/g;
   let m;
   while ((m = re.exec(s))) {

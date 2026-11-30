@@ -127,6 +127,9 @@ const designs = [
     family: "cohort",
     slug: "active-comparator-new-user",
     short: "ACNU",
+    // Study Lock-in has frozen SAS and R code for this design: its parameters
+    // go straight into a hash-sealed analysis package. Other designs follow.
+    lockable: true,
     title: "Active-Comparator New-User Design",
     studio: true,
     plain: "Two drugs for the same condition, compared from the day each patient starts.",
@@ -401,9 +404,14 @@ const studioDesigns =
                    class="scroll-mt-24 flex flex-col border border-slate-200 rounded-2xl p-6 bg-white hover:shadow-md hover:border-brand-400 transition">
                 <div class="flex items-center justify-between gap-2">
                   <p class="text-[10px] uppercase tracking-[0.2em] text-brand-700 font-bold">{d.short}</p>
-                  {d.studio && (
-                    <span class="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-slate-500">Runs in Studio</span>
-                  )}
+                  <span class="flex flex-wrap justify-end gap-1">
+                    {d.lockable && (
+                      <a href={`${base}/tools/study-lock-in`} class="shrink-0 rounded-full bg-brand-50 border border-brand-200 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-brand-700 hover:bg-brand-100" title="Its protocol can be sealed into a locked SAS or R analysis package in Study Lock-in">Lockable</a>
+                    )}
+                    {d.studio && (
+                      <span class="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-slate-500">Runs in Studio</span>
+                    )}
+                  </span>
                 </div>
 
                 <h3 class="mt-2 text-lg font-bold text-slate-900 leading-snug">
@@ -432,6 +440,9 @@ const studioDesigns =
 
                 <a href={`${base}/tools/${d.slug}`}
                    class="mt-4 text-xs text-brand-700 font-semibold hover:underline">Open this template →</a>
+                {d.lockable && (
+                  <p class="mt-1.5 text-[11px] text-slate-500">Finished protocol → <a href={`${base}/tools/study-lock-in`} class="text-brand-700 font-semibold hover:underline">lock its SAS/R analysis</a>. Other designs later.</p>
+                )}
               </div>
             ))}
           </div>

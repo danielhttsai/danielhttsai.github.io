@@ -1,5 +1,10 @@
 ---
 // Study Lock-in: protocol -> configuration -> frozen SAS/R package sealed with a
+// SHA-256 manifest and lock record. Step 1 is not a form: the parameters come
+// from the protocol written in the ACNU builder (its saved draft or the Lock
+// button's handoff), read on load and shown as a summary. The form sits behind
+// "Adjust" and every change there is shown as a departure from the protocol.
+//
 // SHA-256 manifest and lock record -> gatekeeper at each data site -> aggregate
 // JSON back, viewed here. Everything runs in the browser. The package logic is
 // public/study-lock-in/lockin-core.js (shared with scripts/study-lock-in/e2e.mjs);
@@ -49,24 +54,19 @@ const selects = [
     <a class="text-sm text-brand-700 hover:underline font-semibold" href={`${base}/tools`}>← <span class="l-en">RWE Tools</span><span class="l-zh">RWE 工具</span></a>
 
     <ol class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2" role="tablist">
-      <li><button type="button" class="sl-tab" data-tab="cfg"><b>1</b> <span class="l-en">Configure</span><span class="l-zh">設定</span></button></li>
+      <li><button type="button" class="sl-tab" data-tab="cfg"><b>1</b> <span class="l-en">Protocol</span><span class="l-zh">計畫書</span></button></li>
       <li><button type="button" class="sl-tab" data-tab="lock"><b>2</b> <span class="l-en">Lock</span><span class="l-zh">鎖定</span></button></li>
       <li><button type="button" class="sl-tab" data-tab="verify"><b>3</b> <span class="l-en">Verify</span><span class="l-zh">驗證</span></button></li>
       <li><button type="button" class="sl-tab" data-tab="results"><b>4</b> <span class="l-en">Results</span><span class="l-zh">結果</span></button></li>
     </ol>
 
-    <!-- 1. Configure -->
-    <section data-panel="cfg" class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+    <!-- 1. Protocol: read from the Protocol Generator, shown as a summary -->
+    <section data-panel="cfg" class="mt-6 space-y-6">
+      <div class="sl-card" data-summary aria-live="polite"></div>
+      <input type="file" accept=".cfg,.txt" class="hidden" data-act="open-cfg" id="sl-open-cfg" />
+      <div data-adjust hidden class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
       <div class="space-y-5 min-w-0">
-        <div class="sl-card">
-          <div class="flex flex-wrap gap-2 items-center">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500"><span class="l-en">Start from</span><span class="l-zh">從這裡開始</span></span>
-            <button type="button" class="sl-btn" data-act="from-acnu"><span class="l-en">ACNU protocol draft</span><span class="l-zh">ACNU 計畫書草稿</span></button>
-            <label class="sl-btn cursor-pointer"><span class="l-en">Open .cfg</span><span class="l-zh">開啟 .cfg</span><input type="file" accept=".cfg,.txt" class="hidden" data-act="open-cfg" /></label>
-            <button type="button" class="sl-btn" data-act="example"><span class="l-en">Example: SGLT2i vs DPP-4i</span><span class="l-zh">範例：SGLT2i vs DPP-4i</span></button>
-          </div>
-          <p class="mt-2 text-xs text-slate-500 min-h-[1rem]" data-msg="src"></p>
-        </div>
+        <p class="text-xs text-slate-500"><span class="l-en">Technical settings. A change here departs from the protocol and is listed above.</span><span class="l-zh">技術設定。在此修改即與計畫書不同，並列在上方。</span></p>
 
         {groups.map((g) => (
           <div class="sl-card">
@@ -125,9 +125,9 @@ const selects = [
           </div>
           <div data-cfg-errs class="mt-2"></div>
           <pre class="sl-pre mt-2 max-h-[34rem]" data-cfg-text></pre>
-          <button type="button" class="sl-primary mt-3 w-full" data-go="lock"><span class="l-en">Next: lock →</span><span class="l-zh">下一步：鎖定 →</span></button>
         </div>
       </aside>
+      </div>
     </section>
 
     <!-- 2. Lock -->
@@ -237,6 +237,12 @@ Rscript "&lt;package&gt;/r/run_gatekeeper.R" "&lt;path&gt;/site.cfg"</pre>
     .sl-warn { color: #92400e; }
     .sl-sup { color: var(--color-slate-400); }
     .sl-err { color: #9f1239; background: #fff1f2; border: 1px solid #fecdd3; border-radius: 0.5rem; padding: 0.45rem 0.6rem; font-size: 0.78rem; }
+    .sl-sum { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: 0.35rem 0.9rem; font-size: 0.85rem; margin-top: 0.8rem; }
+    .sl-sum dt { color: var(--color-slate-500); font-weight: 700; font-size: 0.75rem; padding-top: 0.1rem; }
+    .sl-sum dd { color: var(--color-slate-800); min-width: 0; overflow-wrap: anywhere; }
+    @media (max-width: 480px) { .sl-sum { grid-template-columns: 1fr; gap: 0.1rem; } .sl-sum dd { margin-bottom: 0.4rem; } }
+    .sl-diff { border-left: 3px solid #f59e0b; background: #fffbeb; padding: 0.45rem 0.7rem; font-size: 0.8rem; color: #78350f; border-radius: 0 0.4rem 0.4rem 0; }
+    .sl-changed { border-color: #f59e0b !important; background: #fffbeb !important; }
     .sl-big { font-size: 1.8rem; font-weight: 800; color: var(--color-slate-900); font-variant-numeric: tabular-nums; line-height: 1.1; }
   </style>
 
@@ -250,7 +256,7 @@ Rscript "&lt;package&gt;/r/run_gatekeeper.R" "&lt;path&gt;/site.cfg"</pre>
     const T = (en: string, zh: string) => `<span class="l-en">${en}</span><span class="l-zh">${zh}</span>`;
     const esc = (s: unknown) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
     const words = (s: string) => (s || "").trim().split(/\s+/).filter(Boolean);
-    const KEY = "studylockin.cfg";
+    const ADJ_KEY = "studylockin.adjust";
     let core: any = null;
     // A runtime import that the bundler leaves alone: the core is a static file
     // in public/, shared with the Node test harness.
@@ -273,6 +279,10 @@ Rscript "&lt;package&gt;/r/run_gatekeeper.R" "&lt;path&gt;/site.cfg"</pre>
     let covs: Cov[] = [];
     let excl: Ex[] = [];
     let protocol: { name: string; data: Uint8Array } | null = null;
+    // where the parameters came from, the protocol's own values, and what the
+    // builder could not carry over
+    let source: { kind: "acnu" | "file" | "manual"; title: string; skipped: string[] } | null = null;
+    let base: Cfg | null = null;
 
     const fromCfg = (c: Cfg) => {
       cfg = { ...c };
@@ -326,15 +336,80 @@ Rscript "&lt;package&gt;/r/run_gatekeeper.R" "&lt;path&gt;/site.cfg"</pre>
       $$<HTMLInputElement>("[data-multi]").forEach((el) => { el.checked = words(cfg[el.dataset.multi!]).includes(el.value); });
     };
     let keysText = "";
+    const parsedNow = (): Cfg => core.parseCfg(core.cfgText(toCfg()));
+    // keys whose value differs from the protocol's (code lists compared as read)
+    const diffs = (): [string, string, string][] => {
+      if (!base) return [];
+      const now = parsedNow(), out: [string, string, string][] = [];
+      for (const k of new Set([...Object.keys(base), ...Object.keys(now)])) {
+        if (k.endsWith(".nhi")) continue;
+        if ((base[k] ?? "") !== (now[k] ?? "")) out.push([k, base[k] ?? "", now[k] ?? ""]);
+      }
+      return out;
+    };
     const paintCfg = () => {
-      const c = toCfg();
-      try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {}
       if (!core) return;
+      const c = toCfg();
       const text = core.cfgText(c);
       $("[data-cfg-text]").textContent = text;
       const errs = keysText ? core.validateCfg(core.parseCfg(text), keysText) : [];
       $("[data-cfg-errs]").innerHTML = errs.length ? `<div class="sl-err">${errs.map(esc).join("<br>")}</div>` : `<p class="text-xs sl-ok">✓ ${T("Valid for the gatekeeper", "gatekeeper 可接受")}</p>`;
+      const d = diffs();
+      if (base) try { localStorage.setItem(ADJ_KEY, JSON.stringify({ base, cfg: c })); } catch {}
+      const changed = new Set(d.map((x) => x[0]));
+      $$<HTMLInputElement>("[data-k]").forEach((el) => el.classList.toggle("sl-changed", changed.has(el.dataset.k!)));
+      paintSummary(errs, d);
     };
+    const adjustOpen = () => !$("[data-adjust]").hidden;
+    const setAdjust = (open: boolean) => {
+      $("[data-adjust]").hidden = !open;
+      if (open && !source) { source = { kind: "manual", title: "", skipped: [] }; paintCfg(); }
+      else paintSummary();
+    };
+    const lab = (k: string) => esc(cfg[k] || "");
+    const codes = (s: string) => (s ? ` <span class="text-slate-500 font-mono text-xs">${esc(s)}</span>` : "");
+    function paintSummary(errs: string[] = [], d: [string, string, string][] = diffs()) {
+      const box = $("[data-summary]");
+      const adjBtn = `<button type="button" class="sl-link" data-act="adjust">${adjustOpen() ? T("Hide settings", "收起設定") : T("Adjust", "調整")}</button>`;
+      const openCfg = `<label for="sl-open-cfg" class="sl-link cursor-pointer">${T("Open a .cfg", "開啟 .cfg")}</label>`;
+      if (!source) {
+        box.innerHTML = `<p class="text-sm text-slate-700">${T("No protocol in this browser yet.", "這個瀏覽器還沒有計畫書。")}
+          <a class="sl-link" href="${BASE}/tools/protocol-generator">${T("Write it in the Protocol Generator first →", "先到 Protocol Generator 撰寫 →")}</a></p>
+          <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-500">${T("or", "或")} ${openCfg} ${adjBtn}</p>`;
+        return;
+      }
+      const c = parsedNow();
+      const yrs = (x: string) => (+x >= 36500 ? T("no limit", "不設上限") : T(`${x} days`, `${x} 天`));
+      const covs = core ? core.parseCfg(core.cfgText(toCfg())) : c;
+      const covLabels = words(covs.covariates).map((n) => esc(covs[`cov.${n}.label`] || n)).join(", ");
+      const exLabels = words(covs.exclusions).map((n) => esc(covs[`excl.${n}.label`] || n)).join(", ") || "—";
+      const ps = words(c["ps.methods"]).map((m) => (m === "match" ? T(`PS matching 1:${c["ps.match_ratio"]}, caliper ${c["ps.caliper_sd"]} SD`, `PS 配對 1:${c["ps.match_ratio"]}，caliper ${c["ps.caliper_sd"]} SD`) : `IPTW (${esc(c["ps.iptw_weights"]).toUpperCase()}${c["ps.iptw_stabilize"] === "yes" ? T(", stabilised", "，穩定化") : ""})`)).join("; ");
+      const est = words(c.estimands).map((e) => (e === "PP" ? "per-protocol" : e)).join(" + ");
+      const wo = +c.washout_days >= 36500 ? T("no earlier use of either drug", "兩藥皆無先前使用") : T(`no use of either drug in the ${c.washout_days} days before`, `前 ${c.washout_days} 天兩藥皆未使用`);
+      const title = source.kind === "file" ? T(`Parameters from ${esc(source.title)}`, `參數來自 ${esc(source.title)}`)
+        : source.kind === "manual" ? T("Parameters set here", "在此設定的參數")
+        : `${T("Parameters from your protocol", "計畫書參數")}: ${esc(source.title || c.title)}`;
+      box.innerHTML = `<h2 class="sl-h">${title}</h2>
+        <dl class="sl-sum">
+          <dt>${T("Population", "族群")}</dt><dd>${lab("indication.label")}${codes(c["indication.dx"])}; ${T("age", "年齡")} ${esc(c.age_min)}–${esc(c.age_max)}${c.sex !== "both" ? ", " + esc(c.sex) : ""}; ${T(`enrolled ${c.min_enroll_days} days before`, `指標日前納保 ${c.min_enroll_days} 天`)}</dd>
+          <dt>${T("Compared", "比較")}</dt><dd><b>${lab("exposure.label")}</b>${codes(c["exposure.atc"])} vs <b>${lab("comparator.label")}</b>${codes(c["comparator.atc"])}</dd>
+          <dt>${T("New users", "新使用者")}</dt><dd>${wo}; ${T("index", "指標日")} ${esc(c.study_start)} – ${esc(c.study_end)}</dd>
+          <dt>${T("Exclusions", "排除")}</dt><dd>${exLabels}</dd>
+          <dt>Outcome</dt><dd><b>${lab("outcome.label")}</b>${codes([c["outcome.dx"], c["outcome.dx9"]].filter(Boolean).join(" "))}${c["outcome.death_icd10"] ? T(" or death", " 或死亡") + codes(c["outcome.death_icd10"]) : ""}; ${c["outcome.setting"] === "inpatient" ? T("inpatient", "住院") : T("any setting", "不限場域")}, ${c["outcome.position"] === "primary" ? T("primary diagnosis", "主診斷") : T("any position", "任一診斷")}</dd>
+          <dt>${T("Follow-up", "追蹤")}</dt><dd>${est}; ${T("maximum", "最長")} ${yrs(c.followup_max_days)}; grace ${esc(c.grace_days)} ${T("days", "天")}</dd>
+          <dt>${T("Covariates", "共變項")}</dt><dd>${covLabels || "—"}</dd>
+          <dt>${T("Confounding", "干擾控制")}</dt><dd>${ps}</dd>
+          <dt>${T("Release", "輸出")}</dt><dd>${T(`aggregates only; counts below ${c.min_cell} suppressed`, `只輸出彙總；小於 ${c.min_cell} 遮蔽`)}</dd>
+        </dl>
+        ${source.skipped.length ? `<p class="mt-3 text-xs sl-warn">${T("Not carried over (no claims data or no frozen macro yet)", "未帶入（申報資料沒有或尚無凍結巨集）")}: ${source.skipped.map((x) => esc(x.replace(/^(?:covariate|exclusion) "([^"(]+?)\s*(?:\(.*)?".*$/, "$1"))).join(", ")}</p>` : ""}
+        ${d.length ? `<div class="sl-diff mt-3"><b>${T("Differs from the protocol", "與計畫書不同")}:</b> ${d.slice(0, 8).map(([k, a, b]) => `<span class="font-mono">${esc(k)}</span> ${esc(a || "∅")} → ${esc(b || "∅")}`).join("; ")}${d.length > 8 ? ` … (+${d.length - 8})` : ""}
+          <button type="button" class="sl-link ml-1" data-act="reset">${T("Back to the protocol", "回到計畫書")}</button></div>` : ""}
+        ${errs.length ? `<div class="sl-err mt-3">${errs.map(esc).join("<br>")}</div>` : ""}
+        <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <button type="button" class="sl-primary" data-go="lock">${T("Lock this analysis →", "鎖定這個分析 →")}</button>
+          ${adjBtn} ${openCfg}
+        </div>`;
+    }
     const paint = () => { paintFields(); paintLists(); paintCfg(); };
 
     root.addEventListener("input", (e) => {
@@ -351,6 +426,13 @@ Rscript "&lt;package&gt;/r/run_gatekeeper.R" "&lt;path&gt;/site.cfg"</pre>
     });
     root.addEventListener("change", (e) => { const t = e.target as HTMLElement; if (t.dataset.f === "type") paintLists(); });
     root.addEventListener("click", (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLElement>("[data-act=adjust],[data-act=reset],[data-summary] [data-go]");
+      if (a) {
+        if (a.dataset.act === "adjust") setAdjust(!adjustOpen());
+        else if (a.dataset.act === "reset" && base) { fromCfg(base); try { localStorage.removeItem(ADJ_KEY); } catch {} }
+        else if (a.dataset.go) { show(a.dataset.go); window.scrollTo({ top: root.offsetTop - 20 }); }
+        return;
+      }
       const t = (e.target as HTMLElement).closest<HTMLElement>("[data-del],[data-add]");
       if (!t) return;
       if (t.dataset.add === "cov") covs.push({ name: "cov" + (covs.length + 1), label: "", type: "dx", codes: "", dx9: "", window: "-365 -1" });
@@ -371,25 +453,34 @@ Rscript "&lt;package&gt;/r/run_gatekeeper.R" "&lt;path&gt;/site.cfg"</pre>
     };
 
     // ---------- sources
-    const fromAcnu = (quiet = false) => {
+    // The protocol is read on load, from the ACNU builder's saved draft (the
+    // latest edits) and, for the protocol text, the Lock button's handoff.
+    const fromAcnu = () => {
       let hand: any = null, draft: any = null;
       try { hand = JSON.parse(localStorage.getItem("studylockin.handoff") || "null"); } catch {}
       try { draft = JSON.parse(localStorage.getItem("aspen.protocol-builder.acnu") || "null"); } catch {}
-      const s = hand?.state || draft;
-      if (!s) { if (!quiet) msg("src", T("No ACNU protocol draft in this browser yet. Open the ACNU builder first.", "這個瀏覽器還沒有 ACNU 計畫書草稿，請先到 ACNU builder。") + ` <a class="sl-link" href="${BASE}/tools/active-comparator-new-user">ACNU builder →</a>`); return false; }
+      const s = draft || hand?.state;
+      if (!s || typeof s !== "object") return false;
       const r = core.fromAcnuDraft(s);
+      source = { kind: "acnu", title: s.title || r.cfg.title, skipped: r.skipped };
       fromCfg(r.cfg);
+      base = parsedNow();
       if (hand?.markdown) { protocol = { name: (r.cfg.study_id || "protocol") + "_protocol.md", data: new TextEncoder().encode(hand.markdown) }; paintProtocol(); }
-      msg("src", `${T("Read from your ACNU draft", "已讀取 ACNU 草稿")}: <b>${esc(s.title || r.cfg.title)}</b>` +
-        (r.skipped.length ? `<br><span class="sl-warn">${T("Not carried over", "未帶入")}: ${r.skipped.map(esc).join("; ")}</span>` : ""));
+      // reapply this browser's adjustments if they were made to this same protocol
+      try {
+        const a = JSON.parse(localStorage.getItem(ADJ_KEY) || "null");
+        if (a && JSON.stringify(a.base) === JSON.stringify(base)) fromCfg(a.cfg);
+      } catch {}
+      paintCfg();
       return true;
     };
-    $("[data-act=from-acnu]").addEventListener("click", () => fromAcnu());
-    $("[data-act=example]").addEventListener("click", () => { fromCfg(core.EXAMPLE); msg("src", T("Example loaded.", "已載入範例。")); });
     $<HTMLInputElement>("[data-act=open-cfg]").addEventListener("change", async (e) => {
       const f = (e.target as HTMLInputElement).files?.[0]; if (!f) return;
-      try { fromCfg(core.parseCfg(await f.text())); msg("src", `${T("Opened", "已開啟")} ${esc(f.name)}`); }
-      catch (err: any) { msg("src", `<span class="sl-bad">${esc(err.message)}</span>`); }
+      try {
+        const c = core.parseCfg(await f.text());
+        source = { kind: "file", title: f.name, skipped: [] };
+        fromCfg(c); base = parsedNow(); setAdjust(true); paintCfg();
+      } catch (err: any) { $("[data-summary]").insertAdjacentHTML("beforeend", `<p class="mt-2 text-sm sl-bad">${esc(err.message)}</p>`); }
     });
     $("[data-act=copy-cfg]").addEventListener("click", () => navigator.clipboard?.writeText($("[data-cfg-text]").textContent || ""));
     $("[data-act=save-cfg]").addEventListener("click", () => download("study.cfg", $("[data-cfg-text]").textContent || "", "text/plain"));
@@ -403,7 +494,9 @@ Rscript "&lt;package&gt;/r/run_gatekeeper.R" "&lt;path&gt;/site.cfg"</pre>
     let built: any = null;
     let drugDb: any = null;
     $("[data-act=build]").addEventListener("click", async () => {
-      const btn = $<HTMLButtonElement>("[data-act=build]"); btn.disabled = true;
+      const btn = $<HTMLButtonElement>("[data-act=build]");
+      if (!source) { msg("build", `${T("No protocol yet.", "還沒有計畫書。")} <a class="sl-link" href="${BASE}/tools/protocol-generator">Protocol Generator →</a>`); return; }
+      btn.disabled = true;
       try {
         const c = toCfg();
         const errs = core.validateCfg(core.parseCfg(core.cfgText(c)), keysText);
@@ -545,12 +638,8 @@ Rscript "&lt;package&gt;/r/run_gatekeeper.R" "&lt;path&gt;/site.cfg"</pre>
     (async () => {
       await loadCore();
       try { keysText = await (await fetch(BASE + "/study-lock-in/lib/designs/acnu.keys")).text(); } catch {}
-      let saved: Cfg | null = null;
-      try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch {}
-      const want = new URLSearchParams(location.search).get("from");
-      if (want === "acnu" && fromAcnu(true)) {}
-      else if (saved) fromCfg(saved);
-      else if (!fromAcnu(true)) fromCfg(core.EXAMPLE);
+      // with no protocol the form behind "Adjust" starts from the worked example
+      if (!fromAcnu()) fromCfg(core.EXAMPLE);
       const h = location.hash.slice(1);
       show(["cfg", "lock", "verify", "results"].includes(h) ? h : "cfg");
     })();

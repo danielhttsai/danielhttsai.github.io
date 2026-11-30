@@ -14,6 +14,10 @@ assert.deepEqual(c.icd10Codes("ICD-10 I21.*, I63.*"), ["I21", "I63"]);
 assert.deepEqual(c.icd10Codes("T2DM (ICD-10 E11.x)"), ["E11"]);
 assert.deepEqual(c.icd10Codes("I10-I15"), ["I10", "I11", "I12", "I13", "I14", "I15"]);
 assert.deepEqual(c.atcCodes("ATC A10BK*"), ["A10BK"]);
+assert.deepEqual(c.icd10Codes("I"), ["I"]);
+assert.deepEqual(c.icd10Codes("O Z33"), ["O", "Z33"]);
+assert.deepEqual(c.icd10Codes("C"), ["C"]);
+assert.deepEqual(c.icd10Codes("a stroke or MI (I21)"), ["I21"]);
 const d = c.fromAcnuDraft({
   title: "x", shortId: "AsPEN SGLT2", version: "v0.2 draft", washout: "180", exposureCodes: "ATC A10BK*",
   outcomeCodes: "ICD-10 I21.*, I63.*; cause-of-death I00-I99", covariatesPick: ["Age (continuous)", "HbA1c", "Statins"],
