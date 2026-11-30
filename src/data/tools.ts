@@ -1,6 +1,20 @@
 // The RWE tools listed on /tools. The page renders this list, and the home
 // page's stats count it, so a tool added here shows up in both.
+// Order, read left to right in the three-column grid:
+//   Phenotype library, Protocol Generator, Protocol Checker
+//   Study Lock-in, RWE Studio, NHIRD Data Dictionary
+//   Bias Calibrator, PHDc RWE Toolbox, ACB Calculator
 export const toolsList = (base: string) => [
+  {
+    name: "Phenotype library",
+    blurb: "Code sets for conditions, drugs and outcomes, with their validation studies.",
+    note: "ICD-10 first",
+    href: `${base}/tools/phenotypes`,
+    cta: "Open the library",
+    blurbZh: "疾病、藥物與 outcome 的代碼定義，附驗證研究。",
+    noteZh: "以 ICD-10 為主",
+    ctaZh: "打開 phenotype library",
+  },
   {
     name: "Protocol Generator",
     blurb: "Draft a study protocol for nine pharmacoepidemiology designs.",
@@ -21,15 +35,16 @@ export const toolsList = (base: string) => [
     noteZh: "AI 輔助",
     ctaZh: "打開 Checker",
   },
+  // Study Lock-in goes here (row 2, first).
   {
-    name: "PHDc RWE Toolbox",
-    blurb: "Claims-based study designs, explained and ready to use.",
-    note: "From PHDc, NCKU",
-    href: `${base}/tools/phdc-rwe-tool`,
-    cta: "Launch the toolbox",
-    blurbZh: "以申報資料為基礎的研究設計，說明與實作。",
-    noteZh: "成大群體健康數據中心",
-    ctaZh: "打開工具箱",
+    name: "RWE Studio",
+    blurb: "Clean a small hospital dataset and run the analysis in R.",
+    note: "Experimental · data stays on your device",
+    href: `${base}/tools/rwe-studio`,
+    cta: "Open RWE Studio",
+    blurbZh: "清理小型醫院資料，直接用 R 跑分析。",
+    noteZh: "實驗性 · 資料不離開你的裝置",
+    ctaZh: "打開 RWE Studio",
   },
   {
     name: "NHIRD Data Dictionary",
@@ -42,14 +57,24 @@ export const toolsList = (base: string) => [
     ctaZh: "打開資料字典",
   },
   {
-    name: "RWE Studio",
-    blurb: "Clean a small hospital dataset and run the analysis in R.",
-    note: "Experimental · data stays on your device",
-    href: `${base}/tools/rwe-studio`,
-    cta: "Open RWE Studio",
-    blurbZh: "清理小型醫院資料，直接用 R 跑分析。",
-    noteZh: "實驗性 · 資料不離開你的裝置",
-    ctaZh: "打開 RWE Studio",
+    name: "Bias Calibrator",
+    blurb: "Correct an estimate for outcome misclassification and residual confounding.",
+    note: "QBA and negative controls",
+    href: `${base}/tools/bias-calibrator`,
+    cta: "Open the calibrator",
+    blurbZh: "校正結果誤分類與殘餘干擾。",
+    noteZh: "QBA 與 negative control",
+    ctaZh: "打開 Calibrator",
+  },
+  {
+    name: "PHDc RWE Toolbox",
+    blurb: "Claims-based study designs, explained and ready to use.",
+    note: "From PHDc, NCKU",
+    href: `${base}/tools/phdc-rwe-tool`,
+    cta: "Launch the toolbox",
+    blurbZh: "以申報資料為基礎的研究設計，說明與實作。",
+    noteZh: "成大群體健康數據中心",
+    ctaZh: "打開工具箱",
   },
   {
     name: "ACB Calculator",
@@ -60,15 +85,5 @@ export const toolsList = (base: string) => [
     blurbZh: "一份用藥清單，算出抗膽鹼與鎮靜負擔、跌倒風險藥物與多重用藥。",
     noteZh: "可打字、拍照或口述輸入",
     ctaZh: "打開計算機",
-  },
-  {
-    name: "Phenotype library",
-    blurb: "Code sets for conditions, drugs and outcomes, with their validation studies.",
-    note: "ICD-10 first",
-    href: `${base}/tools/phenotypes`,
-    cta: "Open the library",
-    blurbZh: "疾病、藥物與 outcome 的代碼定義，附驗證研究。",
-    noteZh: "以 ICD-10 為主",
-    ctaZh: "打開 phenotype library",
   },
 ];
