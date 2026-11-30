@@ -19,7 +19,7 @@ const fwList = Object.values(FRAMEWORKS);
 
 <BaseLayout
   title="Protocol Checker — Daniel Tsai"
-  description="Upload an RWE protocol and check it, item by item, against HARPER (the ISPE/ISPOR protocol template) or TARGET — with an auto-drawn study-design scheme and a planned-outputs review. Free, AI-assisted."
+  description="Upload an RWE protocol and check, item by item, whether it covers HARPER (the ISPE/ISPOR protocol template) or TARGET — with an auto-drawn study-design scheme and a planned-outputs review. Free, AI-assisted."
 >
   <header class="relative bg-gradient-to-br from-brand-50 via-white to-brand-100/40 border-b border-slate-200 overflow-hidden">
     <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14">
@@ -30,6 +30,9 @@ const fwList = Object.values(FRAMEWORKS);
         <strong>HARPER</strong> (the ISPE/ISPOR protocol template) — or <strong>TARGET</strong> for target-trial
         emulations. You also get an auto-drawn study-design scheme and a review of the planned shell tables and figures.
         The flip side of the Protocol Generator: audit a protocol you already have.
+      </p>
+      <p class="mt-3 text-base text-slate-500 max-w-3xl">
+        It checks whether each item is written down, not whether the design is right. That judgement stays with you and your reviewers.
       </p>
     </div>
   </header>
@@ -118,7 +121,7 @@ const fwList = Object.values(FRAMEWORKS);
         <div id="runerror" class="hidden rounded-2xl border border-red-300 bg-red-50 p-6">
           <h2 class="text-lg font-bold text-red-900">The check could not be completed</h2>
           <p id="runerrormsg" class="mt-2 text-sm text-red-800 leading-relaxed"></p>
-          <p class="mt-3 text-xs text-red-700 leading-relaxed">Nothing was scored. A partial or unreadable answer is never turned into a conformance percentage.</p>
+          <p class="mt-3 text-xs text-red-700 leading-relaxed">Nothing was scored. A partial or unreadable answer is never turned into a completeness percentage.</p>
         </div>
 
         <!-- Results -->
@@ -151,7 +154,7 @@ const fwList = Object.values(FRAMEWORKS);
           <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <div class="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <h2 id="confhead" class="text-lg font-bold text-slate-900">Conformance</h2>
+                <h2 id="confhead" class="text-lg font-bold text-slate-900">Reporting completeness</h2>
                 <p id="summary" class="mt-1 text-sm text-slate-600 leading-relaxed"></p>
               </div>
               <div class="shrink-0 flex items-center gap-2">
@@ -189,7 +192,7 @@ const fwList = Object.values(FRAMEWORKS);
                  into both exported reports. -->
             <p id="rowsnote" class="mt-2 text-xs text-slate-500 leading-relaxed"></p>
             <p id="notascore" class="mt-2 text-xs text-slate-500 leading-relaxed">
-              <strong class="text-slate-600">Neither HARPER nor TARGET defines a conformance score.</strong> This ratio is this tool's own summary of the
+              <strong class="text-slate-600">Neither HARPER nor TARGET defines a completeness score.</strong> This ratio is this tool's own summary of the
               item-level verdicts below; the guidelines are checklists, not scales, and a percentage is not what either was written to produce.
               The verdicts are the output — the number is a way of sorting them.
             </p>
@@ -1635,7 +1638,7 @@ const fwList = Object.values(FRAMEWORKS);
         // Every bucket, so `total` stays the checklist's own size.
         const total = ALL_STATUSES.reduce((a, k) => a + counts[k], 0);
         const assessable = counts.met + counts.partial + counts.missing;
-        confHead.textContent = fw.name + " conformance";
+        confHead.textContent = fw.name + " reporting completeness";
         // The denominator is not the checklist — N/A and Not assessed are taken
         // out of it — so it moves with what the model chose to answer. A run
         // where the model marked everything "na" reads "12 of 12 met" for a
@@ -1924,7 +1927,7 @@ const fwList = Object.values(FRAMEWORKS);
         // left on screen overnight and saved the next morning used to be dated
         // the next morning.
         const date = (source && source.date) || new Date().toISOString().slice(0, 10);
-        let md = "![Population Health Data Center](" + LOGO_ABS + ")\n\n# " + fw.name + " conformance report\n\n_Population Health Data Center · checked " + date + " · AI-assisted self-check (Google Gemini) · not a substitute for peer review._\n\n";
+        let md = "![Population Health Data Center](" + LOGO_ABS + ")\n\n# " + fw.name + " reporting completeness report\n\n_Population Health Data Center · checked " + date + " · AI-assisted self-check (Google Gemini) · not a substitute for peer review._\n\n";
         md += "**" + mdText(sourceLine(source)) + "**\n\n";
         // A report can be downloaded after the input it describes has been
         // changed. It is still a real report of a real run, so it is not
@@ -2058,7 +2061,7 @@ const fwList = Object.values(FRAMEWORKS);
 
           const children = [];
           if (logo) children.push(new D.Paragraph({ spacing: { after: 120 }, children: [new D.ImageRun({ data: logo, transformation: { width: 210, height: 51 } })] }));
-          children.push(para([text(fw.name + " conformance report", { bold: true, size: 32 })], { spacing: { after: 40 } }));
+          children.push(para([text(fw.name + " reporting completeness report", { bold: true, size: 32 })], { spacing: { after: 40 } }));
           children.push(para([text("Population Health Data Center · checked " + date + " · AI-assisted self-check (Google Gemini) — not a substitute for peer review.", { italics: true, color: "777777", size: 16 })], { spacing: { after: 60 } }));
           children.push(para([text(sourceLine(source), { bold: true, size: 18 })], { spacing: { after: 160 } }));
           // Same refusal to mislead as the Markdown export: the report is not
@@ -2161,7 +2164,7 @@ const fwList = Object.values(FRAMEWORKS);
 
           const doc = new D.Document({
             creator: "PHDc Protocol Checker",
-            title: fw.name + " conformance report",
+            title: fw.name + " reporting completeness report",
             styles: { default: { document: { run: { font: FONT, size: 20 } } } },
             sections: [{ properties: {}, children }],
           });
