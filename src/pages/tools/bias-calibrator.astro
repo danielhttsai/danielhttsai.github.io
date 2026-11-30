@@ -1,0 +1,700 @@
+---
+// Bias Calibrator: corrects a study estimate after the fact, from aggregate
+// numbers, in the browser. Two tools on one page:
+//   1. outcome misclassification (QBA, matrix method), deterministic and
+//      probabilistic, Se/Sp typed in or taken from the phenotype library;
+//   2. empirical calibration with negative (and positive) controls.
+// The arithmetic is src/lib/bias-calibrator.js; scripts/bias-calibrator-check.mjs
+// checks it against EmpiricalCalibration and episensr in R.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import { PHENOTYPES } from "../../data/phenotypes";
+import type { Phenotype } from "../../data/phenotypes";
+import { parseAccuracy } from "../../lib/bias-calibrator.js";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const slugOf = (name: string) =>
+  name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+// Validation studies that report a sensitivity, specificity or PPV, outcomes first.
+const SECTION_ORDER = ["outcomes", "indications", "exposures"] as const;
+const clip = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
+const library = SECTION_ORDER.flatMap((sec) =>
+  ((PHENOTYPES as Record<string, Phenotype[]>)[sec] ?? []).map((p) => ({
+    name: p.name,
+    slug: slugOf(p.name),
+    studies: (p.validations ?? [])
+      .map((v) => ({
+        db: v.db,
+        country: v.country,
+        short: v.short,
+        se: parseAccuracy(v.sens),
+        sp: parseAccuracy(v.spec),
+        ppv: parseAccuracy(v.ppv),
+        what: clip([v.icd10 && `ICD-10 ${v.icd10}`, v.icd9 && `ICD-9 ${v.icd9}`, v.rule].filter(Boolean).join(" · "), 110),
+      }))
+      .filter((s) => s.se || s.sp || s.ppv),
+  })),
+).filter((e) => e.studies.length);
+const libJson = JSON.stringify(library).replace(/</g, "\\u003c");
+
+const inp = "w-full min-w-0 rounded-md border border-slate-300 bg-white px-2 py-1.5 text-base sm:text-sm tabular-nums focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100";
+---
+
+<BaseLayout
+  title="Bias Calibrator — Daniel Tsai"
+  titleZh="Bias Calibrator｜蔡相德 Daniel Tsai"
+  description="Correct a study estimate for outcome misclassification (quantitative bias analysis) and residual confounding (empirical calibration with negative controls), from aggregate numbers, in the browser."
+  descriptionZh="用彙總數字校正研究估計值：結果誤分類（quantitative bias analysis）與殘餘干擾（negative control 經驗校正），全部在瀏覽器裡計算。"
+>
+  <PageHeader
+    eyebrow="RWE Tools"
+    eyebrowZh="RWE 工具"
+    title="Bias Calibrator"
+    description="Correct an estimate for outcome misclassification and residual confounding. Aggregate numbers only; it all runs in your browser."
+    descriptionZh="校正結果誤分類與殘餘干擾。只需彙總數字，全部在瀏覽器裡計算。"
+  />
+
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8">
+    <a class="text-sm text-brand-700 hover:underline font-semibold" href={`${base}/tools`}>← <span class="l-en">RWE Tools</span><span class="l-zh">RWE 工具</span></a>
+
+    <div class="mt-5 flex gap-1 border-b border-slate-200" role="tablist">
+      <button type="button" role="tab" data-tab="qba" class="bc-tab"><span class="l-en">Outcome misclassification</span><span class="l-zh">結果誤分類</span></button>
+      <button type="button" role="tab" data-tab="nc" class="bc-tab"><span class="l-en">Negative controls</span><span class="l-zh">Negative control</span></button>
+    </div>
+
+    <!-- ======================= 1. Outcome misclassification ======================= -->
+    <section data-panel="qba" class="mt-6 grid gap-8 lg:grid-cols-2">
+      <div class="space-y-6 min-w-0">
+        <div class="bc-card">
+          <h2 class="bc-h"><span class="l-en">Your data</span><span class="l-zh">你的資料</span></h2>
+          <table class="bc-grid mt-3">
+            <thead>
+              <tr>
+                <th></th>
+                <th><span class="l-en">Events</span><span class="l-zh">事件數</span></th>
+                <th><span class="l-en">Persons</span><span class="l-zh">人數</span></th>
+                <th><span class="l-en">Person-time</span><span class="l-zh">人時</span> <span class="font-normal text-slate-400"><span class="l-en">optional</span><span class="l-zh">選填</span></span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="l-en">Exposed</span><span class="l-zh">暴露組</span></th>
+                <td><input class={inp} data-q="a1" inputmode="decimal" value="120" aria-label="Events, exposed" /></td>
+                <td><input class={inp} data-q="n1" inputmode="decimal" value="10000" aria-label="Persons, exposed" /></td>
+                <td><input class={inp} data-q="t1" inputmode="decimal" value="25000" aria-label="Person-time, exposed" /></td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="l-en">Reference</span><span class="l-zh">對照組</span></th>
+                <td><input class={inp} data-q="a0" inputmode="decimal" value="80" aria-label="Events, reference" /></td>
+                <td><input class={inp} data-q="n0" inputmode="decimal" value="10000" aria-label="Persons, reference" /></td>
+                <td><input class={inp} data-q="t0" inputmode="decimal" value="26000" aria-label="Person-time, reference" /></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="mt-4 text-xs font-semibold text-slate-600"><span class="l-en">Your estimate</span><span class="l-zh">你的估計值</span> <span class="font-normal text-slate-400"><span class="l-en">optional, e.g. the adjusted HR</span><span class="l-zh">選填，例如校正後 HR</span></span></p>
+          <div class="mt-1.5 grid grid-cols-4 gap-2">
+            <select class={inp} data-q="measure" aria-label="Measure">
+              <option value="HR">HR</option>
+              <option value="RR">RR</option>
+              <option value="OR">OR</option>
+            </select>
+            <input class={inp} data-q="est" inputmode="decimal" value="1.40" aria-label="Estimate" />
+            <input class={inp} data-q="lo" inputmode="decimal" value="1.05" aria-label="Lower 95% limit" placeholder="lower" />
+            <input class={inp} data-q="hi" inputmode="decimal" value="1.90" aria-label="Upper 95% limit" placeholder="upper" />
+          </div>
+        </div>
+
+        <div class="bc-card">
+          <h2 class="bc-h"><span class="l-en">Accuracy of the outcome definition</span><span class="l-zh">結果定義的準確度</span></h2>
+          <div class="relative mt-3">
+            <input type="search" autocomplete="off" class={inp} data-lib-search
+              placeholder="From the phenotype library: MI, stroke, I21 …"
+              data-i18n-attr="placeholder"
+              data-en-placeholder="From the phenotype library: MI, stroke, I21 …"
+              data-zh-placeholder="從 phenotype library 選：MI、stroke、I21 …" />
+            <div data-lib-hits hidden class="absolute z-20 mt-1 w-full max-h-80 overflow-y-auto rounded-md border border-slate-200 bg-white shadow-lg text-sm"></div>
+          </div>
+          <p data-lib-source class="mt-2 text-xs text-slate-500 min-h-[1rem]"></p>
+
+          <label class="mt-3 flex items-center gap-2 text-sm text-slate-700">
+            <input type="checkbox" data-q="diff" class="accent-brand-600" />
+            <span class="l-en">Differs between exposed and reference</span><span class="l-zh">暴露組與對照組不同（differential）</span>
+          </label>
+
+          <div data-params class="mt-3 space-y-3"></div>
+
+          <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500">
+            <label data-corr-wrap hidden class="flex items-center gap-1.5"><span class="l-en">Correlation between arms</span><span class="l-zh">兩組相關係數</span>
+              <input class={`${inp} !w-16`} data-q="corr" inputmode="decimal" value="0.8" /></label>
+            <label class="flex items-center gap-1.5"><span class="l-en">Seed</span><span class="l-zh">亂數種子</span>
+              <input class={`${inp} !w-20`} data-q="seed" inputmode="numeric" value="1" /></label>
+            <span><span class="l-en">10,000 draws</span><span class="l-zh">10,000 次模擬</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="min-w-0 order-first lg:order-none">
+        <div class="lg:sticky lg:top-20 space-y-4">
+          <div class="bc-card bc-result" data-qba-out aria-live="polite"></div>
+          <details class="bc-method">
+            <summary><span class="l-en">Method</span><span class="l-zh">方法</span></summary>
+            <div class="l-en">
+              <p>Matrix method: true cases = (observed − (1 − Sp) × persons) / (Se + Sp − 1), per arm. RR and OR come from the corrected counts; the rate ratio divides corrected cases by the person-time you entered, which approximates the HR when hazards are roughly constant.</p>
+              <p>Your own estimate is multiplied by the bias factor (corrected ÷ observed crude measure of the same kind). This assumes the misclassification is the same across the strata you adjusted for.</p>
+              <p>Probabilistic: Se and Sp are drawn 10,000 times (beta or trapezoidal; correlated by NORTA when they differ by arm); each draw is corrected, resampled at record level through PPV and NPV, and given conventional random error. Draws that give a negative count are dropped. The steps follow episensr::probsens (Fox, MacLehose &amp; Lash, <i>Applying Quantitative Bias Analysis to Epidemiologic Data</i>, 2nd ed., 2021).</p>
+            </div>
+            <div class="l-zh">
+              <p>Matrix method：每組的真實個案數 =（觀察個案 −（1 − Sp）× 人數）/（Se + Sp − 1）。RR 與 OR 由校正後的計數算出；率比用校正後個案數除以你輸入的人時，在 hazard 大致固定時近似 HR。</p>
+              <p>你的估計值乘上 bias factor（校正後 ÷ 觀察到的同類粗估計值）。前提是誤分類在各校正分層中相同。</p>
+              <p>機率式分析：Se 與 Sp 抽 10,000 次（beta 或梯形分布；兩組不同時以 NORTA 相關抽樣），每次先校正，再經 PPV、NPV 做個體層級重抽，並加入一般隨機誤差。得出負數計數的抽樣捨去。步驟同 episensr::probsens（Fox、MacLehose 與 Lash，<i>Applying Quantitative Bias Analysis to Epidemiologic Data</i>，第二版，2021）。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= 2. Negative controls ======================= -->
+    <section data-panel="nc" hidden class="mt-6 grid gap-8 lg:grid-cols-2">
+      <div class="space-y-6 min-w-0">
+        <div class="bc-card">
+          <h2 class="bc-h"><span class="l-en">Your estimate</span><span class="l-zh">你的估計值</span></h2>
+          <div class="mt-3 grid grid-cols-3 gap-2">
+            <label class="text-xs text-slate-500">HR / RR / OR<input class={`${inp} mt-1`} data-n="est" inputmode="decimal" placeholder="2.08" /></label>
+            <label class="text-xs text-slate-500"><span class="l-en">Lower 95%</span><span class="l-zh">95% 下限</span><input class={`${inp} mt-1`} data-n="lo" inputmode="decimal" placeholder="1.80" /></label>
+            <label class="text-xs text-slate-500"><span class="l-en">Upper 95%</span><span class="l-zh">95% 上限</span><input class={`${inp} mt-1`} data-n="hi" inputmode="decimal" placeholder="2.40" /></label>
+          </div>
+        </div>
+        <div class="bc-card">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 class="bc-h"><span class="l-en">Controls</span><span class="l-zh">Control 結果</span></h2>
+            <div class="flex gap-3 text-xs font-semibold">
+              <button type="button" data-nc-example class="text-brand-700 hover:underline"><span class="l-en">Load the package example</span><span class="l-zh">載入套件範例</span></button>
+              <button type="button" data-nc-clear class="text-slate-500 hover:text-brand-700"><span class="l-en">Clear</span><span class="l-zh">清除</span></button>
+            </div>
+          </div>
+          <textarea data-n="table" rows="11" spellcheck="false"
+            class={`${inp} mt-3 font-mono !text-[13px] leading-snug`}
+            placeholder={"One control per row. Paste from Excel, R or a paper:\nIngrown nail   1.12 (0.91-1.38)\nCataract       0.95  0.80  1.13\nor: name  logRr  seLogRr\nPositive controls: add a header with a true-effect column."}
+            data-i18n-attr="placeholder"
+            data-en-placeholder={"One control per row. Paste from Excel, R or a paper:\nIngrown nail   1.12 (0.91-1.38)\nCataract       0.95  0.80  1.13\nor: name  logRr  seLogRr\nPositive controls: add a header with a true-effect column."}
+            data-zh-placeholder={"一列一個 control，可直接從 Excel、R 或論文貼上：\nIngrown nail   1.12 (0.91-1.38)\nCataract       0.95  0.80  1.13\n或：名稱  logRr  seLogRr\nPositive control：加一列標題，含真實效果欄位。"}></textarea>
+          <p data-nc-status class="mt-2 text-xs text-slate-500 min-h-[1rem]"></p>
+        </div>
+      </div>
+      <div class="min-w-0 order-first lg:order-none">
+        <div class="lg:sticky lg:top-20 space-y-4">
+          <div class="bc-card bc-result" data-nc-out aria-live="polite"></div>
+          <details class="bc-method">
+            <summary><span class="l-en">Method</span><span class="l-zh">方法</span></summary>
+            <div class="l-en">
+              <p>The systematic error of the design is modelled as N(μ, σ²) and fitted by maximum likelihood to the negative controls, each with its own SE (Schuemie et al., <i>Stat Med</i> 2014). The calibrated p-value tests your estimate against that null, with σ² added to its variance. The calibrated CI inverts the same model (Schuemie et al., <i>PNAS</i> 2018): constant μ and σ with negative controls only; with positive controls, mean and SD of the error vary with the true effect size.</p>
+              <p>The code reproduces EmpiricalCalibration's fitNull, calibrateP, fitSystematicErrorModel and calibrateConfidenceInterval.</p>
+            </div>
+            <div class="l-zh">
+              <p>把研究設計的系統性誤差視為 N(μ, σ²)，以 maximum likelihood 擬合 negative control（各自帶 SE；Schuemie 等，<i>Stat Med</i> 2014）。校正後 p 值是把你的估計值跟這個 null 比，變異數加上 σ²。校正後信賴區間由同一模型反推（Schuemie 等，<i>PNAS</i> 2018）：只有 negative control 時 μ、σ 固定；有 positive control 時，誤差的平均與標準差隨真實效果大小改變。</p>
+              <p>計算重現 EmpiricalCalibration 的 fitNull、calibrateP、fitSystematicErrorModel 與 calibrateConfidenceInterval。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="lg:col-span-2 bc-card min-w-0">
+        <div data-nc-plot></div>
+      </div>
+    </section>
+  </div>
+
+  <script type="application/json" id="bc-lib" set:html={libJson}></script>
+
+  <style is:global>
+    .bc-tab { padding: 0.6rem 0.9rem; font-size: 0.9rem; font-weight: 700; color: var(--color-slate-500); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .bc-tab:hover { color: var(--color-brand-700); }
+    .bc-tab[aria-selected="true"] { color: var(--color-brand-700); border-bottom-color: var(--color-brand-600); }
+    .bc-card { border: 1px solid var(--color-slate-200); border-radius: 0.9rem; background: #fff; padding: 1.1rem 1.2rem; }
+    .bc-h { font-size: 0.95rem; font-weight: 800; color: var(--color-slate-900); }
+    .bc-grid { width: 100%; border-collapse: separate; border-spacing: 0.4rem 0.35rem; margin: -0.35rem -0.4rem; font-size: 0.8rem; }
+    .bc-grid th { text-align: left; font-weight: 600; color: var(--color-slate-600); white-space: nowrap; }
+    .bc-grid thead th { font-size: 0.72rem; }
+    .bc-grid td { width: 30%; }
+    .bc-result .big { font-size: 2rem; line-height: 1.1; font-weight: 800; color: var(--color-slate-900); font-variant-numeric: tabular-nums; }
+    .bc-result .lbl { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-brand-700); }
+    .bc-result table { width: 100%; border-collapse: collapse; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+    .bc-result th { text-align: left; font-size: 0.68rem; font-weight: 700; color: var(--color-slate-500); padding: 0 0.4rem 0.3rem 0; border-bottom: 1px solid var(--color-slate-200); vertical-align: bottom; }
+    .bc-result td { padding: 0.4rem 0.4rem 0.4rem 0; border-bottom: 1px solid var(--color-slate-100); vertical-align: top; }
+    .bc-result td:first-child { font-weight: 600; color: var(--color-slate-700); }
+    .bc-result .sub { display: block; font-size: 0.7rem; color: var(--color-slate-500); font-weight: 400; }
+    .bc-result .warn { color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 0.5rem; padding: 0.5rem 0.7rem; font-size: 0.8rem; }
+    .bc-method { font-size: 0.8rem; color: var(--color-slate-600); line-height: 1.55; }
+    .bc-method summary { cursor: pointer; font-weight: 700; color: var(--color-slate-500); list-style: none; }
+    .bc-method summary::-webkit-details-marker { display: none; }
+    .bc-method summary::before { content: "▸ "; }
+    .bc-method[open] summary::before { content: "▾ "; }
+    .bc-method p { margin-top: 0.5rem; }
+    .bc-param + .bc-param { border-top: 1px solid var(--color-slate-100); padding-top: 0.75rem; }
+    .bc-param .top { display: flex; align-items: center; gap: 0.5rem; }
+    .bc-param .nm { flex: 1; font-size: 0.85rem; font-weight: 600; color: var(--color-slate-700); }
+    .bc-param .val { display: flex; align-items: center; gap: 0.25rem; font-size: 0.8rem; color: var(--color-slate-500); }
+    .bc-param .val input { width: 4.8rem; }
+    .bc-param .top select { width: 8.2rem; }
+    .bc-param .dist { margin-top: 0.4rem; display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; justify-content: flex-end; font-size: 0.75rem; color: var(--color-slate-500); }
+    .bc-param .dist input { width: 4rem; }
+    .bc-param .hint { flex-basis: 100%; text-align: right; font-size: 0.7rem; color: var(--color-slate-400); }
+    @media (max-width: 480px) {
+      .bc-param .top { flex-wrap: wrap; }
+      .bc-param .nm { flex-basis: 100%; }
+      .bc-param .dist { justify-content: flex-start; }
+      .bc-param .hint { text-align: left; }
+    }
+    .bc-hit { display: block; width: 100%; text-align: left; padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--color-slate-100); }
+    .bc-hit:hover, .bc-hit:focus { background: var(--color-brand-50); outline: none; }
+    .bc-plot text { font-size: 11px; fill: var(--color-slate-500); }
+    .bc-plot .pt { cursor: default; }
+  </style>
+
+  <script>
+    import * as BC from "../../lib/bias-calibrator.js";
+    import { SCCS_EXAMPLE } from "../../lib/bias-calibrator-example.js";
+
+    const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T;
+    const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll(s)] as T[];
+    const T = (en: string, zh: string) => `<span class="l-en">${en}</span><span class="l-zh">${zh}</span>`;
+    const TS = (en: string, zh: string) => `<tspan class="l-en">${en}</tspan><tspan class="l-zh">${zh}</tspan>`;
+    const esc = (s: string) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
+    const num = (v: string | null | undefined) => {
+      const s = String(v ?? "").replace(/[,\s]/g, "").replace(/%$/, "");
+      return s === "" ? NaN : Number(s);
+    };
+    const fr = (x: number) => !isFinite(x) ? "—" : x >= 100 || x < 0.01 ? x.toPrecision(3) : x >= 10 ? x.toFixed(1) : x.toFixed(2);
+    const fci = (lo: number, hi: number) => `${fr(lo)}–${fr(hi)}`;
+    const fp = (p: number) => !isFinite(p) ? "—" : p < 0.001 ? "<0.001" : p.toFixed(3);
+    const pct = (x: number) => String(+(x * 100).toFixed(3));
+
+    // ---------------------------------------------------------------- tabs
+    const tabs = $$<HTMLButtonElement>("[data-tab]");
+    function showTab(k: string) {
+      tabs.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === k)));
+      $$("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== k));
+    }
+    tabs.forEach((b) => b.addEventListener("click", () => {
+      showTab(b.dataset.tab!);
+      history.replaceState(null, "", b.dataset.tab === "nc" ? "#negative-controls" : location.pathname + location.search);
+      // the charts take the width of their now-visible card
+      if (b.dataset.tab === "nc") runNc(); else runQba();
+    }));
+    showTab(location.hash === "#negative-controls" ? "nc" : "qba");
+
+    // ================================================================ QBA
+    type Dist = { type: "beta"; lo: number; hi: number } | { type: "trap"; v: number[] } | { type: "fixed" };
+    type Param = { value: number; dist: Dist; edited: boolean };
+    const KEYS = ["se1", "sp1", "se0", "sp0"] as const;
+    type Key = typeof KEYS[number];
+    // the default spread: the error rate (1 - Se or 1 - Sp) from half to double, flat from x0.75 to x1.25
+    const defaultDist = (v: number): Dist => {
+      const e = 1 - v, c = (x: number) => Math.min(1, Math.max(0, 1 - x));
+      return { type: "trap", v: [c(2 * e), c(1.25 * e), c(0.75 * e), c(0.5 * e)] };
+    };
+    const P: Record<Key, Param> = {
+      se1: { value: 0.85, dist: defaultDist(0.85), edited: false },
+      sp1: { value: 0.998, dist: defaultDist(0.998), edited: false },
+      se0: { value: 0.85, dist: defaultDist(0.85), edited: false },
+      sp0: { value: 0.998, dist: defaultDist(0.998), edited: false },
+    };
+    const q = (k: string) => $<HTMLInputElement>(`[data-q="${k}"]`);
+    const diffOn = () => q("diff").checked;
+    const label: Record<Key, [string, string]> = {
+      se1: ["Sensitivity", "敏感度"], sp1: ["Specificity", "特異度"], se0: ["Sensitivity", "敏感度"], sp0: ["Specificity", "特異度"],
+    };
+
+    function betaFor(p: Param): [number, number] | null {
+      const d = p.dist;
+      if (d.type !== "beta") return null;
+      return BC.betaFromMeanSd(p.value, (d.hi - d.lo) / (2 * 1.959964));
+    }
+    function distHint(p: Param) {
+      if (p.dist.type === "beta") {
+        const ab = betaFor(p);
+        return ab ? `α ${ab[0].toFixed(1)}, β ${ab[1].toFixed(1)}` : T("range must surround the value", "範圍需涵蓋數值");
+      }
+      if (p.dist.type === "trap") return T("min, flat from, flat to, max", "最小、平坦起點、平坦終點、最大");
+      return T("no uncertainty", "不加不確定性");
+    }
+    function renderParams() {
+      const keys: Key[] = diffOn() ? ["se1", "sp1", "se0", "sp0"] : ["se1", "sp1"];
+      $("[data-corr-wrap]").hidden = !diffOn();
+      $("[data-params]").innerHTML = keys.map((k) => {
+        const p = P[k], d = p.dist;
+        const arm = diffOn() ? (k.endsWith("1") ? T(", exposed", "，暴露組") : T(", reference", "，對照組")) : "";
+        const field = (f: string, v: number) => `<input class="${INP}" data-f="${f}" inputmode="decimal" value="${pct(v)}">`;
+        let extra = "";
+        if (d.type === "beta") extra = `${T("95% range", "95% 範圍")} ${field("lo", d.lo)}–${field("hi", d.hi)} %`;
+        else if (d.type === "trap") extra = d.v.map((v, i) => field("t" + i, v)).join("") + " %";
+        return `<div class="bc-param" data-k="${k}">
+          <div class="top">
+            <span class="nm">${T(label[k][0], label[k][1])}${arm}</span>
+            <span class="val"><input class="${INP}" data-f="value" inputmode="decimal" value="${pct(p.value)}" aria-label="${label[k][0]} %"> %</span>
+            <select class="${INP}" data-f="type" aria-label="Distribution">
+              <option value="beta"${d.type === "beta" ? " selected" : ""}>Beta</option>
+              <option value="trap"${d.type === "trap" ? " selected" : ""}>${"Trapezoidal"}</option>
+              <option value="fixed"${d.type === "fixed" ? " selected" : ""}>${"Fixed"}</option>
+            </select>
+          </div>
+          <div class="dist">${extra}<span class="hint">${distHint(p)}</span></div></div>`;
+      }).join("");
+    }
+    const INP = "rounded-md border border-slate-300 bg-white px-1.5 py-1 text-base sm:text-sm tabular-nums focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100 w-full min-w-0";
+
+    $("[data-params]").addEventListener("change", (ev) => {
+      const el = ev.target as HTMLInputElement;
+      const row = el.closest<HTMLElement>("[data-k]");
+      if (!row) return;
+      const k = row.dataset.k as Key, p = P[k], f = el.dataset.f!;
+      if (f === "type") {
+        const t = el.value;
+        p.dist = t === "trap" ? defaultDist(p.value)
+          : t === "beta" ? (() => { const d = defaultDist(p.value) as { v: number[] }; return { type: "beta", lo: d.v[0], hi: d.v[3] } as Dist; })()
+          : { type: "fixed" };
+        p.edited = true;
+        renderParams();
+      } else {
+        let v = num(el.value);
+        if (v > 1) v /= 100;
+        if (!(v >= 0 && v <= 1)) return;
+        if (f === "value") { p.value = v; if (!p.edited) { p.dist = p.dist.type === "beta" ? shiftBeta(p.dist, v) : defaultDist(v); } }
+        else if (f === "lo" && p.dist.type === "beta") { p.dist.lo = v; p.edited = true; }
+        else if (f === "hi" && p.dist.type === "beta") { p.dist.hi = v; p.edited = true; }
+        else if (f.startsWith("t") && p.dist.type === "trap") { p.dist.v[+f.slice(1)] = v; p.dist.v.sort((a, b) => a - b); p.edited = true; }
+        renderParams();
+      }
+      scheduleQba();
+    });
+    // a beta range follows a new point value, keeping its width
+    function shiftBeta(d: { lo: number; hi: number }, v: number): Dist {
+      const w = (d.hi - d.lo) / 2;
+      return { type: "beta", lo: Math.max(0, v - w), hi: Math.min(1, v + w) };
+    }
+    q("diff").addEventListener("change", () => {
+      if (diffOn()) { P.se0 = structuredClone(P.se1); P.sp0 = structuredClone(P.sp1); }
+      renderParams(); scheduleQba();
+    });
+    $$("[data-q]").forEach((el) => el.addEventListener("input", () => scheduleQba()));
+
+    // ---------------------------------------------------------------- phenotype library
+    type Acc = { value: number; lo: number | null; hi: number | null } | null;
+    type Study = { db: string; country: string; short: string; se: Acc; sp: Acc; ppv: Acc; what: string };
+    type Entry = { name: string; slug: string; studies: Study[] };
+    const LIB: Entry[] = JSON.parse($("#bc-lib").textContent || "[]");
+    const libInput = $<HTMLInputElement>("[data-lib-search]"), libHits = $("[data-lib-hits]");
+    const norm = (t: string) => t.toLowerCase().replace(/ae/g, "e").replace(/oe/g, "e");
+    let hitList: { e: Entry; s: Study }[] = [];
+    const accTxt = (s: Study) => [s.se && `Se ${pct(s.se.value)}%`, s.sp && `Sp ${pct(s.sp.value)}%`, s.ppv && `PPV ${pct(s.ppv.value)}%`].filter(Boolean).join(" · ");
+    function showHits() {
+      const words = norm(libInput.value).split(/\s+/).filter(Boolean);
+      if (!words.length) { libHits.hidden = true; return; }
+      hitList = [];
+      for (const e of LIB) {
+        const n = norm(e.name);
+        for (const s of e.studies) {
+          const hay = n + " " + norm(`${s.db} ${s.country} ${s.short} ${s.what}`);
+          if (words.every((w) => hay.includes(w))) hitList.push({ e, s });
+        }
+      }
+      // studies with both Se and Sp first
+      hitList.sort((a, b) => (+!!(b.s.se && b.s.sp) - +!!(a.s.se && a.s.sp)));
+      hitList = hitList.slice(0, 30);
+      libHits.innerHTML = hitList.length
+        ? hitList.map((h, i) => `<button type="button" class="bc-hit" data-hit="${i}">
+            <b class="text-slate-900">${esc(h.e.name)}</b> <span class="text-slate-500">· ${esc(h.s.db)}, ${esc(h.s.short)}</span>
+            <span class="block text-xs text-brand-700 font-semibold">${accTxt(h.s)}</span>
+            ${h.s.what ? `<span class="block text-[11px] text-slate-500">${esc(h.s.what)}</span>` : ""}</button>`).join("")
+        : `<p class="px-3 py-2 text-slate-500">${T("No validation study with Se, Sp or PPV matches.", "沒有符合且有 Se、Sp 或 PPV 的驗證研究。")}</p>`;
+      libHits.hidden = false;
+    }
+    libInput.addEventListener("input", showHits);
+    libInput.addEventListener("focus", showHits);
+    document.addEventListener("click", (ev) => { if (!(ev.target as Element).closest("[data-lib-hits], [data-lib-search]")) libHits.hidden = true; });
+    libHits.addEventListener("click", (ev) => {
+      const b = (ev.target as Element).closest<HTMLElement>("[data-hit]");
+      if (!b) return;
+      applyStudy(hitList[+b.dataset.hit!]);
+      libHits.hidden = true;
+    });
+    // From an accuracy figure: its CI as a beta distribution, otherwise the default spread.
+    const toParam = (a: { value: number; lo: number | null; hi: number | null }): Param => ({
+      value: a.value,
+      dist: a.lo != null && a.hi != null && a.hi > a.lo && a.value > a.lo && a.value < a.hi && a.value < 1 ? { type: "beta", lo: a.lo, hi: a.hi } : defaultDist(a.value),
+      edited: false,
+    });
+    function applyStudy({ e, s }: { e: Entry; s: Study }) {
+      const notes: string[] = [];
+      if (s.se) P.se1 = toParam(s.se);
+      else notes.push(T("Se not reported; your value kept", "未報告 Se，保留你的數值"));
+      if (s.sp) P.sp1 = toParam(s.sp);
+      else if (s.ppv) {
+        // Sp implied by the PPV at the event proportion in your data
+        const d = readData();
+        const pobs = (d.a1 + d.a0) / (d.n1 + d.n0);
+        const ptrue = pobs * s.ppv.value / P.se1.value;
+        const sp = 1 - pobs * (1 - s.ppv.value) / (1 - ptrue);
+        if (sp > 0 && sp <= 1) {
+          P.sp1 = { value: sp, dist: defaultDist(sp), edited: false };
+          notes.push(T(`Sp ${pct(sp)}% derived from PPV ${pct(s.ppv.value)}% and your event proportion`, `Sp ${pct(sp)}% 由 PPV ${pct(s.ppv.value)}% 與你的事件比例推得`));
+        }
+      }
+      P.se0 = structuredClone(P.se1); P.sp0 = structuredClone(P.sp1);
+      libInput.value = "";
+      $("[data-lib-source]").innerHTML = `${T("From: ", "來源：")}<a class="text-brand-700 underline" href="${BASE}/tools/phenotypes#${e.slug}" target="_blank" rel="noopener">${esc(e.name)}</a> · ${esc(s.db)}, ${esc(s.short)}${notes.length ? ". " + notes.join(". ") : ""}`;
+      renderParams(); scheduleQba();
+    }
+    const BASE = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
+
+    // ---------------------------------------------------------------- QBA compute
+    function readData() {
+      return { a1: num(q("a1").value), n1: num(q("n1").value), a0: num(q("a0").value), n0: num(q("n0").value), t1: num(q("t1").value), t0: num(q("t0").value) };
+    }
+    const toLibDist = (p: Param) => {
+      if (p.dist.type === "fixed") return { type: "fixed", value: p.value };
+      if (p.dist.type === "trap") return { type: "trap", v: p.dist.v };
+      const ab = betaFor(p);
+      return ab ? { type: "beta", a: ab[0], b: ab[1] } : { type: "fixed", value: p.value };
+    };
+    let timer = 0;
+    function scheduleQba() { clearTimeout(timer); timer = window.setTimeout(runQba, 250); }
+    function runQba() {
+      const out = $("[data-qba-out]");
+      const d = readData();
+      const okN = (x: number) => isFinite(x) && x >= 0;
+      if (![d.a1, d.n1, d.a0, d.n0].every(okN) || d.a1 > d.n1 || d.a0 > d.n0 || !(d.n1 > 0 && d.n0 > 0)) {
+        out.innerHTML = `<p class="warn">${T("Enter events and persons for both arms (events ≤ persons).", "請輸入兩組的事件數與人數（事件數 ≤ 人數）。")}</p>`;
+        return;
+      }
+      if (!(d.t1 > 0 && d.t0 > 0)) { d.t1 = NaN; d.t0 = NaN; }
+      const diff = diffOn();
+      const pr = { se1: P.se1.value, sp1: P.sp1.value, se0: diff ? P.se0.value : P.se1.value, sp0: diff ? P.sp0.value : P.sp1.value };
+      const measure = q("measure").value as "HR" | "RR" | "OR";
+      const est = num(q("est").value), lo = num(q("lo").value), hi = num(q("hi").value);
+      const obs = est > 0 ? { measure, est, lo, hi } : null;
+      const det = BC.qbaDeterministic(d, pr, obs);
+      if (!det.ok) {
+        const spMin1 = 1 - d.a1 / d.n1, spMin0 = 1 - d.a0 / d.n0;
+        out.innerHTML = `<p class="warn">${T(
+          `These Se and Sp give a negative corrected count: more false positives than observed events. Specificity must be above ${pct(spMin1)}% (exposed) and ${pct(spMin0)}% (reference) for these data, and Se + Sp above 100%.`,
+          `這組 Se、Sp 會讓校正後計數為負：偽陽性多於觀察到的事件。以這筆資料，特異度需高於 ${pct(spMin1)}%（暴露組）與 ${pct(spMin0)}%（對照組），且 Se + Sp 需大於 100%。`)}</p>`;
+        return;
+      }
+      const dist: Record<string, unknown> = { se1: toLibDist(P.se1), sp1: toLibDist(P.sp1) };
+      if (diff) { dist.se0 = toLibDist(P.se0); dist.sp0 = toLibDist(P.sp0); }
+      const seed = Math.max(1, Math.round(num(q("seed").value)) || 1);
+      const corr = Math.min(0.99, Math.max(0.01, num(q("corr").value) || 0.8));
+      const prob = BC.qbaProbabilistic(d, dist as any, { iter: 10000, seed, corrSe: corr, corrSp: corr, obs });
+      renderQba(out, d, det, prob, obs);
+    }
+
+    function renderQba(out: HTMLElement, d: any, det: any, prob: any, obs: any) {
+      const hasT = det.hasT;
+      const m = obs ? obs.measure : hasT ? "HR" : "RR";
+      const mName: Record<string, [string, string]> = {
+        HR: hasT ? ["Rate ratio (≈ HR)", "率比（≈ HR）"] : ["Risk ratio (≈ HR)", "風險比（≈ HR）"],
+        RR: ["Risk ratio", "風險比"], OR: ["Odds ratio", "勝算比"],
+      };
+      const row = (name: string, o: any, c: number, sys: any, tot: any) => `<tr>
+        <td>${name}</td>
+        <td>${fr(o.est)}${o.ci ? `<span class="sub">${fci(o.ci[0], o.ci[1])}</span>` : ""}</td>
+        <td>${fr(c)}</td>
+        <td>${tot ? `${fr(tot.median)}<span class="sub">${fci(tot.lo, tot.hi)}</span>` : "—"}</td>
+        <td class="hidden sm:table-cell">${sys ? `${fr(sys.median)}<span class="sub">${fci(sys.lo, sys.hi)}</span>` : "—"}</td></tr>`;
+      const head = obs
+        ? { lbl: T(`Corrected ${m}`, `校正後 ${m}`), est: det.adjusted.est, ci: [det.adjusted.lo, det.adjusted.hi], p: prob.totAdj ?? prob.sysAdj }
+        : { lbl: T(`Corrected ${mName[m][0]}`, `校正後${mName[m][1]}`), est: det.corrected[m], ci: null, p: prob["tot" + m] };
+      const rows = [
+        obs ? row(T(`Your ${m}`, `你的 ${m}`), { est: obs.est, ci: obs.lo > 0 && obs.hi > 0 ? [obs.lo, obs.hi] : null }, det.adjusted.est, prob.sysAdj, prob.totAdj) : "",
+        hasT ? row(T("Rate ratio", "率比"), det.observed.HR, det.corrected.HR, prob.sysHR, prob.totHR) : "",
+        row(T("Risk ratio", "風險比"), det.observed.RR, det.corrected.RR, prob.sysRR, prob.totRR),
+        row(T("Odds ratio", "勝算比"), det.observed.OR, det.corrected.OR, prob.sysOR, prob.totOR),
+      ].join("");
+      const c = det.counts;
+      const estimand = obs
+        ? T(`Your ${m} × bias factor ${fr(det.adjusted.biasFactor)} (corrected ÷ observed crude ${m === "HR" ? (hasT ? "rate ratio" : "risk ratio") : m}). Assumes the misclassification is the same across adjustment strata.`,
+            `你的 ${m} × bias factor ${fr(det.adjusted.biasFactor)}（校正後 ÷ 觀察到的粗${m === "HR" ? (hasT ? "率比" : "風險比") : m}）。前提：誤分類在各校正分層中相同。`)
+        : T("The correction applies to the crude measures of these counts.", "校正適用於這些計數的粗估計值。");
+      const hrNote = (m === "HR" || hasT)
+        ? (hasT ? T(" HR approximated by the corrected rate ratio: assumes roughly constant hazards and person-time unchanged by the correction.", " HR 以校正後率比近似：假設 hazard 大致固定，且校正不改變人時。")
+               : T(" No person-time entered, so the HR is approximated by the risk ratio (rare outcome).", " 未輸入人時，HR 以風險比近似（罕見結果）。"))
+        : "";
+      out.innerHTML = `
+        <p class="lbl">${head.lbl}</p>
+        <p class="big mt-1">${fr(head.est)}${head.ci && isFinite(head.ci[0]) ? ` <span class="text-lg font-semibold text-slate-500">(${fci(head.ci[0], head.ci[1])})</span>` : ""}</p>
+        <p class="text-xs text-slate-500 mt-0.5">${T("Simple bias analysis" + (head.ci && isFinite(head.ci[0]) ? "; your CI shifted by the same factor" : ""), "簡單偏差分析" + (head.ci && isFinite(head.ci[0]) ? "；信賴區間以同一倍數平移" : ""))}</p>
+        ${head.p ? `<p class="mt-3 text-sm text-slate-700"><b class="text-slate-900 text-base">${fr(head.p.median)}</b> (${fci(head.p.lo, head.p.hi)}) <span class="text-slate-500">${T("probabilistic, median and 2.5–97.5th percentiles, systematic and random error", "機率式分析，中位數與第 2.5–97.5 百分位，含系統與隨機誤差")}</span></p>` : ""}
+        <div class="mt-3" data-hist></div>
+        <table class="mt-3">
+          <thead><tr><th></th><th>${T("Observed", "觀察值")}</th><th>${T("Corrected", "校正後")}</th><th>${T("Probabilistic", "機率式")}<span class="sub">${T("total error", "總誤差")}</span></th><th class="hidden sm:table-cell">${T("Probabilistic", "機率式")}<span class="sub">${T("systematic only", "僅系統誤差")}</span></th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <p class="mt-3 text-xs text-slate-600">${T("Corrected events: ", "校正後事件數：")}${T("exposed", "暴露組")} <b>${fr1(c.A)}</b> / ${fmtInt(d.n1)}, ${T("reference", "對照組")} <b>${fr1(c.B)}</b> / ${fmtInt(d.n0)} (${T("observed", "觀察")} ${fmtInt(d.a1)}, ${fmtInt(d.a0)}).</p>
+        <p class="mt-1 text-xs ${prob.dropped ? "text-amber-800" : "text-slate-500"}">${T(`${fmtInt(prob.dropped)} of 10,000 draws dropped (negative corrected counts).`, `10,000 次抽樣中捨去 ${fmtInt(prob.dropped)} 次（校正後計數為負）。`)}</p>
+        <p class="mt-2 text-xs text-slate-500">${estimand}${hrNote}</p>`;
+      const draws = obs ? (prob.draws.totAdj.length ? prob.draws.totAdj : prob.draws.sysAdj) : prob.draws["tot" + m];
+      const hist = $("[data-hist]", out);
+      hist.innerHTML = histogram(draws, obs ? obs.est : det.observed[m].est, head.est, Math.max(260, Math.min(560, hist.clientWidth || 460)));
+    }
+    const fr1 = (x: number) => (x >= 100 ? Math.round(x).toLocaleString("en-US") : x.toFixed(1));
+    const fmtInt = (x: number) => Math.round(x).toLocaleString("en-US");
+
+    // Distribution of the probabilistic estimates (log scale), the observed and corrected values marked.
+    function histogram(draws: number[], observed: number, corrected: number, W = 460) {
+      const s = Float64Array.from(draws.filter((v) => v > 0 && isFinite(v))).sort();
+      if (s.length < 50) return "";
+      const lo = Math.log(Math.min(BC.quantile7(s, 0.005), observed, corrected) * 0.97);
+      const hi = Math.log(Math.max(BC.quantile7(s, 0.995), observed, corrected) * 1.03);
+      const H = 92, padB = 18, nb = 46, bw = (hi - lo) / nb;
+      const counts = new Array(nb).fill(0);
+      for (const v of s) { const i = Math.floor((Math.log(v) - lo) / bw); if (i >= 0 && i < nb) counts[i]++; }
+      const max = Math.max(...counts);
+      const X = (lv: number) => ((lv - lo) / (hi - lo)) * W;
+      const bars = counts.map((n, i) => {
+        const h = (n / max) * (H - padB - 6);
+        const a = Math.exp(lo + i * bw), b = Math.exp(lo + (i + 1) * bw);
+        return `<rect x="${X(lo + i * bw) + 1}" y="${H - padB - h}" width="${Math.max(0.5, W / nb - 2)}" height="${h}" rx="1.5" fill="var(--color-brand-500)" opacity="0.75"><title>${fr(a)}–${fr(b)}: ${(100 * n / s.length).toFixed(1)}%</title></rect>`;
+      }).join("");
+      const ticks = niceTicks(Math.exp(lo), Math.exp(hi)).map((t) => `<line x1="${X(Math.log(t))}" x2="${X(Math.log(t))}" y1="${H - padB}" y2="${H - padB + 3}" stroke="var(--color-slate-400)"/><text x="${X(Math.log(t))}" y="${H - 4}" text-anchor="middle">${t}</text>`).join("");
+      const mark = (v: number, col: string, dash: string, txt: string) => `<line x1="${X(Math.log(v))}" x2="${X(Math.log(v))}" y1="4" y2="${H - padB}" stroke="${col}" stroke-width="1.5" stroke-dasharray="${dash}"/><text x="${X(Math.log(v)) + 3}" y="11" style="fill:${col}">${txt}</text>`;
+      return `<svg class="bc-plot w-full" viewBox="0 0 ${W} ${H}" role="img" aria-label="Distribution of corrected estimates">
+        <line x1="0" x2="${W}" y1="${H - padB}" y2="${H - padB}" stroke="var(--color-slate-300)"/>${bars}${ticks}
+        ${mark(observed, "var(--color-slate-500)", "3 3", TS("observed", "觀察值"))}${mark(corrected, "var(--color-brand-900)", "", "")}</svg>`;
+    }
+    function niceTicks(a: number, b: number) {
+      const cands = [0.01, 0.02, 0.05, 0.1, 0.2, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 7.5, 10, 20, 50, 100];
+      let t = cands.filter((x) => x >= a && x <= b);
+      while (t.length > 7) t = t.filter((_, i) => i % 2 === 0);
+      if (t.length < 2) t = [+(a * 1.02).toPrecision(2), +(b * 0.98).toPrecision(2)];
+      return t;
+    }
+
+    renderParams();
+    runQba();
+
+    // ================================================================ negative controls
+    const EXAMPLE = SCCS_EXAMPLE;
+    const n = (k: string) => $<HTMLInputElement>(`[data-n="${k}"]`);
+    const table = n("table");
+    let ncTimer = 0;
+    const scheduleNc = () => { clearTimeout(ncTimer); ncTimer = window.setTimeout(runNc, 200); };
+    [n("est"), n("lo"), n("hi"), table].forEach((el) => el.addEventListener("input", scheduleNc));
+    $("[data-nc-example]").addEventListener("click", () => {
+      table.value = EXAMPLE;
+      n("est").value = ""; n("lo").value = ""; n("hi").value = "";
+      runNc();
+    });
+    $("[data-nc-clear]").addEventListener("click", () => { table.value = ""; runNc(); });
+
+    function runNc() {
+      const out = $("[data-nc-out]"), status = $("[data-nc-status]"), plot = $("[data-nc-plot]");
+      const parsed = BC.parseControls(table.value);
+      const negs = parsed.controls.filter((c) => c.trueLogRr === 0), poss = parsed.controls.filter((c) => c.trueLogRr !== 0);
+      // the estimate: the fields, or else a row of the table marked as the study's own (NA true effect / groundTruth 1)
+      const e = num(n("est").value), l = num(n("lo").value), h = num(n("hi").value);
+      let primary: { name: string; logRr: number; se: number } | null = null, fromTable = false;
+      if (e > 0 && l > 0 && h > l) primary = { name: "", logRr: Math.log(e), se: (Math.log(h) - Math.log(l)) / (2 * 1.959964) };
+      else if (parsed.primaries.length) { primary = parsed.primaries[0]; fromTable = true; }
+      status.innerHTML = parsed.controls.length || parsed.skipped.length
+        ? T(`${negs.length} negative${poss.length ? `, ${poss.length} positive` : ""} control${parsed.controls.length === 1 ? "" : "s"} read`, `讀到 ${negs.length} 個 negative${poss.length ? `、${poss.length} 個 positive` : ""} control`)
+          + (parsed.skipped.length ? ` · <span class="text-amber-800" title="${esc(parsed.skipped.join("\n"))}">${T(`${parsed.skipped.length} row${parsed.skipped.length === 1 ? "" : "s"} not read`, `${parsed.skipped.length} 列無法讀取`)}</span>` : "")
+          + (fromTable ? ` · ${T("estimate taken from the table: ", "估計值取自表格：")}${esc(primary!.name || "—")}` : "")
+        : "";
+      if (negs.length < 2) {
+        out.innerHTML = `<p class="text-sm text-slate-600">${T("Paste at least 2 negative controls (20 or more is usual), or load the package example.", "請貼上至少 2 個 negative control（通常 20 個以上），或載入套件範例。")}</p>`;
+        plot.innerHTML = "";
+        return;
+      }
+      const r = BC.empiricalCalibration(parsed.controls, primary);
+      const mu = r.null.mean, sg = r.null.sd;
+      const few = negs.length < 10 ? `<p class="warn mt-3">${T(`Only ${negs.length} negative controls: σ is poorly estimated.`, `只有 ${negs.length} 個 negative control，σ 估計不穩。`)}</p>` : "";
+      const modelTxt = r.nPos
+        ? T(`Systematic error model from ${r.nNeg} negative and ${r.nPos} positive controls.`, `系統誤差模型由 ${r.nNeg} 個 negative 與 ${r.nPos} 個 positive control 擬合。`)
+        : T(`Constant systematic error N(μ, σ²) from ${r.nNeg} negative controls.`, `固定系統誤差 N(μ, σ²)，由 ${r.nNeg} 個 negative control 擬合。`);
+      let main = "";
+      if (primary && r.ci) {
+        const ci = r.ci;
+        main = `<p class="lbl">${T("Calibrated estimate", "校正後估計值")}${primary.name ? ` · ${esc(primary.name)}` : ""}</p>
+          <p class="big mt-1">${fr(Math.exp(ci.logRr))} <span class="text-lg font-semibold text-slate-500">(${fci(Math.exp(ci.lo), Math.exp(ci.hi))})</span></p>
+          <table class="mt-3"><thead><tr><th></th><th>${T("Estimate (95% CI)", "估計值（95% CI）")}</th><th>p</th></tr></thead><tbody>
+            <tr><td>${T("Uncalibrated", "未校正")}</td><td>${fr(Math.exp(primary.logRr))} (${fci(Math.exp(primary.logRr - 1.959964 * primary.se), Math.exp(primary.logRr + 1.959964 * primary.se))})</td><td>${fp(r.p)}</td></tr>
+            <tr><td>${T("Calibrated", "校正後")}</td><td><b>${fr(Math.exp(ci.logRr))} (${fci(Math.exp(ci.lo), Math.exp(ci.hi))})</b></td><td><b>${fp(r.calP)}</b></td></tr>
+          </tbody></table>`;
+      } else {
+        main = `<p class="text-sm text-slate-600">${T("Enter your estimate to calibrate it.", "輸入你的估計值即可校正。")}</p>`;
+      }
+      out.innerHTML = `${main}
+        <p class="mt-4 text-sm text-slate-700">${T("Systematic error: ", "系統誤差：")}μ = <b>${mu.toFixed(3)}</b> (${T("bias ×", "偏差 ×")}${fr(Math.exp(mu))}), σ = <b>${sg.toFixed(3)}</b>; ${T("expected absolute systematic error", "預期絕對系統誤差（EASE）")} <b>${r.ease.toFixed(3)}</b></p>
+        ${r.nPos ? `<p class="mt-1 text-xs text-slate-500 tabular-nums">${T("Model: ", "模型：")}${T("mean", "平均")} = ${r.model[0].toFixed(3)} + ${r.model[1].toFixed(3)}·θ, SD = ${r.model[2].toFixed(3)} + ${r.model[3].toFixed(3)}·|θ|</p>` : ""}
+        <p class="mt-1 text-xs text-slate-500">${modelTxt}</p>${few}`;
+      plot.innerHTML = funnel(parsed.controls, primary, r, Math.max(280, Math.min(900, plot.clientWidth || 720)));
+    }
+
+    // Funnel plot, as EmpiricalCalibration::plotCalibrationEffect: estimate (log x) against SE.
+    // Below the dashed line p < 0.05; inside the shaded area calibrated p < 0.05.
+    function funnel(ctrls: any[], primary: any, r: any, W = 720) {
+      const all = [...ctrls, ...(primary ? [primary] : [])];
+      const H = W < 500 ? 300 : 340, L = 44, R = 12, Tp = 70, B = 34;
+      const xmin = Math.min(0.25, ...all.map((c) => Math.exp(c.logRr) * 0.85));
+      const xmax = Math.max(10, ...all.map((c) => Math.exp(c.logRr) * 1.15));
+      const ymax = Math.max(1.5, ...all.map((c) => c.se * 1.05));
+      const lx0 = Math.log(xmin), lx1 = Math.log(xmax);
+      const X = (lv: number) => L + ((lv - lx0) / (lx1 - lx0)) * (W - L - R);
+      const Y = (se: number) => H - B - (se / ymax) * (H - B - Tp);
+      const z = 1.959964, mu = r.null.mean, sg = r.null.sd;
+      const steps = 240, xs = Array.from({ length: steps + 1 }, (_, i) => lx0 + (i / steps) * (lx1 - lx0));
+      const clampY = (se: number) => Y(Math.min(ymax, se));
+      const calArea = `M${X(lx0)},${Y(0)} ` + xs.map((lv) => `L${X(lv)},${clampY(Math.sqrt(Math.max(0, (mu - lv) ** 2 / (z * z) - sg * sg)))}`).join(" ") + ` L${X(lx1)},${Y(0)} Z`;
+      const tradLine = xs.map((lv, i) => `${i ? "L" : "M"}${X(lv)},${clampY(Math.abs(lv) / z)}`).join(" ");
+      const ticks = (W < 520 ? [0.125, 0.25, 0.5, 1, 2, 4, 10, 100] : [0.125, 0.25, 0.5, 1, 2, 4, 6, 8, 10, 20, 50, 100]).filter((t) => t >= xmin && t <= xmax);
+      const yt = [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3].filter((t) => t <= ymax);
+      const grid = ticks.map((t) => `<line x1="${X(Math.log(t))}" x2="${X(Math.log(t))}" y1="${Tp}" y2="${H - B}" stroke="var(--color-slate-200)" ${t === 1 ? 'stroke="var(--color-slate-400)" stroke-width="1.5"' : ""}/><text x="${X(Math.log(t))}" y="${H - B + 15}" text-anchor="middle">${t}</text>`).join("")
+        + yt.map((t) => `<text x="${L - 6}" y="${Y(t) + 4}" text-anchor="end">${t}</text>`).join("");
+      // the null distribution N(mu, sigma^2) as a density strip above the funnel
+      const dens = xs.map((lv) => (sg > 1e-4 ? Math.exp(-0.5 * ((lv - mu) / sg) ** 2) : Math.abs(lv - mu) < (lx1 - lx0) / steps ? 1 : 0));
+      const dTop = 14, dBot = Tp - 16;
+      const dPath = `M${X(lx0)},${dBot} ` + xs.map((lv, i) => `L${X(lv)},${dBot - dens[i] * (dBot - dTop)}`).join(" ") + ` L${X(lx1)},${dBot} Z`;
+      const tip = (c: any) => `${esc(c.name || "")} ${fr(Math.exp(c.logRr))} (${fci(Math.exp(c.logRr - z * c.se), Math.exp(c.logRr + z * c.se))})`;
+      const pts = ctrls.map((c) => {
+        const cx = X(Math.min(lx1, Math.max(lx0, c.logRr))), cy = clampY(c.se);
+        return c.trueLogRr === 0
+          ? `<circle class="pt" cx="${cx}" cy="${cy}" r="4" fill="var(--color-brand-600)" fill-opacity="0.55" stroke="#fff" stroke-width="1"><title>${tip(c)}</title></circle>`
+          : `<path class="pt" d="M${cx},${cy - 5} L${cx + 5},${cy + 4} L${cx - 5},${cy + 4} Z" fill="#d97706" fill-opacity="0.75" stroke="#fff" stroke-width="1"><title>${tip(c)} · true ${fr(Math.exp(c.trueLogRr))}</title></path>`;
+      }).join("");
+      const prim = primary ? (() => {
+        const cx = X(Math.min(lx1, Math.max(lx0, primary.logRr))), cy = clampY(primary.se);
+        return `<path d="M${cx},${cy - 7} L${cx + 7},${cy} L${cx},${cy + 7} L${cx - 7},${cy} Z" fill="var(--color-slate-900)" stroke="#fff" stroke-width="1.5"><title>${tip(primary)}</title></path>`;
+      })() : "";
+      const legend = `<div class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-600">
+          <span><svg width="10" height="10" class="inline align-[-1px]"><circle cx="5" cy="5" r="4" fill="var(--color-brand-600)" fill-opacity="0.55"/></svg> ${T("Negative control", "Negative control")}</span>
+          ${ctrls.some((c) => c.trueLogRr !== 0) ? `<span><svg width="10" height="10" class="inline align-[-1px]"><path d="M5,0 L10,9 L0,9 Z" fill="#d97706"/></svg> ${T("Positive control", "Positive control")}</span>` : ""}
+          ${primary ? `<span><svg width="12" height="12" class="inline align-[-2px]"><path d="M6,0 L12,6 L6,12 L0,6 Z" fill="var(--color-slate-900)"/></svg> ${T("Your estimate", "你的估計值")}</span>` : ""}
+          <span><svg width="14" height="10" class="inline align-[-1px]"><line x1="0" x2="14" y1="5" y2="5" stroke="var(--color-slate-500)" stroke-dasharray="3 2" stroke-width="1.5"/></svg> ${T("p = 0.05 (below: p < 0.05)", "p = 0.05（線下 p < 0.05）")}</span>
+          <span><svg width="12" height="10" class="inline align-[-1px]"><rect width="12" height="10" fill="var(--color-brand-100)"/></svg> ${T("Calibrated p < 0.05", "校正後 p < 0.05")}</span>
+        </div>`;
+      return `<svg class="bc-plot w-full" viewBox="0 0 ${W} ${H}" role="img" aria-label="Negative controls against their standard error, with the fitted null distribution">
+          <text x="${L}" y="10" style="font-weight:600;fill:var(--color-slate-600)">${TS("Systematic error N(μ, σ²)", "系統誤差 N(μ, σ²)")}</text>
+          <path d="${dPath}" fill="var(--color-brand-100)" stroke="var(--color-brand-600)" stroke-width="1.5"/>
+          <line x1="${X(mu)}" x2="${X(mu)}" y1="${dTop - 2}" y2="${dBot}" stroke="var(--color-brand-700)" stroke-width="1" stroke-dasharray="2 2"/>
+          <path d="${calArea}" fill="var(--color-brand-100)" opacity="0.8"/>
+          ${grid}
+          <path d="${tradLine}" fill="none" stroke="var(--color-slate-500)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--color-slate-400)"/>
+          ${pts}${prim}
+          <text x="${(L + W - R) / 2}" y="${H - 3}" text-anchor="middle" style="fill:var(--color-slate-600)">${TS("Estimate (HR / RR / OR, log scale)", "估計值（HR / RR / OR，對數尺度）")}</text>
+          <text transform="translate(11 ${(Tp + H - B) / 2}) rotate(-90)" text-anchor="middle" style="fill:var(--color-slate-600)">SE</text>
+        </svg>${legend}`;
+    }
+    // open on the package's own example, so the result is there before anything is typed
+    if (!table.value.trim()) table.value = EXAMPLE;
+    runNc();
+    let lastW = window.innerWidth, rsTimer = 0;
+    window.addEventListener("resize", () => {
+      if (window.innerWidth === lastW) return;
+      lastW = window.innerWidth;
+      clearTimeout(rsTimer);
+      rsTimer = window.setTimeout(() => (location.hash === "#negative-controls" ? runNc() : runQba()), 300);
+    });
+  </script>
+</BaseLayout>
