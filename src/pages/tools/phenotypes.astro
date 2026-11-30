@@ -143,7 +143,7 @@ const others = (v: Validation) =>
 
     {groups.map((g) => (
       <section id={g.key} class="ph-section mt-10" data-ph-section={g.key}>
-        <h2 class="text-xl font-extrabold text-slate-900">
+        <h2 class="text-2xl font-black text-brand-700 border-b-2 border-brand-600 pb-1.5">
           <span class="l-en">{g.en}</span><span class="l-zh">{g.zh}</span>
           <span class="ml-1 text-base font-semibold text-slate-500" data-ph-count={g.key}>{g.items.length}</span>
         </h2>
@@ -319,6 +319,10 @@ const others = (v: Validation) =>
     .ph-table td:nth-child(1) { width: 15%; }
     .ph-table td:nth-child(2) { width: 34%; }
     .ph-table .ph-num { white-space: normal; }
+    /* Lines inside a cell (codes, rule, setting, note): one line height and a gap between
+       them, so the small grey and amber lines do not crowd the main text. */
+    .ph-table td > .block + .block, .ph-table td > .block + .ph-clamp { margin-top: 0.45rem; }
+    .ph-table td .text-xs { line-height: 1.45; }
     .ph-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.02em; color: var(--color-brand-700); border: 1px solid currentColor; border-radius: 3px; padding: 0 3px; line-height: 14px; vertical-align: 1px; }
     .ph-tag9 { color: var(--color-slate-500); }
     .ph-entry:not(.show-all) tr.ph-extra { display: none; }

@@ -69,6 +69,11 @@ const personSchema = {
 <html lang="en" data-title-en={title} data-title-zh={titleZh} data-desc-en={description} data-desc-zh={descriptionZh}>
   <head>
     <meta charset="UTF-8" />
+    <!-- Inter, the site's typeface, with every weight from 400 to 900: without it the
+         browser falls back to a system font whose bold weights look thin. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
