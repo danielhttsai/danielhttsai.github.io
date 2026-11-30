@@ -383,6 +383,7 @@ export const PHENOTYPES: Record<"indications" | "exposures" | "outcomes" | "popu
     { name: "COPD exacerbation", area: "resp" },
     { name: "Congenital heart defects", area: "preg" },
     { name: "Stillbirth", area: "preg" },
+    { name: "Aortic dissection", area: "cv" },
   ],
   // Special populations (not diseases). Pregnancy, mother-infant linkage and TB contact stay in
   // `indications` for the builders and are moved to this section by SECTION_OF below.

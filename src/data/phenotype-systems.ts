@@ -4648,13 +4648,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
  },
  "Venous thromboembolism / pulmonary embolism": {
   "icd10": {
-   "codes": "I260, I269, O880, O882, O888, T790, T791 (any diagnosis field, DPC Format 1)",
+   "codes": "I26.0, I26.9",
    "kind": "validation",
-   "label": "validated in DPC, Japan (Kuwauchi 2024)",
-   "labelZh": "於 DPC（Japan）驗證（Kuwauchi 2024）",
-   "short": "Kuwauchi 2024",
-   "doi": "10.2188/jea.JE20220360",
-   "pmid": "37088553"
+   "label": "validated in DPC, Japan (Kishikawa 2026)",
+   "labelZh": "於 DPC（Japan）驗證（Kishikawa 2026）",
+   "short": "Kishikawa 2026",
+   "doi": "10.1536/ihj.25-444",
+   "pmid": "41621909"
   },
   "icd9cm": {
    "codes": "453.8 (DVT); 415.1 (PE)",
@@ -4666,31 +4666,31 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "pmid": "28468786"
   },
   "icd10cm": {
-   "codes": "I260, I269, O880, O882, O888, T790, T791 (any diagnosis field, DPC Format 1)",
+   "codes": "I26.0, I26.9",
    "kind": "rule",
    "label": "ICD-10 codes; ICD-10-CM keeps these categories, so match by prefix",
    "labelZh": "ICD-10 代碼；ICD-10-CM 沿用相同類目，以字首比對"
   },
   "kcd": {
-   "codes": "I260, I269, O880, O882, O888, T790, T791 (any diagnosis field, DPC Format 1)",
+   "codes": "I26.0, I26.9",
    "kind": "rule",
    "label": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
    "labelZh": "ICD-10 代碼；KCD 另有韓國細分碼，以字首比對"
   },
   "icd10tm": {
-   "codes": "I260, I269, O880, O882, O888, T790, T791 (any diagnosis field, DPC Format 1)",
+   "codes": "I26.0, I26.9",
    "kind": "rule",
    "label": "ICD-10 codes; ICD-10-TM adds Thai 5th–6th characters, so match by prefix",
    "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
   },
   "medis": {
-   "codes": "I260, I269, O880, O882, O888, T790, T791 (any diagnosis field, DPC Format 1)",
+   "codes": "I26.0, I26.9",
    "kind": "validation",
-   "label": "validated in DPC, Japan (Kuwauchi 2024)",
-   "labelZh": "於 DPC（Japan）驗證（Kuwauchi 2024）",
-   "short": "Kuwauchi 2024",
-   "doi": "10.2188/jea.JE20220360",
-   "pmid": "37088553"
+   "label": "validated in DPC, Japan (Kishikawa 2026)",
+   "labelZh": "於 DPC（Japan）驗證（Kishikawa 2026）",
+   "short": "Kishikawa 2026",
+   "doi": "10.1536/ihj.25-444",
+   "pmid": "41621909"
   },
   "read": {
    "codes": "G401.00,G401.12,G401000,G401100,G402.00,G80..00,G800.12,G800300,G800400,G801.00,G801.11,G801.12,G801.13,G801500,G801600,G801700,G801800,G801900,G801a00,G801b00,G801c00,G801d00,G801e00,G801f00,G801g00,G801h00,G801j00,G801z00,G802.00,G802000,G80y.00,G80y.11,G80y400,G80y500,G80y600,G80y700,G80y800,G80yz00,G80z.00,G80z100,G80zz00,G82..00,L096400,L413.00-L413z00,L414.00,L414.11,L414.12,L43..00-L43zz00,Sp12200,Zv12800,Zv12811,Zv12900,14a8.12,14a8100",
@@ -6470,6 +6470,51 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "short": "Nduaguba 2023",
    "doi": "10.1007/s40264-023-01287-3",
    "pmid": "37043168"
+  }
+ },
+ "Aortic dissection": {
+  "icd10": {
+   "codes": "I71.0",
+   "kind": "validation",
+   "label": "validated in DPC, Japan (Kishikawa 2026)",
+   "labelZh": "於 DPC（Japan）驗證（Kishikawa 2026）",
+   "short": "Kishikawa 2026",
+   "doi": "10.1536/ihj.25-444",
+   "pmid": "41621909"
+  },
+  "icd9cm": {
+   "codes": "441.0x",
+   "kind": "map",
+   "label": "mapped with CMS GEMs 2018, not validated",
+   "labelZh": "以 CMS GEMs 2018 對照，未經驗證",
+   "url": "https://www.cms.gov/Medicare/Coding/ICD10/2018-ICD-10-CM-and-GEMs"
+  },
+  "icd10cm": {
+   "codes": "I71.0",
+   "kind": "rule",
+   "label": "ICD-10 codes; ICD-10-CM keeps these categories, so match by prefix",
+   "labelZh": "ICD-10 代碼；ICD-10-CM 沿用相同類目，以字首比對"
+  },
+  "kcd": {
+   "codes": "I71.0",
+   "kind": "rule",
+   "label": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "labelZh": "ICD-10 代碼；KCD 另有韓國細分碼，以字首比對"
+  },
+  "icd10tm": {
+   "codes": "I71.0",
+   "kind": "rule",
+   "label": "ICD-10 codes; ICD-10-TM adds Thai 5th–6th characters, so match by prefix",
+   "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
+  },
+  "medis": {
+   "codes": "I71.0",
+   "kind": "validation",
+   "label": "validated in DPC, Japan (Kishikawa 2026)",
+   "labelZh": "於 DPC（Japan）驗證（Kishikawa 2026）",
+   "short": "Kishikawa 2026",
+   "doi": "10.1536/ihj.25-444",
+   "pmid": "41621909"
   }
  },
  "Pregnancy": {
