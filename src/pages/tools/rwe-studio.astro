@@ -123,9 +123,53 @@ const DESIGNS = [
           <button data-demo="cco" type="button" class="text-brand-700 font-semibold hover:underline">case-crossover</button>
           <span class="mx-1 text-slate-300">·</span>
           <button data-demo="overlap" type="button" class="text-rose-700 font-semibold hover:underline">a cohort that should not be analysed</button>
+          <span class="mx-1 text-slate-300">·</span>
+          <button id="syn_demo" type="button" class="text-amber-700 font-semibold hover:underline">synthetic NHIRD cohort (SGLT2i vs DPP-4i)</button>
         </span>
       </div>
       <div id="demonote" class="hidden mt-3 rounded-xl border border-brand-200 bg-brand-50/60 p-3 text-xs text-slate-700"></div>
+
+      <!-- Synthetic NHIRD database: generator runs in a Web Worker (public/tools/synth/) -->
+      <details id="synth" class="mt-4 rounded-xl border border-amber-200 bg-amber-50/50 p-4" data-worker={`${base}/tools/synth/nhird-synth-worker.js?v=1`}>
+        <summary class="cursor-pointer text-sm font-semibold text-slate-800">
+          <span class="l-en">Synthetic NHIRD database, for dry runs</span><span class="l-zh">模擬 NHIRD 資料庫（正式分析前試跑用）</span>
+        </summary>
+        <p class="mt-2 text-xs text-slate-600">
+          <span class="l-en">Claims in the NHIRD data-dictionary layout with real NHI drug codes, plus OMOP CDM. The true SGLT2i vs DPP-4i hazard ratio for hospitalised heart failure is planted, so an analysis can check it recovers it. All simulated.</span>
+          <span class="l-zh">依 NHIRD 資料字典欄位產生的申報檔，使用真實健保藥品代碼，另附 OMOP CDM。已預先埋入 SGLT2i 對 DPP-4i 的心衰竭住院真實 HR，可檢查分析能否找回。全部為模擬資料。</span>
+        </p>
+        <div class="mt-3 grid gap-2 grid-cols-2 sm:grid-cols-4 text-xs">
+          <label class="block"><span class="text-slate-600"><span class="l-en">People</span><span class="l-zh">人數</span></span>
+            <input id="syn_n" type="number" min="500" max="50000" step="500" value="5000" class="mt-0.5 w-full rounded border border-slate-300 p-1.5" /></label>
+          <label class="block"><span class="text-slate-600"><span class="l-en">Seed</span><span class="l-zh">亂數種子</span></span>
+            <input id="syn_seed" type="number" min="1" max="4294967295" step="1" value="20261130" class="mt-0.5 w-full rounded border border-slate-300 p-1.5" /></label>
+          <label class="block"><span class="text-slate-600"><span class="l-en">From year</span><span class="l-zh">起始年</span></span>
+            <input id="syn_y0" type="number" min="2008" max="2023" value="2014" class="mt-0.5 w-full rounded border border-slate-300 p-1.5" /></label>
+          <label class="block"><span class="text-slate-600"><span class="l-en">To year</span><span class="l-zh">結束年</span></span>
+            <input id="syn_y1" type="number" min="2017" max="2025" value="2021" class="mt-0.5 w-full rounded border border-slate-300 p-1.5" /></label>
+          <label class="block"><span class="text-slate-600"><span class="l-en">True HR</span><span class="l-zh">真實 HR</span></span>
+            <input id="syn_hr" type="number" min="0.1" max="5" step="0.05" value="0.70" class="mt-0.5 w-full rounded border border-slate-300 p-1.5" /></label>
+          <label class="block"><span class="text-slate-600"><span class="l-en">Confounding</span><span class="l-zh">干擾強度</span></span>
+            <select id="syn_conf" class="mt-0.5 w-full rounded border border-slate-300 p-1.5 bg-white">
+              <option value="0">none / 無</option><option value="1" selected>moderate / 中等</option><option value="2">strong / 強</option>
+            </select></label>
+          <label class="block col-span-2"><span class="text-slate-600"><span class="l-en">Field layout</span><span class="l-zh">欄位版本</span></span>
+            <select id="syn_layout" class="mt-0.5 w-full rounded border border-slate-300 p-1.5 bg-white">
+              <option value="legacy" selected>HWDC legacy (ICD9CM_1, DRUG_NO…)</option>
+              <option value="post20250624">HWDC 2025-06-24 (ICD9CM_CODE, ORDER_CODE…)</option>
+            </select></label>
+        </div>
+        <label class="mt-2 flex items-center gap-1.5 text-xs text-slate-700"><input id="syn_omop" type="checkbox" checked />
+          <span class="l-en">Also export OMOP CDM v5.4</span><span class="l-zh">同時輸出 OMOP CDM v5.4</span></label>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <button id="syn_zip" type="button" class="bg-brand-700 text-white hover:bg-brand-800 font-semibold px-3 py-1.5 rounded-lg text-xs">
+            <span class="l-en">⬇ Generate zip (CSV + SAS)</span><span class="l-zh">⬇ 產生 zip（CSV + SAS）</span></button>
+          <button id="syn_load" type="button" class="bg-white border border-brand-700 text-brand-700 hover:bg-brand-50 font-semibold px-3 py-1.5 rounded-lg text-xs">
+            <span class="l-en">Load its cohort here</span><span class="l-zh">把世代載入這裡</span></button>
+        </div>
+        <div id="syn_bar" class="hidden mt-3 h-1.5 w-full rounded bg-amber-100 overflow-hidden"><div class="h-full bg-amber-500 transition-all" style="width:0%"></div></div>
+        <p id="syn_msg" class="mt-2 text-xs text-slate-600" aria-live="polite"></p>
+      </details>
     </div>
 
     <!-- Summary + profile -->
@@ -4543,5 +4587,66 @@ const DESIGNS = [
     });
     $("dlreport").addEventListener("click", () => { dl(new Blob([buildReport(readQ())], { type: "text/markdown;charset=utf-8" }), DATA.name + "-report.md"); });
     $("dlreportword").addEventListener("click", async () => { const b = await buildReportDocx(readQ()); if (b) dl(b, DATA.name + "-report.docx"); });
+  </script>
+
+  <script is:inline>
+    // ── Synthetic NHIRD database ─────────────────────────────────────────────
+    // The generator lives in public/tools/synth/ and runs in a Web Worker: a
+    // default draw is several hundred MB of CSV before compression. Uses $, dl,
+    // setData, setMsg and the parser state from the main script above.
+    (() => {
+      const box = $("synth"); if (!box) return;
+      const bi = (en, zh) => "<span class='l-en'>" + en + "</span><span class='l-zh'>" + zh + "</span>";
+      const msg = (html, bad) => { const m = $("syn_msg"); m.innerHTML = html; m.className = "mt-2 text-xs " + (bad ? "text-rose-700" : "text-slate-600"); };
+      const bar = (f) => { $("syn_bar").classList.toggle("hidden", f === null); if (f !== null) $("syn_bar").firstElementChild.style.width = Math.round(f * 100) + "%"; };
+      const opts = () => ({
+        n: +$("syn_n").value, seed: +$("syn_seed").value, startYear: +$("syn_y0").value, endYear: +$("syn_y1").value,
+        trueHR: +$("syn_hr").value, confounding: +$("syn_conf").value, layout: $("syn_layout").value, omop: $("syn_omop").checked,
+      });
+      let busy = null;
+      function run(zip) {
+        if (busy) return;
+        const o = opts();
+        const w = new Worker(box.getAttribute("data-worker"));
+        busy = w; [$("syn_zip"), $("syn_load")].forEach((b) => { b.disabled = true; b.classList.add("opacity-60"); });
+        const t0 = Date.now();
+        const done = () => { w.terminate(); busy = null; [$("syn_zip"), $("syn_load")].forEach((b) => { b.disabled = false; b.classList.remove("opacity-60"); }); };
+        bar(0); msg(bi("Generating " + o.n.toLocaleString() + " people…", "產生 " + o.n.toLocaleString() + " 人中…"));
+        w.onmessage = (e) => {
+          const d = e.data;
+          if (d.type === "progress") { bar(d.done / d.total); msg(bi("Generating… " + d.done.toLocaleString() + " / " + d.total.toLocaleString() + " people", "產生中… " + d.done.toLocaleString() + " / " + d.total.toLocaleString() + " 人")); return; }
+          done(); bar(null);
+          if (d.type === "error") { msg(bi("Could not generate: " + d.message, "無法產生：" + d.message), true); return; }
+          const s = d.summary, sec = Math.round((Date.now() - t0) / 1000);
+          const line = bi(
+            "Cohort: SGLT2i " + s.sglt2i.n + " (" + s.sglt2i.events + " events), DPP-4i " + s.dpp4i.n + " (" + s.dpp4i.events + " events). Crude rate ratio " + s.crudeIRR + "; planted HR " + o.trueHR.toFixed(2) + ".",
+            "世代：SGLT2i " + s.sglt2i.n + " 人（" + s.sglt2i.events + " 事件），DPP-4i " + s.dpp4i.n + " 人（" + s.dpp4i.events + " 事件）。粗率比 " + s.crudeIRR + "；真實 HR " + o.trueHR.toFixed(2) + "。");
+          if (zip) {
+            dl(d.blob, d.name);
+            msg(bi("Downloaded " + d.name + " (" + (d.blob.size / 1e6).toFixed(1) + " MB, " + sec + " s). ", "已下載 " + d.name + "（" + (d.blob.size / 1e6).toFixed(1) + " MB，" + sec + " 秒）。") + line);
+          } else {
+            const rows = d.cohort.map((c) => ({
+              patient_id: c.patient_id, index_date: c.index_date, sglt2i_drug: c.sglt2i, age: c.age, male: c.male, prior_hf: c.prior_hf, ckd: c.ckd, ihd: c.ihd, af: c.af,
+              prior_hosp: c.prior_hosp, op_visit_days: c.op_visit_days, followup_days: c.followup_days, hhf_outcome: c.hhf, event_date: c.event_date || null,
+            }));
+            const cols = ["patient_id", "index_date", "sglt2i_drug", "age", "male", "prior_hf", "ckd", "ihd", "af", "prior_hosp", "op_visit_days", "followup_days", "hhf_outcome", "event_date"];
+            WB = null; SHEETS = []; SPLITINFO = null; CBWB = null; CODEBOOK = {}; CBINFO = null;
+            STRUCT = Object.assign({}, STRUCT, { sheet: "", headerRow: 0, split: false, yes: {} });
+            setData(cols, rows, "synthetic-nhird-seed" + o.seed);
+            setMsg("");
+            $("demonote").classList.remove("hidden");
+            $("demonote").innerHTML = "<strong>" + bi("Simulated cohort, derived from the synthetic claims.", "模擬世代，由模擬申報檔推得。") + "</strong> " + line + " " +
+              bi("Map <code>sglt2i_drug</code>, <code>followup_days</code> and <code>hhf_outcome</code>, adjust for the other columns, and the adjusted HR should land near the planted one.",
+                 "對應 <code>sglt2i_drug</code>、<code>followup_days</code>、<code>hhf_outcome</code>，以其餘欄位校正，校正後 HR 應接近真實值。");
+            msg(line);
+          }
+        };
+        w.onerror = (e) => { done(); bar(null); msg(bi("Could not start the generator: " + (e.message || "worker error"), "無法啟動產生器：" + (e.message || "worker 錯誤")), true); };
+        w.postMessage({ opts: o, zip });
+      }
+      $("syn_zip").addEventListener("click", () => run(true));
+      $("syn_load").addEventListener("click", () => run(false));
+      $("syn_demo").addEventListener("click", () => { box.open = true; run(false); });
+    })();
   </script>
 </BaseLayout>
