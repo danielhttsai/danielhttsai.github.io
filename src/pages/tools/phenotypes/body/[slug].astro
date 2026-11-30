@@ -1,0 +1,12 @@
+---
+// One entry's opened body, as an HTML fragment for the library page to fetch.
+import PhenotypeEntryBody from "../../../../components/PhenotypeEntryBody.astro";
+import { PHENOTYPES } from "../../../../data/phenotypes";
+export function getStaticPaths() {
+  const slugOf = (name: string) =>
+    name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return Object.values(PHENOTYPES).flat().filter((p) => p.section).map((p) => ({ params: { slug: slugOf(p.name) }, props: { p } }));
+}
+const { p } = Astro.props;
+---
+<PhenotypeEntryBody p={p} />

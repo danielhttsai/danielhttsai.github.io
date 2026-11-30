@@ -83,10 +83,17 @@ const linkify = (s: string) =>
   esc(s)
     .replace(/\b(10\.\d{4,9}\/[^\s;,)]+[^\s;,.)])/g, '<a href="https://doi.org/$1" target="_blank" rel="noopener">$1</a>')
     .replace(/\bPMID:? ?(\d{6,9})\b/g, '<a href="https://pubmed.ncbi.nlm.nih.gov/$1/" target="_blank" rel="noopener">PMID $1</a>');
-const rowHay = (r: Row) => Object.entries(r).filter(([k, v]) => typeof v === "string" && !["cite", "setting", "url"].includes(k)).map(([, v]) => v).join(" ");
-const haystack = (p: Phenotype) =>
-  [p.name, p.codes, p.definition, p.notes, ...(p.atc ?? []), ...(p.roles ?? []), ...rowsOf(p).map(rowHay),
+// Search text: compact, unique words only (the bodies are fetched on demand, so the words that
+// matter for finding an entry are kept here: its names, every system's codes, the databases,
+// first authors and the algorithm wording).
+const rowHay = (r: Row) => [r.db, r.country, (r as Validation).appliedTo, r.short, (r as Validation).icd10, (r as Validation).icd9,
+  (r as Validation).codes, (r as Validation).rule, (r as Validation).sys].filter(Boolean).join(" ");
+const haystack = (p: Phenotype) => {
+  const text = [p.name, p.codes, p.definition, p.notes, ...(p.atc ?? []), ...(p.roles ?? []), ...rowsOf(p).map(rowHay),
     ...Object.values(p.systems ?? {}).map((c) => c.codes ?? "")].filter(Boolean).join(" ").toLowerCase();
+  return [...new Set(text.split(/[\s,;()]+/).filter((w) => w.length > 1))].join(" ");
+};
+const dbKeys = (p: Phenotype) => [...new Set(rowsOf(p).flatMap((r) => [`${r.country}|${r.db}`, (r as Validation).appliedKey].filter(Boolean)))].join(";");
 // Long lists show the first few studies (key databases first) and a button for the rest; a
 // country or database filter shows every match.
 const SHOW = 4;
@@ -117,7 +124,7 @@ const sysCss = SYS.map((s) => `[data-ph-root][data-cs="${s.id}"] .cs-${s.id}{dis
     descriptionZh={`${total} 組定義，涵蓋 ICD-10、ICD-9-CM 等編碼系統，附 ${nStudies} 篇驗證研究。`}
   />
 
-  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10" data-ph-root data-cs="icd10">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10" data-ph-root data-cs="icd10" data-base={`${base}/tools/phenotypes`}>
     <a class="text-sm text-brand-700 hover:underline font-semibold" href={`${base}/tools`}>← <span class="l-en">RWE Tools</span><span class="l-zh">RWE 工具</span></a>
 
     <div class="mt-6 sticky top-16 z-10 bg-white/95 backdrop-blur py-3 border-b border-slate-200">
@@ -212,7 +219,7 @@ const sysCss = SYS.map((s) => `[data-ph-root][data-cs="${s.id}"] .cs-${s.id}{dis
                 const has = Object.keys(syss).join(" ");
                 const ohdsi = Object.keys(syss).some((k) => ["icd10", "icd9cm", "read", "ctv3", "icpc2", "atc", "rxnorm"].includes(k)) || (p.ohdsi ?? []).length > 0;
                 return (
-                  <li id={slugOf(p.name)} class="ph-entry" data-ph-entry data-roles={(p.roles ?? []).join(" ")} data-hay={haystack(p)}>
+                  <li id={slugOf(p.name)} class="ph-entry" data-ph-entry data-roles={(p.roles ?? []).join(" ")} data-dbs={dbKeys(p)} data-hay={haystack(p)}>
                     <details class="ph-d" data-ph-d>
                     <summary class="ph-sum py-3.5 cursor-pointer">
                     <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -224,179 +231,9 @@ const sysCss = SYS.map((s) => `[data-ph-root][data-cs="${s.id}"] .cs-${s.id}{dis
                       {tier === "highImpact" && <span class="text-[11px] font-bold tracking-wide text-amber-700"><span class="l-en uppercase">Not validated · used in a study</span><span class="l-zh">未經驗證 · 已有研究使用</span></span>}
                       {tier === "none" && <span class="text-[11px] font-bold tracking-wide text-slate-500"><span class="l-en uppercase">Not validated</span><span class="l-zh">未經驗證</span></span>}
                     </div>
-                    <div class="ph-preview mt-1 text-[13px] text-slate-500 font-mono" data-has={has}>
-                      {Object.entries(syss).map(([k, c]) => <span class={`cs cs-${k}`}>{c.codes ? preview(c) : <><span class="l-en">{preview(c)}</span><span class="l-zh">{previewZh(c)}</span></>}</span>)}
-                      <span class="cs-fallback">{kindOf(p) === "other" || !nat ? (p.codes ?? "") : preview(nat)}</span>
-                    </div>
+                    <div class="ph-preview mt-1 text-[13px] text-slate-500 font-mono"><span class="block" data-ph-prev>{kindOf(p) === "other" || !nat ? (p.codes ?? "") : preview(nat)}</span></div>
                     </summary>
-                    <div class="pb-5">
-                    <div class="ph-sysblock" data-has={has}>
-                      {Object.entries(syss).map(([k, c]) => (
-                        <div class={`cs cs-${k}`}>
-                          <p class="text-sm leading-relaxed"><span class="ph-tag">{sysLabel[k] ?? k}</span> {c.codes ? <span class="font-mono text-[13px] text-slate-800 break-words">{c.codes}</span> : c.url ? <a class="ph-link" href={c.url} target="_blank" rel="noopener"><span class="l-en">{c.n ? `${c.n} codes: open the list` : "open the list"}</span><span class="l-zh">{c.n ? `${c.n} 個代碼：開啟清單` : "開啟清單"}</span></a> : null}</p>
-                          <p class="mt-0.5 text-xs text-slate-500">{srcHref(c) ? <a class="hover:text-brand-700 hover:underline" href={srcHref(c)} target="_blank" rel="noopener"><span class="l-en">{c.label}</span><span class="l-zh">{c.labelZh}</span></a> : <><span class="l-en">{c.label}</span><span class="l-zh">{c.labelZh}</span></>}{c.note && <span class="block">{c.note}</span>}</p>
-                        </div>
-                      ))}
-                      <p class="cs-fallback text-xs text-slate-500">
-                        {(kindOf(p) === "other") ? null : <><span class="l-en">No codes in this coding system yet.</span><span class="l-zh">此編碼系統尚無代碼。</span></>}
-                      </p>
-                    </div>
-                    {p.codes && <p class={`text-sm text-slate-700 leading-relaxed font-mono break-words${syss.icd10?.kind === "library" ? " ph-libcodes" : ""}`}>{p.codes}</p>}
-                    {p.definition && <p class="text-sm text-slate-700 leading-relaxed">{p.definition}</p>}
-                    {p.notes && p.notes.trim() && (p.notesZh
-                      ? <p class="text-sm text-slate-500 leading-relaxed"><span class="l-en" set:html={linkify(p.notes)} /><span class="l-zh" set:html={linkify(p.notesZh)} /></p>
-                      : <p class="text-sm text-slate-500 leading-relaxed" set:html={linkify(p.notes)} />)}
-                    {(p.links ?? []).length > 0 && (
-                      <p class="text-sm text-slate-500"><span class="l-en">See also: </span><span class="l-zh">另見：</span>
-                        {(p.links ?? []).map((l, i) => (<>{i > 0 && " · "}<a class="ph-link" href={`#${slugOf(l)}`}>{l}</a></>))}
-                      </p>
-                    )}
-
-                    {vs.length > 0 && (
-                      <table class="ph-table">
-                        <thead>
-                          <tr>
-                            <th><span class="l-en">Database</span><span class="l-zh">資料庫</span></th>
-                            <th><span class="l-en">Algorithm as validated</span><span class="l-zh">驗證的演算法</span></th>
-                            <th><span class="l-en">Reference standard</span><span class="l-zh">參考標準</span></th>
-                            <th>PPV</th>
-                            <th><span class="l-en">Sensitivity, other</span><span class="l-zh">敏感度及其他</span></th>
-                            <th><span class="l-en">Study</span><span class="l-zh">研究</span></th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {vs.map((v, i) => (
-                            <tr data-ph-row data-key={`${v.country}|${v.db}`} data-key2={v.appliedKey} data-country={v.country} data-country2={v.appliedKey?.split("|")[0]} class={i >= SHOW ? "ph-extra" : undefined}>
-                              <td data-th="">
-                                <b class="text-slate-900">{v.db}</b>
-                                <span class="block text-xs text-slate-500">{[v.country, v.period].filter(Boolean).join(" · ")}</span>
-                                {v.appliedTo && <span class="block text-xs text-brand-700"><span class="l-en">{v.appliedTo}</span><span class="l-zh">{v.appliedToZh ?? v.appliedTo}</span></span>}
-                              </td>
-                              <td data-th="Algorithm" data-th-zh="演算法">
-                                {v.icd10 && <span class="block"><span class="ph-tag">ICD-10</span> <span class="font-mono text-[12.5px] break-words">{v.icd10}</span></span>}
-                                {v.icd9 && <span class="block"><span class="ph-tag ph-tag9">ICD-9-CM</span> <span class="font-mono text-[12.5px] break-words">{v.icd9}</span></span>}
-                                {v.sys && v.codes && <span class="block"><span class="ph-tag ph-tag9">{v.sys}</span> <span class="ph-clamp font-mono text-[12.5px] break-words" data-ph-clamp>{v.codes}</span></span>}
-                                {v.rule && <span class="block">{v.rule}</span>}
-                                {(v.setting || v.n) && <span class="ph-clamp block text-xs text-slate-500" data-ph-clamp>{[v.setting, v.n && `n: ${v.n}`].filter(Boolean).join(" · ")}</span>}
-                                {v.note && <span class="block text-xs text-amber-800"><span class="l-en">{v.note}</span><span class="l-zh">{v.noteZh ?? v.note}</span></span>}
-                              </td>
-                              <td data-th="Reference" data-th-zh="參考標準">{v.ref ?? "—"}</td>
-                              <td data-th="PPV" data-th-zh="PPV" class="ph-num">{v.ppv ?? "—"}</td>
-                              <td data-th="Sensitivity" data-th-zh="敏感度" class="ph-num">
-                                {v.sens ?? (others(v).length ? "" : "—")}
-                                {others(v).map((o) => <span class="block text-xs text-slate-500">{o}</span>)}
-                              </td>
-                              <td data-th="Study" data-th-zh="研究">
-                                {v.doi ? <a class="ph-link" href={`https://doi.org/${v.doi}`} target="_blank" rel="noopener" title={v.cite}>{v.short}</a> : <span title={v.cite}>{v.short}</span>}
-                                {v.pmid && <a class="block text-xs text-slate-500 hover:text-brand-700" href={`https://pubmed.ncbi.nlm.nih.gov/${v.pmid}/`} target="_blank" rel="noopener">PMID {v.pmid}</a>}
-                                {v.abstractOnly && <span class="block text-xs text-slate-500"><span class="l-en">from abstract</span><span class="l-zh">僅依摘要</span></span>}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    )}
-                    {vs.length > SHOW && (
-                      <button type="button" data-ph-more class="text-xs font-semibold text-brand-700 hover:underline">
-                        <span class="l-en">Show all {vs.length} studies</span><span class="l-zh">顯示全部 {vs.length} 篇</span>
-                      </button>
-                    )}
-
-                    {pvs.length > 0 && (
-                      <details class="ph-refs" open={vs.length === 0 ? true : undefined}>
-                        <summary class="text-xs font-semibold text-slate-500 hover:text-brand-700 cursor-pointer"><span class="l-en">PheValuator estimates ({pvs.length})</span><span class="l-zh">PheValuator 估計（{pvs.length}）</span></summary>
-                        <table class="ph-table ph-pv mt-1">
-                          <thead>
-                            <tr>
-                              <th><span class="l-en">Database</span><span class="l-zh">資料庫</span></th>
-                              <th><span class="l-en">Cohort definition</span><span class="l-zh">世代定義</span></th>
-                              <th><span class="l-en">Sens.</span><span class="l-zh">敏感度</span></th>
-                              <th><span class="l-en">Spec.</span><span class="l-zh">特異度</span></th>
-                              <th>PPV</th>
-                              <th><span class="l-en">Source</span><span class="l-zh">來源</span></th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {pvs.map((x) => (
-                              <tr data-ph-row data-key={`${x.country}|${x.db}`} data-country={x.country}>
-                                <td data-th=""><b class="text-slate-900">{x.db}</b><span class="block text-xs text-slate-500">{x.country}</span></td>
-                                <td data-th="Cohort" data-th-zh="世代"><span class="ph-clamp block" data-ph-clamp>{x.cohort}</span></td>
-                                <td data-th="Sens." data-th-zh="敏感度" class="ph-num">{x.sens ?? "—"}</td>
-                                <td data-th="Spec." data-th-zh="特異度" class="ph-num">{x.spec ?? "—"}</td>
-                                <td data-th="PPV" data-th-zh="PPV" class="ph-num">{x.ppv ?? "—"}</td>
-                                <td data-th="Source" data-th-zh="來源">{x.doi ? <a class="ph-link" href={`https://doi.org/${x.doi}`} target="_blank" rel="noopener">{x.short}</a> : x.url ? <a class="ph-link" href={x.url} target="_blank" rel="noopener">{x.short}</a> : x.short}</td>
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </details>
-                    )}
-
-                    {hs.length > 0 && (
-                      <table class="ph-table">
-                        <thead>
-                          <tr>
-                            <th><span class="l-en">Database</span><span class="l-zh">資料庫</span></th>
-                            <th><span class="l-en">Definition as used</span><span class="l-zh">使用的定義</span></th>
-                            <th><span class="l-en">Journal</span><span class="l-zh">期刊</span></th>
-                            <th><span class="l-en">Study</span><span class="l-zh">研究</span></th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {hs.map((h) => (
-                            <tr data-ph-row data-key={`${h.country}|${h.db}`} data-country={h.country}>
-                              <td data-th="">
-                                <b class="text-slate-900">{h.db}</b>
-                                <span class="block text-xs text-slate-500">{[h.country, h.period].filter(Boolean).join(" · ")}</span>
-                              </td>
-                              <td data-th="Definition" data-th-zh="定義">
-                                {h.icd10 && <span class="block"><span class="ph-tag">ICD-10</span> <span class="font-mono text-[12.5px] break-words">{h.icd10}</span></span>}
-                                {h.icd9 && <span class="block"><span class="ph-tag ph-tag9">ICD-9-CM</span> <span class="font-mono text-[12.5px] break-words">{h.icd9}</span></span>}
-                                {h.rule && <span class="block">{h.rule}</span>}
-                                {h.setting && <span class="ph-clamp block text-xs text-slate-500" data-ph-clamp>{h.setting}</span>}
-                              </td>
-                              <td data-th="Journal" data-th-zh="期刊">{h.journal}</td>
-                              <td data-th="Study" data-th-zh="研究">
-                                {h.doi ? <a class="ph-link" href={`https://doi.org/${h.doi}`} target="_blank" rel="noopener" title={h.cite}>{h.short}</a> : <span title={h.cite}>{h.short}</span>}
-                                {h.pmid && <a class="block text-xs text-slate-500 hover:text-brand-700" href={`https://pubmed.ncbi.nlm.nih.gov/${h.pmid}/`} target="_blank" rel="noopener">PMID {h.pmid}</a>}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    )}
-
-                    {(Object.keys(syss).length > 1 || ohdsi) && (
-                      <details class="ph-refs">
-                        <summary class="text-xs font-semibold text-slate-500 hover:text-brand-700 cursor-pointer"><span class="l-en">All coding systems ({Object.keys(syss).length}) · OHDSI</span><span class="l-zh">所有編碼系統（{Object.keys(syss).length}）· OHDSI</span></summary>
-                        <dl class="mt-1 text-xs text-slate-600 space-y-1.5">
-                          {Object.entries(syss).map(([k, c]) => (
-                            <div><dt class="inline font-bold">{sysLabel[k] ?? k}: </dt><dd class="inline"><span class="l-en">{c.label}</span><span class="l-zh">{c.labelZh}</span></dd></div>
-                          ))}
-                          {ohdsi && (
-                            <div><dt class="inline font-bold">OHDSI: </dt><dd class="inline">
-                              <a class="ph-link" href={`${base}/tools/phenotypes/ohdsi/${slugOf(p.name)}.json`} target="_blank" rel="noopener"><span class="l-en">source codes per vocabulary (JSON)</span><span class="l-zh">各詞彙表來源代碼（JSON）</span></a>
-                              {(p.ohdsi ?? []).map((c) => <> · <a class="ph-link" href={c.json} target="_blank" rel="noopener">{`Phenotype Library ${c.id}`}</a></>)}
-                            </dd></div>
-                          )}
-                        </dl>
-                      </details>
-                    )}
-
-                    {refs.length > 0 && (
-                      <details class="ph-refs">
-                        <summary class="text-xs font-semibold text-slate-500 hover:text-brand-700 cursor-pointer"><span class="l-en">References ({refs.length})</span><span class="l-zh">參考文獻（{refs.length}）</span></summary>
-                        <ol class="mt-1 list-decimal pl-5 text-xs text-slate-600 leading-relaxed space-y-1">
-                          {refs.map((r) => (
-                            <li>
-                              {r.cite}
-                              {r.doi && <> doi:<a class="ph-link" href={`https://doi.org/${r.doi}`} target="_blank" rel="noopener">{r.doi}</a></>}
-                              {r.pmid && <> PMID <a class="ph-link" href={`https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`} target="_blank" rel="noopener">{r.pmid}</a></>}
-                            </li>
-                          ))}
-                        </ol>
-                      </details>
-                    )}
+                    <div class="pb-5" data-ph-body>
                     </div>
                     </details>
                   </li>
@@ -501,11 +338,48 @@ const sysCss = SYS.map((s) => `[data-ph-root][data-cs="${s.id}"] .cs-${s.id}{dis
         navLabel[key] = [].map.call(a.querySelectorAll(".l-en, .l-zh"), function (x) { return x.outerHTML; }).join("");
       });
 
+      var BASE = root.getAttribute("data-base");
+      // Opened entries fetch their body (tables, all code systems, references) once.
+      function loadBody(e, then) {
+        var box = e.querySelector("[data-ph-body]");
+        if (box.hasAttribute("data-loaded")) { if (then) then(); return; }
+        if (box._loading) { box._loading.push(then); return; }
+        box._loading = [then];
+        fetch(BASE + "/body/" + e.id + "/").then(function (r) { return r.text(); }).then(function (html) {
+          var doc = new DOMParser().parseFromString(html, "text/html");
+          box.innerHTML = doc.body.innerHTML;
+          box.setAttribute("data-loaded", "");
+          rowsFor(e);
+          var cbs = box._loading; box._loading = null;
+          cbs.forEach(function (f) { if (f) f(); });
+        }).catch(function () { box._loading = null; });
+      }
+      document.addEventListener("toggle", function (ev) {
+        var d = ev.target;
+        if (d.matches && d.matches("[data-ph-d]") && d.open) loadBody(d.closest("[data-ph-entry]"));
+      }, true);
+      // One-line previews in another coding system come from a small file per system.
+      var prevCache = {};
+      function previews(v) {
+        var apply = function (map) {
+          var zh = document.documentElement.lang === "zh-Hant";
+          entries.forEach(function (e) {
+            var el = e.querySelector("[data-ph-prev]");
+            if (!el.hasAttribute("data-default")) el.setAttribute("data-default", el.textContent);
+            var m = map && map[e.id];
+            el.textContent = m ? (zh && m.zh ? m.zh : m.en) : el.getAttribute("data-default");
+          });
+        };
+        if (v === "icd10") { apply(null); return; }
+        if (prevCache[v]) { apply(prevCache[v]); return; }
+        fetch(BASE + "/cs/" + v + ".json").then(function (r) { return r.json(); }).then(function (map) { prevCache[v] = map; apply(map); }).catch(function () {});
+      }
       // Coding system: ?cs= first, then the remembered choice, then ICD-10.
       function setCs(v, remember) {
         if (!selCs.querySelector('option[value="' + v + '"]')) v = "icd10";
         selCs.value = v;
         root.setAttribute("data-cs", v);
+        previews(v);
         if (remember) { try { localStorage.setItem("ph-cs", v); } catch (e) {} }
         try {
           var u = new URL(location.href);
@@ -532,6 +406,18 @@ const sysCss = SYS.map((s) => `[data-ph-root][data-cs="${s.id}"] .cs-${s.id}{dis
       // included); no syntax. A country or database choice keeps the entries with a
       // study from it, counting the database an algorithm was applied to, and shows
       // only those studies. A role keeps the diseases that can play it.
+      // Inside an opened body, show only the studies from the chosen country / database.
+      function rowsFor(e) {
+        var c = selCountry.value, d = selDb.value;
+        [].forEach.call(e.querySelectorAll("[data-ph-row]"), function (r) {
+          var mc = !c || r.getAttribute("data-country") === c || r.getAttribute("data-country2") === c;
+          var md = !d || r.getAttribute("data-key") === d || r.getAttribute("data-key2") === d;
+          r.hidden = !(mc && md);
+        });
+        [].forEach.call(e.querySelectorAll(".ph-table"), function (t) {
+          t.hidden = !t.querySelector("[data-ph-row]:not([hidden])");
+        });
+      }
       function filter() {
         var words = norm(input.value || "").split(/\s+/).filter(Boolean);
         var c = selCountry.value, d = selDb.value, role = selRole.value;
@@ -541,18 +427,9 @@ const sysCss = SYS.map((s) => `[data-ph-root][data-cs="${s.id}"] .cs-${s.id}{dis
           var hay = e.hayN || (e.hayN = norm(e.getAttribute("data-hay")));
           var ok = words.every(function (w) { return hay.indexOf(w) >= 0; });
           if (role && (" " + e.getAttribute("data-roles") + " ").indexOf(" " + role + " ") < 0) ok = false;
-          var rows = [].slice.call(e.querySelectorAll("[data-ph-row]"));
-          var hit = 0;
-          rows.forEach(function (r) {
-            var mc = !c || r.getAttribute("data-country") === c || r.getAttribute("data-country2") === c;
-            var md = !d || r.getAttribute("data-key") === d || r.getAttribute("data-key2") === d;
-            var m = mc && md;
-            r.hidden = !m;
-            if (m) hit++;
-          });
-          [].forEach.call(e.querySelectorAll(".ph-table"), function (t) {
-            t.hidden = !t.querySelector("[data-ph-row]:not([hidden])");
-          });
+          var keys = (e.getAttribute("data-dbs") || "").split(";");
+          var hit = !byPlace || keys.some(function (k) { return (!c || k.split("|")[0] === c) && (!d || k === d); });
+          rowsFor(e);
           if (byPlace && !hit) ok = false;
           e.classList.toggle("show-all", byPlace || e.hasAttribute("data-open"));
           e.hidden = !ok;
@@ -652,6 +529,7 @@ const sysCss = SYS.map((s) => `[data-ph-root][data-cs="${s.id}"] .cs-${s.id}{dis
         if (el.hidden) { input.value = ""; selRole.value = ""; selCountry.value = ""; selDb.value = ""; syncDbOptions(); filter(); }
         el.querySelector("[data-ph-d]").open = true;
         scrollToEntry(el);
+        loadBody(el, function () { scrollToEntry(el); });
         el.classList.add("is-target");
         setTimeout(function () { el.classList.remove("is-target"); }, 2500);
       }

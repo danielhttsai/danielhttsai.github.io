@@ -1,0 +1,201 @@
+---
+// The opened part of one phenotype-library entry (code systems, definition, notes,
+// validation tables, PheValuator, journal use, OHDSI links, references). Rendered per entry
+// at /tools/phenotypes/body/<slug>/ and fetched by the library page when the entry opens,
+// so the page itself carries only the one-line summaries. Markup and classes are the ones
+// the page styles (spacing tuned there); keep them in step with phenotypes.astro.
+import { CODE_SYSTEMS } from "../data/phenotypes";
+import type { Phenotype, Validation, CodeList } from "../data/phenotypes";
+interface Props { p: Phenotype }
+const { p } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const slugOf = (name: string) =>
+  name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const sysLabel = Object.fromEntries(CODE_SYSTEMS.flatMap((g) => g.items).map((s) => [s.id, s.label]));
+const kindOf = (q: Phenotype) => (q.section === "exposures" && q.atc ? "drug" : q.section === "diseases" ? "dx" : "other");
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const linkify = (s: string) =>
+  esc(s)
+    .replace(/\b(10\.\d{4,9}\/[^\s;,)]+[^\s;,.)])/g, '<a href="https://doi.org/$1" target="_blank" rel="noopener">$1</a>')
+    .replace(/\bPMID:? ?(\d{6,9})\b/g, '<a href="https://pubmed.ncbi.nlm.nih.gov/$1/" target="_blank" rel="noopener">PMID $1</a>');
+const SHOW = 4;
+const others = (v: Validation) =>
+  [v.spec && `Spec ${v.spec}`, v.npv && `NPV ${v.npv}`, v.kappa && `κ ${v.kappa}`, v.agree].filter(Boolean) as string[];
+const srcHref = (c: CodeList) => (c.doi ? `https://doi.org/${c.doi}` : c.url);
+const vs = p.validations ?? [];
+const hs = p.highImpact ?? [];
+const pvs = p.pheValuator ?? [];
+const refs = [...vs, ...hs, ...pvs.filter((x) => x.pmid)];
+const syss = p.systems ?? {};
+const has = Object.keys(syss).join(" ");
+const ohdsi = Object.keys(syss).some((k) => ["icd10", "icd9cm", "read", "ctv3", "icpc2", "atc", "rxnorm"].includes(k)) || (p.ohdsi ?? []).length > 0;
+---
+
+<div class="ph-sysblock" data-has={has}>
+  {Object.entries(syss).map(([k, c]) => (
+    <div class={`cs cs-${k}`}>
+      <p class="text-sm leading-relaxed"><span class="ph-tag">{sysLabel[k] ?? k}</span> {c.codes ? <span class="font-mono text-[13px] text-slate-800 break-words">{c.codes}</span> : c.url ? <a class="ph-link" href={c.url} target="_blank" rel="noopener"><span class="l-en">{c.n ? `${c.n} codes: open the list` : "open the list"}</span><span class="l-zh">{c.n ? `${c.n} 個代碼：開啟清單` : "開啟清單"}</span></a> : null}</p>
+      <p class="mt-0.5 text-xs text-slate-500">{srcHref(c) ? <a class="hover:text-brand-700 hover:underline" href={srcHref(c)} target="_blank" rel="noopener"><span class="l-en">{c.label}</span><span class="l-zh">{c.labelZh}</span></a> : <><span class="l-en">{c.label}</span><span class="l-zh">{c.labelZh}</span></>}{c.note && <span class="block">{c.note}</span>}</p>
+    </div>
+  ))}
+  <p class="cs-fallback text-xs text-slate-500">
+    {(kindOf(p) === "other") ? null : <><span class="l-en">No codes in this coding system yet.</span><span class="l-zh">此編碼系統尚無代碼。</span></>}
+  </p>
+</div>
+{p.codes && <p class={`text-sm text-slate-700 leading-relaxed font-mono break-words${syss.icd10?.kind === "library" ? " ph-libcodes" : ""}`}>{p.codes}</p>}
+{p.definition && <p class="text-sm text-slate-700 leading-relaxed">{p.definition}</p>}
+{p.notes && p.notes.trim() && (p.notesZh
+  ? <p class="text-sm text-slate-500 leading-relaxed"><span class="l-en" set:html={linkify(p.notes)} /><span class="l-zh" set:html={linkify(p.notesZh)} /></p>
+  : <p class="text-sm text-slate-500 leading-relaxed" set:html={linkify(p.notes)} />)}
+{(p.links ?? []).length > 0 && (
+  <p class="text-sm text-slate-500"><span class="l-en">See also: </span><span class="l-zh">另見：</span>
+    {(p.links ?? []).map((l, i) => (<>{i > 0 && " · "}<a class="ph-link" href={`#${slugOf(l)}`}>{l}</a></>))}
+  </p>
+)}
+
+{vs.length > 0 && (
+  <table class="ph-table">
+    <thead>
+      <tr>
+        <th><span class="l-en">Database</span><span class="l-zh">資料庫</span></th>
+        <th><span class="l-en">Algorithm as validated</span><span class="l-zh">驗證的演算法</span></th>
+        <th><span class="l-en">Reference standard</span><span class="l-zh">參考標準</span></th>
+        <th>PPV</th>
+        <th><span class="l-en">Sensitivity, other</span><span class="l-zh">敏感度及其他</span></th>
+        <th><span class="l-en">Study</span><span class="l-zh">研究</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {vs.map((v, i) => (
+        <tr data-ph-row data-key={`${v.country}|${v.db}`} data-key2={v.appliedKey} data-country={v.country} data-country2={v.appliedKey?.split("|")[0]} class={i >= SHOW ? "ph-extra" : undefined}>
+          <td data-th="">
+            <b class="text-slate-900">{v.db}</b>
+            <span class="block text-xs text-slate-500">{[v.country, v.period].filter(Boolean).join(" · ")}</span>
+            {v.appliedTo && <span class="block text-xs text-brand-700"><span class="l-en">{v.appliedTo}</span><span class="l-zh">{v.appliedToZh ?? v.appliedTo}</span></span>}
+          </td>
+          <td data-th="Algorithm" data-th-zh="演算法">
+            {v.icd10 && <span class="block"><span class="ph-tag">ICD-10</span> <span class="font-mono text-[12.5px] break-words">{v.icd10}</span></span>}
+            {v.icd9 && <span class="block"><span class="ph-tag ph-tag9">ICD-9-CM</span> <span class="font-mono text-[12.5px] break-words">{v.icd9}</span></span>}
+            {v.sys && v.codes && <span class="block"><span class="ph-tag ph-tag9">{v.sys}</span> <span class="ph-clamp font-mono text-[12.5px] break-words" data-ph-clamp>{v.codes}</span></span>}
+{v.codesSrc && <span class="block text-xs text-slate-500"><span class="l-en">Codes from {v.codesSrc}</span><span class="l-zh">代碼取自 {v.codesSrc}</span></span>}
+            {v.rule && <span class="block">{v.rule}</span>}
+            {(v.setting || v.n) && <span class="ph-clamp block text-xs text-slate-500" data-ph-clamp>{[v.setting, v.n && `n: ${v.n}`].filter(Boolean).join(" · ")}</span>}
+            {v.note && <span class="block text-xs text-amber-800"><span class="l-en">{v.note}</span><span class="l-zh">{v.noteZh ?? v.note}</span></span>}
+          </td>
+          <td data-th="Reference" data-th-zh="參考標準">{v.ref ?? "—"}</td>
+          <td data-th="PPV" data-th-zh="PPV" class="ph-num">{v.ppv ?? "—"}</td>
+          <td data-th="Sensitivity" data-th-zh="敏感度" class="ph-num">
+            {v.sens ?? (others(v).length ? "" : "—")}
+            {others(v).map((o) => <span class="block text-xs text-slate-500">{o}</span>)}
+          </td>
+          <td data-th="Study" data-th-zh="研究">
+            {v.doi ? <a class="ph-link" href={`https://doi.org/${v.doi}`} target="_blank" rel="noopener" title={v.cite}>{v.short}</a> : <span title={v.cite}>{v.short}</span>}
+            {v.pmid && <a class="block text-xs text-slate-500 hover:text-brand-700" href={`https://pubmed.ncbi.nlm.nih.gov/${v.pmid}/`} target="_blank" rel="noopener">PMID {v.pmid}</a>}
+            {v.abstractOnly && <span class="block text-xs text-slate-500"><span class="l-en">from abstract</span><span class="l-zh">僅依摘要</span></span>}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+)}
+{vs.length > SHOW && (
+  <button type="button" data-ph-more class="text-xs font-semibold text-brand-700 hover:underline">
+    <span class="l-en">Show all {vs.length} studies</span><span class="l-zh">顯示全部 {vs.length} 篇</span>
+  </button>
+)}
+
+{pvs.length > 0 && (
+  <details class="ph-refs" open={vs.length === 0 ? true : undefined}>
+    <summary class="text-xs font-semibold text-slate-500 hover:text-brand-700 cursor-pointer"><span class="l-en">PheValuator estimates ({pvs.length})</span><span class="l-zh">PheValuator 估計（{pvs.length}）</span></summary>
+    <table class="ph-table ph-pv mt-1">
+      <thead>
+        <tr>
+          <th><span class="l-en">Database</span><span class="l-zh">資料庫</span></th>
+          <th><span class="l-en">Cohort definition</span><span class="l-zh">世代定義</span></th>
+          <th><span class="l-en">Sens.</span><span class="l-zh">敏感度</span></th>
+          <th><span class="l-en">Spec.</span><span class="l-zh">特異度</span></th>
+          <th>PPV</th>
+          <th><span class="l-en">Source</span><span class="l-zh">來源</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {pvs.map((x) => (
+          <tr data-ph-row data-key={`${x.country}|${x.db}`} data-country={x.country}>
+            <td data-th=""><b class="text-slate-900">{x.db}</b><span class="block text-xs text-slate-500">{x.country}</span></td>
+            <td data-th="Cohort" data-th-zh="世代"><span class="ph-clamp block" data-ph-clamp>{x.cohort}</span></td>
+            <td data-th="Sens." data-th-zh="敏感度" class="ph-num">{x.sens ?? "—"}</td>
+            <td data-th="Spec." data-th-zh="特異度" class="ph-num">{x.spec ?? "—"}</td>
+            <td data-th="PPV" data-th-zh="PPV" class="ph-num">{x.ppv ?? "—"}</td>
+            <td data-th="Source" data-th-zh="來源">{x.doi ? <a class="ph-link" href={`https://doi.org/${x.doi}`} target="_blank" rel="noopener">{x.short}</a> : x.url ? <a class="ph-link" href={x.url} target="_blank" rel="noopener">{x.short}</a> : x.short}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </details>
+)}
+
+{hs.length > 0 && (
+  <table class="ph-table">
+    <thead>
+      <tr>
+        <th><span class="l-en">Database</span><span class="l-zh">資料庫</span></th>
+        <th><span class="l-en">Definition as used</span><span class="l-zh">使用的定義</span></th>
+        <th><span class="l-en">Journal</span><span class="l-zh">期刊</span></th>
+        <th><span class="l-en">Study</span><span class="l-zh">研究</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {hs.map((h) => (
+        <tr data-ph-row data-key={`${h.country}|${h.db}`} data-country={h.country}>
+          <td data-th="">
+            <b class="text-slate-900">{h.db}</b>
+            <span class="block text-xs text-slate-500">{[h.country, h.period].filter(Boolean).join(" · ")}</span>
+          </td>
+          <td data-th="Definition" data-th-zh="定義">
+            {h.icd10 && <span class="block"><span class="ph-tag">ICD-10</span> <span class="font-mono text-[12.5px] break-words">{h.icd10}</span></span>}
+            {h.icd9 && <span class="block"><span class="ph-tag ph-tag9">ICD-9-CM</span> <span class="font-mono text-[12.5px] break-words">{h.icd9}</span></span>}
+            {h.rule && <span class="block">{h.rule}</span>}
+            {h.setting && <span class="ph-clamp block text-xs text-slate-500" data-ph-clamp>{h.setting}</span>}
+          </td>
+          <td data-th="Journal" data-th-zh="期刊">{h.journal}</td>
+          <td data-th="Study" data-th-zh="研究">
+            {h.doi ? <a class="ph-link" href={`https://doi.org/${h.doi}`} target="_blank" rel="noopener" title={h.cite}>{h.short}</a> : <span title={h.cite}>{h.short}</span>}
+            {h.pmid && <a class="block text-xs text-slate-500 hover:text-brand-700" href={`https://pubmed.ncbi.nlm.nih.gov/${h.pmid}/`} target="_blank" rel="noopener">PMID {h.pmid}</a>}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+)}
+
+{(Object.keys(syss).length > 1 || ohdsi) && (
+  <details class="ph-refs">
+    <summary class="text-xs font-semibold text-slate-500 hover:text-brand-700 cursor-pointer"><span class="l-en">All coding systems ({Object.keys(syss).length}) · OHDSI</span><span class="l-zh">所有編碼系統（{Object.keys(syss).length}）· OHDSI</span></summary>
+    <dl class="mt-1 text-xs text-slate-600 space-y-1.5">
+      {Object.entries(syss).map(([k, c]) => (
+        <div><dt class="inline font-bold">{sysLabel[k] ?? k}: </dt><dd class="inline"><span class="l-en">{c.label}</span><span class="l-zh">{c.labelZh}</span></dd></div>
+      ))}
+      {ohdsi && (
+        <div><dt class="inline font-bold">OHDSI: </dt><dd class="inline">
+          <a class="ph-link" href={`${base}/tools/phenotypes/ohdsi/${slugOf(p.name)}.json`} target="_blank" rel="noopener"><span class="l-en">source codes per vocabulary (JSON)</span><span class="l-zh">各詞彙表來源代碼（JSON）</span></a>
+          {(p.ohdsi ?? []).map((c) => <> · <a class="ph-link" href={c.json} target="_blank" rel="noopener">{`Phenotype Library ${c.id}`}</a></>)}
+        </dd></div>
+      )}
+    </dl>
+  </details>
+)}
+
+{refs.length > 0 && (
+  <details class="ph-refs">
+    <summary class="text-xs font-semibold text-slate-500 hover:text-brand-700 cursor-pointer"><span class="l-en">References ({refs.length})</span><span class="l-zh">參考文獻（{refs.length}）</span></summary>
+    <ol class="mt-1 list-decimal pl-5 text-xs text-slate-600 leading-relaxed space-y-1">
+      {refs.map((r) => (
+        <li>
+          {r.cite}
+          {r.doi && <> doi:<a class="ph-link" href={`https://doi.org/${r.doi}`} target="_blank" rel="noopener">{r.doi}</a></>}
+          {r.pmid && <> PMID <a class="ph-link" href={`https://pubmed.ncbi.nlm.nih.gov/${r.pmid}/`} target="_blank" rel="noopener">{r.pmid}</a></>}
+        </li>
+      ))}
+    </ol>
+  </details>
+)}

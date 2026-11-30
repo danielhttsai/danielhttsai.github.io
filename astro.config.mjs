@@ -11,7 +11,8 @@ export default defineConfig({
   base: '/',
   trailingSlash: 'ignore',
   integrations: [
-    sitemap(),
+    // The phenotype library's per-entry fragments are fetched by the page, not pages to index.
+    sitemap({ filter: (page) => !page.includes('/tools/phenotypes/body/') }),
   ],
   vite: {
     plugins: [tailwindcss()],
