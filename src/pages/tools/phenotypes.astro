@@ -319,10 +319,15 @@ const others = (v: Validation) =>
     .ph-table td:nth-child(1) { width: 15%; }
     .ph-table td:nth-child(2) { width: 34%; }
     .ph-table .ph-num { white-space: normal; }
-    /* Lines inside a cell (codes, rule, setting, note): one line height and a gap between
-       them, so the small grey and amber lines do not crowd the main text. */
-    .ph-table td > .block + .block, .ph-table td > .block + .ph-clamp { margin-top: 0.45rem; }
-    .ph-table td .text-xs { line-height: 1.45; }
+    /* Tight inside a block, clear space between blocks: lines of one paragraph sit close
+       together, while separate paragraphs, cell lines (codes, rule, setting, note), table
+       rows and the parts of an opened entry are kept visibly apart. */
+    .ph-d > .pb-5 > * { margin-top: 0.85rem; line-height: 1.4; }
+    .ph-d > .pb-5 > :first-child { margin-top: 0; }
+    .ph-table { line-height: 1.35; }
+    .ph-table td { padding-top: 0.7rem; padding-bottom: 0.7rem; }
+    .ph-table td > .block + .block, .ph-table td > .block + .ph-clamp { margin-top: 0.55rem; }
+    .ph-table td .text-xs { line-height: 1.35; }
     .ph-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.02em; color: var(--color-brand-700); border: 1px solid currentColor; border-radius: 3px; padding: 0 3px; line-height: 14px; vertical-align: 1px; }
     .ph-tag9 { color: var(--color-slate-500); }
     .ph-entry:not(.show-all) tr.ph-extra { display: none; }
