@@ -414,6 +414,15 @@ td{color:var(--ink)}
         <ol class="list" id="list"><li class="note">尚未選擇。</li></ol>
       </div>
     </div>
+    <div class="card" id="searchCard">
+      <h3>找找看：類似的 dry 計畫有沒有人拿過？</h3>
+      <div class="controls" style="border:0;padding:0;box-shadow:none">
+        <label for="q" style="flex:1 1 260px">關鍵字 <input id="q" type="search" placeholder="例如：健保、機器學習、孟德爾、成本效益、問卷" style="flex:1;font:inherit;font-size:.9rem;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);min-width:0"></label>
+        <span class="note" id="qCount"></span>
+      </div>
+      <div class="legend" id="qChips" aria-label="常用關鍵字"></div>
+      <ol class="list" id="qList"><li class="note">輸入關鍵字，搜尋 5 個學門 104–112 年所有被判為 dry 或混合的通過計畫（同一計畫多年度合併為一筆）。</li></ol>
+    </div>
     <div class="tbl"><table id="tbl"></table></div>
   </section>
 
@@ -660,6 +669,30 @@ function showList(si,i){
   $('#listTitle').textContent=`${D.subs[si][1]}｜${D.types[i][1]}｜${R.length} 件`;
   $('#list').innerHTML=R.length?R.sort((a,b)=>b[0]-a[0]).map(r=>`<li>${D.titles[r[4]]} <span class="note">（${r[0]}${r[2]===1?'，混合':''}）</span></li>`).join(''):'<li class="note">沒有符合的計畫。</li>';
 }
+// keyword search over dry / mixed projects (multi-year duplicates merged)
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let PROJ=null;
+function buildProj(){
+  const m=new Map();
+  D.recs.forEach(r=>{if(r[4]<0||r[2]>1)return;const t=D.titles[r[4]];const k=t.replace(/\s*[\(（][^)）]*[\/／][^)）]*[\)）]\s*$|\s*[\(（](第?[一二三四1-9][^)）]{0,6}年?)[\)）]\s*$/,'');
+    const e=m.get(k)||{t:k,sub:D.subs[r[1]][1],xm:D.subs[r[1]][0],years:new Set(),kind:r[2],mask:0};
+    e.years.add(r[0]);e.mask|=r[3];if(r[2]===0)e.kind=0;m.set(k,e)});
+  PROJ=[...m.values()];
+}
+function runSearch(){
+  if(!D) return; if(!PROJ) buildProj();
+  const q=$('#q').value.trim();
+  if(!q){$('#qCount').textContent='';return}
+  const terms=q.split(/\s+/).filter(Boolean).map(s=>s.toLowerCase());
+  const hit=PROJ.filter(p=>terms.every(s=>p.t.toLowerCase().includes(s)||p.sub.includes(s)));
+  hit.sort((a,b)=>Math.max(...b.years)-Math.max(...a.years));
+  $('#qCount').textContent=`${hit.length} 筆`;
+  $('#qList').innerHTML=hit.length?hit.slice(0,80).map(p=>{const ys=[...p.years].sort();const tags=D.types.map((t,i)=>p.mask>>i&1?`<span class="tag" style="background:${COLORS[i]}">${i+1}</span>`:'').join('');
+    return `<li>${tags}${esc(p.t)} <span class="note">（${esc(p.sub)}，${ys[0]}${ys.length>1?'–'+ys.at(-1):''}${p.kind===1?'，混合':''}）</span></li>`}).join('')+(hit.length>80?'<li class="note">只列前 80 筆，請加關鍵字縮小範圍。</li>':''):'<li class="note">沒有找到。換個說法試試（例如中文與英文縮寫都試）。</li>';
+}
+$('#q').addEventListener('input',runSearch);
+$('#qChips').innerHTML=['健保','真實世界','機器學習','孟德爾','流行病學','成本效益','問卷','質性','網路藥理','分子對接','預測模式','生物資訊'].map(w=>`<button type="button" data-w="${w}">${w}</button>`).join('');
+document.querySelectorAll('#qChips button').forEach(b=>b.onclick=()=>{$('#q').value=b.dataset.w;runSearch()});
 // static tables
 $('#subtbl').innerHTML='<thead><tr><th>組</th><th>學門</th><th>學科</th><th>一般申請→通過</th><th>一般通過率</th><th>新進申請→通過</th><th>新進通過率</th><th>純 dry 占通過案<br>104–112／110–112</th></tr></thead><tbody>'+
  SUBRATE.map(r=>{const g=pct(r[3],r[4]),n=pct(r[5],r[6]),d=DRYSUB[r[2]];return `<tr><td>${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td><td class="num">${r[3]??'—'} → ${r[4]??'—'}</td><td class="num">${g==null?'—':`<span class="pill w">${g.toFixed(1)}%</span>`}</td><td class="num">${r[5]??'—'} → ${r[6]??'—'}</td><td class="num">${n==null?'—':`<span class="pill">${n.toFixed(1)}%</span>`}</td><td class="num">${d?`${d[0].toFixed(1)}%／<b>${d[1].toFixed(1)}%</b>`:'<span class="note">無清單</span>'}</td></tr>`}).join('')+'</tbody>';
