@@ -392,13 +392,16 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
  },
  "COPD": {
   "icd10": {
-   "codes": "ICD-10 J44.*; ≥1 inpatient or ≥2 outpatient",
-   "kind": "library",
-   "label": "library definition, not validated",
-   "labelZh": "本庫定義，未經驗證"
+   "codes": "J41.0, J41.1, J42, J43, J44, J44.9, J84.1",
+   "kind": "validation",
+   "label": "validated in DPC, Japan (Awano 2023)",
+   "labelZh": "於 DPC（Japan）驗證（Awano 2023）",
+   "short": "Awano 2023",
+   "doi": "10.1016/j.resinv.2023.01.009",
+   "pmid": "36868080"
   },
   "icd9cm": {
-   "codes": "496",
+   "codes": "496 (principal diagnosis); excluding secondary 493",
    "kind": "validation",
    "label": "validated in HK CDARS, Hong Kong (Kwok 2024)",
    "labelZh": "於 HK CDARS（Hong Kong）驗證（Kwok 2024）",
@@ -425,10 +428,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
   },
   "medis": {
-   "codes": "ICD-10 J44.*; ≥1 inpatient or ≥2 outpatient",
-   "kind": "rule",
-   "label": "ICD-10 codes attached to MEDIS standard disease names (drop names flagged as suspected)",
-   "labelZh": "MEDIS 標準病名所附的 ICD-10 代碼（排除「疑い」病名）"
+   "codes": "J41.0, J41.1, J42, J43, J44, J44.9, J84.1",
+   "kind": "validation",
+   "label": "validated in DPC, Japan (Awano 2023)",
+   "labelZh": "於 DPC（Japan）驗證（Awano 2023）",
+   "short": "Awano 2023",
+   "doi": "10.1016/j.resinv.2023.01.009",
+   "pmid": "36868080"
   },
   "snomed": {
    "n": 56,
@@ -615,13 +621,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
  },
  "ADHD": {
   "icd10": {
-   "codes": "Hyperkinetic disorders (ICD-10; abstract names subcode F90.9 separately)",
+   "codes": "F90.0, F90.1, F90.2, F90.8, F90.9 (ICD-10-CA, hospital and ED records; not part of the optimal algorithm)",
    "kind": "validation",
-   "label": "validated in Danish registries, Denmark (Mohr-Jensen 2016)",
-   "labelZh": "於 Danish registries（Denmark）驗證（Mohr-Jensen 2016）",
-   "short": "Mohr-Jensen 2016",
-   "doi": "10.1016/j.eurpsy.2016.01.2427",
-   "pmid": "27061373"
+   "label": "validated in Ontario ICES, Canada (Butt 2024)",
+   "labelZh": "於 Ontario ICES（Canada）驗證（Butt 2024）",
+   "short": "Butt 2024",
+   "doi": "10.1177/07067437231213553",
+   "pmid": "37960872"
   },
   "icd9cm": {
    "codes": "314.x",
@@ -1236,6 +1242,15 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
   }
  },
  "Asthma": {
+  "icd10": {
+   "codes": "J45, J46, J44.9",
+   "kind": "validation",
+   "label": "validated in DPC, Japan (Awano 2023)",
+   "labelZh": "於 DPC（Japan）驗證（Awano 2023）",
+   "short": "Awano 2023",
+   "doi": "10.1016/j.resinv.2023.01.009",
+   "pmid": "36868080"
+  },
   "icd9cm": {
    "codes": "493.0, 493.1, 493.2, 493.9",
    "kind": "validation",
@@ -1244,6 +1259,33 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "short": "Kwok 2023",
    "doi": "10.2147/JAA.S405297",
    "pmid": "37006594"
+  },
+  "icd10cm": {
+   "codes": "J45, J46, J44.9",
+   "kind": "rule",
+   "label": "ICD-10 codes; ICD-10-CM keeps these categories, so match by prefix",
+   "labelZh": "ICD-10 代碼；ICD-10-CM 沿用相同類目，以字首比對"
+  },
+  "kcd": {
+   "codes": "J45, J46, J44.9",
+   "kind": "rule",
+   "label": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "labelZh": "ICD-10 代碼；KCD 另有韓國細分碼，以字首比對"
+  },
+  "icd10tm": {
+   "codes": "J45, J46, J44.9",
+   "kind": "rule",
+   "label": "ICD-10 codes; ICD-10-TM adds Thai 5th–6th characters, so match by prefix",
+   "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
+  },
+  "medis": {
+   "codes": "J45, J46, J44.9",
+   "kind": "validation",
+   "label": "validated in DPC, Japan (Awano 2023)",
+   "labelZh": "於 DPC（Japan）驗證（Awano 2023）",
+   "short": "Awano 2023",
+   "doi": "10.1016/j.resinv.2023.01.009",
+   "pmid": "36868080"
   },
   "read": {
    "codes": "CPRD GOLD medcodes (120 specific asthma codes, appendix 1A): 78,81,185,232,233,1555,2290,3018,3366,3458,3665,4442,4606,4892,5267,5627,5798,5867,6707,7058,7146,7191,7378,7416,7731,8335,8355,9018,9552,9663,10043,10274,10487,11370,12987,13064,13065,13175,13176,14777,15248,16070,16667,16785,18223,18224,18323,19167,19519,19520,20860,20886,21232,22752,24479,24506,24884,25181,25791,26501,26503,26504,26506,26861,27926,29325,30458,30815,31167,31225,38143,38144,38145,38146,39478,39570,40823,41017,41020,42824,45073,45782,46529,47337,47684,58196,73522,93353,93736,98185,99793,100107,100397,100509,100740,102170,102209,102301,102341,102395,102400,102449,102713,102871,102888,102952,103318,103321,103612,103631,103813,103944,103945,103952,103955,103998,105420,105674,106805,107167",
@@ -1279,6 +1321,15 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
   }
  },
  "Bronchiectasis": {
+  "icd10": {
+   "codes": "J47",
+   "kind": "validation",
+   "label": "validated in DPC, Japan (Awano 2023)",
+   "labelZh": "於 DPC（Japan）驗證（Awano 2023）",
+   "short": "Awano 2023",
+   "doi": "10.1016/j.resinv.2023.01.009",
+   "pmid": "36868080"
+  },
   "icd9cm": {
    "codes": "494",
    "kind": "validation",
@@ -1287,6 +1338,33 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "short": "Kwok 2023",
    "doi": "10.1002/pds.5638",
    "pmid": "37169360"
+  },
+  "icd10cm": {
+   "codes": "J47",
+   "kind": "rule",
+   "label": "ICD-10 codes; ICD-10-CM keeps these categories, so match by prefix",
+   "labelZh": "ICD-10 代碼；ICD-10-CM 沿用相同類目，以字首比對"
+  },
+  "kcd": {
+   "codes": "J47",
+   "kind": "rule",
+   "label": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "labelZh": "ICD-10 代碼；KCD 另有韓國細分碼，以字首比對"
+  },
+  "icd10tm": {
+   "codes": "J47",
+   "kind": "rule",
+   "label": "ICD-10 codes; ICD-10-TM adds Thai 5th–6th characters, so match by prefix",
+   "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
+  },
+  "medis": {
+   "codes": "J47",
+   "kind": "validation",
+   "label": "validated in DPC, Japan (Awano 2023)",
+   "labelZh": "於 DPC（Japan）驗證（Awano 2023）",
+   "short": "Awano 2023",
+   "doi": "10.1016/j.resinv.2023.01.009",
+   "pmid": "36868080"
   },
   "read": {
    "codes": "A115.00, H340.00, H341.00, H34..00, H34z.00, P861.00",
@@ -3568,7 +3646,7 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
   },
   "medis": {
-   "codes": "G08, I63.3, I63.4, I63.5, I63.6, I63.8, I63.9, I66.0, I66.9",
+   "codes": "Wide set: G08, G45.0-G45.4, G45.8, G45.9, G46.0-G46.8, I63.0-I63.6, I63.8, I63.9, I64, I65.0-I65.3, I65.8, I65.9, I66.0-I66.4, I66.8, I66.9, I67.0, I67.2-I67.9; Complication set: I48.0-I48.4, I48.9, I71.0",
    "kind": "validation",
    "label": "validated in MID-NET, Japan (Tanigawa 2022)",
    "labelZh": "於 MID-NET（Japan）驗證（Tanigawa 2022）",
@@ -3612,13 +3690,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
  },
  "Heart failure hospitalisation": {
   "icd10": {
-   "codes": "I50",
+   "codes": "I50.x",
    "kind": "validation",
-   "label": "validated in RWD Co., Japan (Ono 2020)",
-   "labelZh": "於 RWD Co.（Japan）驗證（Ono 2020）",
-   "short": "Ono 2020",
-   "doi": "10.2147/CLEP.S245555",
-   "pmid": "32308492"
+   "label": "validated in WA HMDS, Australia (Teng 2008)",
+   "labelZh": "於 WA HMDS（Australia）驗證（Teng 2008）",
+   "short": "Teng 2008",
+   "doi": "10.1111/j.1753-6405.2008.00269.x",
+   "pmid": "18959540"
   },
   "icd9cm": {
    "codes": "428",
@@ -4126,10 +4204,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
   },
   "medis": {
-   "codes": "ICD-10 J12-J18 (primary discharge diagnosis)",
-   "kind": "rule",
-   "label": "ICD-10 codes attached to MEDIS standard disease names (drop names flagged as suspected)",
-   "labelZh": "MEDIS 標準病名所附的 ICD-10 代碼（排除「疑い」病名）"
+   "codes": "A48.1, J10.0, J11.0, J12, J13, J14, J15, J16, J17.0, J17.8, J18, J85, J86",
+   "kind": "validation",
+   "label": "validated in DPC, Japan (Awano 2023)",
+   "labelZh": "於 DPC（Japan）驗證（Awano 2023）",
+   "short": "Awano 2023",
+   "doi": "10.1016/j.resinv.2023.01.009",
+   "pmid": "36868080"
   },
   "snomed": {
    "n": 102,
@@ -4437,10 +4518,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
  },
  "Thyroid cancer": {
   "icd10": {
-   "codes": "ICD-10 C73; cancer-registry linkage (NHIRD ↔ TCR; HIRA ↔ KNCI); strongly recommended",
-   "kind": "library",
-   "label": "library definition, not validated",
-   "labelZh": "本庫定義，未經驗證"
+   "codes": "C73 (written C73.0), D09.3, D44.0 as principal or associated diagnosis",
+   "kind": "validation",
+   "label": "validated in PMSI, France (Carré 2006)",
+   "labelZh": "於 PMSI（France）驗證（Carré 2006）",
+   "short": "Carré 2006",
+   "doi": "10.1016/s0398-7620(06)76731-1",
+   "pmid": "17088700"
   },
   "icd9cm": {
    "codes": "193",
@@ -4648,13 +4732,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
  },
  "Venous thromboembolism / pulmonary embolism": {
   "icd10": {
-   "codes": "I26.0, I26.9",
+   "codes": "I26",
    "kind": "validation",
-   "label": "validated in DPC, Japan (Kishikawa 2026)",
-   "labelZh": "於 DPC（Japan）驗證（Kishikawa 2026）",
-   "short": "Kishikawa 2026",
-   "doi": "10.1536/ihj.25-444",
-   "pmid": "41621909"
+   "label": "validated in DPC, Japan (Awano 2023)",
+   "labelZh": "於 DPC（Japan）驗證（Awano 2023）",
+   "short": "Awano 2023",
+   "doi": "10.1016/j.resinv.2023.01.009",
+   "pmid": "36868080"
   },
   "icd9cm": {
    "codes": "453.8 (DVT); 415.1 (PE)",
@@ -4666,31 +4750,31 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "pmid": "28468786"
   },
   "icd10cm": {
-   "codes": "I26.0, I26.9",
+   "codes": "I26",
    "kind": "rule",
    "label": "ICD-10 codes; ICD-10-CM keeps these categories, so match by prefix",
    "labelZh": "ICD-10 代碼；ICD-10-CM 沿用相同類目，以字首比對"
   },
   "kcd": {
-   "codes": "I26.0, I26.9",
+   "codes": "I26",
    "kind": "rule",
    "label": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
    "labelZh": "ICD-10 代碼；KCD 另有韓國細分碼，以字首比對"
   },
   "icd10tm": {
-   "codes": "I26.0, I26.9",
+   "codes": "I26",
    "kind": "rule",
    "label": "ICD-10 codes; ICD-10-TM adds Thai 5th–6th characters, so match by prefix",
    "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
   },
   "medis": {
-   "codes": "I26.0, I26.9",
+   "codes": "I26",
    "kind": "validation",
-   "label": "validated in DPC, Japan (Kishikawa 2026)",
-   "labelZh": "於 DPC（Japan）驗證（Kishikawa 2026）",
-   "short": "Kishikawa 2026",
-   "doi": "10.1536/ihj.25-444",
-   "pmid": "41621909"
+   "label": "validated in DPC, Japan (Awano 2023)",
+   "labelZh": "於 DPC（Japan）驗證（Awano 2023）",
+   "short": "Awano 2023",
+   "doi": "10.1016/j.resinv.2023.01.009",
+   "pmid": "36868080"
   },
   "read": {
    "codes": "G401.00,G401.12,G401000,G401100,G402.00,G80..00,G800.12,G800300,G800400,G801.00,G801.11,G801.12,G801.13,G801500,G801600,G801700,G801800,G801900,G801a00,G801b00,G801c00,G801d00,G801e00,G801f00,G801g00,G801h00,G801j00,G801z00,G802.00,G802000,G80y.00,G80y.11,G80y400,G80y500,G80y600,G80y700,G80y800,G80yz00,G80z.00,G80z100,G80zz00,G82..00,L096400,L413.00-L413z00,L414.00,L414.11,L414.12,L43..00-L43zz00,Sp12200,Zv12800,Zv12811,Zv12900,14a8.12,14a8100",
@@ -5085,13 +5169,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
  },
  "Interstitial lung disease": {
   "icd10": {
-   "codes": "J84.1, J84.8, J84.9",
+   "codes": "C96.6, D21.9, E85, J84.1 (Japanese name for non-IPF interstitial pneumonia), J60-J65, J67, J70, J84.0, M05, M06, M30-M35",
    "kind": "validation",
-   "label": "validated in HES (England), UK (Morgan 2023)",
-   "labelZh": "於 HES (England)（UK）驗證（Morgan 2023）",
-   "short": "Morgan 2023",
-   "doi": "10.1186/s12890-023-02550-0",
-   "pmid": "37434192"
+   "label": "validated in DPC, Japan (Awano 2023)",
+   "labelZh": "於 DPC（Japan）驗證（Awano 2023）",
+   "short": "Awano 2023",
+   "doi": "10.1016/j.resinv.2023.01.009",
+   "pmid": "36868080"
   },
   "icd9cm": {
    "codes": "515, 516.3, 517.2, 517.8, 714.81, 135, 495",
@@ -5103,28 +5187,31 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "pmid": "35218107"
   },
   "icd10cm": {
-   "codes": "J84.1, J84.8, J84.9",
+   "codes": "C96.6, D21.9, E85, J84.1 (Japanese name for non-IPF interstitial pneumonia), J60-J65, J67, J70, J84.0, M05, M06, M30-M35",
    "kind": "rule",
    "label": "ICD-10 codes; ICD-10-CM keeps these categories, so match by prefix",
    "labelZh": "ICD-10 代碼；ICD-10-CM 沿用相同類目，以字首比對"
   },
   "kcd": {
-   "codes": "J84.1, J84.8, J84.9",
+   "codes": "C96.6, D21.9, E85, J84.1 (Japanese name for non-IPF interstitial pneumonia), J60-J65, J67, J70, J84.0, M05, M06, M30-M35",
    "kind": "rule",
    "label": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
    "labelZh": "ICD-10 代碼；KCD 另有韓國細分碼，以字首比對"
   },
   "icd10tm": {
-   "codes": "J84.1, J84.8, J84.9",
+   "codes": "C96.6, D21.9, E85, J84.1 (Japanese name for non-IPF interstitial pneumonia), J60-J65, J67, J70, J84.0, M05, M06, M30-M35",
    "kind": "rule",
    "label": "ICD-10 codes; ICD-10-TM adds Thai 5th–6th characters, so match by prefix",
    "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
   },
   "medis": {
-   "codes": "J84.1, J84.8, J84.9",
-   "kind": "rule",
-   "label": "ICD-10 codes attached to MEDIS standard disease names (drop names flagged as suspected)",
-   "labelZh": "MEDIS 標準病名所附的 ICD-10 代碼（排除「疑い」病名）"
+   "codes": "C96.6, D21.9, E85, J84.1 (Japanese name for non-IPF interstitial pneumonia), J60-J65, J67, J70, J84.0, M05, M06, M30-M35",
+   "kind": "validation",
+   "label": "validated in DPC, Japan (Awano 2023)",
+   "labelZh": "於 DPC（Japan）驗證（Awano 2023）",
+   "short": "Awano 2023",
+   "doi": "10.1016/j.resinv.2023.01.009",
+   "pmid": "36868080"
   },
   "snomed": {
    "n": 245,
@@ -5241,11 +5328,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "pmid": "32819994"
   },
   "icd9cm": {
-   "codes": "153.x, 154.0, 154.1, 157.x, 162.2, 162.3, 162.4, 162.5, 162.8, 162.9, 174.x, 175.x, 180.x, 185, 193",
-   "kind": "map",
-   "label": "mapped with CMS GEMs 2018, not validated",
-   "labelZh": "以 CMS GEMs 2018 對照，未經驗證",
-   "url": "https://www.cms.gov/Medicare/Coding/ICD10/2018-ICD-10-CM-and-GEMs"
+   "codes": "140-208 (all cancers)",
+   "kind": "validation",
+   "label": "validated in NHIRD, Taiwan (Kao 2018)",
+   "labelZh": "於 NHIRD（Taiwan）驗證（Kao 2018）",
+   "short": "Kao 2018",
+   "doi": "10.1002/pds.4267",
+   "pmid": "28815803"
   },
   "icd10cm": {
    "codes": "Site-specific ICD-10 C-codes, e.g. colorectal C18-C20, lung C34, breast C50, prostate C61, pancreas C25, cervix C53, thyroid C73",
@@ -5284,49 +5373,49 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
  },
  "Lung cancer": {
   "icd10": {
-   "codes": "C33, C34.x, D02.1, D02.2",
+   "codes": "C34 with the Japanese disease name for squamous cell carcinoma",
    "kind": "validation",
-   "label": "validated in Hospital claims / EMR, Japan (de 2021)",
-   "labelZh": "於 Hospital claims / EMR（Japan）驗證（de 2021）",
-   "short": "de 2021",
-   "doi": "10.1002/pds.5263",
-   "pmid": "33960542"
+   "label": "validated in DPC, Japan (Awano 2023)",
+   "labelZh": "於 DPC（Japan）驗證（Awano 2023）",
+   "short": "Awano 2023",
+   "doi": "10.1016/j.resinv.2023.01.009",
+   "pmid": "36868080"
   },
   "icd9cm": {
-   "codes": "162.x",
+   "codes": "162",
    "kind": "validation",
-   "label": "validated in Italian regional databases, Italy (Montedori 2018)",
-   "labelZh": "於 Italian regional databases（Italy）驗證（Montedori 2018）",
-   "short": "Montedori 2018",
-   "doi": "10.1136/bmjopen-2017-020628",
-   "pmid": "29773701"
+   "label": "validated in NHIRD, Taiwan (Kao 2018)",
+   "labelZh": "於 NHIRD（Taiwan）驗證（Kao 2018）",
+   "short": "Kao 2018",
+   "doi": "10.1002/pds.4267",
+   "pmid": "28815803"
   },
   "icd10cm": {
-   "codes": "C33, C34.x, D02.1, D02.2",
+   "codes": "C34 with the Japanese disease name for squamous cell carcinoma",
    "kind": "rule",
    "label": "ICD-10 codes; ICD-10-CM keeps these categories, so match by prefix",
    "labelZh": "ICD-10 代碼；ICD-10-CM 沿用相同類目，以字首比對"
   },
   "kcd": {
-   "codes": "C33, C34.x, D02.1, D02.2",
+   "codes": "C34 with the Japanese disease name for squamous cell carcinoma",
    "kind": "rule",
    "label": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
    "labelZh": "ICD-10 代碼；KCD 另有韓國細分碼，以字首比對"
   },
   "icd10tm": {
-   "codes": "C33, C34.x, D02.1, D02.2",
+   "codes": "C34 with the Japanese disease name for squamous cell carcinoma",
    "kind": "rule",
    "label": "ICD-10 codes; ICD-10-TM adds Thai 5th–6th characters, so match by prefix",
    "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
   },
   "medis": {
-   "codes": "C33, C34.x, D02.1, D02.2",
+   "codes": "C34 with the Japanese disease name for squamous cell carcinoma",
    "kind": "validation",
-   "label": "validated in Hospital claims / EMR, Japan (de 2021)",
-   "labelZh": "於 Hospital claims / EMR（Japan）驗證（de 2021）",
-   "short": "de 2021",
-   "doi": "10.1002/pds.5263",
-   "pmid": "33960542"
+   "label": "validated in DPC, Japan (Awano 2023)",
+   "labelZh": "於 DPC（Japan）驗證（Awano 2023）",
+   "short": "Awano 2023",
+   "doi": "10.1016/j.resinv.2023.01.009",
+   "pmid": "36868080"
   },
   "snomed": {
    "n": 363,
@@ -5383,13 +5472,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "pmid": "31639061"
   },
   "icd9cm": {
-   "codes": "174-174.9; 233.0 (in situ); V10.3; procedures 85.33-85.48",
+   "codes": "174",
    "kind": "validation",
-   "label": "validated in Medicare, USA (Nattinger 2004)",
-   "labelZh": "於 Medicare（USA）驗證（Nattinger 2004）",
-   "short": "Nattinger 2004",
-   "doi": "10.1111/j.1475-6773.2004.00315.x",
-   "pmid": "15533184"
+   "label": "validated in NHIRD, Taiwan (Kao 2018)",
+   "labelZh": "於 NHIRD（Taiwan）驗證（Kao 2018）",
+   "short": "Kao 2018",
+   "doi": "10.1002/pds.4267",
+   "pmid": "28815803"
   },
   "icd10cm": {
    "codes": "C50",
@@ -5455,13 +5544,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "pmid": "30671401"
   },
   "icd9cm": {
-   "codes": "153.x (colon); 154.0, 154.1, 154.8 (rectum)",
+   "codes": "153, 154",
    "kind": "validation",
-   "label": "validated in Italian regional databases, Italy (Cozzolino 2018)",
-   "labelZh": "於 Italian regional databases（Italy）驗證（Cozzolino 2018）",
-   "short": "Cozzolino 2018",
-   "doi": "10.1136/bmjopen-2017-020630",
-   "pmid": "29980543"
+   "label": "validated in NHIRD, Taiwan (Kao 2018)",
+   "labelZh": "於 NHIRD（Taiwan）驗證（Kao 2018）",
+   "short": "Kao 2018",
+   "doi": "10.1002/pds.4267",
+   "pmid": "28815803"
   },
   "icd10cm": {
    "codes": "C18, C18.0-C18.8, C19, C20, C21",
@@ -5538,13 +5627,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
  },
  "Cervical cancer": {
   "icd9cm": {
-   "codes": "795.04, 622.12, 233.1, 180.1 (as listed in Table 1)",
+   "codes": "180",
    "kind": "validation",
-   "label": "validated in US claims / EHR, USA (Kim 2013)",
-   "labelZh": "於 US claims / EHR（USA）驗證（Kim 2013）",
-   "short": "Kim 2013",
-   "doi": "10.1002/pds.3520",
-   "pmid": "24027140"
+   "label": "validated in NHIRD, Taiwan (Kao 2018)",
+   "labelZh": "於 NHIRD（Taiwan）驗證（Kao 2018）",
+   "short": "Kao 2018",
+   "doi": "10.1002/pds.4267",
+   "pmid": "28815803"
   },
   "read": {
    "codes": "B410000, B410100, B410.00, B410z00, B411.00, B412.00, B41..00, B41..11, B41y000, B41y100, B41y.00, B41yz00, B41z.00",
@@ -5584,11 +5673,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "pmid": "31602162"
   },
   "icd9cm": {
-   "codes": "157.x",
-   "kind": "map",
-   "label": "mapped with CMS GEMs 2018, not validated",
-   "labelZh": "以 CMS GEMs 2018 對照，未經驗證",
-   "url": "https://www.cms.gov/Medicare/Coding/ICD10/2018-ICD-10-CM-and-GEMs"
+   "codes": "157",
+   "kind": "validation",
+   "label": "validated in NHIRD, Taiwan (Kao 2018)",
+   "labelZh": "於 NHIRD（Taiwan）驗證（Kao 2018）",
+   "short": "Kao 2018",
+   "doi": "10.1002/pds.4267",
+   "pmid": "28815803"
   },
   "icd10cm": {
    "codes": "C25.0-C25.4, C25.7-C25.9",
@@ -5759,6 +5850,15 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
   }
  },
  "Tuberculosis": {
+  "icd10": {
+   "codes": "A15.0, A15.1, A15.2, A16.2, A16.9",
+   "kind": "validation",
+   "label": "validated in DPC, Japan (Awano 2023)",
+   "labelZh": "於 DPC（Japan）驗證（Awano 2023）",
+   "short": "Awano 2023",
+   "doi": "10.1016/j.resinv.2023.01.009",
+   "pmid": "36868080"
+  },
   "icd9cm": {
    "codes": "010-018, V12.01, V01.1, 647.3",
    "kind": "validation",
@@ -5767,6 +5867,33 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "short": "Fiske 2012",
    "doi": "10.1002/pds.3243",
    "pmid": "22532509"
+  },
+  "icd10cm": {
+   "codes": "A15.0, A15.1, A15.2, A16.2, A16.9",
+   "kind": "rule",
+   "label": "ICD-10 codes; ICD-10-CM keeps these categories, so match by prefix",
+   "labelZh": "ICD-10 代碼；ICD-10-CM 沿用相同類目，以字首比對"
+  },
+  "kcd": {
+   "codes": "A15.0, A15.1, A15.2, A16.2, A16.9",
+   "kind": "rule",
+   "label": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "labelZh": "ICD-10 代碼；KCD 另有韓國細分碼，以字首比對"
+  },
+  "icd10tm": {
+   "codes": "A15.0, A15.1, A15.2, A16.2, A16.9",
+   "kind": "rule",
+   "label": "ICD-10 codes; ICD-10-TM adds Thai 5th–6th characters, so match by prefix",
+   "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
+  },
+  "medis": {
+   "codes": "A15.0, A15.1, A15.2, A16.2, A16.9",
+   "kind": "validation",
+   "label": "validated in DPC, Japan (Awano 2023)",
+   "labelZh": "於 DPC（Japan）驗證（Awano 2023）",
+   "short": "Awano 2023",
+   "doi": "10.1016/j.resinv.2023.01.009",
+   "pmid": "36868080"
   },
   "read": {
    "codes": "65V9.00, 65V9.11, 65Y1.00, 65Y2.00, 65Y5.00, 65Y8.00, 65Y9.00, 65Y9.11, 8BAD100, A100.00, A101.00, A10..00, A10y.00, A10z.00, A110.00, A111.00, A112.00, A113.00, A114.00, A115.00, A116.00, A117.00, A11..00, A11..11, A11y.00, A11z.00, A120000, A120100, A120200, A120.00, A120z00, A121000, A121100, A121200, A121.00, A121z00, A122000, A122100, A122.00, A122z00, A123.00, A124000, A124100, A124200, A124300, A124400, A124500, A124600, A124700, A124.00, A125000, A125100, A125200, A125.00, A125X00, A12..00, A12y000, A12y100, A12y200, A12y300, A12y.00, A12yz00, A130000, A130100, A130300, A130.00, A130z00, A131.00, A132.00, A133.00, A134.00, A135.00, A136000, A136100, A136.00, A136z00, A13..00, A13y.00, A13z.00, A140.00, A14..00, A14y100, A14y200, A14y300, A14y400, A14y500, A14y.00, A14yz00, A14z.00, A150.00, A151.00, A152.00, A153.00, A154.00, A15..00, A15..11, A15..12, A15..13, A15x.00, A15y.00, A15z.00, A160000, A160100, A160200, A160.00, A160.11, A160z00, A161.00, A162.00, A163.00, A164.00, A165000, A165100, A165200, A165.00, A165z00, A166000, A166100, A166111, A166.00, A166z00, A167000, A167100, A167.00, A167z00, A168.00, A16..00, A16z.00, A170000, A170100, A170200, A170300, A170500, A170600, A170700, A170800, A170.00, A170.11, A170z00, A171000, A171100, A171.00, A171z00, A172000, A172011, A172100, A172200, A172.00, A172z00, A173000, A173100, A173200, A173300, A173400, A173.00, A173z00, A174.00, A175.00, A176.00, A177.00, A178.00, A17..00, A17y000, A17y100, A17y200, A17y300, A17y400, A17y.00, A17yz00, A17z.00, A180000, A180100, A180.00, A18..00, A18y.00, A18z.00, A1...00, A1y..00, A1z..00, AE00.00, AE01.00, AE02.00, AE03.00, AE04.00, AE0..00, AE0z.00, Ayu1000, Ayu1100, Ayu1300, Ayu1400, Ayu1600, Ayu1800, Ayu1900, Ayu1.00, F004.00, F033300, F033311, F040600, F041300, F4A5500, G500300, G500311, G520600, J550200, K154800, K214300, K43..00, N018.00, N304000, N304100, N304200, N304300, N304.00, N304.11, N305000, N305100, N305200, N305300, N305400, N305500, N305.00, N306000, N306100, N306200, N306300, N306400, N306500, N306.00, N306z00, Q402400",
@@ -5824,13 +5951,13 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
   },
   "medis": {
-   "codes": "U07.1, B34.2",
+   "codes": "U07.1",
    "kind": "validation",
-   "label": "validated in Hospital claims / EMR, Japan (Ishiguro 2024)",
-   "labelZh": "於 Hospital claims / EMR（Japan）驗證（Ishiguro 2024）",
-   "short": "Ishiguro 2024",
-   "doi": "10.2188/jea.JE20230285",
-   "pmid": "38462528"
+   "label": "validated in DPC, Japan (Awano 2023)",
+   "labelZh": "於 DPC（Japan）驗證（Awano 2023）",
+   "short": "Awano 2023",
+   "doi": "10.1016/j.resinv.2023.01.009",
+   "pmid": "36868080"
   },
   "snomed": {
    "n": 69,
@@ -6124,6 +6251,15 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
   }
  },
  "Major bleeding": {
+  "icd10": {
+   "codes": "ICD-10-AM codes mapped from the 711 SNOMED CT bleeding concepts used (78 concepts had no ICD-10-AM map): A04.0, A09.0, A09.9, A91, A92.0, A99, D48.9, D50.0, D59.3, D62, D65, D68.3, D68.8, D68.9, D69.0, D69.2-D69.5, D73.5, E07.8, E14.33, E23.6, E27.4, G36.1, G91.0, G95.1, H02.8, H05.2, H11.3, H21.0, H31.3, H31.4, H35.6, H40.5, H43.1, H44.8, H61.1, H73.8, H92.2, I25.4, I31.2, I60.1-I60.4, I60.7-I60.9, I61.0-I61.6, I61.8, I61.9, I62.0, I62.1, I62.9, I63.8, I67.0, I69.1, I71.00-I71.03, I72.0, I72.3, I72.8, I72.9, I77.0, I77.8, I78.0, I78.8, I83.9, I84.1, I84.3, I84.4, I84.8, I85.0, I86.4, J35.8, J38.3, J39.2, J39.8, J94.2, J95.0, J95.8, J98.5, K06.8, K12.1, K13.7, K22.1, K22.6, K22.8, K25.0, K25.2, K25.4, K25.6, K26.0, K26.2, K26.4, K27.0, K27.4, K29.0, K29.5, K29.8, K55.0, K57.31, K62.5, K66.1, K76.8, K81.0, K83.8, K85.9, K91.8, K92.0-K92.2, L60.8, L81.7, L95.8, L95.9, M12.29, M25.01, M25.02, M25.04-M25.07, M25.09, M31.0, M31.8, M79.84, M79.89, M89.89, N02.9, N03.9, N28.8, N30.0, N30.4, N30.9, N32.8, N36.8, N39.81, N48.8, N50.1, N64.5, N64.8, N71.9, N83.1, N83.2, N83.7, N83.8, N85.7, N88.8, N89.8, N90.8, N92.0, N92.1, N92.3, N92.6, N93.0, N93.8, N93.9, N94.8, N95.0, N95.8, O03.1, O06.1, O43.0, O44.1, O45.9, O46.8, O46.9, O67.9, O71.7, O72.1, O72.2, O90.2, P02.1, P02.6, P10.0, P10.8, P12.0, P15.3, P26.9, P51.9, P52.0, P52.2, P52.3, P52.5, P53, P54.0, P54.2, P54.4, P54.6, P54.8, P54.9, P90, P96.89, Q43.0, R04.0-R04.2, R04.8, R18, R19.5, R23.3, R31, R57.1, R58, R89.8, S00.05, S00.1, S00.35, S00.45, S00.55, S00.85, S01.0, S01.1, S01.20, S01.31, S01.41, S01.51-S01.55, S01.88, S02.0, S02.1, S02.9, S05.1, S06.23, S06.31, S06.38, S06.4-S06.6, S06.8, S09.8, S10.0, S10.95, S11.9, S25.0, S26.0, S27.1, S27.2, S27.83, S30.0-S30.2, S36.00, S36.01, S36.11, S36.15, S36.3, S36.40, S36.41, S36.49, S36.81, S36.82, S36.88, S36.9, S37.01, S37.21, S37.81, S40.0, S51.9, S60.1, S70.1, S80.0, S80.1, S83.6, S90.3, T13.05, T14.05, T14.08, T14.1, T14.3, T14.6, T14.9, T81.0, T81.8, T82.8, T83.8, T85.88, T88.8",
+   "kind": "validation",
+   "label": "validated in Singapore public EHR, Singapore (Yap 2024)",
+   "labelZh": "於 Singapore public EHR（Singapore）驗證（Yap 2024）",
+   "short": "Yap 2024",
+   "doi": "10.1002/pds.5875",
+   "pmid": "39090800"
+  },
   "icd9cm": {
    "codes": "Codes in the validation sample (Table 6): 280.0, 285.1, 285.9, 430, 431, 432.1, 455.0, 455.2, 455.8, 459.0, 530.1, 530.7, 531.0x, 531.4x, 532.0x, 532.4x, 533.0x, 535.01, 535.11, 535.41, 535.51, 535.61, 537.83, 562.10, 562.13, 568.81, 569.3, 569.85, 578.0, 578.1, 578.9, 599.7, 623.8, 626.2, 719.1x, 784.7, 796.3, 790.92",
    "kind": "validation",
@@ -6132,6 +6268,30 @@ export const SYSTEMS: Record<string, Record<string, CodeList>> = {
    "short": "Cunningham 2011",
    "doi": "10.1002/pds.2109",
    "pmid": "21387461"
+  },
+  "icd10cm": {
+   "codes": "ICD-10-AM codes mapped from the 711 SNOMED CT bleeding concepts used (78 concepts had no ICD-10-AM map): A04.0, A09.0, A09.9, A91, A92.0, A99, D48.9, D50.0, D59.3, D62, D65, D68.3, D68.8, D68.9, D69.0, D69.2-D69.5, D73.5, E07.8, E14.33, E23.6, E27.4, G36.1, G91.0, G95.1, H02.8, H05.2, H11.3, H21.0, H31.3, H31.4, H35.6, H40.5, H43.1, H44.8, H61.1, H73.8, H92.2, I25.4, I31.2, I60.1-I60.4, I60.7-I60.9, I61.0-I61.6, I61.8, I61.9, I62.0, I62.1, I62.9, I63.8, I67.0, I69.1, I71.00-I71.03, I72.0, I72.3, I72.8, I72.9, I77.0, I77.8, I78.0, I78.8, I83.9, I84.1, I84.3, I84.4, I84.8, I85.0, I86.4, J35.8, J38.3, J39.2, J39.8, J94.2, J95.0, J95.8, J98.5, K06.8, K12.1, K13.7, K22.1, K22.6, K22.8, K25.0, K25.2, K25.4, K25.6, K26.0, K26.2, K26.4, K27.0, K27.4, K29.0, K29.5, K29.8, K55.0, K57.31, K62.5, K66.1, K76.8, K81.0, K83.8, K85.9, K91.8, K92.0-K92.2, L60.8, L81.7, L95.8, L95.9, M12.29, M25.01, M25.02, M25.04-M25.07, M25.09, M31.0, M31.8, M79.84, M79.89, M89.89, N02.9, N03.9, N28.8, N30.0, N30.4, N30.9, N32.8, N36.8, N39.81, N48.8, N50.1, N64.5, N64.8, N71.9, N83.1, N83.2, N83.7, N83.8, N85.7, N88.8, N89.8, N90.8, N92.0, N92.1, N92.3, N92.6, N93.0, N93.8, N93.9, N94.8, N95.0, N95.8, O03.1, O06.1, O43.0, O44.1, O45.9, O46.8, O46.9, O67.9, O71.7, O72.1, O72.2, O90.2, P02.1, P02.6, P10.0, P10.8, P12.0, P15.3, P26.9, P51.9, P52.0, P52.2, P52.3, P52.5, P53, P54.0, P54.2, P54.4, P54.6, P54.8, P54.9, P90, P96.89, Q43.0, R04.0-R04.2, R04.8, R18, R19.5, R23.3, R31, R57.1, R58, R89.8, S00.05, S00.1, S00.35, S00.45, S00.55, S00.85, S01.0, S01.1, S01.20, S01.31, S01.41, S01.51-S01.55, S01.88, S02.0, S02.1, S02.9, S05.1, S06.23, S06.31, S06.38, S06.4-S06.6, S06.8, S09.8, S10.0, S10.95, S11.9, S25.0, S26.0, S27.1, S27.2, S27.83, S30.0-S30.2, S36.00, S36.01, S36.11, S36.15, S36.3, S36.40, S36.41, S36.49, S36.81, S36.82, S36.88, S36.9, S37.01, S37.21, S37.81, S40.0, S51.9, S60.1, S70.1, S80.0, S80.1, S83.6, S90.3, T13.05, T14.05, T14.08, T14.1, T14.3, T14.6, T14.9, T81.0, T81.8, T82.8, T83.8, T85.88, T88.8",
+   "kind": "rule",
+   "label": "ICD-10 codes; ICD-10-CM keeps these categories, so match by prefix",
+   "labelZh": "ICD-10 代碼；ICD-10-CM 沿用相同類目，以字首比對"
+  },
+  "kcd": {
+   "codes": "ICD-10-AM codes mapped from the 711 SNOMED CT bleeding concepts used (78 concepts had no ICD-10-AM map): A04.0, A09.0, A09.9, A91, A92.0, A99, D48.9, D50.0, D59.3, D62, D65, D68.3, D68.8, D68.9, D69.0, D69.2-D69.5, D73.5, E07.8, E14.33, E23.6, E27.4, G36.1, G91.0, G95.1, H02.8, H05.2, H11.3, H21.0, H31.3, H31.4, H35.6, H40.5, H43.1, H44.8, H61.1, H73.8, H92.2, I25.4, I31.2, I60.1-I60.4, I60.7-I60.9, I61.0-I61.6, I61.8, I61.9, I62.0, I62.1, I62.9, I63.8, I67.0, I69.1, I71.00-I71.03, I72.0, I72.3, I72.8, I72.9, I77.0, I77.8, I78.0, I78.8, I83.9, I84.1, I84.3, I84.4, I84.8, I85.0, I86.4, J35.8, J38.3, J39.2, J39.8, J94.2, J95.0, J95.8, J98.5, K06.8, K12.1, K13.7, K22.1, K22.6, K22.8, K25.0, K25.2, K25.4, K25.6, K26.0, K26.2, K26.4, K27.0, K27.4, K29.0, K29.5, K29.8, K55.0, K57.31, K62.5, K66.1, K76.8, K81.0, K83.8, K85.9, K91.8, K92.0-K92.2, L60.8, L81.7, L95.8, L95.9, M12.29, M25.01, M25.02, M25.04-M25.07, M25.09, M31.0, M31.8, M79.84, M79.89, M89.89, N02.9, N03.9, N28.8, N30.0, N30.4, N30.9, N32.8, N36.8, N39.81, N48.8, N50.1, N64.5, N64.8, N71.9, N83.1, N83.2, N83.7, N83.8, N85.7, N88.8, N89.8, N90.8, N92.0, N92.1, N92.3, N92.6, N93.0, N93.8, N93.9, N94.8, N95.0, N95.8, O03.1, O06.1, O43.0, O44.1, O45.9, O46.8, O46.9, O67.9, O71.7, O72.1, O72.2, O90.2, P02.1, P02.6, P10.0, P10.8, P12.0, P15.3, P26.9, P51.9, P52.0, P52.2, P52.3, P52.5, P53, P54.0, P54.2, P54.4, P54.6, P54.8, P54.9, P90, P96.89, Q43.0, R04.0-R04.2, R04.8, R18, R19.5, R23.3, R31, R57.1, R58, R89.8, S00.05, S00.1, S00.35, S00.45, S00.55, S00.85, S01.0, S01.1, S01.20, S01.31, S01.41, S01.51-S01.55, S01.88, S02.0, S02.1, S02.9, S05.1, S06.23, S06.31, S06.38, S06.4-S06.6, S06.8, S09.8, S10.0, S10.95, S11.9, S25.0, S26.0, S27.1, S27.2, S27.83, S30.0-S30.2, S36.00, S36.01, S36.11, S36.15, S36.3, S36.40, S36.41, S36.49, S36.81, S36.82, S36.88, S36.9, S37.01, S37.21, S37.81, S40.0, S51.9, S60.1, S70.1, S80.0, S80.1, S83.6, S90.3, T13.05, T14.05, T14.08, T14.1, T14.3, T14.6, T14.9, T81.0, T81.8, T82.8, T83.8, T85.88, T88.8",
+   "kind": "rule",
+   "label": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "labelZh": "ICD-10 代碼；KCD 另有韓國細分碼，以字首比對"
+  },
+  "icd10tm": {
+   "codes": "ICD-10-AM codes mapped from the 711 SNOMED CT bleeding concepts used (78 concepts had no ICD-10-AM map): A04.0, A09.0, A09.9, A91, A92.0, A99, D48.9, D50.0, D59.3, D62, D65, D68.3, D68.8, D68.9, D69.0, D69.2-D69.5, D73.5, E07.8, E14.33, E23.6, E27.4, G36.1, G91.0, G95.1, H02.8, H05.2, H11.3, H21.0, H31.3, H31.4, H35.6, H40.5, H43.1, H44.8, H61.1, H73.8, H92.2, I25.4, I31.2, I60.1-I60.4, I60.7-I60.9, I61.0-I61.6, I61.8, I61.9, I62.0, I62.1, I62.9, I63.8, I67.0, I69.1, I71.00-I71.03, I72.0, I72.3, I72.8, I72.9, I77.0, I77.8, I78.0, I78.8, I83.9, I84.1, I84.3, I84.4, I84.8, I85.0, I86.4, J35.8, J38.3, J39.2, J39.8, J94.2, J95.0, J95.8, J98.5, K06.8, K12.1, K13.7, K22.1, K22.6, K22.8, K25.0, K25.2, K25.4, K25.6, K26.0, K26.2, K26.4, K27.0, K27.4, K29.0, K29.5, K29.8, K55.0, K57.31, K62.5, K66.1, K76.8, K81.0, K83.8, K85.9, K91.8, K92.0-K92.2, L60.8, L81.7, L95.8, L95.9, M12.29, M25.01, M25.02, M25.04-M25.07, M25.09, M31.0, M31.8, M79.84, M79.89, M89.89, N02.9, N03.9, N28.8, N30.0, N30.4, N30.9, N32.8, N36.8, N39.81, N48.8, N50.1, N64.5, N64.8, N71.9, N83.1, N83.2, N83.7, N83.8, N85.7, N88.8, N89.8, N90.8, N92.0, N92.1, N92.3, N92.6, N93.0, N93.8, N93.9, N94.8, N95.0, N95.8, O03.1, O06.1, O43.0, O44.1, O45.9, O46.8, O46.9, O67.9, O71.7, O72.1, O72.2, O90.2, P02.1, P02.6, P10.0, P10.8, P12.0, P15.3, P26.9, P51.9, P52.0, P52.2, P52.3, P52.5, P53, P54.0, P54.2, P54.4, P54.6, P54.8, P54.9, P90, P96.89, Q43.0, R04.0-R04.2, R04.8, R18, R19.5, R23.3, R31, R57.1, R58, R89.8, S00.05, S00.1, S00.35, S00.45, S00.55, S00.85, S01.0, S01.1, S01.20, S01.31, S01.41, S01.51-S01.55, S01.88, S02.0, S02.1, S02.9, S05.1, S06.23, S06.31, S06.38, S06.4-S06.6, S06.8, S09.8, S10.0, S10.95, S11.9, S25.0, S26.0, S27.1, S27.2, S27.83, S30.0-S30.2, S36.00, S36.01, S36.11, S36.15, S36.3, S36.40, S36.41, S36.49, S36.81, S36.82, S36.88, S36.9, S37.01, S37.21, S37.81, S40.0, S51.9, S60.1, S70.1, S80.0, S80.1, S83.6, S90.3, T13.05, T14.05, T14.08, T14.1, T14.3, T14.6, T14.9, T81.0, T81.8, T82.8, T83.8, T85.88, T88.8",
+   "kind": "rule",
+   "label": "ICD-10 codes; ICD-10-TM adds Thai 5th–6th characters, so match by prefix",
+   "labelZh": "ICD-10 代碼；ICD-10-TM 另有泰國第 5–6 碼，以字首比對"
+  },
+  "medis": {
+   "codes": "ICD-10-AM codes mapped from the 711 SNOMED CT bleeding concepts used (78 concepts had no ICD-10-AM map): A04.0, A09.0, A09.9, A91, A92.0, A99, D48.9, D50.0, D59.3, D62, D65, D68.3, D68.8, D68.9, D69.0, D69.2-D69.5, D73.5, E07.8, E14.33, E23.6, E27.4, G36.1, G91.0, G95.1, H02.8, H05.2, H11.3, H21.0, H31.3, H31.4, H35.6, H40.5, H43.1, H44.8, H61.1, H73.8, H92.2, I25.4, I31.2, I60.1-I60.4, I60.7-I60.9, I61.0-I61.6, I61.8, I61.9, I62.0, I62.1, I62.9, I63.8, I67.0, I69.1, I71.00-I71.03, I72.0, I72.3, I72.8, I72.9, I77.0, I77.8, I78.0, I78.8, I83.9, I84.1, I84.3, I84.4, I84.8, I85.0, I86.4, J35.8, J38.3, J39.2, J39.8, J94.2, J95.0, J95.8, J98.5, K06.8, K12.1, K13.7, K22.1, K22.6, K22.8, K25.0, K25.2, K25.4, K25.6, K26.0, K26.2, K26.4, K27.0, K27.4, K29.0, K29.5, K29.8, K55.0, K57.31, K62.5, K66.1, K76.8, K81.0, K83.8, K85.9, K91.8, K92.0-K92.2, L60.8, L81.7, L95.8, L95.9, M12.29, M25.01, M25.02, M25.04-M25.07, M25.09, M31.0, M31.8, M79.84, M79.89, M89.89, N02.9, N03.9, N28.8, N30.0, N30.4, N30.9, N32.8, N36.8, N39.81, N48.8, N50.1, N64.5, N64.8, N71.9, N83.1, N83.2, N83.7, N83.8, N85.7, N88.8, N89.8, N90.8, N92.0, N92.1, N92.3, N92.6, N93.0, N93.8, N93.9, N94.8, N95.0, N95.8, O03.1, O06.1, O43.0, O44.1, O45.9, O46.8, O46.9, O67.9, O71.7, O72.1, O72.2, O90.2, P02.1, P02.6, P10.0, P10.8, P12.0, P15.3, P26.9, P51.9, P52.0, P52.2, P52.3, P52.5, P53, P54.0, P54.2, P54.4, P54.6, P54.8, P54.9, P90, P96.89, Q43.0, R04.0-R04.2, R04.8, R18, R19.5, R23.3, R31, R57.1, R58, R89.8, S00.05, S00.1, S00.35, S00.45, S00.55, S00.85, S01.0, S01.1, S01.20, S01.31, S01.41, S01.51-S01.55, S01.88, S02.0, S02.1, S02.9, S05.1, S06.23, S06.31, S06.38, S06.4-S06.6, S06.8, S09.8, S10.0, S10.95, S11.9, S25.0, S26.0, S27.1, S27.2, S27.83, S30.0-S30.2, S36.00, S36.01, S36.11, S36.15, S36.3, S36.40, S36.41, S36.49, S36.81, S36.82, S36.88, S36.9, S37.01, S37.21, S37.81, S40.0, S51.9, S60.1, S70.1, S80.0, S80.1, S83.6, S90.3, T13.05, T14.05, T14.08, T14.1, T14.3, T14.6, T14.9, T81.0, T81.8, T82.8, T83.8, T85.88, T88.8",
+   "kind": "rule",
+   "label": "ICD-10 codes attached to MEDIS standard disease names (drop names flagged as suspected)",
+   "labelZh": "MEDIS 標準病名所附的 ICD-10 代碼（排除「疑い」病名）"
   }
  },
  "Preterm birth / gestational age": {
