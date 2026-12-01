@@ -328,7 +328,7 @@ section>*{min-width:0}
   <section id="subrate">
     <h2><span class="q">三 · 學科通過率</span>學科層級通過率（114年度）</h2>
     <p class="sub">同一學門內，學科之間的差距比學門之間大。投件時選的學科，決定你跟誰排名。資料來自各學門114年規劃報告，「—」為未揭露。</p>
-    <p class="sub">最右欄是純 dry 計畫占該學科通過案的比例，代表這個學科過去接受多少純計算／數據型計畫。<b>藥學</b>最友善（110–112 年達 11.6%），<b>泌尿</b>幾乎沒有（0.5%）。其他學科尚無清單；有 dry 比例、但這張表沒列出的學科（小兒 5.5%、風濕免疫 4.9%、感染 2.7%）請看上方互動圖。</p>
+    <p class="sub">點欄位標題可排序（數字欄第一次點由高到低）。最右欄是純 dry 計畫占該學科通過案的比例，代表這個學科過去接受多少純計算／數據型計畫。<b>藥學</b>最友善（110–112 年達 11.6%），<b>泌尿</b>幾乎沒有（0.5%）。其他學科尚無清單；有 dry 比例、但這張表沒列出的學科（小兒 5.5%、風濕免疫 4.9%、感染 2.7%）請看上方互動圖。</p>
     <div class="tbl"><table id="subtbl"></table></div>
   </section>
 
@@ -707,8 +707,18 @@ $('#q').addEventListener('input',runSearch);
 $('#qChips').innerHTML=['健保','真實世界','機器學習','孟德爾','流行病學','成本效益','問卷','質性','網路藥理','分子對接','預測模式','生物資訊'].map(w=>`<button type="button" data-w="${w}">${w}</button>`).join('');
 document.querySelectorAll('#qChips button').forEach(b=>b.onclick=()=>{$('#q').value=b.dataset.w;runSearch()});
 // static tables
-$('#subtbl').innerHTML='<thead><tr><th>組</th><th>學門</th><th>學科</th><th>一般申請→通過</th><th>一般通過率</th><th>新進申請→通過</th><th>新進通過率</th><th>純 dry 占通過案<br>104–112／110–112</th></tr></thead><tbody>'+
- SUBRATE.map(r=>{const g=pct(r[3],r[4]),n=pct(r[5],r[6]),d=DRYSUB[r[2]];return `<tr><td>${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td><td class="num">${r[3]??'—'} → ${r[4]??'—'}</td><td class="num">${g==null?'—':`<span class="pill w">${g.toFixed(1)}%</span>`}</td><td class="num">${r[5]??'—'} → ${r[6]??'—'}</td><td class="num">${n==null?'—':`<span class="pill">${n.toFixed(1)}%</span>`}</td><td class="num">${d?`${d[0].toFixed(1)}%／<b>${d[1].toFixed(1)}%</b>`:'<span class="note">無清單</span>'}</td></tr>`}).join('')+'</tbody>';
+// sub-field table: click a header to sort (missing values always go last)
+const SUBROWS=SUBRATE.map((r,i)=>({i,grp:r[0],xm:r[1],sub:r[2],app:r[3],g:pct(r[3],r[4]),napp:r[5],n:pct(r[5],r[6]),d:DRYSUB[r[2]]?DRYSUB[r[2]][1]:null,raw:r}));
+const SUBCOLS=[['grp','組'],['xm','學門'],['sub','學科'],['app','一般申請→通過'],['g','一般通過率'],['napp','新進申請→通過'],['n','新進通過率'],['d','純 dry 占通過案<br>104–112／110–112']];
+let subSort={k:null,asc:true};
+function renderSub(){
+  let rows=[...SUBROWS];
+  if(subSort.k){const k=subSort.k;rows.sort((a,b)=>{const x=a[k],y=b[k];if(x==null&&y==null)return a.i-b.i;if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*(subSort.asc?1:-1)})}
+  $('#subtbl').innerHTML='<thead><tr>'+SUBCOLS.map(([k,l])=>`<th data-k="${k}" tabindex="0" role="button" aria-sort="${subSort.k===k?(subSort.asc?'ascending':'descending'):'none'}" style="cursor:pointer">${l}${subSort.k===k?(subSort.asc?' ▲':' ▼'):''}</th>`).join('')+'</tr></thead><tbody>'+
+   rows.map(({raw:r,g,n})=>{const d=DRYSUB[r[2]];return `<tr><td>${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td><td class="num">${r[3]??'—'} → ${r[4]??'—'}</td><td class="num">${g==null?'<span class="na">—</span>':`<span class="pill w">${g.toFixed(1)}%</span>`}</td><td class="num">${r[5]??'—'} → ${r[6]??'—'}</td><td class="num">${n==null?'<span class="na">—</span>':`<span class="pill">${n.toFixed(1)}%</span>`}</td><td class="num">${d?`${d[0].toFixed(1)}%／<b>${d[1].toFixed(1)}%</b>`:'<span class="note">無清單</span>'}</td></tr>`}).join('')+'</tbody>';
+  document.querySelectorAll('#subtbl th[data-k]').forEach(th=>{const go=()=>{const k=th.dataset.k;subSort={k,asc:subSort.k===k?!subSort.asc:['grp','xm','sub'].includes(k)};renderSub()};th.onclick=go;th.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+}
+renderSub();
 $('#progtbl').innerHTML='<thead><tr><th>計畫</th><th>申請資格</th><th>經費</th><th>期間</th><th>名額／通過</th><th>116年度截止</th><th>備註</th></tr></thead><tbody>'+PROGS.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join('')}</tr>`).join('')+'</tbody>';
 $('#ruletbl').innerHTML='<thead><tr><th>#</th><th>類別</th><th>關鍵字（中英文標題）</th></tr></thead><tbody>'+RULES.map((r,i)=>`<tr><td><span class="tag" style="background:${COLORS[i]}">${i+1}</span></td><td>${r[0]}</td><td class="note">${r[1]}</td></tr>`).join('')+'</tbody>';
 })();
