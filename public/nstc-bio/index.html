@@ -226,6 +226,18 @@ td{color:var(--ink)}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
 .legend button{border-radius:8px}
 
+/* card grids never force the page wider than a very narrow screen */
+.grid2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.controls>*,.controls label{min-width:0;max-width:100%}
+.controls label{flex-wrap:wrap}
+.controls select{max-width:100%;min-width:0}
+.seg{flex-wrap:wrap}
+section>*{min-width:0}
+/* "—" placeholders for missing data: readable contrast in both themes */
+:root{--na:#6b7a75}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--na:#9aaba5}}
+:root[data-theme="dark"]{--na:#9aaba5}
+
 /* phones: keep charts readable — they keep a minimum width and scroll sideways inside their own box */
 @media (max-width:720px){
   #rates .card svg,#dry-detail .card > .chartbox svg{min-width:680px}
