@@ -241,6 +241,7 @@ Rscript "&lt;package&gt;/r/run_gatekeeper.R" "&lt;path&gt;/site.cfg"</pre>
     .sl-sum dt { color: var(--color-slate-500); font-weight: 700; font-size: 0.75rem; padding-top: 0.1rem; }
     .sl-sum dd { color: var(--color-slate-800); min-width: 0; overflow-wrap: anywhere; }
     @media (max-width: 480px) { .sl-sum { grid-template-columns: 1fr; gap: 0.1rem; } .sl-sum dd { margin-bottom: 0.4rem; } }
+    .sl-dflt { display: inline-block; margin-left: 0.3rem; font-size: 0.7rem; font-weight: 700; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 0.35rem; padding: 0 0.35rem; }
     .sl-diff { border-left: 3px solid #f59e0b; background: #fffbeb; padding: 0.45rem 0.7rem; font-size: 0.8rem; color: #78350f; border-radius: 0 0.4rem 0.4rem 0; }
     .sl-changed { border-color: #f59e0b !important; background: #fffbeb !important; }
     .sl-big { font-size: 1.8rem; font-weight: 800; color: var(--color-slate-900); font-variant-numeric: tabular-nums; line-height: 1.1; }
@@ -281,7 +282,7 @@ Rscript "&lt;package&gt;/r/run_gatekeeper.R" "&lt;path&gt;/site.cfg"</pre>
     let protocol: { name: string; data: Uint8Array } | null = null;
     // where the parameters came from, the protocol's own values, and what the
     // builder could not carry over
-    let source: { kind: "acnu" | "file" | "manual"; title: string; skipped: string[] } | null = null;
+    let source: { kind: "acnu" | "file" | "manual"; title: string; skipped: string[]; fromProtocol?: string[] } | null = null;
     let base: Cfg | null = null;
 
     const fromCfg = (c: Cfg) => {
@@ -386,20 +387,41 @@ Rscript "&lt;package&gt;/r/run_gatekeeper.R" "&lt;path&gt;/site.cfg"</pre>
       const ps = words(c["ps.methods"]).map((m) => (m === "match" ? T(`PS matching 1:${c["ps.match_ratio"]}, caliper ${c["ps.caliper_sd"]} SD`, `PS 配對 1:${c["ps.match_ratio"]}，caliper ${c["ps.caliper_sd"]} SD`) : `IPTW (${esc(c["ps.iptw_weights"]).toUpperCase()}${c["ps.iptw_stabilize"] === "yes" ? T(", stabilised", "，穩定化") : ""})`)).join("; ");
       const est = words(c.estimands).map((e) => (e === "PP" ? "per-protocol" : e)).join(" + ");
       const wo = +c.washout_days >= 36500 ? T("no earlier use of either drug", "兩藥皆無先前使用") : T(`no use of either drug in the ${c.washout_days} days before`, `前 ${c.washout_days} 天兩藥皆未使用`);
+      // A value the protocol did not set still holds the worked example's default; say so.
+      const changedKeys = new Set(d.map((x) => x[0]));
+      const NAME: Record<string, [string, string]> = {
+        age_min: ["age", "年齡"], age_max: ["age", "年齡"], sex: ["sex", "性別"], min_enroll_days: ["enrolment", "納保"],
+        "indication.label": ["indication", "適應症"], "indication.dx": ["indication codes", "適應症代碼"],
+        "exposure.atc": ["exposure codes", "暴露代碼"], "comparator.atc": ["comparator codes", "對照代碼"],
+        washout_days: ["washout", "washout"], study_start: ["index window", "指標日期間"], study_end: ["index window", "指標日期間"], data_end: ["data end", "資料截止"],
+        exclusions: ["exclusions", "排除條件"], "outcome.dx": ["outcome codes", "outcome 代碼"], "outcome.death_icd10": ["death causes", "死因"],
+        "outcome.setting": ["setting", "場域"], "outcome.position": ["diagnosis position", "診斷位置"],
+        estimands: ["estimands", "estimand"], followup_max_days: ["maximum follow-up", "最長追蹤"], grace_days: ["grace", "grace"], competing_risk: ["competing risk", "競爭風險"],
+        covariates: ["covariates", "共變項"], "ps.methods": ["PS method", "PS 方法"], "ps.match_ratio": ["match ratio", "配對比"], "ps.caliper_sd": ["caliper", "caliper"],
+        "ps.iptw_weights": ["weights", "權重"], "ps.iptw_stabilize": ["stabilisation", "穩定化"], min_cell: ["threshold", "門檻"],
+      };
+      const df = (keys: string[]) => {
+        if (source!.kind !== "acnu") return "";
+        const got = new Set(source!.fromProtocol || []);
+        const miss = [...new Set(keys.filter((k) => !got.has(k) && !changedKeys.has(k)).map((k) => k))];
+        if (!miss.length) return "";
+        const en = [...new Set(miss.map((k) => NAME[k]?.[0] || k))].join(", "), zh = [...new Set(miss.map((k) => NAME[k]?.[1] || k))].join("、");
+        return ` <span class="sl-dflt">${T(`default, not in protocol: ${en}`, `預設值，計畫書未訂：${zh}`)}</span>`;
+      };
       const title = source.kind === "file" ? T(`Parameters from ${esc(source.title)}`, `參數來自 ${esc(source.title)}`)
         : source.kind === "manual" ? T("Parameters set here", "在此設定的參數")
         : `${T("Parameters from your protocol", "計畫書參數")}: ${esc(source.title || c.title)}`;
       box.innerHTML = `<h2 class="sl-h">${title}</h2>
         <dl class="sl-sum">
-          <dt>${T("Population", "族群")}</dt><dd>${lab("indication.label")}${codes(c["indication.dx"])}; ${T("age", "年齡")} ${esc(c.age_min)}–${esc(c.age_max)}${c.sex !== "both" ? ", " + esc(c.sex) : ""}; ${T(`enrolled ${c.min_enroll_days} days before`, `指標日前納保 ${c.min_enroll_days} 天`)}</dd>
-          <dt>${T("Compared", "比較")}</dt><dd><b>${lab("exposure.label")}</b>${codes(c["exposure.atc"])} vs <b>${lab("comparator.label")}</b>${codes(c["comparator.atc"])}</dd>
-          <dt>${T("New users", "新使用者")}</dt><dd>${wo}; ${T("index", "指標日")} ${esc(c.study_start)} – ${esc(c.study_end)}</dd>
-          <dt>${T("Exclusions", "排除")}</dt><dd>${exLabels}</dd>
-          <dt>Outcome</dt><dd><b>${lab("outcome.label")}</b>${codes([c["outcome.dx"], c["outcome.dx9"]].filter(Boolean).join(" "))}${c["outcome.death_icd10"] ? T(" or death", " 或死亡") + codes(c["outcome.death_icd10"]) : ""}; ${c["outcome.setting"] === "inpatient" ? T("inpatient", "住院") : T("any setting", "不限場域")}, ${c["outcome.position"] === "primary" ? T("primary diagnosis", "主診斷") : T("any position", "任一診斷")}</dd>
-          <dt>${T("Follow-up", "追蹤")}</dt><dd>${est}; ${T("maximum", "最長")} ${yrs(c.followup_max_days)}; grace ${esc(c.grace_days)} ${T("days", "天")}</dd>
-          <dt>${T("Covariates", "共變項")}</dt><dd>${covLabels || "—"}</dd>
-          <dt>${T("Confounding", "干擾控制")}</dt><dd>${ps}</dd>
-          <dt>${T("Release", "輸出")}</dt><dd>${T(`aggregates only; counts below ${c.min_cell} suppressed`, `只輸出彙總；小於 ${c.min_cell} 遮蔽`)}</dd>
+          <dt>${T("Population", "族群")}</dt><dd>${lab("indication.label")}${codes(c["indication.dx"])}; ${T("age", "年齡")} ${esc(c.age_min)}–${esc(c.age_max)}${c.sex !== "both" ? ", " + esc(c.sex) : ""}; ${T(`enrolled ${c.min_enroll_days} days before`, `指標日前納保 ${c.min_enroll_days} 天`)}${df(["indication.label", "indication.dx", "age_min", "age_max", "sex", "min_enroll_days"])}</dd>
+          <dt>${T("Compared", "比較")}</dt><dd><b>${lab("exposure.label")}</b>${codes(c["exposure.atc"])} vs <b>${lab("comparator.label")}</b>${codes(c["comparator.atc"])}${df(["exposure.atc", "comparator.atc"])}</dd>
+          <dt>${T("New users", "新使用者")}</dt><dd>${wo}; ${T("index", "指標日")} ${esc(c.study_start)} – ${esc(c.study_end)}; ${T("data to", "資料至")} ${esc(c.data_end)}${df(["washout_days", "study_start", "study_end", "data_end"])}</dd>
+          <dt>${T("Exclusions", "排除")}</dt><dd>${exLabels}${df(["exclusions"])}</dd>
+          <dt>Outcome</dt><dd><b>${lab("outcome.label")}</b>${codes([c["outcome.dx"], c["outcome.dx9"]].filter(Boolean).join(" "))}${c["outcome.death_icd10"] ? T(" or death", " 或死亡") + codes(c["outcome.death_icd10"]) : ""}; ${c["outcome.setting"] === "inpatient" ? T("inpatient", "住院") : T("any setting", "不限場域")}, ${c["outcome.position"] === "primary" ? T("primary diagnosis", "主診斷") : T("any position", "任一診斷")}${df(["outcome.dx", "outcome.setting", "outcome.position"])}</dd>
+          <dt>${T("Follow-up", "追蹤")}</dt><dd>${est}; ${T("maximum", "最長")} ${yrs(c.followup_max_days)}; grace ${esc(c.grace_days)} ${T("days", "天")}${df(["estimands", "followup_max_days", "grace_days", "competing_risk"])}</dd>
+          <dt>${T("Covariates", "共變項")}</dt><dd>${covLabels || "—"}${df(["covariates"])}</dd>
+          <dt>${T("Confounding", "干擾控制")}</dt><dd>${ps}${df(["ps.methods", "ps.match_ratio", "ps.caliper_sd", "ps.iptw_weights", "ps.iptw_stabilize"])}</dd>
+          <dt>${T("Release", "輸出")}</dt><dd>${T(`aggregates only; counts below ${c.min_cell} suppressed`, `只輸出彙總；小於 ${c.min_cell} 遮蔽`)}${df(["min_cell"])}</dd>
         </dl>
         ${source.skipped.length ? `<p class="mt-3 text-xs sl-warn">${T("Not carried over (no claims data or no frozen macro yet)", "未帶入（申報資料沒有或尚無凍結巨集）")}: ${source.skipped.map((x) => esc(x.replace(/^(?:covariate|exclusion) "([^"(]+?)\s*(?:\(.*)?".*$/, "$1"))).join(", ")}</p>` : ""}
         ${d.length ? `<div class="sl-diff mt-3"><b>${T("Differs from the protocol", "與計畫書不同")}:</b> ${d.slice(0, 8).map(([k, a, b]) => `<span class="font-mono">${esc(k)}</span> ${esc(a || "∅")} → ${esc(b || "∅")}`).join("; ")}${d.length > 8 ? ` … (+${d.length - 8})` : ""}
@@ -462,7 +484,7 @@ Rscript "&lt;package&gt;/r/run_gatekeeper.R" "&lt;path&gt;/site.cfg"</pre>
       const s = draft || hand?.state;
       if (!s || typeof s !== "object") return false;
       const r = core.fromAcnuDraft(s);
-      source = { kind: "acnu", title: s.title || r.cfg.title, skipped: r.skipped };
+      source = { kind: "acnu", title: s.title || r.cfg.title, skipped: r.skipped, fromProtocol: r.fromProtocol };
       fromCfg(r.cfg);
       base = parsedNow();
       if (hand?.markdown) { protocol = { name: (r.cfg.study_id || "protocol") + "_protocol.md", data: new TextEncoder().encode(hand.markdown) }; paintProtocol(); }

@@ -821,6 +821,21 @@ const TIMELINE_PRESETS: Record<string, string> = {
             7 · Follow-up &amp; censoring
           </summary>
           <div class="px-5 pb-5 space-y-4">
+            <div class="grid sm:grid-cols-3 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="text-xs uppercase tracking-widest text-brand-700 font-semibold">Index dates from</span>
+                <input type="date" name="studyStart" class="border border-slate-300 rounded px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500" />
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="text-xs uppercase tracking-widest text-brand-700 font-semibold">Index dates to</span>
+                <input type="date" name="studyEnd" class="border border-slate-300 rounded px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500" />
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="text-xs uppercase tracking-widest text-brand-700 font-semibold">Data available to</span>
+                <input type="date" name="dataEnd" class="border border-slate-300 rounded px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500" />
+              </label>
+              <p class="sm:col-span-3 text-[11px] text-slate-500 -mt-1">Study period: patients enter on an index date inside this window; follow-up runs to the end of the data at the latest.</p>
+            </div>
             <div class="grid sm:grid-cols-2 gap-3">
               <label class="flex flex-col gap-1">
                 <span class="text-xs uppercase tracking-widest text-brand-700 font-semibold">Primary analysis</span>
@@ -3058,6 +3073,7 @@ ${bullets(secondary)}
 
 ## 6. Follow-up and censoring
 
+- **Study period:** ${periodText(s)}
 - **Primary analysis:** ${primAn}
 - **Grace period:** ${graceText(s)}
 - **Maximum follow-up:** ${resolvedMaxFu}
@@ -3196,6 +3212,12 @@ _Drafted with the AsPEN protocol builder (${today})._
       // deviation, and a landmark analysis is defined by its landmark time, so
       // printing "Grace period: 30 days" beside either states a rule the
       // analysis does not use.
+      // Study period (HARPER 6.1 / TARGET 6a): index window and end of data.
+      const periodText = (s) => {
+        const a = s.studyStart || "", b = s.studyEnd || "", d = s.dataEnd || "";
+        if (!a && !b && !d) return "(not specified)";
+        return "index dates " + (a || "(start?)") + " to " + (b || "(end?)") + "; data available to " + (d || "(not specified)");
+      };
       const graceText = (s) => {
         const pa = s.primaryAnalysisType;
         if (pa === "ITT") return "not applicable — an as-assigned (ITT) analysis does not censor at treatment deviation";
@@ -4265,6 +4287,7 @@ _Drafted with the AsPEN protocol builder (${today})._
 
         children.push(h1("6. Follow-up and censoring"));
         children.push(labelTable([
+          ["Study period", periodText(s)],
           ["Primary analysis", primAn],
           ["Grace period", graceText(s)],
           ["Maximum follow-up", resolvedMaxFu],
@@ -4477,6 +4500,7 @@ _Drafted with the AsPEN protocol builder (${today})._
             row7("d. Follow-up",
               "Follow-up begins at the time of assignment to treatment strategies and ends at outcome, death, or end of study period.",
               "Index date: " + resolvedIndexDate + ".\n" +
+              "Study period: " + periodText(s) + ".\n" +
               "Follow-up window: " + resolvedMaxFu + ".\n" +
               "Censoring rules:\n" + bulletText(censoring) + "\n" + censoringScope(s) + "\n" +
               "Primary analysis: " + primAn + " (grace period: " + graceText(s) + ")."),

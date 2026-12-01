@@ -331,7 +331,22 @@ export function fillNhi(cfg, db) {
 
 // ---------------------------------------------------------------- ACNU builder import
 // Reads the ACNU protocol builder's saved draft (same site, localStorage) and
-// returns a config plus a list of what could not be carried over.
+// returns a config, a list of what could not be carried over, and the keys the
+// protocol actually set (every other key still holds the worked example's
+// default, which the page must say).
+// cfg key -> the builder fields it is read from
+const FROM_FIELD = {
+  study_id: ["shortId"], version: ["version"], title: ["title"],
+  study_start: ["studyStart"], study_end: ["studyEnd"], data_end: ["dataEnd"],
+  age_min: ["ageRangeChoice", "ageRangeCustom"], age_max: ["ageRangeChoice", "ageRangeCustom"], sex: ["sex"],
+  washout_days: ["washout"], min_enroll_days: ["lookback"], grace_days: ["grace"],
+  "indication.label": ["indication"], "indication.dx": ["indication"], "indication.dx9": ["indication"], "indication.window": ["lookback"],
+  "exposure.label": ["exposureName"], "exposure.atc": ["exposureCodes"], "comparator.label": ["comparatorName"], "comparator.atc": ["comparatorCodes"],
+  "outcome.label": ["picoO"], "outcome.dx": ["outcomeCodes"], "outcome.death_icd10": ["outcomeCodes"],
+  estimands: ["primaryAnalysisType"], followup_max_days: ["maxFollowupChoice", "maxFollowupCustom"],
+  "ps.methods": ["psMethod"], "ps.match_ratio": ["psMethod"], "ps.iptw_weights": ["psMethod"],
+  covariates: ["covariatesPick"], exclusions: ["exclusionPick"],
+};
 const COV_MAP = {
   "Age (continuous)": ["age", "Age", "age"], "Sex": ["male", "Male sex", "male"], "Year of index": ["index_year", "Index year", "index_year"],
   "Hypertension": ["htn", "Hypertension", "dx", { dx: "I10 I11 I12 I13 I15" }], "Dyslipidaemia": ["lipid", "Dyslipidaemia", "dx", { dx: "E78" }],
@@ -383,6 +398,10 @@ export function fromAcnuDraft(s) {
   if (s.exposureCodes && atcCodes(s.exposureCodes).length) cfg["exposure.atc"] = atcCodes(s.exposureCodes).join(" ");
   if (s.comparatorCodes && atcCodes(s.comparatorCodes).length) cfg["comparator.atc"] = atcCodes(s.comparatorCodes).join(" ");
   if (s.picoO) cfg["outcome.label"] = s.picoO.split(/[(]/)[0].trim();
+  const iso = (x) => (/^\d{4}-\d{2}-\d{2}$/.test(String(x || "")) ? String(x) : null);
+  if (iso(s.studyStart)) cfg.study_start = iso(s.studyStart);
+  if (iso(s.studyEnd)) cfg.study_end = iso(s.studyEnd);
+  if (iso(s.dataEnd)) cfg.data_end = iso(s.dataEnd);
   if (s.outcomeCodes) {
     const seg = s.outcomeCodes.split(/;/);
     const death = seg.filter((x) => /death/i.test(x)), rest = seg.filter((x) => !/death/i.test(x));
@@ -429,7 +448,12 @@ export function fromAcnuDraft(s) {
     }
     cfg.exclusions = names.join(" ");
   }
-  return { cfg, skipped };
+  const filled = (f) => (Array.isArray(s[f]) ? s[f].length > 0 : String(s[f] ?? "").trim() !== "");
+  const fromProtocol = Object.keys(FROM_FIELD).filter((k) => FROM_FIELD[k].some(filled) &&
+    !(k.startsWith("ps.") && skipped.some((x) => x.startsWith("confounding"))) &&
+    !(k === "estimands" && skipped.some((x) => x.startsWith("primary analysis"))));
+  for (const k of ["study_start", "study_end", "data_end"]) if (fromProtocol.includes(k) && cfg[k] === EXAMPLE[k] && !iso(s[FROM_FIELD[k][0]])) fromProtocol.splice(fromProtocol.indexOf(k), 1);
+  return { cfg, skipped, fromProtocol };
 }
 
 // ---------------------------------------------------------------- package

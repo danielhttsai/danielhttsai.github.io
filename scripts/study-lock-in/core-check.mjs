@@ -29,6 +29,10 @@ assert.equal(d.cfg["outcome.dx"], "I21 I63"); assert.equal(d.cfg["outcome.death_
 assert.equal(d.cfg.covariates, "age statin"); assert.equal(d.cfg.exclusions, "t1d"); assert.equal(d.cfg.estimands, "PP");
 assert.equal(d.skipped.length, 3, d.skipped.join("; "));
 assert.deepEqual(c.validateCfg(c.parseCfg(c.cfgText(d.cfg)), keys), []);
+assert.ok(!d.fromProtocol.includes("study_start") && d.fromProtocol.includes("washout_days") && !d.fromProtocol.includes("ps.methods"));
+const d2 = c.fromAcnuDraft({ studyStart: "2016-05-01", studyEnd: "2021-06-30", dataEnd: "2022-12-31" });
+assert.equal(d2.cfg.study_start, "2016-05-01"); assert.equal(d2.cfg.data_end, "2022-12-31");
+assert.ok(d2.fromProtocol.includes("study_start") && d2.fromProtocol.includes("data_end") && !d2.fromProtocol.includes("washout_days"));
 // package round trip and tamper
 const idx = JSON.parse(readFileSync(new URL("../../public/study-lock-in/lib/index.json", import.meta.url), "utf8"));
 const libFiles = idx.files.map((f) => ({ path: f, text: readFileSync(new URL("../../public/study-lock-in/lib/" + f, import.meta.url), "utf8") }));
