@@ -212,6 +212,16 @@ td{color:var(--ink)}
 .warn{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
 .legend button{border-radius:8px}
+
+/* phones: keep charts readable — they keep a minimum width and scroll sideways inside their own box */
+@media (max-width:720px){
+  #rates .card svg,#dry-detail .card > .chartbox svg{min-width:680px}
+  #dry-detail .grid2 .chartbox svg{min-width:460px}
+  #rates .card,.chartbox{-webkit-overflow-scrolling:touch}
+  #rates .card::before,#dry-detail .chartbox::before{content:"← 左右滑動看完整圖表 →";display:block;font-size:.75rem;color:var(--muted);margin-bottom:6px;position:sticky;left:0}
+  h2{font-size:1.4rem}
+  .takeaways{padding:18px}
+}
 </style>
 
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
