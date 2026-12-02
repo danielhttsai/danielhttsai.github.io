@@ -227,6 +227,16 @@ td{color:var(--ink)}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
 .legend button{border-radius:8px}
 
+/* decision algorithm */
+.steps{list-style:none;counter-reset:st;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:10px}
+.steps li{counter-increment:st;border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 44px;position:relative;background:var(--panel);display:grid;gap:2px;font-size:.88rem}
+.steps li::before{content:counter(st);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:700;font-size:.8rem;display:grid;place-items:center}
+.steps li span{color:var(--muted);font-size:.8rem}
+.fld{display:grid;gap:6px;font-size:.85rem;color:var(--muted)}
+.fld input[type=text]{font:inherit;font-size:.95rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);min-width:0}
+.chk{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:.88rem}
+#algoOut .list li{margin-bottom:8px}
+
 /* card grids never force the page wider than a very narrow screen */
 .grid2{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
 .controls>*,.controls label{min-width:0;max-width:100%}
@@ -254,7 +264,7 @@ section>*{min-width:0}
 </head>
 <body>
 <div class="wrap" id="top">
-  <nav class="toc" aria-label="章節"><a class="brand" href="#top">生科處 Dry Lab 投件參考</a><a href="#young">一．怎麼投</a><a href="#dry">二．Dry lab 分布</a><a href="#subrate">三．學科 × dry</a><a href="#cases">四．各學門通過率</a><a href="#programs">五．大批／優輕／青穗／女性</a><a href="#topics">六．主題</a><a href="#rates">七．一般 vs 新進</a><a href="#conv">八．召集人</a><a href="#choose">九．選學門指標</a><a href="#rules">十．116 審查規則</a><a href="#method">十一．dry lab 分類規則</a><a href="#src">附．資料來源</a></nav>
+  <nav class="toc" aria-label="章節"><a class="brand" href="#top">生科處 Dry Lab 投件參考</a><a href="#algo">一．決策流程</a><a href="#young">二．怎麼投</a><a href="#dry">三．Dry lab 分布</a><a href="#subrate">四．學科 × dry</a><a href="#cases">五．各學門通過率</a><a href="#programs">六．大批／優輕／青穗／女性</a><a href="#topics">七．主題</a><a href="#rates">八．一般 vs 新進</a><a href="#conv">九．召集人</a><a href="#choose">十．選學門指標</a><a href="#rules">十一．116 審查規則</a><a href="#method">十二．dry lab 分類規則</a><a href="#src">附．資料來源</a></nav>
   <header class="lede">
     <div class="eyebrow">國科會生命科學研究發展處 · NSTC Life Sciences</div>
     <h1>生科處 Dry Lab<br><span class="hl">投件參考</span></h1>
@@ -274,18 +284,49 @@ section>*{min-width:0}
     </ol>
   </div>
 
+  <section id="algo">
+    <h2><span class="q">一 · 決策流程</span>投件決策流程：輸入你的條件，一步步走</h2>
+    <p class="sub">依你的研究主題、dry 類型與身分，照固定的六個步驟算出建議。每一步用的都是本頁的資料；推估學門的數字仍是初步結果，請當方向參考。</p>
+    <ol class="steps" aria-label="六個步驟">
+      <li><b>主題 → 候選學門</b><span>用主題關鍵字對應學門（與學門推估同一套規則）</span></li>
+      <li><b>排序候選學門</b><span>先比純 dry 比例，再比通過率</span></li>
+      <li><b>學門內選學科</b><span>列出學科與已知的 dry 比例、通過率</span></li>
+      <li><b>檢查 dry 類型</b><span>哪些類型常單獨通過、哪些通常要搭實驗</span></li>
+      <li><b>身分 → 計畫管道</b><span>新進、鼓勵女性、優輕、青穗</span></li>
+      <li><b>找過去類似的通過計畫</b><span>用同一組關鍵字查 104–112 年 dry 通過案</span></li>
+    </ol>
+    <div class="grid2">
+      <div class="card" id="algoIn">
+        <h3>你的條件</h3>
+        <label class="fld" for="aTopic">研究主題關鍵字（可多個，空白分隔）<input id="aTopic" type="text" placeholder="例如：失智 照護 問卷、腎臟 機器學習、中藥 網路藥理"></label>
+        <div class="fld"><span>或點選主題領域</span><div class="legend" id="aAreas"></div></div>
+        <div class="fld"><span>dry 研究類型（可複選）</span><div class="legend" id="aTypes"></div></div>
+        <div class="fld"><span>你的身分（可複選）</span>
+          <label class="chk"><input type="checkbox" id="aNew"> 取得博士或首次任教 5 年內，未主持過國科會計畫</label>
+          <label class="chk"><input type="checkbox" id="aWomen"> 女性，113/8–116/7 未執行國科會專題</label>
+          <label class="chk"><input type="checkbox" id="aYoung"> 45 歲以下（生育每胎可延 2 年），近五年表現強</label>
+        </div>
+        <div class="cta"><button type="button" class="btn solid" id="aRun">開始走流程</button><button type="button" class="btn ghost" id="aDemo">填入範例</button></div>
+      </div>
+      <div class="card" id="algoOut" aria-live="polite">
+        <h3>結果</h3>
+        <p class="note">輸入主題或點選領域後，按「開始走流程」。也可以先按「填入範例」看看。</p>
+      </div>
+    </div>
+  </section>
+
   <section id="young">
-    <h2><span class="q">一 · 怎麼投</span>給做 dry lab 的老師：怎麼投</h2>
+    <h2><span class="q">二 · 怎麼投</span>給做 dry lab 的老師：怎麼投</h2>
     <p class="sub">把各節的數字整理成四個決定。</p>
     <div class="grid2">
       <div class="card">
         <h3>1．選學門：投 dry 計畫常見的地方</h3>
         <p class="note">純 dry 比例（依執行系所推估）（初步）：<b>公衛</b> 34.0%、<b>工程</b> 12.7%、<b>心臟</b> 11.7%、<b>胸腔</b> 7.6%、<b>感官系統</b> 5.4%、<b>食品營養</b> 4.3%、<b>婦幼</b> 4.1%、<b>神經</b> 4.1%、<b>消化</b> 3.1%、<b>藥學中醫</b> 3.0%、<b>血液腫瘤</b> 2.8%、<b>腎臟泌尿</b> 2.0%、<b>形態生理</b> 1.2%、<b>微免</b> 0.0%、<b>生化藥理</b> 0.0%。</p>
-        <p class="note">比例高代表該學門的複審委員常看到、也常核純 dry 計畫；比例接近 0 的學門，過去很少核純計算的計畫。數字為依執行系所推估的初步結果，見第二節。</p>
+        <p class="note">比例高代表該學門的複審委員常看到、也常核純 dry 計畫；比例接近 0 的學門，過去很少核純計算的計畫。數字為依執行系所推估的初步結果，見第三節。</p>
       </div>
       <div class="card">
         <h3>2．選學科：dry 比例 × 通過率</h3>
-        <p class="note"><b>藥學</b>（110–112 年純 dry 9.6%）、<b>風濕免疫</b>（4.5%）、<b>小兒</b>（3.8%）較常核純 dry；<b>泌尿</b>（0.5%）、<b>食品科學</b>（0.5%）幾乎沒有。各學科通過率都在 37–46%，差距主要在學科之間（例如泌尿 46.2%、腎臟 34.0%）。第三節表格可依「純 dry 比例」排序。</p>
+        <p class="note"><b>藥學</b>（110–112 年純 dry 9.6%）、<b>風濕免疫</b>（4.5%）、<b>小兒</b>（3.8%）較常核純 dry；<b>泌尿</b>（0.5%）、<b>食品科學</b>（0.5%）幾乎沒有。各學科通過率都在 37–46%，差距主要在學科之間（例如泌尿 46.2%、腎臟 34.0%）。第四節表格可依「純 dry 比例」排序。</p>
       </div>
       <div class="card">
         <h3>3．確認你能走哪條路</h3>
@@ -297,14 +338,14 @@ section>*{min-width:0}
       </div>
       <div class="card">
         <h3>4．參考過去通過的 dry 計畫</h3>
-        <p class="note">通過的純 dry 多是：AI 預測或判讀模型（常附臨床驗證）、健保／真實世界資料庫研究、流病世代與風險預測、成本效益與給付政策、問卷與質性研究。第二節的「找找看」可用關鍵字查同類計畫在哪個學科、哪幾年通過。</p>
+        <p class="note">通過的純 dry 多是：AI 預測或判讀模型（常附臨床驗證）、健保／真實世界資料庫研究、流病世代與風險預測、成本效益與給付政策、問卷與質性研究。第三節的「找找看」可用關鍵字查同類計畫在哪個學科、哪幾年通過。</p>
         <p class="note"><b>116 年度截止：</b>優輕、青穗、鼓勵女性 116/1/7 前由學校送出；大批專題依各校校內截止日。</p>
       </div>
     </div>
   </section>
 
   <section id="dry-detail">
-    <h2><span class="q">二 · Dry lab 分布</span>Dry lab 在生科處的分布</h2>
+    <h2><span class="q">三 · Dry lab 分布</span>Dry lab 在生科處的分布</h2>
     <div class="card" id="grbCard">
       <h3>整個生科處：110–115 年純 dry 比例（GRB，標題＋摘要）</h3>
       <p class="note">國科會清冊主機維護中，改從政府研究資訊系統（GRB）抓生科處全部通過計畫 15,870 件（計畫×年度），用標題、關鍵字與<b>摘要</b>分類。GRB 沒有學門欄位，只能依計畫編號分到審查組。</p>
@@ -406,14 +447,14 @@ section>*{min-width:0}
   </div>
 
   <section id="subrate">
-    <h2><span class="q">三 · 學科 × dry</span>學科：通過率 × dry 比例</h2>
+    <h2><span class="q">四 · 學科 × dry</span>學科：通過率 × dry 比例</h2>
     <p class="sub">同一學門內，學科之間的差距比學門之間大。投件時選的學科，決定你跟誰排名。資料來自各學門114年規劃報告，「—」為未揭露。</p>
     <p class="sub">點欄位標題可排序（數字欄第一次點由高到低）。最右欄是純 dry 計畫占該學科通過案的比例，代表這個學科過去接受多少純計算／數據型計畫。<b>藥學</b>最友善（110–112 年達 9.6%），<b>泌尿</b>幾乎沒有（0.5%）。其他學科尚無清單；有 dry 比例、但這張表沒列出的學科（小兒 3.8%、風濕免疫 4.5%、感染 2.4%）請看上方互動圖。</p>
     <div class="tbl"><table id="subtbl"></table></div>
   </section>
 
   <section id="cases">
-    <h2><span class="q">四 · 各學門通過率</span>各學門案件數與通過率（114年度）</h2>
+    <h2><span class="q">五 · 各學門通過率</span>各學門案件數與通過率（114年度）</h2>
     <p class="sub">點欄位標題可排序。「—」表示該學門報告沒有揭露。新進＝取得博士或首次任教5年內、未曾主持國科會計畫者。</p>
     <div class="tbl"><table id="t1"><thead><tr>
       <th data-k="group" tabindex="0">組</th><th data-k="name" tabindex="0">學門</th>
@@ -424,7 +465,7 @@ section>*{min-width:0}
   </section>
 
   <section id="programs">
-    <h2><span class="q">五 · 大批／優輕／青穗／女性</span>四種計畫比較：大批、優秀年輕學者、青穗、鼓勵女性</h2>
+    <h2><span class="q">六 · 大批／優輕／青穗／女性</span>四種計畫比較：大批、優秀年輕學者、青穗、鼓勵女性</h2>
     <div class="tbl"><table id="progtbl"></table></div>
     <div class="grid2">
       <div class="card"><h3>怎麼選</h3>
@@ -441,19 +482,19 @@ section>*{min-width:0}
   </section>
 
   <section id="topics">
-    <h2><span class="q">六 · 主題</span>主題整理</h2>
+    <h2><span class="q">七 · 主題</span>主題整理</h2>
     <p class="sub">每萬字出現次數，顏色越深代表學門規劃越強調該主題。可用來判斷你的題目跟哪個學門的發展重點最對味。</p>
     <div class="tbl"><table class="heat" id="t3"></table></div>
   </section>
 
   <section id="rates">
-    <h2><span class="q">七 · 一般 vs 新進</span>一般與新進通過率對照</h2>
+    <h2><span class="q">八 · 一般 vs 新進</span>一般與新進通過率對照</h2>
     <div class="legend"><span><i style="background:var(--warm)"></i>一般計畫</span><span><i style="background:var(--accent)"></i>新進人員計畫</span></div>
     <div class="card" style="overflow-x:auto"><svg id="dot" role="img" aria-label="各學門一般與新進通過率點圖"></svg></div>
   </section>
 
   <section id="conv">
-    <h2><span class="q">八 · 召集人</span>116年召集人樣態</h2>
+    <h2><span class="q">九 · 召集人</span>116年召集人樣態</h2>
     <div class="grid2">
       <div class="card">
         <h3>人員組成（召集人19＋共同召集人11＝30人）</h3>
@@ -476,7 +517,7 @@ section>*{min-width:0}
   </section>
 
   <section id="choose">
-    <h2><span class="q">九 · 選學門指標</span>選學門時可以看的指標</h2>
+    <h2><span class="q">十 · 選學門指標</span>選學門時可以看的指標</h2>
     <div class="grid2">
       <div class="card"><h3>競爭規模</h3><p class="note">申請件數大（公衛527件）代表同學科競爭者多，但名額也按比例多。件數小的學科（食安25件）一兩件好計畫就會改變排名。</p></div>
       <div class="card"><h3>學科層級通過率</h3><p class="note">比學門平均更有參考價值，例如泌尿46%、腎臟34%。申請時選的學科決定你跟誰排名。</p></div>
@@ -488,7 +529,7 @@ section>*{min-width:0}
   </section>
 
   <section id="rules">
-    <h2><span class="q">十 · 116 審查規則</span>116年度審查規則重點</h2>
+    <h2><span class="q">十一 · 116 審查規則</span>116年度審查規則重點</h2>
     <div class="card">
       <ul class="rules">
         <li>評分等級：極優 88–94（前12%）、優 85–87（12–20%）、良 80–84（20–40%）、可 79以下。</li>
@@ -501,7 +542,7 @@ section>*{min-width:0}
   </section>
 
   <section id="method">
-    <h2><span class="q">十一 · dry lab 分類規則</span>分類規則</h2>
+    <h2><span class="q">十二 · dry lab 分類規則</span>分類規則</h2>
     <div class="tbl"><table id="ruletbl"></table></div>
     <p class="note">「純 dry」＝命中任一類關鍵字、且沒有濕式實驗字眼（細胞、小鼠、大鼠、動物、體外、蛋白、機轉、萃取物、臨床試驗、手術、分子流行病學／基因分型等）。「混合」＝兩者都有，通常是「計算＋驗證」型。臨床介入試驗不算 dry。多年期計畫在清冊中每個執行年度各列一次，所以比例是以「計畫×年度」計算。逐筆分類結果可下載檢查或重用：<a href="nstc_bio_drylab_projects.csv" download>每件計畫的 dry lab 分類（CSV，8,001 筆）</a>、<a href="nstc_bio_disciplines_114.csv" download>各學門 114 年案件數與通過率（CSV）</a>、<a href="nstc_bio_grb_projects.csv" download>生科處 110–115 年 GRB 計畫分類（CSV，15,870 筆）</a>，用 Excel 開啟即可。</p>
   </section>
@@ -719,6 +760,108 @@ function runSearch(){
 $('#q').addEventListener('input',runSearch);
 $('#qChips').innerHTML=['健保','真實世界','機器學習','孟德爾','流行病學','成本效益','問卷','質性','網路藥理','分子對接','預測模式','生物資訊'].map(w=>`<button type="button" data-w="${w}">${w}</button>`).join('');
 document.querySelectorAll('#qChips button').forEach(b=>b.onclick=()=>{$('#q').value=b.dataset.w;runSearch()});
+// ---------- decision algorithm (section #algo) ----------
+const ALGO = {"xm": {"公共衛生及社會醫學": [412, 140], "血液、腫瘤、免疫及感染醫學": [568, 16], "婦幼醫學": [196, 8], "感官系統醫學": [167, 9], "工程醫學": [418, 53], "腎臟、泌尿及內分泌醫學": [251, 5], "神經醫學": [197, 8], "胸腔醫學": [92, 7], "心臟醫學": [103, 12], "消化醫學": [65, 2], "食品與營養保健": [117, 5], "形態及生理醫學": [86, 1], "微免及檢驗醫學": [88, 0], "藥學及中醫藥學": [169, 5], "生化及藥理醫學": [98, 0]}, "rows": [{"name": "生農環境與多樣性", "gen_rate": 41.1, "new_rate": null, "est_n": null}, {"name": "農產資源科學", "gen_rate": 38.3, "new_rate": 55.2, "est_n": null}, {"name": "生物科學", "gen_rate": 38.0, "new_rate": 53.0, "est_n": null}, {"name": "形態及生理醫學", "gen_rate": 37.0, "new_rate": 50.0, "est_n": null}, {"name": "生化及藥理醫學", "gen_rate": 37.7, "new_rate": 50.0, "est_n": null}, {"name": "微免及檢驗醫學", "gen_rate": null, "new_rate": null, "est_n": 88}, {"name": "藥學及中醫藥學", "gen_rate": 37.2, "new_rate": 52.2, "est_n": null}, {"name": "食品與營養保健", "gen_rate": 37.5, "new_rate": 54.5, "est_n": null}, {"name": "公共衛生及社會醫學", "gen_rate": 40.4, "new_rate": 50.0, "est_n": null}, {"name": "工程醫學", "gen_rate": null, "new_rate": null, "est_n": 258}, {"name": "消化醫學", "gen_rate": null, "new_rate": null, "est_n": 34}, {"name": "心臟醫學", "gen_rate": null, "new_rate": null, "est_n": 61}, {"name": "胸腔醫學", "gen_rate": null, "new_rate": null, "est_n": 57}, {"name": "神經醫學", "gen_rate": null, "new_rate": null, "est_n": 115}, {"name": "婦幼醫學", "gen_rate": null, "new_rate": null, "est_n": 114}, {"name": "血液、腫瘤、免疫及感染醫學", "gen_rate": 39.2, "new_rate": 50.0, "est_n": null}, {"name": "腎臟、泌尿及內分泌醫學", "gen_rate": 40.8, "new_rate": null, "est_n": null}, {"name": "感官系統醫學", "gen_rate": 39.9, "new_rate": 47.8, "est_n": null}, {"name": "新興/其他領域", "gen_rate": null, "new_rate": null, "est_n": null}], "grp": {"生物": 2.6, "農": 6.4}, "partial": true};  // filled by build_report.py: {xm:{學門:[n,pure]}, rows:[{name,group,gen_rate,new_rate,est_n}], grp:{生物:%,農:%}, partial:bool}
+const AREAS = [
+ ['公衛／流病／照護／政策','公共衛生及社會醫學',/公衛|公共衛生|流行病|流病|照護|照顧|護理|長照|政策|健保|醫療利用|社區|職業|環境暴露|空氣污染|精神|憂鬱|焦慮|心理|自殺|老人|高齡|家醫|家庭醫學|食品安全|健康促進|衛教|健康識能|成本效益|給付/],
+ ['醫工／AI 影像／牙／復健','工程醫學',/醫工|醫學工程|影像|放射|核醫|質子|牙|口腔|骨科|復健|物理治療|職能治療|輔具|穿戴|感測|生醫材料|幹細胞|再生/],
+ ['心臟血管','心臟醫學',/心臟|心血管|心肌|心律|心衰|冠狀|主動脈|高血壓|動脈硬化/],
+ ['胸腔／呼吸／重症','胸腔醫學',/肺|胸腔|呼吸|氣喘|COPD|慢性阻塞|結核|敗血症|重症|加護/],
+ ['神經／腦／麻醉','神經醫學',/腦|神經|中風|癲癇|巴金森|阿茲海默|失智|麻醉|疼痛|睡眠|脊髓/],
+ ['婦產／兒童','婦幼醫學',/婦產|懷孕|孕婦|妊娠|胎兒|產前|產後|子宮|卵巢|不孕|生殖|新生兒|早產|小兒|兒童|兒少|嬰/],
+ ['癌症／血液／免疫／感染','血液、腫瘤、免疫及感染醫學',/癌|腫瘤|白血病|淋巴|骨髓|風濕|狼瘡|免疫|過敏|感染|病毒|細菌|疫苗|抗藥|抗生素/],
+ ['腎臟／泌尿／內分泌','腎臟、泌尿及內分泌醫學',/腎|透析|泌尿|膀胱|攝護腺|前列腺|尿|糖尿病|血糖|甲狀腺|內分泌|代謝症候群/],
+ ['眼／耳鼻喉／皮膚','感官系統醫學',/眼|視網膜|青光眼|角膜|耳|聽|鼻|喉|皮膚|乾癬|整形|乳房/],
+ ['消化／肝膽','消化醫學',/肝|膽|胰|胃|腸|食道|消化|幽門/],
+ ['藥物／中醫藥','藥學及中醫藥學',/藥物|藥品|用藥|處方|藥師|藥事|藥動|中藥|中醫|草藥|針灸|方劑|網路藥理|分子對接|虛擬篩選|新藥/],
+ ['食品／營養','食品與營養保健',/食品|營養|飲食|膳食|攝取|保健|益生|機能性/],
+ ['基礎機轉（生理／生化／微免）','生化及藥理醫學',/機轉|訊息|蛋白|基因表現|細胞|生理|生化|微生物|毒理/],
+ ['農業／生態／生物','生物科學',/農|作物|植物|動物|畜|漁|水產|生態|生物多樣|森林|土壤|昆蟲|演化/],
+];
+const SUBS = {
+ '公共衛生及社會醫學':['公衛及環境醫學','精神醫學、老人醫學及家庭醫學','護理','食品安全'],'工程醫學':['醫工、骨科、幹細胞','牙醫','放射核醫','復健'],
+ '消化醫學':['肝膽胃腸','消化外科'],'心臟醫學':['心臟血管內科','心臟血管外科'],'胸腔醫學':['胸腔內科','胸腔外科'],'神經醫學':['神經內科','神經外科','麻醉'],
+ '婦幼醫學':['婦產醫學','小兒醫學'],'血液、腫瘤、免疫及感染醫學':['血液','腫瘤','風濕免疫','感染'],'腎臟、泌尿及內分泌醫學':['腎臟','泌尿','新陳代謝及內分泌'],
+ '感官系統醫學':['眼','耳鼻喉','皮膚','整形外科／乳房外科'],'藥學及中醫藥學':['藥學','中醫藥學'],'食品與營養保健':['食品科學','營養保健'],
+ '生化及藥理醫學':['藥理及毒理','醫學生化及分子生物'],'形態及生理醫學':['生理','細胞生物、解剖、病理及法醫'],'微免及檢驗醫學':['微生物免疫','寄生蟲及醫技與實驗診斷'],
+ '生物科學':['基礎生物','生物化學及分子生物'],'農產資源科學':['農藝、園藝及農化','漁業、水產、畜牧、獸醫及實驗動物'],'生農環境與多樣性':['植物保護、土壤及環保','森林水保及生工生機','生物多樣性'],
+};
+// 小兒／風濕免疫／感染 dry shares come from the interactive data; 104–112
+const DRYSUB2 = {...Object.fromEntries(Object.entries(DRYSUB).map(([k,v])=>[k,v[1]])),'小兒醫學':3.8,'婦產醫學':1.4,'風濕免疫':4.5,'感染':2.4,'腫瘤':1.8,'血液':2.1};
+const SUBRATE_BY = Object.fromEntries(SUBRATE.map(r=>[r[2],r]));
+function dryOf(xm){
+  if(ALGO.xm[xm] && ALGO.xm[xm][0]>=30) return {v:ALGO.xm[xm][1]*100/ALGO.xm[xm][0], src:'依系所推估'+(ALGO.partial?'（初步）':'')};
+  if(xm==='生物科學') return {v:ALGO.grp['生物'], src:'GRB 生物組'};
+  if(xm==='農產資源科學'||xm==='生農環境與多樣性') return {v:ALGO.grp['農'], src:'GRB 農組'};
+  return null;
+}
+const rowOf = xm => ALGO.rows.find(r=>r.name===xm) || {};
+$('#aAreas').innerHTML = AREAS.map((a,i)=>`<button type="button" aria-pressed="false" data-i="${i}">${a[0]}</button>`).join('');
+$('#aTypes').innerHTML = RULES.map((r,i)=>`<button type="button" aria-pressed="false" data-i="${i}"><i style="background:${COLORS[i]}"></i>${r[0]}</button>`).join('');
+document.querySelectorAll('#aAreas button,#aTypes button').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
+const pressed = sel => [...document.querySelectorAll(sel+' button[aria-pressed="true"]')].map(b=>+b.dataset.i);
+
+function runAlgo(){
+  if(!D){ $('#algoOut').innerHTML='<h3>結果</h3><p class="note">資料還在載入，請稍候再按一次。</p>'; return; }
+  const text = $('#aTopic').value.trim();
+  const areaSel = pressed('#aAreas'), types = pressed('#aTypes');
+  // step 1: topic → candidate 學門 (with the words that matched)
+  const cand = new Map();
+  AREAS.forEach(([lab,xm,rx],i)=>{
+    const words = text ? (text.match(new RegExp(rx.source,'g'))||[]) : [];
+    if(words.length || areaSel.includes(i)){
+      const c = cand.get(xm) || {xm, why:new Set()};
+      words.forEach(w=>c.why.add('「'+w+'」')); if(areaSel.includes(i)) c.why.add('選了「'+lab+'」');
+      cand.set(xm,c);
+      if(xm==='生化及藥理醫學'){ ['形態及生理醫學','微免及檢驗醫學'].forEach(x=>{ if(!cand.has(x)) cand.set(x,{xm:x,why:new Set(['基礎機轉類'])}); }); }
+      if(xm==='生物科學'){ ['農產資源科學','生農環境與多樣性'].forEach(x=>{ if(!cand.has(x)) cand.set(x,{xm:x,why:new Set(['農業／生態類'])}); }); }
+    }
+  });
+  let list = [...cand.values()];
+  const noTopic = !list.length;
+  if(noTopic) list = Object.keys(SUBS).map(xm=>({xm, why:new Set(['未指定主題，列出全部'])}));
+  // step 2: rank by dry share, then general pass rate
+  list.forEach(c=>{ c.dry = dryOf(c.xm); c.row = rowOf(c.xm); });
+  list.sort((a,b)=>((b.dry?b.dry.v:-1)-(a.dry?a.dry.v:-1)) || ((b.row.gen_rate||0)-(a.row.gen_rate||0)));
+  if(noTopic) list = list.slice(0,6);
+  // step 4: dry type check
+  const tnames = types.map(i=>RULES[i][0]);
+  const rare = types.filter(i=>i===0||i===4), common = types.filter(i=>[1,2,3,5].includes(i));
+  let typeMsg = !types.length ? '未選 dry 類型。' :
+    (rare.length && !common.length ? `你選的「${tnames.join('、')}」在 104–115 年很少單獨以純 dry 通過，多數搭配實驗驗證（混合型）；建議在計畫中加入驗證或與實驗團隊合作。` :
+     `「${tnames.join('、')}」${rare.length?'中，AI、資料庫、流病、問卷類':''}是過去純 dry 通過案最常見的類型（113–115 年以 AI／機器學習、問卷／質性／政策、流病／生統為主）。`);
+  // step 5: routes
+  const routes = [];
+  if($('#aNew').checked) routes.push('<b>新進人員計畫</b>：另組審查，114 年各學門新進通過率約 48–55%，比一般計畫高 10–17 個百分點。');
+  if($('#aWomen').checked) routes.push('<b>鼓勵女性專案</b>：審查比照新進；只能拿一次、無申覆；116/1/7 前由學校送出。');
+  if($('#aYoung').checked) routes.push('<b>優秀年輕學者</b>（每年≤500萬，至多 4 年）與<b>青穗學者</b>（每年≤800萬，最長 8 年）可同時投；沒過可轉一般專題或改投隨到隨審。116/1/7 截止。');
+  if(!routes.length) routes.push('<b>一般專題（大批）</b>：各學門通過率約 37–41%，多年期需排前 20%，依各校校內截止日送件。');
+  // step 6: similar funded dry projects (104–112 list)
+  if(!PROJ) buildProj();
+  const terms = text.split(/\s+/).filter(Boolean);
+  const sim = terms.length ? PROJ.map(p=>({p,score:terms.filter(t=>p.t.includes(t)).length})).filter(x=>x.score).sort((a,b)=>b.score-a.score||Math.max(...b.p.years)-Math.max(...a.p.years)).slice(0,6) : [];
+  // render
+  const top = list.slice(0,5);
+  const out = [];
+  out.push(`<h3>結果</h3>`);
+  out.push(`<p class="note"><b>步驟 1–2　候選學門</b>（依純 dry 比例排序${noTopic?'；未指定主題，只列 dry 比例最高的 6 個':''}）</p>`);
+  out.push('<ol class="list" style="max-height:none">'+top.map((c,k)=>{
+    const d=c.dry, r=c.row;
+    const subs=(SUBS[c.xm]||[]).map(s=>{const dd=DRYSUB2[s], sr=SUBRATE_BY[s]; const g=sr&&sr[3]&&sr[4]!=null?(sr[4]*100/sr[3]).toFixed(1)+'%':null;
+      return `${s}${dd!=null?`<span class="note">（dry ${dd.toFixed(1)}%${g?'、通過 '+g:''}）</span>`:g?`<span class="note">（通過 ${g}）</span>`:''}`}).join('、');
+    return `<li><b>${k+1}．${c.xm}</b> <span class="pill ${d&&d.v>=5?'hi':'lo'}">${d?'純 dry '+d.v.toFixed(1)+'%':'dry 比例無資料'}</span>
+      <div class="note">理由：${[...c.why].slice(0,4).join('、')}｜${d?d.src:''}${r.gen_rate!=null?`｜114 一般通過率 ${r.gen_rate.toFixed(1)}%`:''}${r.new_rate!=null?`、新進 ${r.new_rate.toFixed(1)}%`:''}${r.est_n?`｜每年通過約 ${r.est_n} 件（推估）`:''}</div>
+      <div class="note"><b>步驟 3　學科：</b>${subs||'—'}</div></li>`}).join('')+'</ol>');
+  if(top.length && top[0].dry && top[0].dry.v<3) out.push('<p class="note">⚠ 最適合你主題的學門 dry 比例偏低，純計算題目在這裡較少見；可考慮在計畫中加入驗證，或改投 dry 比例較高、主題也說得通的學門。</p>');
+  out.push(`<p class="note"><b>步驟 4　dry 類型：</b>${typeMsg}</p>`);
+  out.push(`<p class="note"><b>步驟 5　計畫管道：</b></p><ul class="rules">${routes.map(x=>`<li>${x}</li>`).join('')}</ul>`);
+  out.push(`<p class="note"><b>步驟 6　過去類似的通過計畫</b>（5 個學門 104–112 年的 dry／混合通過案）：</p>`+
+    (sim.length?'<ol class="list">'+sim.map(({p})=>{const ys=[...p.years].sort();return `<li>${esc(p.t)} <span class="note">（${esc(p.sub)}，${ys[0]}${ys.length>1?'–'+ys.at(-1):''}）</span></li>`}).join('')+'</ol>':'<p class="note">沒有找到；試試較短或較常見的詞，或到第三節「找找看」換關鍵字。</p>'));
+  $('#algoOut').innerHTML = out.join('');
+}
+$('#aRun').onclick = runAlgo;
+$('#aDemo').onclick = ()=>{ $('#aTopic').value='失智 照護 機器學習'; document.querySelectorAll('#aTypes button').forEach(b=>b.setAttribute('aria-pressed', ['1','5'].includes(b.dataset.i)?'true':'false')); $('#aNew').checked=true; runAlgo(); };
+$('#aTopic').addEventListener('keydown',e=>{ if(e.key==='Enter') runAlgo(); });
 // static tables
 // sub-field table: click a header to sort (missing values always go last)
 const SUBROWS=SUBRATE.map((r,i)=>({i,grp:r[0],xm:r[1],sub:r[2],app:r[3],g:pct(r[3],r[4]),napp:r[5],n:pct(r[5],r[6]),d:DRYSUB[r[2]]?DRYSUB[r[2]][1]:null,raw:r}));
