@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="國科會生科處各學門與學科的案件數、通過率、召集人、dry lab 比例與計畫類型比較。">
-<meta property="og:title" content="生科處學門選擇參考">
-<meta property="og:description" content="國科會生科處各學門與學科的案件數、通過率、116年召集人、六類 dry lab 比例，以及大批、優秀年輕學者、青穗、鼓勵女性四種計畫比較。">
+<meta name="description" content="國科會生科處 dry lab（計算、數據、問卷研究）投件參考：各學門與學科的純 dry 比例與通過率。">
+<meta property="og:title" content="生科處 Dry Lab 投件參考">
+<meta property="og:description" content="做計算、數據、問卷研究（dry lab）的老師該投生科處哪個學門：各學門與學科的純 dry 比例、過去通過的 dry 計畫類型、新進與優輕／青穗／女性管道，以及各學門通過率。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://danielhttsai.github.io/nstc-bio/">
 <meta property="og:site_name" content="Daniel Tsai">
@@ -14,11 +14,11 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="生科處學門選擇參考">
+<meta name="twitter:title" content="生科處 Dry Lab 投件參考">
 <meta name="twitter:image" content="https://danielhttsai.github.io/nstc-bio/og.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "國科會生科處通過計畫之 dry lab 分類與各學門通過率（生科處學門選擇參考）", "description": "國科會生命科學研究發展處 5 個學門 104–112 年 8,001 件通過專題計畫，依計畫名稱分為六類 dry lab（生物資訊、AI、次級資料庫、流病／生統、計算化學、問卷／質性／政策）；並整理 19 個學門 114 年申請與通過件數、新進人員通過率與 116 年召集人。分類以關鍵字估計。", "url": "https://danielhttsai.github.io/nstc-bio/", "inLanguage": "zh-TW", "creator": {"@type": "Person", "name": "Daniel Tsai", "url": "https://danielhttsai.github.io/"}, "isBasedOn": ["https://www.nstc.gov.tw/bio/ch/list/8bb8e790-577f-47e3-b1ca-05c94a640041", "https://www.nstc.gov.tw/bio/ch/detail/92470488-8a47-450c-8ef5-270775e98386"], "temporalCoverage": "2015/2025", "keywords": ["國科會", "NSTC", "生科處", "專題研究計畫", "通過率", "dry lab", "學門"], "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "name": "每件計畫的 dry lab 分類", "contentUrl": "https://danielhttsai.github.io/nstc-bio/nstc_bio_drylab_projects.csv"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "name": "各學門 114 年案件數與通過率", "contentUrl": "https://danielhttsai.github.io/nstc-bio/nstc_bio_disciplines_114.csv"}]}</script>
-<title>生科處學門選擇參考</title>
+<title>生科處 Dry Lab 投件參考</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap">
 <style>
@@ -254,116 +254,118 @@ section>*{min-width:0}
 </head>
 <body>
 <div class="wrap" id="top">
-  <nav class="toc" aria-label="章節"><a class="brand" href="#top">生科處學門選擇參考</a><a href="#young">一．給年輕老師</a><a href="#cases">二．各學門案件數</a><a href="#subrate">三．學科通過率</a><a href="#rates">四．一般 vs 新進</a><a href="#conv">五．召集人</a><a href="#dry">六．Dry lab</a><a href="#programs">七．大批／優輕／青穗／女性</a><a href="#topics">八．主題</a><a href="#choose">九．選學門指標</a><a href="#rules">十．116 審查規則</a><a href="#method">十一．dry lab 分類規則</a><a href="#src">附．資料來源</a></nav>
+  <nav class="toc" aria-label="章節"><a class="brand" href="#top">生科處 Dry Lab 投件參考</a><a href="#young">一．怎麼投</a><a href="#dry">二．Dry lab 分布</a><a href="#subrate">三．學科 × dry</a><a href="#cases">四．各學門通過率</a><a href="#programs">五．大批／優輕／青穗／女性</a><a href="#topics">六．主題</a><a href="#rates">七．一般 vs 新進</a><a href="#conv">八．召集人</a><a href="#choose">九．選學門指標</a><a href="#rules">十．116 審查規則</a><a href="#method">十一．dry lab 分類規則</a><a href="#src">附．資料來源</a></nav>
   <header class="lede">
     <div class="eyebrow">國科會生命科學研究發展處 · NSTC Life Sciences</div>
-    <h1>生科處學門<br><span class="hl">選擇參考</span></h1>
-    <p class="lead">各學門與學科的案件數、通過率、召集人、dry lab 比例，以及大批、優輕、青穗、鼓勵女性四種計畫比較。資料來自國科會生科處公開文件，幫投計畫的人判斷要投哪個學門。</p>
-    <div class="cta"><a class="btn solid" href="#cases">看各學門通過率</a><a class="btn ghost" href="#dry">Dry lab 分析</a></div>
-    <div class="meta">整理日期 2026-12-01（民國115年）｜資料：114年度學門規劃彙集、116 審查須知、召集人名單、學門專題計畫補助清冊</div>
+    <h1>生科處 Dry Lab<br><span class="hl">投件參考</span></h1>
+    <p class="lead">做計算、數據、問卷或政策研究（dry lab）的老師，該投生科處哪個學門？這頁從 dry lab 的角度整理：哪些學門與學科常核純 dry 計畫、過去通過的是哪些類型、新進與優輕／青穗／女性管道，以及各學門通過率。</p>
+    <div class="cta"><a class="btn solid" href="#dry">看 dry lab 分布</a><a class="btn ghost" href="#young">怎麼投</a></div>
+    <div class="meta">整理日期 2026-12-02（民國115年）｜資料：GRB 生科處通過計畫 110–115（15,870 件）、國科會學門專題計畫補助清冊 104–112（5 學門）、114 年度學門規劃彙集、116 審查須知</div>
   </header>
 
   <div class="takeaways">
     <h3>先看結論</h3>
     <ol>
-      <li><b>各學門一般計畫通過率都卡在 37–41%。</b>這是制度設計，審查須知寫明「學門通過率約40%」。換學門通常不會讓通過率變高，排名是在學科內相對比較。</li>
-      <li><b>新進人員通過率約 48–55%</b>，比一般計畫高 10–17 個百分點；新進計畫另外分組審查（生農／基礎醫學／臨床醫學）。</li>
-      <li><b>同一學門內，學科之間差異比學門之間大。</b>例如腎臟 34.0%、泌尿 46.2%；生農環境三個學科 39.7–42.5%。</li>
-      <li><b>116年18個學門中有9個換了召集人</b>（12人新聘、5人由共同召集人升任），審查口味可能跟著變。</li>
-      <li><b>整個生科處 110–115 年，純 dry 約占通過案 7–9%，集中在臨床醫學組（約 9–12%）；基礎醫學組與生物只有 1–3%。</b>資料來自 GRB 15,870 件（標題＋摘要），詳見第六節。</li>
-      <li><b>Dry lab（乾式研究）通過率沒有公開資料，但可以算它占通過案的比例。</b>5 個有清單的學門中，純 dry 約占 2.5%（含計算＋驗證的混合型 4.5%）；學科差很多，藥學 110–112 年達 9.6%、泌尿只有 0.5%。詳見第六節互動圖。</li>
+      <li><b>整個生科處 110–115 年，純 dry 約占通過案 7–9%（每年約 200 件），集中在臨床醫學組（9–12%）；基礎醫學組與生物學門只有 1–3%。</b></li>
+      <li><b>依學門看（推估）：純 dry 比例最高的是公衛 34%、工程 13%、心臟 12%、胸腔 8%（初步）；形態生理、微免、生化藥理幾乎沒有。</b> dry 計畫常見的學門，審查委員看過也核過純 dry 計畫。</li>
+      <li><b>依學科看：藥學最友善（110–112 年 9.6%），風濕免疫 4.5%、小兒 3.8%；泌尿只有 0.5%。</b>同一學門內學科差很多，投件時選的學科決定你跟誰比。</li>
+      <li><b>過去通過的純 dry 以 AI／機器學習、問卷／質性／政策、流病／生統、次級資料庫為主</b>；生物資訊再分析與計算化學很少單獨通過，通常搭配實驗驗證（混合型）。</li>
+      <li><b>dry lab 自己的通過率沒有公開資料。</b>各學門整體通過率都卡在 37–41%（制度設計），新進人員 48–55%；所以對 dry lab 來說，選學門的關鍵是「這個學門常不常核 dry 計畫」，而不是通過率高低。</li>
     </ol>
   </div>
 
   <section id="young">
-    <h2><span class="q">一 · 給年輕老師</span>給年輕老師：怎麼投</h2>
-    <p class="sub">把散在各節的數字整理成三個決定。數字來自 114 年各學門規劃報告與 116 年徵求公告。</p>
+    <h2><span class="q">一 · 怎麼投</span>給做 dry lab 的老師：怎麼投</h2>
+    <p class="sub">把各節的數字整理成四個決定。</p>
     <div class="grid2">
       <div class="card">
-        <h3>1．先確認你能走哪條路</h3>
+        <h3>1．選學門：投 dry 計畫常見的地方</h3>
+        <p class="note">純 dry 比例（依執行系所推估）（初步）：<b>公衛</b> 34.0%、<b>工程</b> 12.7%、<b>心臟</b> 11.7%、<b>胸腔</b> 7.6%、<b>感官系統</b> 5.4%、<b>食品營養</b> 4.3%、<b>婦幼</b> 4.1%、<b>神經</b> 4.1%、<b>消化</b> 3.1%、<b>藥學中醫</b> 3.0%、<b>血液腫瘤</b> 2.8%、<b>腎臟泌尿</b> 2.0%、<b>形態生理</b> 1.2%、<b>微免</b> 0.0%、<b>生化藥理</b> 0.0%。</p>
+        <p class="note">比例高代表該學門的複審委員常看到、也常核純 dry 計畫；比例接近 0 的學門，過去很少核純計算的計畫。數字為依執行系所推估的初步結果，見第二節。</p>
+      </div>
+      <div class="card">
+        <h3>2．選學科：dry 比例 × 通過率</h3>
+        <p class="note"><b>藥學</b>（110–112 年純 dry 9.6%）、<b>風濕免疫</b>（4.5%）、<b>小兒</b>（3.8%）較常核純 dry；<b>泌尿</b>（0.5%）、<b>食品科學</b>（0.5%）幾乎沒有。各學科通過率都在 37–46%，差距主要在學科之間（例如泌尿 46.2%、腎臟 34.0%）。第三節表格可依「純 dry 比例」排序。</p>
+      </div>
+      <div class="card">
+        <h3>3．確認你能走哪條路</h3>
         <ul class="rules">
-          <li><b>新進人員</b>（取得博士或首次任教 5 年內、沒主持過國科會計畫）：走新進類別，另組審查，通過率約 <span class="pill hi">48–55%</span>，比一般計畫高 10–17 個百分點。</li>
-          <li><b>女性、113/8–116/7 沒執行國科會專題</b>：可投鼓勵女性專案，審查比照新進；只能拿一次、沒有申覆。</li>
-          <li><b>45 歲以下、近五年表現強</b>（生育每胎延 2 年）：可同時投優輕（每年≤500萬）或青穗（≤800萬、最長 8 年）。優輕沒過可轉一般專題，青穗沒過可在一個月內改投隨到隨審，投了不吃虧。</li>
+          <li><b>新進人員</b>（取得博士或首次任教 5 年內、沒主持過國科會計畫）：新進類別另組審查，通過率約 <span class="pill hi">48–55%</span>，比一般計畫高 10–17 個百分點。</li>
+          <li><b>女性、113/8–116/7 沒執行國科會專題</b>：鼓勵女性專案，審查比照新進；只能拿一次、沒有申覆。</li>
+          <li><b>45 歲以下、近五年表現強</b>（生育每胎延 2 年）：可同時投優輕（每年≤500萬）或青穗（≤800萬、最長 8 年）；沒過可轉一般專題或改投隨到隨審。</li>
         </ul>
       </div>
       <div class="card">
-        <h3>2．選學科：新進通過率差不多，選最貼題目的</h3>
-        <div class="tbl"><table>
-          <thead><tr><th>學科（114 新進）</th><th>申請→通過</th><th>通過率</th></tr></thead>
-          <tbody>
-            <tr><td>農藝、園藝及農化</td><td class="num">15 → 9</td><td class="num"><span class="pill hi">60.0%</span></td></tr>
-            <tr><td>中醫藥學／食品科學／營養保健</td><td class="num">各 11 → 6</td><td class="num"><span class="pill hi">54.5%</span></td></tr>
-            <tr><td>公衛及環境醫學</td><td class="num">17 → 9</td><td class="num"><span class="pill hi">52.9%</span></td></tr>
-            <tr><td>藥學／藥理毒理／醫學生化／漁業畜牧／精神老人家醫</td><td class="num">—</td><td class="num"><span class="pill hi">50.0%</span></td></tr>
-            <tr><td>護理</td><td class="num">27 → 13</td><td class="num"><span class="pill lo">48.1%</span></td></tr>
-          </tbody>
-        </table></div>
-        <p class="note">各學科只有 11–27 件新進申請，一兩件就會讓比例跳動 5–10 個百分點；差距不大，題目契合比挑通過率重要。</p>
-      </div>
-      <div class="card">
-        <h3>3．做 dry lab 的話</h3>
-        <p class="note">純計算／數據型計畫在通過案中的比例：<b>藥學</b>最高（110–112 年 9.6%），小兒醫學 3.8%、風濕免疫 4.5%；<b>泌尿</b>幾乎沒有（0.5%）、食品科學 0.5%。比例高代表這個學科的審查委員看過、也核過純 dry 計畫。詳見第六節互動圖。</p>
-      </div>
-      <div class="card">
-        <h3>116 年度截止</h3>
-        <ul class="rules">
-          <li>優秀年輕學者、青穗學者、鼓勵女性：<b>116/1/7</b> 前由學校送出（公告 115/11/3）。</li>
-          <li>大批專題：依各校校內截止日，通常 12 月中前後。</li>
-        </ul>
+        <h3>4．參考過去通過的 dry 計畫</h3>
+        <p class="note">通過的純 dry 多是：AI 預測或判讀模型（常附臨床驗證）、健保／真實世界資料庫研究、流病世代與風險預測、成本效益與給付政策、問卷與質性研究。第二節的「找找看」可用關鍵字查同類計畫在哪個學科、哪幾年通過。</p>
+        <p class="note"><b>116 年度截止：</b>優輕、青穗、鼓勵女性 116/1/7 前由學校送出；大批專題依各校校內截止日。</p>
       </div>
     </div>
   </section>
 
-  <section id="cases">
-    <h2><span class="q">二 · 各學門案件數</span>各學門案件數與通過率（114年度）</h2>
-    <p class="sub">點欄位標題可排序。「—」表示該學門報告沒有揭露。新進＝取得博士或首次任教5年內、未曾主持國科會計畫者。</p>
-    <div class="tbl"><table id="t1"><thead><tr>
-      <th data-k="group" tabindex="0">組</th><th data-k="name" tabindex="0">學門</th>
-      <th data-k="gen_app" tabindex="0">一般申請</th><th data-k="gen_rate" tabindex="0">一般通過率</th>
-      <th data-k="new_app" tabindex="0">新進申請</th><th data-k="new_rate" tabindex="0">新進通過率</th>
-      <th data-k="gap" tabindex="0">新進優勢</th><th>學科細項／多年期／趨勢</th>
-    </tr></thead><tbody></tbody></table></div>
-  </section>
-
-  <section id="subrate">
-    <h2><span class="q">三 · 學科通過率</span>學科層級通過率（114年度）</h2>
-    <p class="sub">同一學門內，學科之間的差距比學門之間大。投件時選的學科，決定你跟誰排名。資料來自各學門114年規劃報告，「—」為未揭露。</p>
-    <p class="sub">點欄位標題可排序（數字欄第一次點由高到低）。最右欄是純 dry 計畫占該學科通過案的比例，代表這個學科過去接受多少純計算／數據型計畫。<b>藥學</b>最友善（110–112 年達 9.6%），<b>泌尿</b>幾乎沒有（0.5%）。其他學科尚無清單；有 dry 比例、但這張表沒列出的學科（小兒 3.8%、風濕免疫 4.5%、感染 2.4%）請看上方互動圖。</p>
-    <div class="tbl"><table id="subtbl"></table></div>
-  </section>
-
-  <section id="rates">
-    <h2><span class="q">四 · 一般 vs 新進</span>一般與新進通過率對照</h2>
-    <div class="legend"><span><i style="background:var(--warm)"></i>一般計畫</span><span><i style="background:var(--accent)"></i>新進人員計畫</span></div>
-    <div class="card" style="overflow-x:auto"><svg id="dot" role="img" aria-label="各學門一般與新進通過率點圖"></svg></div>
-  </section>
-
-  <section id="conv">
-    <h2><span class="q">五 · 召集人</span>116年召集人樣態</h2>
+  <section id="dry-detail">
+    <h2><span class="q">二 · Dry lab 分布</span>Dry lab 在生科處的分布</h2>
+    <div class="card" id="grbCard">
+      <h3>整個生科處：110–115 年純 dry 比例（GRB，標題＋摘要）</h3>
+      <p class="note">國科會清冊主機維護中，改從政府研究資訊系統（GRB）抓生科處全部通過計畫 15,870 件（計畫×年度），用標題、關鍵字與<b>摘要</b>分類。GRB 沒有學門欄位，只能依計畫編號分到審查組。</p>
+      <div class="tbl"><table>
+        <thead><tr><th>審查組（計畫編號）</th><th>110</th><th>111</th><th>112</th><th>113</th><th>114</th><th>115</th><th>每年件數</th></tr></thead>
+        <tbody>
+          <tr><td><b>臨床醫學組</b>（2314）<br><span class="note">含公衛、護理、工程、婦幼、腎臟、血液腫瘤等</span></td><td class="num">11.7%</td><td class="num">10.6%</td><td class="num">11.0%</td><td class="num">9.5%</td><td class="num"><span class="pill hi">12.3%</span></td><td class="num">9.1%</td><td class="num">1,410–1,670</td></tr>
+          <tr><td><b>基礎醫學組</b>（2320）<br><span class="note">含形態生理、生化藥理、微免、藥學中醫、食品營養</span></td><td class="num">1.3%</td><td class="num">2.3%</td><td class="num">1.2%</td><td class="num">2.1%</td><td class="num">1.9%</td><td class="num">2.6%</td><td class="num">580–645</td></tr>
+          <tr><td><b>農</b>（2313）</td><td class="num">3.6%</td><td class="num">10.2%</td><td class="num">4.1%</td><td class="num">6.0%</td><td class="num">7.5%</td><td class="num">5.5%</td><td class="num">180–200</td></tr>
+          <tr><td><b>生物</b>（2311）</td><td class="num">0.8%</td><td class="num">0.0%</td><td class="num">0.9%</td><td class="num">2.7%</td><td class="num">2.5%</td><td class="num">2.4%</td><td class="num">115–145</td></tr>
+          <tr><td><b>專案計畫</b>（2321／2326／2327）<br><span class="note">淨零、特殊議題等</span></td><td class="num">20.2%</td><td class="num">14.4%</td><td class="num">16.0%</td><td class="num">13.0%</td><td class="num">13.2%</td><td class="num">12.2%</td><td class="num">155–245</td></tr>
+          <tr><td><b>生科處全部</b></td><td class="num"><b>8.7%</b></td><td class="num"><b>8.4%</b></td><td class="num"><b>8.0%</b></td><td class="num"><b>7.4%</b></td><td class="num"><b>9.2%</b></td><td class="num"><b>7.4%</b></td><td class="num">2,450–2,840</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note"><b>怎麼讀：</b>純 dry 主要集中在臨床醫學組（每年約 1 成），基礎醫學組與生物學門只有 1–3%。113–115 年的 661 件純 dry 中，最多的是 AI／機器學習（344）、問卷／質性／政策（294）、流病／生統（257）、次級資料庫（154）；同一件可屬多類。</p>
+      <p class="note"><b>交互對照：</b>用標題把 GRB 110–112 年與第一份清冊（5 學門）配對，1,357 件對上。婦幼、腎臟泌尿、血液腫瘤免疫感染都用 2314；藥學中醫、食品營養都用 2320。同一批計畫中，只看標題判為純 dry 的 47 件，看過摘要後 18 件其實有濕式驗證、改為混合；另有 14 件標題看不出、摘要顯示是純 dry。所以加摘要的分類較準。用摘要算「含混合」會被摘要裡順帶提到的統計、AI 字眼灌水，這裡只列純 dry。</p>
+    </div>
+    <div class="card" id="xmCard">
+      <h3>推估學門的純 dry 比例（113–115，臨床醫學組＋基礎醫學組）<span class="pill lo">初步，資料抓取中</span></h3>
+      <p class="note">GRB 沒有學門欄位，這裡依 GRB 詳細資料的<b>執行系所</b>（看不出時改看標題）推估學門，例如護理系→公衛、牙醫→工程醫學、血液腫瘤科→血液腫瘤。已推估 3,158 件（全部約 6,600 件，背景仍在抓）。</p>
+      <div class="tbl"><table><thead><tr><th>推估學門</th><th>計畫×年度</th><th>純 dry 件數</th><th>純 dry 比例</th></tr></thead><tbody><tr><td><span class="grp">臨床</span> 公共衛生及社會醫學</td><td class="num">412</td><td class="num">140</td><td><div class="bar"><i style="width:120px"></i><span>34.0%</span></div></td></tr><tr><td><span class="grp">臨床</span> 工程醫學</td><td class="num">418</td><td class="num">53</td><td><div class="bar"><i style="width:45px"></i><span>12.7%</span></div></td></tr><tr><td><span class="grp">臨床</span> 心臟醫學</td><td class="num">103</td><td class="num">12</td><td><div class="bar"><i style="width:41px"></i><span>11.7%</span></div></td></tr><tr><td><span class="grp">臨床</span> 胸腔醫學</td><td class="num">92</td><td class="num">7</td><td><div class="bar"><i style="width:27px"></i><span>7.6%</span></div></td></tr><tr><td><span class="grp">臨床</span> 感官系統醫學</td><td class="num">167</td><td class="num">9</td><td><div class="bar"><i style="width:19px"></i><span>5.4%</span></div></td></tr><tr><td><span class="grp">基礎</span> 食品與營養保健</td><td class="num">117</td><td class="num">5</td><td><div class="bar"><i style="width:15px"></i><span>4.3%</span></div></td></tr><tr><td><span class="grp">臨床</span> 婦幼醫學</td><td class="num">196</td><td class="num">8</td><td><div class="bar"><i style="width:14px"></i><span>4.1%</span></div></td></tr><tr><td><span class="grp">臨床</span> 神經醫學</td><td class="num">197</td><td class="num">8</td><td><div class="bar"><i style="width:14px"></i><span>4.1%</span></div></td></tr><tr><td><span class="grp">臨床</span> 消化醫學</td><td class="num">65</td><td class="num">2</td><td><div class="bar"><i style="width:11px"></i><span>3.1%</span></div></td></tr><tr><td><span class="grp">基礎</span> 藥學及中醫藥學</td><td class="num">169</td><td class="num">5</td><td><div class="bar"><i style="width:10px"></i><span>3.0%</span></div></td></tr><tr><td><span class="grp">臨床</span> 血液、腫瘤、免疫及感染醫學</td><td class="num">568</td><td class="num">16</td><td><div class="bar"><i style="width:10px"></i><span>2.8%</span></div></td></tr><tr><td><span class="grp">臨床</span> 腎臟、泌尿及內分泌醫學</td><td class="num">251</td><td class="num">5</td><td><div class="bar"><i style="width:7px"></i><span>2.0%</span></div></td></tr><tr><td><span class="grp">基礎</span> 形態及生理醫學</td><td class="num">86</td><td class="num">1</td><td><div class="bar"><i style="width:4px"></i><span>1.2%</span></div></td></tr><tr><td><span class="grp">基礎</span> 微免及檢驗醫學</td><td class="num">88</td><td class="num">0</td><td><div class="bar"><i style="width:0px"></i><span>0.0%</span></div></td></tr><tr><td><span class="grp">基礎</span> 生化及藥理醫學</td><td class="num">98</td><td class="num">0</td><td><div class="bar"><i style="width:0px"></i><span>0.0%</span></div></td></tr></tbody></table></div>
+      <p class="note"><b>準確度：</b>用 110–112 年已知學門的 1,357 件驗證，推估正確 91%。但只有 5 個學門有標準答案，公衛、工程、消化、心臟、胸腔、神經、感官與基礎醫學中的形態、生化、微免的推估無法直接驗證，請當作方向參考。另有 131 件系所與標題都看不出學門，未列入。</p>
+    </div>
+    <h3 style="margin-top:8px">細看 5 個學門（104–112 年清冊）：六類 dry lab 互動圖</h3>
+    <div class="controls">
+      <label for="fXm">學門 <select id="fXm"></select></label>
+      <label for="fY0">年度 <select id="fY0"></select> 至 <select id="fY1"></select></label>
+      <span class="seg" role="group" aria-label="計算範圍">
+        <button type="button" id="mPure" aria-pressed="true">只算純 dry</button>
+        <button type="button" id="mAll" aria-pressed="false">含混合（dry＋wet）</button>
+      </span>
+    </div>
+    <div class="legend" id="legend" aria-label="點選切換類別"></div>
+    <div class="card">
+      <div class="kpis" id="kpis"></div>
+      <div class="chartbox"><svg id="bars" role="img" aria-label="各學科六類 dry lab 比例"></svg></div>
+      <p class="note">每列一個學科。長條長度＝該類計畫占該學科通過案的百分比（同一計畫可同時屬於多類，所以各類加總可能大於 dry 總比例）。點長條可列出計畫名稱。</p>
+    </div>
     <div class="grid2">
       <div class="card">
-        <h3>人員組成（召集人19＋共同召集人11＝30人）</h3>
-        <div class="stat">
-          <div><b>12</b><span>116/1 新聘（*）</span></div>
-          <div><b>5</b><span>共同→召集人（#）</span></div>
-          <div><b>9 / 18</b><span>學門換召集人</span></div>
-          <div><b>11</b><span>學門無共同召集人</span></div>
-        </div>
-        <p class="note">換召集人的學門：生農環境、農產資源、藥學中醫、公衛社醫、心臟、胸腔、婦幼、血液腫瘤、感官。新召集人第一年，審查重點可能調整，值得留意學門說明會。</p>
+        <h3>逐年趨勢（目前篩選範圍）</h3>
+        <div class="chartbox"><svg id="trend" role="img" aria-label="dry lab 比例逐年趨勢"></svg></div>
       </div>
       <div class="card">
-        <h3>服務機構分布（30人）</h3>
-        <div id="inst" style="display:grid;gap:6px"></div>
-        <p class="note">台大與成大合計16人，超過一半。基礎醫學組的召集人有3位來自中研院。</p>
+        <h3 id="listTitle">計畫清單：點上方長條</h3>
+        <ol class="list" id="list"><li class="note">尚未選擇。</li></ol>
       </div>
     </div>
-    <div class="tbl"><table id="t2"><thead><tr><th>組</th><th>學門</th><th>召集人</th><th>共同召集人</th><th>108年40%分數線</th></tr></thead><tbody></tbody></table></div>
-    <p class="note">「40%分數線」是108年一般計畫排在第40%的平均分數（學門內各學科平均），反映該學門審查委員的給分習慣，不代表難易。基礎生物給分最高（85分才進前40%），臨床學門多在81–82分。</p>
+    <div class="card" id="searchCard">
+      <h3>找找看：類似的 dry 計畫有沒有人拿過？</h3>
+      <div class="controls" style="border:0;padding:0;box-shadow:none">
+        <label for="q" style="flex:1 1 260px">關鍵字 <input id="q" type="search" placeholder="例如：健保、機器學習、孟德爾、成本效益、問卷" style="flex:1;font:inherit;font-size:.9rem;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);min-width:0"></label>
+        <span class="note" id="qCount"></span>
+      </div>
+      <div class="legend" id="qChips" aria-label="常用關鍵字"></div>
+      <ol class="list" id="qList"><li class="note">輸入關鍵字，搜尋 5 個學門 104–112 年所有被判為 dry 或混合的通過計畫（同一計畫多年度合併為一筆）。</li></ol>
+    </div>
+    <div class="tbl"><table id="tbl"></table></div>
   </section>
-
   <section id="dry">
-    <h2><span class="q">六 · Dry lab</span>Dry lab 與年輕老師</h2>
+    <h2>5 個學門的 dry 比例與資料限制</h2>
     <div class="warn">
       <b>公開資料沒有 dry lab 通過率，也沒有「年輕老師 dry lab」的通過率。</b>
       <p>生科處網站、114學門規劃報告、審查須知都沒有區分乾式／濕式；國科會學術統計資料庫只能分到「處」，而且整理當天（2026-12-01）主機無法連線。這兩項需要向生科處承辦人索取，或從生科處說明會簡報取得。</p>
@@ -402,69 +404,27 @@ section>*{min-width:0}
     <b>先講清楚資料範圍</b>
     <p>目前只取得 5 個學門（藥學中醫、食品營養、婦幼、血液腫瘤免疫感染、腎臟泌尿內分泌）104–112 年的通過清單。國科會清冊主機（mas／wsts）整理當天無法連線，這 5 個學門是從網路典藏救回的。清單只有「通過」案，所以這裡是 <b>dry lab 在通過案中的比例</b>，不是 dry lab 通過率。分類依計畫名稱關鍵字判斷，屬於估計。</p>
   </div>
-  <section id="dry-detail">
-    <h2>六類 dry lab 占通過案比例</h2>
-    <div class="controls">
-      <label for="fXm">學門 <select id="fXm"></select></label>
-      <label for="fY0">年度 <select id="fY0"></select> 至 <select id="fY1"></select></label>
-      <span class="seg" role="group" aria-label="計算範圍">
-        <button type="button" id="mPure" aria-pressed="true">只算純 dry</button>
-        <button type="button" id="mAll" aria-pressed="false">含混合（dry＋wet）</button>
-      </span>
-    </div>
-    <div class="legend" id="legend" aria-label="點選切換類別"></div>
-    <div class="card">
-      <div class="kpis" id="kpis"></div>
-      <div class="chartbox"><svg id="bars" role="img" aria-label="各學科六類 dry lab 比例"></svg></div>
-      <p class="note">每列一個學科。長條長度＝該類計畫占該學科通過案的百分比（同一計畫可同時屬於多類，所以各類加總可能大於 dry 總比例）。點長條可列出計畫名稱。</p>
-    </div>
-    <div class="grid2">
-      <div class="card">
-        <h3>逐年趨勢（目前篩選範圍）</h3>
-        <div class="chartbox"><svg id="trend" role="img" aria-label="dry lab 比例逐年趨勢"></svg></div>
-      </div>
-      <div class="card">
-        <h3 id="listTitle">計畫清單：點上方長條</h3>
-        <ol class="list" id="list"><li class="note">尚未選擇。</li></ol>
-      </div>
-    </div>
-    <div class="card" id="grbCard">
-      <h3>整個生科處：110–115 年純 dry 比例（GRB，標題＋摘要）</h3>
-      <p class="note">國科會清冊主機維護中，改從政府研究資訊系統（GRB）抓生科處全部通過計畫 15,870 件（計畫×年度），用標題、關鍵字與<b>摘要</b>分類。GRB 沒有學門欄位，只能依計畫編號分到審查組。</p>
-      <div class="tbl"><table>
-        <thead><tr><th>審查組（計畫編號）</th><th>110</th><th>111</th><th>112</th><th>113</th><th>114</th><th>115</th><th>每年件數</th></tr></thead>
-        <tbody>
-          <tr><td><b>臨床醫學組</b>（2314）<br><span class="note">含公衛、護理、工程、婦幼、腎臟、血液腫瘤等</span></td><td class="num">11.7%</td><td class="num">10.6%</td><td class="num">11.0%</td><td class="num">9.5%</td><td class="num"><span class="pill hi">12.3%</span></td><td class="num">9.1%</td><td class="num">1,410–1,670</td></tr>
-          <tr><td><b>基礎醫學組</b>（2320）<br><span class="note">含形態生理、生化藥理、微免、藥學中醫、食品營養</span></td><td class="num">1.3%</td><td class="num">2.3%</td><td class="num">1.2%</td><td class="num">2.1%</td><td class="num">1.9%</td><td class="num">2.6%</td><td class="num">580–645</td></tr>
-          <tr><td><b>農</b>（2313）</td><td class="num">3.6%</td><td class="num">10.2%</td><td class="num">4.1%</td><td class="num">6.0%</td><td class="num">7.5%</td><td class="num">5.5%</td><td class="num">180–200</td></tr>
-          <tr><td><b>生物</b>（2311）</td><td class="num">0.8%</td><td class="num">0.0%</td><td class="num">0.9%</td><td class="num">2.7%</td><td class="num">2.5%</td><td class="num">2.4%</td><td class="num">115–145</td></tr>
-          <tr><td><b>專案計畫</b>（2321／2326／2327）<br><span class="note">淨零、特殊議題等</span></td><td class="num">20.2%</td><td class="num">14.4%</td><td class="num">16.0%</td><td class="num">13.0%</td><td class="num">13.2%</td><td class="num">12.2%</td><td class="num">155–245</td></tr>
-          <tr><td><b>生科處全部</b></td><td class="num"><b>8.7%</b></td><td class="num"><b>8.4%</b></td><td class="num"><b>8.0%</b></td><td class="num"><b>7.4%</b></td><td class="num"><b>9.2%</b></td><td class="num"><b>7.4%</b></td><td class="num">2,450–2,840</td></tr>
-        </tbody>
-      </table></div>
-      <p class="note"><b>怎麼讀：</b>純 dry 主要集中在臨床醫學組（每年約 1 成），基礎醫學組與生物學門只有 1–3%。113–115 年的 661 件純 dry 中，最多的是 AI／機器學習（344）、問卷／質性／政策（294）、流病／生統（257）、次級資料庫（154）；同一件可屬多類。</p>
-      <p class="note"><b>交互對照：</b>用標題把 GRB 110–112 年與第一份清冊（5 學門）配對，1,357 件對上。婦幼、腎臟泌尿、血液腫瘤免疫感染都用 2314；藥學中醫、食品營養都用 2320。同一批計畫中，只看標題判為純 dry 的 47 件，看過摘要後 18 件其實有濕式驗證、改為混合；另有 14 件標題看不出、摘要顯示是純 dry。所以加摘要的分類較準。用摘要算「含混合」會被摘要裡順帶提到的統計、AI 字眼灌水，這裡只列純 dry。</p>
-    </div>
-    <div class="card" id="xmCard">
-      <h3>推估學門的純 dry 比例（113–115，臨床醫學組＋基礎醫學組）<span class="pill lo">初步，資料抓取中</span></h3>
-      <p class="note">GRB 沒有學門欄位，這裡依 GRB 詳細資料的<b>執行系所</b>（看不出時改看標題）推估學門，例如護理系→公衛、牙醫→工程醫學、血液腫瘤科→血液腫瘤。已推估 3,028 件（全部約 6,600 件，背景仍在抓）。</p>
-      <div class="tbl"><table><thead><tr><th>推估學門</th><th>計畫×年度</th><th>純 dry 件數</th><th>純 dry 比例</th></tr></thead><tbody><tr><td><span class="grp">臨床</span> 公共衛生及社會醫學</td><td class="num">397</td><td class="num">135</td><td><div class="bar"><i style="width:120px"></i><span>34.0%</span></div></td></tr><tr><td><span class="grp">臨床</span> 工程醫學</td><td class="num">399</td><td class="num">52</td><td><div class="bar"><i style="width:46px"></i><span>13.0%</span></div></td></tr><tr><td><span class="grp">臨床</span> 心臟醫學</td><td class="num">96</td><td class="num">11</td><td><div class="bar"><i style="width:40px"></i><span>11.5%</span></div></td></tr><tr><td><span class="grp">臨床</span> 胸腔醫學</td><td class="num">86</td><td class="num">7</td><td><div class="bar"><i style="width:29px"></i><span>8.1%</span></div></td></tr><tr><td><span class="grp">臨床</span> 感官系統醫學</td><td class="num">160</td><td class="num">9</td><td><div class="bar"><i style="width:20px"></i><span>5.6%</span></div></td></tr><tr><td><span class="grp">基礎</span> 食品與營養保健</td><td class="num">117</td><td class="num">5</td><td><div class="bar"><i style="width:15px"></i><span>4.3%</span></div></td></tr><tr><td><span class="grp">臨床</span> 婦幼醫學</td><td class="num">185</td><td class="num">7</td><td><div class="bar"><i style="width:13px"></i><span>3.8%</span></div></td></tr><tr><td><span class="grp">基礎</span> 藥學及中醫藥學</td><td class="num">169</td><td class="num">5</td><td><div class="bar"><i style="width:10px"></i><span>3.0%</span></div></td></tr><tr><td><span class="grp">臨床</span> 血液、腫瘤、免疫及感染醫學</td><td class="num">538</td><td class="num">15</td><td><div class="bar"><i style="width:10px"></i><span>2.8%</span></div></td></tr><tr><td><span class="grp">臨床</span> 神經醫學</td><td class="num">182</td><td class="num">5</td><td><div class="bar"><i style="width:10px"></i><span>2.7%</span></div></td></tr><tr><td><span class="grp">臨床</span> 腎臟、泌尿及內分泌醫學</td><td class="num">240</td><td class="num">4</td><td><div class="bar"><i style="width:6px"></i><span>1.7%</span></div></td></tr><tr><td><span class="grp">臨床</span> 消化醫學</td><td class="num">63</td><td class="num">1</td><td><div class="bar"><i style="width:6px"></i><span>1.6%</span></div></td></tr><tr><td><span class="grp">基礎</span> 形態及生理醫學</td><td class="num">86</td><td class="num">1</td><td><div class="bar"><i style="width:4px"></i><span>1.2%</span></div></td></tr><tr><td><span class="grp">基礎</span> 微免及檢驗醫學</td><td class="num">88</td><td class="num">0</td><td><div class="bar"><i style="width:0px"></i><span>0.0%</span></div></td></tr><tr><td><span class="grp">基礎</span> 生化及藥理醫學</td><td class="num">98</td><td class="num">0</td><td><div class="bar"><i style="width:0px"></i><span>0.0%</span></div></td></tr></tbody></table></div>
-      <p class="note"><b>準確度：</b>用 110–112 年已知學門的 1,357 件驗證，推估正確 91%。但只有 5 個學門有標準答案，公衛、工程、消化、心臟、胸腔、神經、感官與基礎醫學中的形態、生化、微免的推估無法直接驗證，請當作方向參考。另有 124 件系所與標題都看不出學門，未列入。</p>
-    </div>
-    <div class="card" id="searchCard">
-      <h3>找找看：類似的 dry 計畫有沒有人拿過？</h3>
-      <div class="controls" style="border:0;padding:0;box-shadow:none">
-        <label for="q" style="flex:1 1 260px">關鍵字 <input id="q" type="search" placeholder="例如：健保、機器學習、孟德爾、成本效益、問卷" style="flex:1;font:inherit;font-size:.9rem;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);min-width:0"></label>
-        <span class="note" id="qCount"></span>
-      </div>
-      <div class="legend" id="qChips" aria-label="常用關鍵字"></div>
-      <ol class="list" id="qList"><li class="note">輸入關鍵字，搜尋 5 個學門 104–112 年所有被判為 dry 或混合的通過計畫（同一計畫多年度合併為一筆）。</li></ol>
-    </div>
-    <div class="tbl"><table id="tbl"></table></div>
+
+  <section id="subrate">
+    <h2><span class="q">三 · 學科 × dry</span>學科：通過率 × dry 比例</h2>
+    <p class="sub">同一學門內，學科之間的差距比學門之間大。投件時選的學科，決定你跟誰排名。資料來自各學門114年規劃報告，「—」為未揭露。</p>
+    <p class="sub">點欄位標題可排序（數字欄第一次點由高到低）。最右欄是純 dry 計畫占該學科通過案的比例，代表這個學科過去接受多少純計算／數據型計畫。<b>藥學</b>最友善（110–112 年達 9.6%），<b>泌尿</b>幾乎沒有（0.5%）。其他學科尚無清單；有 dry 比例、但這張表沒列出的學科（小兒 3.8%、風濕免疫 4.5%、感染 2.4%）請看上方互動圖。</p>
+    <div class="tbl"><table id="subtbl"></table></div>
+  </section>
+
+  <section id="cases">
+    <h2><span class="q">四 · 各學門通過率</span>各學門案件數與通過率（114年度）</h2>
+    <p class="sub">點欄位標題可排序。「—」表示該學門報告沒有揭露。新進＝取得博士或首次任教5年內、未曾主持國科會計畫者。</p>
+    <div class="tbl"><table id="t1"><thead><tr>
+      <th data-k="group" tabindex="0">組</th><th data-k="name" tabindex="0">學門</th>
+      <th data-k="gen_app" tabindex="0">一般申請</th><th data-k="gen_rate" tabindex="0">一般通過率</th>
+      <th data-k="new_app" tabindex="0">新進申請</th><th data-k="new_rate" tabindex="0">新進通過率</th>
+      <th data-k="gap" tabindex="0">新進優勢</th><th>學科細項／多年期／趨勢</th>
+    </tr></thead><tbody></tbody></table></div>
   </section>
 
   <section id="programs">
-    <h2><span class="q">七 · 大批／優輕／青穗／女性</span>四種計畫比較：大批、優秀年輕學者、青穗、鼓勵女性</h2>
+    <h2><span class="q">五 · 大批／優輕／青穗／女性</span>四種計畫比較：大批、優秀年輕學者、青穗、鼓勵女性</h2>
     <div class="tbl"><table id="progtbl"></table></div>
     <div class="grid2">
       <div class="card"><h3>怎麼選</h3>
@@ -481,9 +441,38 @@ section>*{min-width:0}
   </section>
 
   <section id="topics">
-    <h2><span class="q">八 · 主題</span>主題整理</h2>
+    <h2><span class="q">六 · 主題</span>主題整理</h2>
     <p class="sub">每萬字出現次數，顏色越深代表學門規劃越強調該主題。可用來判斷你的題目跟哪個學門的發展重點最對味。</p>
     <div class="tbl"><table class="heat" id="t3"></table></div>
+  </section>
+
+  <section id="rates">
+    <h2><span class="q">七 · 一般 vs 新進</span>一般與新進通過率對照</h2>
+    <div class="legend"><span><i style="background:var(--warm)"></i>一般計畫</span><span><i style="background:var(--accent)"></i>新進人員計畫</span></div>
+    <div class="card" style="overflow-x:auto"><svg id="dot" role="img" aria-label="各學門一般與新進通過率點圖"></svg></div>
+  </section>
+
+  <section id="conv">
+    <h2><span class="q">八 · 召集人</span>116年召集人樣態</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>人員組成（召集人19＋共同召集人11＝30人）</h3>
+        <div class="stat">
+          <div><b>12</b><span>116/1 新聘（*）</span></div>
+          <div><b>5</b><span>共同→召集人（#）</span></div>
+          <div><b>9 / 18</b><span>學門換召集人</span></div>
+          <div><b>11</b><span>學門無共同召集人</span></div>
+        </div>
+        <p class="note">換召集人的學門：生農環境、農產資源、藥學中醫、公衛社醫、心臟、胸腔、婦幼、血液腫瘤、感官。新召集人第一年，審查重點可能調整，值得留意學門說明會。</p>
+      </div>
+      <div class="card">
+        <h3>服務機構分布（30人）</h3>
+        <div id="inst" style="display:grid;gap:6px"></div>
+        <p class="note">台大與成大合計16人，超過一半。基礎醫學組的召集人有3位來自中研院。</p>
+      </div>
+    </div>
+    <div class="tbl"><table id="t2"><thead><tr><th>組</th><th>學門</th><th>召集人</th><th>共同召集人</th><th>108年40%分數線</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">「40%分數線」是108年一般計畫排在第40%的平均分數（學門內各學科平均），反映該學門審查委員的給分習慣，不代表難易。基礎生物給分最高（85分才進前40%），臨床學門多在81–82分。</p>
   </section>
 
   <section id="choose">
