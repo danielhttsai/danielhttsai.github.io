@@ -399,6 +399,14 @@ details.fold p{margin-top:6px}
 #youngCard table th,#youngCard table td{white-space:nowrap}
 #youngCard table.hist tr.sep td{border-top:2px solid var(--line)}
 #youngCard .tbl{overflow-x:auto}
+
+.wz-q{font-size:1.02rem;font-weight:600;margin:12px 0 4px}
+.wz-rank{padding-left:0;list-style:none;margin:6px 0}
+.wz-rank li{padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;font-size:.9rem;background:var(--bg)}
+.wz-rank li.r1{border:2px solid var(--accent);background:var(--accent-soft)}
+.wz-rank li.r3{opacity:.75}
+.wz-tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:99px;padding:1px 8px;margin-right:6px}
+.wz-tag.t1{background:var(--accent);color:#fff}.wz-tag.t2{background:var(--warm-soft);color:var(--warm)}.wz-tag.t3{background:var(--band);color:var(--muted)}
 </style>
 
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -1039,26 +1047,58 @@ function wizRender(){
       h.push(`<div class="wz-step done">${wzStepHead(2,'學科',true,`${WZ.sub}｜純 dry lab ${pctTxt(x.dd)}`)}</div>`);
     }
   }
-  // ---- step 3: 身分
+  // ---- step 3: objective facts, asked one at a time; irrelevant questions are skipped
+  const F=WZ.f||(WZ.f={});
+  const QS=[
+    ['pi','你主持過國科會專題研究計畫嗎？',[['never','從未主持過'],['had','主持過']],()=>true],
+    ['yrs5','取得博士學位或第一份專任教研職到現在，在 5 年以內嗎？',[['yes','5 年以內'],['no','超過 5 年']],()=>F.pi==='never'],
+    ['age45','申請截止時（116 年 1 月），你是 45 歲以下嗎？（曾生產或請育嬰假者，每胎可延長 2 年）',[['yes','是'],['no','否']],()=>true],
+    ['active','113 年 8 月 1 日以後，你有執行中的國科會專題計畫嗎？',[['yes','有'],['no','沒有']],()=>F.pi==='had'],
+    ['second','這次要投的計畫會是「第二件」嗎？（116/8/1 起手上仍有執行中的國科會專題，或同年度申請兩件、這件排序第 2）',[['yes','是，第二件'],['no','不是，只有這一件']],()=>true],
+    ['female','你的性別是？（只用來判斷是否符合「鼓勵女性」專案）',[['yes','女性'],['no','男性／其他']],()=>(F.pi==='had'&&F.active==='no')||(F.pi==='never'&&F.yrs5==='no')],
+  ];
+  const need=QS.filter(q=>q[3]());
+  const pending=need.find(q=>F[q[0]]==null);
+  WZ.done=!pending;
   if(WZ.sub){
-    if(!WZ.done){
-      const b=(id,t,d)=>`<button type="button" class="wz-chip" data-id="${id}" aria-pressed="${WZ.ids.has(id)}"><span>${t}</span><small>${d}</small></button>`;
-      h.push(`<div class="wz-step on">${wzStepHead(3,'你符合哪些身分？（可複選）',false)}
-        <div class="wz-chips">${b('new','新進人員','博士或首次任教 5 年內、未主持過國科會計畫')}${b('women','女性，近年無專題','113/8–116/7 未執行國科會專題')}${b('young','45 歲以下','近五年研究表現強')}</div>
-        <div class="cta"><button type="button" class="btn" id="wzGo">${WZ.ids.size?'看建議':'都不是，看建議'}</button></div></div>`);
+    const ans=need.filter(q=>F[q[0]]!=null).map(q=>q[2].find(o=>o[0]===F[q[0]])[1]);
+    if(pending){
+      h.push(`<div class="wz-step on">${wzStepHead(3,'你的基本狀況（客觀條件，一題一題回答）',false)}
+        ${ans.length?`<p class="note">已回答：${ans.join('｜')}　<button type="button" class="wz-back" data-fq="undo">上一題</button></p>`:''}
+        <p class="wz-q">${pending[1]}</p>
+        <div class="wz-chips">${pending[2].map(o=>`<button type="button" class="wz-chip" data-fk="${pending[0]}" data-fv="${o[0]}"><span>${o[1]}</span></button>`).join('')}</div></div>`);
     } else {
-      const names={new:'新進人員',women:'女性（近年無專題）',young:'45 歲以下'};
-      h.push(`<div class="wz-step done">${wzStepHead(3,'身分',true,WZ.ids.size?[...WZ.ids].map(k=>names[k]).join('、'):'一般')}</div>`);
+      h.push(`<div class="wz-step done">${wzStepHead(3,'基本狀況',true,ans.join('｜'))}</div>`);
     }
   }
   // ---- result
-  if(WZ.done){
+  if(WZ.done&&WZ.sub){
     const i=xmInfo(WZ.xm), x=subInfo(WZ.sub);
-    const routes=[];
-    if(WZ.ids.has('new')) routes.push(['新進人員計畫',`另組審查，114 年各學門新進通過率約 48–55%${i.newrate!=null?`（本學門 ${i.newrate.toFixed(1)}%）`:''}`]);
-    if(WZ.ids.has('women')) routes.push(['鼓勵女性專案','名額少：全會（全領域）核定 109–112 年每年約 115–134 件，113 年只有 83 件；通過率未公開。審查比照新進，只能拿一次、無申覆；116/1/7 前由學校送出。建議同時準備一般專題']);
-    if(WZ.ids.has('young')) routes.push(['優秀年輕學者／青穗學者','名額有限：生科處年輕學者計畫（2628-B，含優輕與 2030 方案／青穗）每年新核定約 57–65 件，約七成每年 200 萬以下；青穗全會（全領域）每年約 50 件；通過率未公開。優輕沒過可轉一般專題、青穗沒過符合條件可改投隨到隨審，所以可以同時投。優輕每年≤500萬、至多4年；青穗每年≤800萬、最長8年；116/1/7 截止']);
-    if(!routes.length) routes.push(['一般專題（大批）',`學門整體通過率${i.rate!=null?' '+i.rate.toFixed(1)+'%':'約 37–41%'}；多年期需排前 20%；依各校校內截止日送件`]);
+    const gr=i.rate!=null?i.rate.toFixed(1)+'%':'約 37–41%', nr=i.newrate!=null?i.newrate.toFixed(1)+'%':'約 48–55%';
+    const isNew=F.pi==='never'&&F.yrs5==='yes', young=F.age45==='yes', second=F.second==='yes';
+    const women=F.female==='yes'&&(F.pi==='never'||F.active==='no');
+    const best=[], also=[], not=[];
+    const R={
+      neu:['新進人員（一般專題的新進類別）',`另組審查，通過率最高：本學門 114 年新進 ${nr}，一般 ${gr}。`],
+      gen:second?['一般專題（第二件）',`這件是第二件（已有執行中計畫，或同年度申請排序第 2），需排學門前 12% 才會核定（第一件約前 40%，本學門一般通過率 ${gr}）。`]:['一般專題（大批）',`本學門一般計畫通過率 ${gr}；多年期需排前 20%；依各校校內截止日送件。`],
+      yo:['優秀年輕學者',`${second?'有執行中計畫也可申請（審查時整體考量），比投第二件一般專題有利；但未通過轉成一般專題時同樣算第二件、需排前 12%。':'未通過會轉成一般專題審查，等於多一次機會、沒有額外成本；'}每年 ≤500 萬、至多 4 年。生科處這類計畫每年新核定約 40 件、多為每年 100–200 萬。116/1/7 截止。`],
+      qs:['青穗學者',`全會每年約 50 件（全領域），每年 ≤800 萬、最長 8 年；生科處每年約 5 件達 500 萬以上。只有當年未投專題、8/1 後未執行專題者，未通過才能在一個月內改投隨到隨審。適合研究規模大、要做長期題目的人。116/1/7 截止。`],
+      wo:['鼓勵女性專案',`審查比照新進人員；但名額少（全會 113 年核定 83 件）、只能拿一次、無申覆；通過率未公開。116/1/7 前由學校送出。`],
+    };
+    if(isNew){
+      best.push(R.neu);
+      if(young) also.push([R.qs[0],'可另外一試（新秀學者已併入青穗）。'+R.qs[1]]);
+      if(young) not.push([R.yo[0],'你符合新進資格：優輕未通過會轉成「一般」專題，失去新進的審查優勢，所以優先投新進。']);
+    } else {
+      if(women) best.push([R.wo[0],'你符合資格，而且審查比照新進，比一般專題有利。'+R.wo[1]]);
+      if(young){ (women?also:best).push(R.yo); also.push(R.qs); }
+      if(!young) (best.length?also:best).push(R.gen);
+      else not.push([R.gen[0],`不必另外投：優秀年輕學者未通過會轉成一般專題審查${second?'（仍算第二件，需排前 12%）':''}。`]);
+      if(F.pi==='never') not.push([R.neu[0],'已超過 5 年，不符合新進資格。']);
+    }
+    if(!young) not.push(['優秀年輕學者／青穗學者','超過 45 歲（扣除生育延長後），不符合資格。']);
+    if(F.female==='yes'&&!women) not.push([R.wo[0],'113/8/1 以後有執行中的國科會專題，不符合資格。']);
+    const routes=best;
     const warn=[];
     const dd=x.dd??i.d;
     if(dd!=null && dd<3){
@@ -1076,7 +1116,7 @@ function wizRender(){
       sim=pool.slice(0,6).map(p=>{const ys=[...p.years].sort();return `<li>${esc(p.t)} <span class="note">（${ys[0]}${ys.length>1?'–'+ys.at(-1):''}）</span></li>`}).join('');
     }
     h.push(`<div class="wz-step result"><div class="wz-head"><span class="wz-n ok">★</span><b>建議</b></div>
-      <p class="wz-rec">投 <b>${WZ.xm}</b> ／ <b>${WZ.sub}</b>，走 <b>${routes.map(r=>r[0]).join('、')}</b></p>
+      <p class="wz-rec">投 <b>${WZ.xm}</b> ／ <b>${WZ.sub}</b>，首選 <b>${routes.map(r=>r[0]).join('、')||'一般專題'}</b></p>
       <div class="wz-facts">
         <div><b>${pctTxt(x.dd)}</b><span>學科純 dry lab 比例</span></div>
         <div><b>${dp?dp[0]+'%':'—'}</b><span>dry lab 通過率（推估${x.dp?'，學科':'，學門'}）${dp?`<br>${dp[1]}–${dp[2]}%`:'<br>樣本太少'}</span></div>
@@ -1084,7 +1124,7 @@ function wizRender(){
         <div><b>${x.nw??'—'}</b><span>學科每年新核定</span></div>
       </div>
       ${warn.length?`<ul class="wz-warn">${warn.map(w=>`<li>${w}</li>`).join('')}</ul>`:''}
-      <h4>計畫管道</h4><ul class="rules">${routes.map(r=>`<li><b>${r[0]}</b>：${r[1]}</li>`).join('')}</ul>
+      <h4>計畫管道（依你的條件排序）</h4><ol class="wz-rank">${best.map(r=>`<li class="r1"><span class="wz-tag t1">首選</span><b>${r[0]}</b>：${r[1]}</li>`).join('')}${also.map(r=>`<li><span class="wz-tag t2">可同時投</span><b>${r[0]}</b>：${r[1]}</li>`).join('')}${not.map(r=>`<li class="r3"><span class="wz-tag t3">不建議／不符合</span><b>${r[0]}</b>：${r[1]}</li>`).join('')}</ol><p class="note">規則依 115 年度各計畫公告與 2030 方案常見問答；116 年度以國科會當年公告為準（例如能否同時投青穗與優秀年輕學者）。</p>
       <h4>這個學科近年核定的純 dry lab 計畫</h4>${sim?`<ol class="list">${sim}</ol>`:'<p class="note">'+(D?'近年沒有核定的純 dry lab 計畫。':'資料載入中…')+'</p>'}
       <div class="cta"><button type="button" class="btn ghost" id="wzReset">重新開始</button></div></div>`);
   }
@@ -1095,9 +1135,11 @@ function wizRender(){
   el.querySelectorAll('[data-xm]').forEach(b=>b.onclick=()=>{ WZ.xm=b.dataset.xm; WZ.sub=null; WZ.done=false; wizRender(); });
   el.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{ WZ.sub=b.dataset.sub; WZ.done=false; wizRender(); });
   el.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{ const k=b.dataset.id; WZ.ids.has(k)?WZ.ids.delete(k):WZ.ids.add(k); wizRender(); });
+  el.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{ WZ.f[b.dataset.fk]=b.dataset.fv; wizRender(); if(WZ.done) document.querySelector('#wiz .result')?.scrollIntoView({block:'nearest',behavior:'smooth'}); });
+  el.querySelectorAll('[data-fq="undo"]').forEach(b=>b.onclick=()=>{ const ks=['pi','yrs5','age45','active','second','female'].filter(k=>WZ.f[k]!=null); if(ks.length){ delete WZ.f[ks.at(-1)]; } wizRender(); });
   const go=document.getElementById('wzGo'); if(go) go.onclick=()=>{ WZ.done=true; wizRender(); document.querySelector('#wiz .result')?.scrollIntoView({block:'nearest',behavior:'smooth'}); };
-  const rs=document.getElementById('wzReset'); if(rs) rs.onclick=()=>{ WZ.xm=null; WZ.sub=null; WZ.ids.clear(); WZ.done=false; wizRender(); document.getElementById('wiz').scrollIntoView({block:'start',behavior:'smooth'}); };
-  el.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{ const n=+b.dataset.back; if(n===1){WZ.xm=null;WZ.sub=null;} if(n<=2){WZ.sub=null;} WZ.done=false; wizRender(); });
+  const rs=document.getElementById('wzReset'); if(rs) rs.onclick=()=>{ WZ.xm=null; WZ.sub=null; WZ.ids.clear(); WZ.f={}; WZ.done=false; wizRender(); document.getElementById('wiz').scrollIntoView({block:'start',behavior:'smooth'}); };
+  el.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{ const n=+b.dataset.back; if(n===1){WZ.xm=null;WZ.sub=null;} if(n<=2){WZ.sub=null;} if(n===3){WZ.f={};} WZ.done=false; wizRender(); });
 }
 wizRender();
 
