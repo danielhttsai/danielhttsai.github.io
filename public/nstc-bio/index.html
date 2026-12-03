@@ -338,7 +338,7 @@ details.fold p{margin-top:6px}
 </head>
 <body>
 <div class="wrap" id="top">
-  <nav class="toc" aria-label="章節"><a class="brand" href="#top">生科處 Dry Lab 投件參考</a><a href="#algo">一．決策流程</a><a href="#dry">二．dry lab 分布</a><a href="#units">三．學門、學科與管道</a><a href="#conv">四．召集人與規劃主題</a><a href="#rates">五．一般 vs 新進</a><a href="#rules">六．116 審查規則</a><a href="#method">七．分類規則</a><a href="#src">附．資料來源</a></nav>
+  <nav class="toc" aria-label="章節"><a class="brand" href="#top">生科處 Dry Lab 投件參考</a><a href="#algo">一．決策流程</a><a href="#dry">二．學門與學科的 dry lab</a><a href="#conv">三．召集人與規劃主題</a><a href="#rules">四．116 審查規則</a><a href="#method">五．分類規則</a><a href="#src">附．資料來源</a></nav>
   <header class="lede">
     <div class="eyebrow">國科會生命科學研究發展處 · NSTC Life Sciences</div>
     <h1>生科處 Dry Lab<br><span class="hl">投件參考</span></h1>
@@ -352,7 +352,7 @@ details.fold p{margin-top:6px}
     <dl class="terms">
       <div><dt>學門</dt><dd>國科會生科處的審查單位，共 18 個（另有新興／其他領域），各有召集人與複審委員，例如「公共衛生及社會醫學」「工程醫學」。申請時先選學門。</dd></div>
       <div><dt>學科</dt><dd>學門底下的細分領域，例如公衛學門下有「公衛及環境醫學」「精神醫學、老人醫學及家庭醫學」「護理」「食品安全」。計畫是在同一學科內排序比較。</dd></div>
-      <div><dt>純 dry lab 計畫</dt><dd>只用計算、數據、問卷或文獻，不含濕式實驗；<b>混合型</b>則是 dry lab 方法加上濕式實驗驗證。dry lab 依方法分六類（第七節）。</dd></div>
+      <div><dt>純 dry lab 計畫</dt><dd>只用計算、數據、問卷或文獻，不含濕式實驗；<b>混合型</b>則是 dry lab 方法加上濕式實驗驗證。dry lab 依方法分六類（第五節）。</dd></div>
     </dl>
     <ol>
       <li><b>整體：</b>生科處 110–115 年的核定案中，純 dry lab 計畫約占 8–10%（每年約 250 件），集中於臨床醫學組（約 10–13%）；基礎醫學組與生物學門僅 1–4%。</li>
@@ -371,7 +371,7 @@ details.fold p{margin-top:6px}
         <input id="aTopic" type="text" placeholder="關鍵字，例如：失智 照護 機器學習" aria-label="研究主題關鍵字">
         <button type="button" class="btn ghost" id="aDemo">範例</button><button type="button" class="btn ghost" id="aClear">清除</button></div>
       <div class="ain-row"><span class="ain-k">學門</span><div class="legend" id="aAreas"></div></div>
-      <div class="ain-row" id="aSubRow" hidden><span class="ain-k">學科</span><div class="legend" id="aSubs"></div></div>
+      <div class="ain-row" id="aSubRow"><span class="ain-k">學科</span><div class="legend" id="aSubs"></div></div>
       <div class="ain-row"><span class="ain-k">身分</span><div class="legend" id="aIds">
         <button type="button" aria-pressed="false" id="aNew" title="博士或首次任教 5 年內、未主持過國科會計畫">新進人員</button>
         <button type="button" aria-pressed="false" id="aWomen" title="113/8–116/7 未執行國科會專題">女性（暫無專題）</button>
@@ -381,9 +381,14 @@ details.fold p{margin-top:6px}
     </div>
     <div class="flowwrap" id="algoOut" aria-live="polite"></div>
   </section>
+  <section id="rates">
+    <h2>一般與新進通過率對照（全部計畫）</h2>
+    <p class="sub">每列一個學門：淺色空心點是一般計畫通過率，深色實心點是新進人員通過率，中間的數字是新進多出的百分點。<b>這兩個通過率是該學門全部計畫（不分 dry／wet，114 年各學門規劃報告）</b>，dry lab 計畫自己的通過率沒有公開資料。右欄是官方核定清冊 112–114 年的純 dry lab 比例，供做 dry lab 的人對照。</p>
+    <div class="card dumb-card"><div id="dot" role="img" aria-label="各學門一般與新進通過率及純 dry lab 比例"></div></div>
+  </section>
 
   <section id="dry-detail">
-    <h2><span class="q">二 · dry lab 分布</span>Dry lab 在生科處的分布</h2>
+    <h2><span class="q">二 · 學門與學科的 dry lab</span>Dry lab 在生科處的分布</h2>
     <div class="card" id="grbCard">
       <h3>整個生科處：110–115 年純 dry lab 比例（GRB，標題＋摘要）</h3>
       <p class="note">國科會清冊主機維護中，改從政府研究資訊系統（GRB）抓生科處全部通過計畫 15,870 件（計畫×年度），用標題、關鍵字與<b>摘要</b>分類。GRB 沒有學門欄位，只能依計畫編號分到審查組。</p>
@@ -399,13 +404,13 @@ details.fold p{margin-top:6px}
         </tbody>
       </table></div>
       <p class="note"><b>判讀說明：</b>純 dry lab 主要集中在臨床醫學組（每年約 1 成），基礎醫學組與生物學門只有 1–4%。113–115 年的 751 件純 dry lab 中，最多的是 AI／機器學習（408）、流病／生統（302）、問卷／質性／政策（280）、次級資料庫（192）；同一件可屬多類。</p>
-      <details class="fold"><summary>方法驗證：GRB 與清冊交互對照（點開）</summary><p class="note">用標題把 GRB 110–112 年與第一份清冊（5 學門）配對，1,357 件對上。婦幼、腎臟泌尿、血液腫瘤免疫感染都用 2314；藥學中醫、食品營養都用 2320。同一批計畫中，只看標題判為純 dry lab 的 45 件，看過摘要後 14 件其實有濕式驗證、改為混合；另有 20 件標題看不出、摘要顯示是純 dry lab。所以加摘要的分類較準。用摘要算「含混合」會被摘要裡順帶提到的統計、AI 字眼灌水，這裡只列純 dry lab。</p></details>
+      
     </div>
     <div class="card" id="xmCard">
       <h3>各學門的純 dry lab 比例（官方核定清冊，112–114 年）</h3>
       <p class="note">學門與學科取自國科會開放資料的<b>官方核定清冊</b>（18 個學門，104–114 年，共約 4.2 萬筆「計畫×年度」）。dry lab 判斷：能在 GRB 找到同名計畫的（77%）用標題＋摘要，其餘只看標題。112–114 年整體純 dry lab 8.1%、混合 12.1%。「十年趨勢」兩端都只看標題判斷，前後才可比（104–109 年沒有摘要），所以數值與左欄不同；看方向即可。</p>
       <div class="tbl"><table><thead><tr><th>學門</th><th>計畫×年度</th><th>純 dry lab</th><th>混合</th><th>每年新核定</th><th>其中純 dry lab<br>（件／年）</th><th>十年趨勢<br>（104–106→112–114，只看標題）</th></tr></thead><tbody><tr><td><span class="grp">臨床</span> 公共衛生及社會醫學</td><td class="num">1,343</td><td><div class="bar"><i style="width:120px"></i><span>36.6%</span></div></td><td class="num">21.7%</td><td class="num">262</td><td class="num"><b>94</b></td><td class="num">22.5→27.5% <b style="color:var(--accent)">↑</b></td></tr><tr><td><span class="grp">臨床</span> 工程醫學</td><td class="num">1,502</td><td><div class="bar"><i style="width:36px"></i><span>11.1%</span></div></td><td class="num">10.5%</td><td class="num">296</td><td class="num"><b>38</b></td><td class="num">2.4→8.5% <b style="color:var(--accent)">↑</b></td></tr><tr><td><span class="grp">臨床</span> 心臟醫學</td><td class="num">517</td><td><div class="bar"><i style="width:30px"></i><span>9.1%</span></div></td><td class="num">13.0%</td><td class="num">118</td><td class="num"><b>14</b></td><td class="num">2.5→10.3% <b style="color:var(--accent)">↑</b></td></tr><tr><td><span class="grp">生農</span> 生農環境與多樣性</td><td class="num">606</td><td><div class="bar"><i style="width:28px"></i><span>8.4%</span></div></td><td class="num">5.4%</td><td class="num">118</td><td class="num"><b>11</b></td><td class="num">2.9→3.8% →</td></tr><tr><td><span class="grp">臨床</span> 神經醫學</td><td class="num">600</td><td><div class="bar"><i style="width:20px"></i><span>6.2%</span></div></td><td class="num">13.2%</td><td class="num">128</td><td class="num"><b>6</b></td><td class="num">2.9→5.3% <b style="color:var(--accent)">↑</b></td></tr><tr><td><span class="grp">臨床</span> 消化醫學</td><td class="num">487</td><td><div class="bar"><i style="width:19px"></i><span>5.7%</span></div></td><td class="num">15.4%</td><td class="num">98</td><td class="num"><b>6</b></td><td class="num">1.2→6.6% <b style="color:var(--accent)">↑</b></td></tr><tr><td><span class="grp">臨床</span> 胸腔醫學</td><td class="num">368</td><td><div class="bar"><i style="width:17px"></i><span>5.2%</span></div></td><td class="num">14.1%</td><td class="num">74</td><td class="num"><b>4</b></td><td class="num">1.5→7.1% <b style="color:var(--accent)">↑</b></td></tr><tr><td><span class="grp">基礎</span> 藥學及中醫藥學</td><td class="num">711</td><td><div class="bar"><i style="width:14px"></i><span>4.4%</span></div></td><td class="num">18.1%</td><td class="num">134</td><td class="num"><b>7</b></td><td class="num">4.4→5.5% →</td></tr><tr><td><span class="grp">生農</span> 農產資源科學</td><td class="num">581</td><td><div class="bar"><i style="width:13px"></i><span>4.1%</span></div></td><td class="num">11.9%</td><td class="num">111</td><td class="num"><b>6</b></td><td class="num">2.4→3.1% →</td></tr><tr><td><span class="grp">臨床</span> 感官系統醫學</td><td class="num">647</td><td><div class="bar"><i style="width:12px"></i><span>3.6%</span></div></td><td class="num">8.7%</td><td class="num">136</td><td class="num"><b>4</b></td><td class="num">1.4→4.0% <b style="color:var(--accent)">↑</b></td></tr><tr><td><span class="grp">臨床</span> 婦幼醫學</td><td class="num">518</td><td><div class="bar"><i style="width:10px"></i><span>3.1%</span></div></td><td class="num">13.7%</td><td class="num">104</td><td class="num"><b>3</b></td><td class="num">2.8→3.3% →</td></tr><tr><td><span class="grp">基礎</span> 食品與營養保健</td><td class="num">509</td><td><div class="bar"><i style="width:8px"></i><span>2.4%</span></div></td><td class="num">12.4%</td><td class="num">96</td><td class="num"><b>2</b></td><td class="num">1.4→1.4% →</td></tr><tr><td><span class="grp">臨床</span> 腎臟、泌尿及內分泌醫學</td><td class="num">621</td><td><div class="bar"><i style="width:7px"></i><span>2.1%</span></div></td><td class="num">14.0%</td><td class="num">130</td><td class="num"><b>3</b></td><td class="num">1.4→1.4% →</td></tr><tr><td><span class="grp">臨床</span> 血液、腫瘤、免疫及感染醫學</td><td class="num">724</td><td><div class="bar"><i style="width:5px"></i><span>1.5%</span></div></td><td class="num">10.4%</td><td class="num">156</td><td class="num"><b>3</b></td><td class="num">2.7→1.4% <b style="color:var(--warm)">↓</b></td></tr><tr><td><span class="grp">生農</span> 生物科學</td><td class="num">636</td><td><div class="bar"><i style="width:4px"></i><span>1.3%</span></div></td><td class="num">7.9%</td><td class="num">122</td><td class="num"><b>2</b></td><td class="num">0.8→0.9% →</td></tr><tr><td><span class="grp">基礎</span> 微免及檢驗醫學</td><td class="num">496</td><td><div class="bar"><i style="width:2px"></i><span>0.6%</span></div></td><td class="num">6.2%</td><td class="num">91</td><td class="num"><b>1</b></td><td class="num">0.2→0.8% →</td></tr><tr><td><span class="grp">基礎</span> 形態及生理醫學</td><td class="num">580</td><td><div class="bar"><i style="width:1px"></i><span>0.3%</span></div></td><td class="num">8.1%</td><td class="num">110</td><td class="num"><b>0</b></td><td class="num">0.2→1.0% →</td></tr><tr><td><span class="grp">基礎</span> 生化及藥理醫學</td><td class="num">697</td><td><div class="bar"><i style="width:0px"></i><span>0.1%</span></div></td><td class="num">4.9%</td><td class="num">148</td><td class="num"><b>0</b></td><td class="num">0.0→0.0% →</td></tr></tbody></table></div>
-      <details class="fold"><summary>先前的學門推估為何停用（點開）</summary><p class="note">官方清冊恢復前，本頁依 GRB 的執行系所推估學門。官方資料公布後拿來對照，推估在全部 18 個學門的實際正確率為 79%（只用 5 個學門驗證時是 86%），錯最多的是基礎醫學三學門互相混淆，以及工程醫學被分到血液腫瘤、神經。因此改用官方學門。</p></details>
+
     </div>
     <h3 style="margin-top:8px">細看各學門的學科：六類 dry lab 互動圖（官方核定清冊 104–114 年）</h3>
     <div class="controls">
@@ -424,7 +429,7 @@ details.fold p{margin-top:6px}
     </div>
     <div class="grid2">
       <div class="card">
-        <h3>逐年趨勢（目前篩選範圍）</h3>
+        <h3>逐年組成（目前篩選範圍，每條 100%）</h3>
         <div class="chartbox"><svg id="trend" role="img" aria-label="dry lab 比例逐年趨勢"></svg></div>
       </div>
       <div class="card">
@@ -447,9 +452,8 @@ details.fold p{margin-top:6px}
     <b>先講清楚資料範圍</b>
     <p>學門與學科來自國科會開放資料的<b>官方核定清冊</b>（18 個學門，104–114 年；115 年尚未公布）。清冊只有「核定」案，所以這裡是 <b>dry lab 在核定案中的比例</b>，不是 dry lab 通過率。清冊沒有摘要：能在政府研究資訊系統（GRB）找到同名計畫的，依標題＋關鍵字＋摘要判斷；其餘只看標題。申請件數所在的學術統計資料庫仍在維護。</p>
   </div>
-
   <section id="units">
-    <h2><span class="q">三 · 學門、學科與管道</span>學門、學科與計畫管道</h2>
+    <h2>學門、學科與計畫管道</h2>
     <p class="sub">每列一個學門，點學門名稱可展開其學科。學門與學科的純 dry lab 比例、每年新核定件數，全部來自國科會<b>官方核定清冊</b>（112–114 年；能找到 GRB 摘要的計畫用標題＋摘要判斷，其餘只看標題）。申請件數與通過率來自 114 年各學門規劃報告。<br><b>注意：</b>只有「純 dry lab 比例」是 dry lab 的數字；申請→核定與通過率是該學門<b>全部計畫</b>的數字（不分 dry／wet）。dry lab 計畫自己的通過率，國科會沒有公布申請案，無法計算。</p>
     <div class="controls" style="box-shadow:none">
       <span class="note">排序</span>
@@ -461,6 +465,11 @@ details.fold p{margin-top:6px}
       </span>
       <button type="button" class="btn ghost" id="uAll" style="padding:4px 12px;font-size:.85rem">全部展開</button>
     </div>
+    <div class="card" id="dpCard">
+    <h3>dry lab 計畫的通過率（推估）</h3>
+    <p class="note">國科會不公開未通過的計畫，dry lab 通過率無法直接計算。這裡利用「多年期只給排名前段」的規則反推：比較 dry lab 在多年期（排名前段）與一年期（剛過線）核定案中的比例，推出 dry lab 與 wet lab 的審查表現差異，再推算通過率（官方清冊 110–114 年新核定案）。全部學門合計：dry lab 通過率約 <b>50%（44–53%）</b>，高於整體的約 40%。各學門數字見下表「dry lab 通過率」欄。</p>
+    <details class="fold"><summary>假設與限制（點開）</summary><p class="note">假設 dry lab 與 wet lab 的審查分數各呈常態分布、可差一個平均值（方向不預設）；多年期與一年期的差別只反映審查排名。若某類研究（例如世代研究）本來就較常申請多年期，會被讀成分數較高。核定 dry lab 少於 15 件的學門不顯示；區間為重複抽樣的 90% 區間，區間寬表示不確定性大。</p></details>
+  </div>
     <div class="tbl"><table id="utbl"></table></div>
   </section>
   <section id="programs">
@@ -485,7 +494,7 @@ details.fold p{margin-top:6px}
   </section>
 
   <section id="conv">
-    <h2><span class="q">四 · 召集人與規劃主題</span>各學門的召集人與規劃主題</h2>
+    <h2><span class="q">三 · 召集人與規劃主題</span>各學門的召集人與規劃主題</h2>
     <div class="grid2">
       <div class="card">
         <h3>人員組成（召集人19＋共同召集人11＝30人）</h3>
@@ -512,14 +521,8 @@ details.fold p{margin-top:6px}
     <div class="tbl"><table class="heat" id="t3"></table></div>
   </section>
 
-  <section id="rates">
-    <h2><span class="q">五 · 一般 vs 新進</span>一般與新進通過率對照（全部計畫）</h2>
-    <p class="sub">每列一個學門：淺色空心點是一般計畫通過率，深色實心點是新進人員通過率，中間的數字是新進多出的百分點。<b>這兩個通過率是該學門全部計畫（不分 dry／wet，114 年各學門規劃報告）</b>，dry lab 計畫自己的通過率沒有公開資料。右欄是官方核定清冊 112–114 年的純 dry lab 比例，供做 dry lab 的人對照。</p>
-    <div class="card dumb-card"><div id="dot" role="img" aria-label="各學門一般與新進通過率及純 dry lab 比例"></div></div>
-  </section>
-
   <section id="rules">
-    <h2><span class="q">六 · 116 審查規則</span>116年度審查規則重點</h2>
+    <h2><span class="q">四 · 116 審查規則</span>116年度審查規則重點</h2>
     <div class="card">
       <ul class="rules">
         <li>評分等級：極優 88–94（前12%）、優 85–87（12–20%）、良 80–84（20–40%）、可 79以下。</li>
@@ -532,7 +535,7 @@ details.fold p{margin-top:6px}
   </section>
 
   <section id="method">
-    <h2><span class="q">七 · 分類規則</span>分類規則</h2>
+    <h2><span class="q">五 · 分類規則</span>分類規則</h2>
     <div class="tbl"><table id="ruletbl"></table></div>
     <p class="note">「純 dry lab」＝命中任一類關鍵字、且沒有濕式實驗字眼（細胞、小鼠、大鼠、動物、體外、蛋白、機轉、萃取物、臨床試驗、手術、分子流行病學／基因分型等）。「混合」＝兩者都有，通常是「計算＋驗證」型。臨床介入試驗不算 dry lab。多年期計畫在清冊中每個執行年度各列一次，所以比例是以「計畫×年度」計算。逐筆分類結果可下載檢查或重用：<a href="nstc_bio_drylab_projects.csv" download>每件計畫的 dry lab 分類（CSV，8,001 筆）</a>、<a href="nstc_bio_disciplines_114.csv" download>各學門 114 年案件數與通過率（CSV）</a>、<a href="nstc_bio_grb_projects.csv" download>生科處 110–115 年 GRB 計畫分類（CSV，15,870 筆）</a>，用 Excel 開啟即可。</p>
     <p class="note"><b>準確度（人工抽查）：</b>GRB 113–115 年被判為純 dry lab 的計畫，隨機抽 30 件逐件閱讀標題與摘要，約 26 件判斷正確（約 87%）。常見誤判是材料或物理性質測試、以及量測生理指標的介入試驗，被當成純 dry lab；反方向的錯誤是摘要中順帶出現「機制」「表現」等字，把純 dry lab 誤判為混合，已逐輪修正。因此各比例宜視為 ±1–2 個百分點的估計。學門與學科直接取自官方核定清冊的標註，不需推估。</p>
@@ -728,18 +731,24 @@ function draw(){
   drawTrend(R);
 }
 function drawTrend(R){
+  // 100% stacked bars per year: 純 dry lab / 混合 / 濕式及其他 (by project×year)
   const ys=[...new Set(R.map(r=>r[0]))].sort((a,b)=>a-b);
-  const W=480,H=230,L=36,Rm=12,T=14,B=26;
-  const series=D.types.map((_,i)=>ys.map(y=>{const rr=R.filter(r=>r[0]===y);return rr.length?rr.filter(r=>hasT(r,i)).length*100/rr.length:0}));
-  const tot=ys.map(y=>{const rr=R.filter(r=>r[0]===y);return rr.length?rr.filter(r=>D.types.some((_,i)=>hasT(r,i))).length*100/rr.length:0});
-  const maxV=Math.max(2,...tot)*1.15;
-  const X=k=>L+(ys.length<2?0:k/(ys.length-1))*(W-L-Rm), Y=v=>T+(1-v/maxV)*(H-T-B);
-  let s=`<svg id="trend" role="img" aria-label="dry lab 比例逐年趨勢" viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;height:auto">`;
-  for(let k=0;k<=4;k++){const v=maxV*k/4;s+=`<line x1="${L}" x2="${W-Rm}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-5}" y="${Y(v)+3}" font-size="10" text-anchor="end" class="mut">${v.toFixed(0)}%</text>`}
-  ys.forEach((y,k)=>s+=`<text x="${X(k)}" y="${H-8}" font-size="10" text-anchor="middle" class="mut">${y}</text>`);
-  series.forEach((sv,i)=>{if(!on[i])return;s+=`<polyline fill="none" stroke="${COLORS[i]}" stroke-width="1.8" points="${sv.map((v,k)=>X(k)+','+Y(v)).join(' ')}"/>`});
-  s+=`<polyline fill="none" stroke="var(--fg)" stroke-width="2.4" stroke-dasharray="5 3" points="${tot.map((v,k)=>X(k)+','+Y(v)).join(' ')}"/>`;
-  if(ys.length){const k=ys.length-1;s+=`<circle cx="${X(k)}" cy="${Y(tot[k])}" r="3.5" fill="var(--fg)"/><text x="${X(k)-6}" y="${Y(tot[k])-8}" font-size="11" text-anchor="end">合計 ${tot[k].toFixed(1)}%</text>`}
+  const W=480,H=250,L=36,Rm=10,T=14,B=44;
+  const segs=[['純 dry lab','var(--accent)',0],['混合（dry＋濕式）','var(--warm)',1],['濕式及其他','var(--line)',2]];
+  const bw=Math.min(38,(W-L-Rm)/Math.max(ys.length,1)*0.7), step=(W-L-Rm)/Math.max(ys.length,1);
+  const Y=v=>T+(1-v/100)*(H-T-B);
+  let s=`<svg id="trend" role="img" aria-label="各年度核定案組成：純 dry lab、混合、濕式及其他" viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;height:auto">`;
+  [0,25,50,75,100].forEach(v=>{s+=`<line x1="${L}" x2="${W-Rm}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width=".6"/><text x="${L-5}" y="${Y(v)+3}" font-size="10" text-anchor="end" class="mut">${v}%</text>`});
+  ys.forEach((y,k)=>{
+    const rr=R.filter(r=>r[0]===y), n=rr.length||1, x=L+k*step+(step-bw)/2;
+    let acc=0;
+    segs.forEach(([lab,col,kind])=>{ const v=rr.filter(r=>r[2]===kind).length*100/n; const y0=Y(acc+v), h=Y(acc)-Y(acc+v);
+      s+=`<rect x="${x}" y="${y0}" width="${bw}" height="${Math.max(h,0)}" fill="${col}"><title>${y} 年 ${lab}：${v.toFixed(1)}%（${rr.filter(r=>r[2]===kind).length} / ${rr.length}）</title></rect>`; acc+=v; });
+    const pv=rr.filter(r=>r[2]===0).length*100/n;
+    s+=`<text x="${x+bw/2}" y="${Y(pv)-3}" font-size="9.5" text-anchor="middle" fill="var(--fg)">${pv.toFixed(0)}%</text>`;
+    s+=`<text x="${x+bw/2}" y="${H-B+13}" font-size="10" text-anchor="middle" class="mut">${y}</text>`;
+  });
+  let lx=L; segs.forEach(([lab,col])=>{ s+=`<rect x="${lx}" y="${H-16}" width="10" height="10" fill="${col}"/><text x="${lx+14}" y="${H-7}" font-size="10">${lab}</text>`; lx+=lab.length*10+34; });
   $('#trend').outerHTML=s+'</svg>';
 }
 function showList(si,i){
@@ -772,7 +781,7 @@ $('#q').addEventListener('input',runSearch);
 $('#qChips').innerHTML=['健保','真實世界','機器學習','孟德爾','流行病學','成本效益','問卷','質性','網路藥理','分子對接','預測模式','生物資訊'].map(w=>`<button type="button" data-w="${w}">${w}</button>`).join('');
 document.querySelectorAll('#qChips button').forEach(b=>b.onclick=()=>{$('#q').value=b.dataset.w;runSearch()});
 // ---------- decision algorithm (section #algo) ----------
-const ALGO = {"xm": {"生農環境與多樣性": [606, 51], "農產資源科學": [581, 24], "生物科學": [636, 8], "形態及生理醫學": [580, 2], "生化及藥理醫學": [697, 1], "微免及檢驗醫學": [496, 3], "藥學及中醫藥學": [711, 31], "食品與營養保健": [509, 12], "公共衛生及社會醫學": [1343, 492], "工程醫學": [1502, 167], "消化醫學": [487, 28], "心臟醫學": [517, 47], "胸腔醫學": [368, 19], "神經醫學": [600, 37], "婦幼醫學": [518, 16], "血液、腫瘤、免疫及感染醫學": [724, 11], "腎臟、泌尿及內分泌醫學": [621, 13], "感官系統醫學": [647, 23]}, "rows": [{"name": "生農環境與多樣性", "group": "A", "gen_app": 280, "gen_ok": 115, "gen_rate": 41.1, "new_app": null, "new_ok": null, "new_rate": null, "multi": "", "trend": "申請數較113年↑約10%；新進通過率上升（未給數字）", "est_n": 202, "est_new": 118, "est_dry": 8.4}, {"name": "農產資源科學", "group": "A", "gen_app": 222, "gen_ok": 85, "gen_rate": 38.3, "new_app": 29, "new_ok": 16, "new_rate": 55.2, "multi": "", "trend": "113一般 37.21%、新進 51.72%，114皆上升", "est_n": 194, "est_new": 111, "est_dry": 4.1}, {"name": "生物科學", "group": "A", "gen_app": 187, "gen_ok": null, "gen_rate": 38.0, "new_app": 34, "new_ok": null, "new_rate": 53.0, "multi": "多年期核定比例約44%", "trend": "總申請221件，較113年↓40件（基礎生物↓28件）", "est_n": 212, "est_new": 122, "est_dry": 1.3}, {"name": "形態及生理醫學", "group": "B", "gen_app": 212, "gen_ok": null, "gen_rate": 37.0, "new_app": 31, "new_ok": null, "new_rate": 50.0, "multi": "", "trend": "總申請243件（113年221件）", "est_n": 193, "est_new": 110, "est_dry": 0.3}, {"name": "生化及藥理醫學", "group": "B", "gen_app": 252, "gen_ok": 95, "gen_rate": 37.7, "new_app": 18, "new_ok": 9, "new_rate": 50.0, "multi": "", "trend": "新聘隨到隨審 7件，通過率71.4%", "est_n": 232, "est_new": 148, "est_dry": 0.1}, {"name": "微免及檢驗醫學", "group": "B", "gen_app": null, "gen_ok": null, "gen_rate": null, "new_app": null, "new_ok": null, "new_rate": null, "multi": "", "trend": "", "est_n": 165, "est_new": 91, "est_dry": 0.6}, {"name": "藥學及中醫藥學", "group": "B", "gen_app": 282, "gen_ok": 105, "gen_rate": 37.2, "new_app": 23, "new_ok": 12, "new_rate": 52.2, "multi": "", "trend": "112→114 申請 282→294→305 逐年↑；隨到隨審 25件全數通過", "est_n": 237, "est_new": 134, "est_dry": 4.4}, {"name": "食品與營養保健", "group": "B", "gen_app": 208, "gen_ok": 78, "gen_rate": 37.5, "new_app": 22, "new_ok": 12, "new_rate": 54.5, "multi": "多年期：食品14、營養21", "trend": "", "est_n": 170, "est_new": 96, "est_dry": 2.4}, {"name": "公共衛生及社會醫學", "group": "C", "gen_app": 527, "gen_ok": 213, "gen_rate": 40.4, "new_app": 64, "new_ok": 32, "new_rate": 50.0, "multi": "一般多年期89件 (41.8%)", "trend": "申請量全處最大", "est_n": 448, "est_new": 262, "est_dry": 36.6}, {"name": "工程醫學", "group": "C", "gen_app": null, "gen_ok": null, "gen_rate": null, "new_app": null, "new_ok": null, "new_rate": null, "multi": "", "trend": "", "est_n": 501, "est_new": 296, "est_dry": 11.1}, {"name": "消化醫學", "group": "C", "gen_app": null, "gen_ok": null, "gen_rate": null, "new_app": null, "new_ok": null, "new_rate": null, "multi": "", "trend": "", "est_n": 162, "est_new": 98, "est_dry": 5.7}, {"name": "心臟醫學", "group": "C", "gen_app": null, "gen_ok": null, "gen_rate": null, "new_app": null, "new_ok": null, "new_rate": null, "multi": "", "trend": "", "est_n": 172, "est_new": 118, "est_dry": 9.1}, {"name": "胸腔醫學", "group": "C", "gen_app": null, "gen_ok": null, "gen_rate": null, "new_app": null, "new_ok": null, "new_rate": null, "multi": "", "trend": "", "est_n": 123, "est_new": 74, "est_dry": 5.2}, {"name": "神經醫學", "group": "C", "gen_app": null, "gen_ok": null, "gen_rate": null, "new_app": null, "new_ok": null, "new_rate": null, "multi": "", "trend": "", "est_n": 200, "est_new": 128, "est_dry": 6.2}, {"name": "婦幼醫學", "group": "C", "gen_app": null, "gen_ok": null, "gen_rate": null, "new_app": null, "new_ok": null, "new_rate": null, "multi": "", "trend": "", "est_n": 173, "est_new": 104, "est_dry": 3.1}, {"name": "血液、腫瘤、免疫及感染醫學", "group": "C", "gen_app": 278, "gen_ok": 109, "gen_rate": 39.2, "new_app": 32, "new_ok": 16, "new_rate": 50.0, "multi": "一般多年期47件 (43.1%)", "trend": "", "est_n": 241, "est_new": 156, "est_dry": 1.5}, {"name": "腎臟、泌尿及內分泌醫學", "group": "C", "gen_app": 265, "gen_ok": 108, "gen_rate": 40.8, "new_app": null, "new_ok": null, "new_rate": null, "multi": "多年期50件", "trend": "", "est_n": 207, "est_new": 130, "est_dry": 2.1}, {"name": "感官系統醫學", "group": "C", "gen_app": 253, "gen_ok": 101, "gen_rate": 39.9, "new_app": 23, "new_ok": 11, "new_rate": 47.8, "multi": "", "trend": "隨到隨審 13件：通過5、審查中5", "est_n": 216, "est_new": 136, "est_dry": 3.6}, {"name": "新興/其他領域", "group": "D", "gen_app": null, "gen_ok": null, "gen_rate": null, "new_app": null, "new_ok": null, "new_rate": null, "multi": "", "trend": "", "est_n": null, "est_new": null, "est_dry": null}], "grp": {"生物": 2.8, "農": 6.9}, "partial": false, "window": "112–114", "trend": {"生農環境與多樣性": [2.9, 3.8], "農產資源科學": [2.4, 3.1], "生物科學": [0.8, 0.9], "形態及生理醫學": [0.2, 1.0], "生化及藥理醫學": [0.0, 0.0], "微免及檢驗醫學": [0.2, 0.8], "藥學及中醫藥學": [4.4, 5.5], "食品與營養保健": [1.4, 1.4], "公共衛生及社會醫學": [22.5, 27.5], "工程醫學": [2.4, 8.5], "消化醫學": [1.2, 6.6], "心臟醫學": [2.5, 10.3], "胸腔醫學": [1.5, 7.1], "神經醫學": [2.9, 5.3], "婦幼醫學": [2.8, 3.3], "血液、腫瘤、免疫及感染醫學": [2.7, 1.4], "腎臟、泌尿及內分泌醫學": [1.4, 1.4], "感官系統醫學": [1.4, 4.0]}, "newpure": {"生農環境與多樣性": 11, "農產資源科學": 6, "生物科學": 2, "形態及生理醫學": 0, "生化及藥理醫學": 0, "微免及檢驗醫學": 1, "藥學及中醫藥學": 7, "食品與營養保健": 2, "公共衛生及社會醫學": 94, "工程醫學": 38, "消化醫學": 6, "心臟醫學": 14, "胸腔醫學": 4, "神經醫學": 6, "婦幼醫學": 3, "血液、腫瘤、免疫及感染醫學": 3, "腎臟、泌尿及內分泌醫學": 3, "感官系統醫學": 4}};  // filled by build_report.py: {xm:{學門:[n,pure]}, rows:[{name,group,gen_rate,new_rate,est_n}], grp:{生物:%,農:%}, partial:bool}
+const ALGO = {"xm": {"生農環境與多樣性": [606, 51], "農產資源科學": [581, 24], "生物科學": [636, 8], "形態及生理醫學": [580, 2], "生化及藥理醫學": [697, 1], "微免及檢驗醫學": [496, 3], "藥學及中醫藥學": [711, 31], "食品與營養保健": [509, 12], "公共衛生及社會醫學": [1343, 492], "工程醫學": [1502, 167], "消化醫學": [487, 28], "心臟醫學": [517, 47], "胸腔醫學": [368, 19], "神經醫學": [600, 37], "婦幼醫學": [518, 16], "血液、腫瘤、免疫及感染醫學": [724, 11], "腎臟、泌尿及內分泌醫學": [621, 13], "感官系統醫學": [647, 23]}, "rows": [{"name": "生農環境與多樣性", "group": "A", "gen_app": 280, "gen_ok": 115, "gen_rate": 41.1, "new_app": null, "new_ok": null, "new_rate": null, "multi": "", "trend": "申請數較113年↑約10%；新進通過率上升（未給數字）", "est_n": 202, "est_new": 118, "est_dry": 8.4}, {"name": "農產資源科學", "group": "A", "gen_app": 222, "gen_ok": 85, "gen_rate": 38.3, "new_app": 29, "new_ok": 16, "new_rate": 55.2, "multi": "", "trend": "113一般 37.21%、新進 51.72%，114皆上升", "est_n": 194, "est_new": 111, "est_dry": 4.1}, {"name": "生物科學", "group": "A", "gen_app": 187, "gen_ok": null, "gen_rate": 38.0, "new_app": 34, "new_ok": null, "new_rate": 53.0, "multi": "多年期核定比例約44%", "trend": "總申請221件，較113年↓40件（基礎生物↓28件）", "est_n": 212, "est_new": 122, "est_dry": 1.3}, {"name": "形態及生理醫學", "group": "B", "gen_app": 212, "gen_ok": null, "gen_rate": 37.0, "new_app": 31, "new_ok": null, "new_rate": 50.0, "multi": "", "trend": "總申請243件（113年221件）", "est_n": 193, "est_new": 110, "est_dry": 0.3}, {"name": "生化及藥理醫學", "group": "B", "gen_app": 252, "gen_ok": 95, "gen_rate": 37.7, "new_app": 18, "new_ok": 9, "new_rate": 50.0, "multi": "", "trend": "新聘隨到隨審 7件，通過率71.4%", "est_n": 232, "est_new": 148, "est_dry": 0.1}, {"name": "微免及檢驗醫學", "group": "B", "gen_app": null, "gen_ok": null, "gen_rate": null, "new_app": null, "new_ok": null, "new_rate": null, "multi": "", "trend": "", "est_n": 165, "est_new": 91, "est_dry": 0.6}, {"name": "藥學及中醫藥學", "group": "B", "gen_app": 282, "gen_ok": 105, "gen_rate": 37.2, "new_app": 23, "new_ok": 12, "new_rate": 52.2, "multi": "", "trend": "112→114 申請 282→294→305 逐年↑；隨到隨審 25件全數通過", "est_n": 237, "est_new": 134, "est_dry": 4.4}, {"name": "食品與營養保健", "group": "B", "gen_app": 208, "gen_ok": 78, "gen_rate": 37.5, "new_app": 22, "new_ok": 12, "new_rate": 54.5, "multi": "多年期：食品14、營養21", "trend": "", "est_n": 170, "est_new": 96, "est_dry": 2.4}, {"name": "公共衛生及社會醫學", "group": "C", "gen_app": 527, "gen_ok": 213, "gen_rate": 40.4, "new_app": 64, "new_ok": 32, "new_rate": 50.0, "multi": "一般多年期89件 (41.8%)", "trend": "申請量全處最大", "est_n": 448, "est_new": 262, "est_dry": 36.6}, {"name": "工程醫學", "group": "C", "gen_app": null, "gen_ok": null, "gen_rate": null, "new_app": null, "new_ok": null, "new_rate": null, "multi": "", "trend": "", "est_n": 501, "est_new": 296, "est_dry": 11.1}, {"name": "消化醫學", "group": "C", "gen_app": null, "gen_ok": null, "gen_rate": null, "new_app": null, "new_ok": null, "new_rate": null, "multi": "", "trend": "", "est_n": 162, "est_new": 98, "est_dry": 5.7}, {"name": "心臟醫學", "group": "C", "gen_app": null, "gen_ok": null, "gen_rate": null, "new_app": null, "new_ok": null, "new_rate": null, "multi": "", "trend": "", "est_n": 172, "est_new": 118, "est_dry": 9.1}, {"name": "胸腔醫學", "group": "C", "gen_app": null, "gen_ok": null, "gen_rate": null, "new_app": null, "new_ok": null, "new_rate": null, "multi": "", "trend": "", "est_n": 123, "est_new": 74, "est_dry": 5.2}, {"name": "神經醫學", "group": "C", "gen_app": null, "gen_ok": null, "gen_rate": null, "new_app": null, "new_ok": null, "new_rate": null, "multi": "", "trend": "", "est_n": 200, "est_new": 128, "est_dry": 6.2}, {"name": "婦幼醫學", "group": "C", "gen_app": null, "gen_ok": null, "gen_rate": null, "new_app": null, "new_ok": null, "new_rate": null, "multi": "", "trend": "", "est_n": 173, "est_new": 104, "est_dry": 3.1}, {"name": "血液、腫瘤、免疫及感染醫學", "group": "C", "gen_app": 278, "gen_ok": 109, "gen_rate": 39.2, "new_app": 32, "new_ok": 16, "new_rate": 50.0, "multi": "一般多年期47件 (43.1%)", "trend": "", "est_n": 241, "est_new": 156, "est_dry": 1.5}, {"name": "腎臟、泌尿及內分泌醫學", "group": "C", "gen_app": 265, "gen_ok": 108, "gen_rate": 40.8, "new_app": null, "new_ok": null, "new_rate": null, "multi": "多年期50件", "trend": "", "est_n": 207, "est_new": 130, "est_dry": 2.1}, {"name": "感官系統醫學", "group": "C", "gen_app": 253, "gen_ok": 101, "gen_rate": 39.9, "new_app": 23, "new_ok": 11, "new_rate": 47.8, "multi": "", "trend": "隨到隨審 13件：通過5、審查中5", "est_n": 216, "est_new": 136, "est_dry": 3.6}, {"name": "新興/其他領域", "group": "D", "gen_app": null, "gen_ok": null, "gen_rate": null, "new_app": null, "new_ok": null, "new_rate": null, "multi": "", "trend": "", "est_n": null, "est_new": null, "est_dry": null}], "grp": {"生物": 2.8, "農": 6.9}, "partial": false, "window": "112–114", "trend": {"生農環境與多樣性": [2.9, 3.8], "農產資源科學": [2.4, 3.1], "生物科學": [0.8, 0.9], "形態及生理醫學": [0.2, 1.0], "生化及藥理醫學": [0.0, 0.0], "微免及檢驗醫學": [0.2, 0.8], "藥學及中醫藥學": [4.4, 5.5], "食品與營養保健": [1.4, 1.4], "公共衛生及社會醫學": [22.5, 27.5], "工程醫學": [2.4, 8.5], "消化醫學": [1.2, 6.6], "心臟醫學": [2.5, 10.3], "胸腔醫學": [1.5, 7.1], "神經醫學": [2.9, 5.3], "婦幼醫學": [2.8, 3.3], "血液、腫瘤、免疫及感染醫學": [2.7, 1.4], "腎臟、泌尿及內分泌醫學": [1.4, 1.4], "感官系統醫學": [1.4, 4.0]}, "newpure": {"生農環境與多樣性": 11, "農產資源科學": 6, "生物科學": 2, "形態及生理醫學": 0, "生化及藥理醫學": 0, "微免及檢驗醫學": 1, "藥學及中醫藥學": 7, "食品與營養保健": 2, "公共衛生及社會醫學": 94, "工程醫學": 38, "消化醫學": 6, "心臟醫學": 14, "胸腔醫學": 4, "神經醫學": 6, "婦幼醫學": 3, "血液、腫瘤、免疫及感染醫學": 3, "腎臟、泌尿及內分泌醫學": 3, "感官系統醫學": 4}, "drypass": {"全部": [50, 44, 53, 1000], "工程醫學": [36, 29, 46, 182], "公共衛生及社會醫學": [46, 41, 53, 465], "感官系統醫學": [60, 38, 79, 33], "生農環境與多樣性": [35, 22, 46, 57], "藥學及中醫藥學": [34, 18, 60, 29], "神經醫學": [51, 32, 70, 32], "腎臟、泌尿及內分泌醫學": [24, 7, 52, 16], "農產資源科學": [26, 7, 50, 21], "婦幼醫學": [32, 8, 60, 24], "心臟醫學": [29, 20, 52, 52], "消化醫學": [29, 17, 52, 35], "胸腔醫學": [70, 35, 85, 16]}, "drypass_sub": {"醫工、骨科、幹細胞": [37, 17, 51, 34], "公衛及環境醫學": [57, 47, 65, 190], "心臟血管內科": [31, 16, 46, 46], "肝膽胃腸": [15, 7, 30, 23], "精神醫學、老人醫學及家庭醫學": [40, 30, 60, 119], "護理": [38, 32, 47, 151], "放射核醫": [36, 27, 50, 90], "小兒醫學": [25, 9, 59, 21], "神經內科": [70, 33, 94, 17], "植物保護、土壤及環保": [35, 14, 60, 19], "藥學": [34, 10, 68, 19], "復健": [22, 15, 36, 45], "森林水保及生工生機": [28, 18, 53, 32], "漁業、水產": [32, 11, 64, 15]}, "drypass_all": [50, 44, 53, 1000]};  // filled by build_report.py: {xm:{學門:[n,pure]}, rows:[{name,group,gen_rate,new_rate,est_n}], grp:{生物:%,農:%}, partial:bool}
 const AREAS = [
  ['公衛／流病／照護／政策','公共衛生及社會醫學',/公衛|公共衛生|流行病|流病|照護|照顧|護理|長照|政策|健保|醫療利用|社區|職業|環境暴露|空氣污染|精神|憂鬱|焦慮|心理|自殺|老人|高齡|家醫|家庭醫學|食品安全|健康促進|衛教|健康識能|成本效益|給付/],
  ['醫工／AI 影像／牙／復健','工程醫學',/醫工|醫學工程|影像|放射|核醫|質子|牙|口腔|骨科|復健|物理治療|職能治療|輔具|穿戴|感測|生醫材料|幹細胞|再生/],
@@ -798,7 +807,7 @@ const SUBS = {
  '生物科學':['基礎生物','生物化學及分子生物'],'農產資源科學':['農藝、園藝及農化','漁業、水產、畜牧、獸醫及實驗動物'],'生農環境與多樣性':['植物保護、土壤及環保','森林水保及生工生機','生物多樣性'],
 };
 // 小兒／風濕免疫／感染 dry lab shares come from the interactive data; 104–112
-const DRYSUB_EST = {"植物保護、土壤及環保": {"n": 236, "pct": 5.9, "mixed": 6.4}, "森林水保及生工生機": {"n": 151, "pct": 20.5, "mixed": 11.3}, "生物多樣性": {"n": 219, "pct": 2.7, "mixed": 0.5}, "農藝、園藝及農化": {"n": 240, "pct": 3.3, "mixed": 9.2}, "漁業、水產": {"n": 154, "pct": 10.4, "mixed": 9.1}, "畜牧、獸醫及實驗動物": {"n": 187, "pct": 0.0, "mixed": 17.6}, "基礎生物": {"n": 300, "pct": 1.7, "mixed": 7.7}, "生物化學及分子生物": {"n": 336, "pct": 0.9, "mixed": 8.0}, "生理": {"n": 295, "pct": 0.0, "mixed": 9.2}, "細胞生物及解剖": {"n": 178, "pct": 0.0, "mixed": 6.7}, "病理及法醫": {"n": 107, "pct": 1.9, "mixed": 7.5}, "藥理及毒理": {"n": 185, "pct": 0.0, "mixed": 9.7}, "醫學生化及分子生物": {"n": 512, "pct": 0.2, "mixed": 3.1}, "微生物免疫": {"n": 245, "pct": 0.0, "mixed": 4.9}, "寄生蟲及醫技與實驗診斷": {"n": 251, "pct": 1.2, "mixed": 7.6}, "藥學": {"n": 292, "pct": 7.5, "mixed": 21.2}, "中醫藥學": {"n": 419, "pct": 2.1, "mixed": 16.0}, "食品科學": {"n": 223, "pct": 1.8, "mixed": 13.5}, "營養保健": {"n": 286, "pct": 2.8, "mixed": 11.5}, "公衛及環境醫學": {"n": 508, "pct": 41.5, "mixed": 28.5}, "精神醫學、老人醫學及家庭醫學": {"n": 394, "pct": 27.9, "mixed": 21.1}, "護理": {"n": 400, "pct": 41.8, "mixed": 13.2}, "食品安全": {"n": 41, "pct": 7.3, "mixed": 24.4}, "醫工、骨科、幹細胞": {"n": 597, "pct": 5.7, "mixed": 8.7}, "牙醫": {"n": 288, "pct": 4.9, "mixed": 6.6}, "放射核醫": {"n": 370, "pct": 18.6, "mixed": 17.8}, "復健": {"n": 247, "pct": 19.8, "mixed": 8.1}, "肝膽胃腸": {"n": 375, "pct": 4.8, "mixed": 17.6}, "消化外科": {"n": 112, "pct": 8.9, "mixed": 8.0}, "心臟血管內科": {"n": 437, "pct": 10.1, "mixed": 13.7}, "心臟血管外科": {"n": 80, "pct": 3.8, "mixed": 8.8}, "胸腔內科": {"n": 319, "pct": 5.3, "mixed": 13.8}, "胸腔外科": {"n": 49, "pct": 4.1, "mixed": 16.3}, "神經內科": {"n": 293, "pct": 7.8, "mixed": 13.3}, "神經外科": {"n": 185, "pct": 2.7, "mixed": 10.8}, "麻醉": {"n": 122, "pct": 7.4, "mixed": 16.4}, "婦產醫學": {"n": 199, "pct": 0.5, "mixed": 10.6}, "小兒醫學": {"n": 319, "pct": 4.7, "mixed": 15.7}, "血液": {"n": 77, "pct": 0.0, "mixed": 14.3}, "腫瘤": {"n": 362, "pct": 1.1, "mixed": 6.1}, "風濕免疫": {"n": 121, "pct": 1.7, "mixed": 15.7}, "感染": {"n": 164, "pct": 3.0, "mixed": 14.0}, "腎臟": {"n": 253, "pct": 0.8, "mixed": 16.6}, "泌尿": {"n": 230, "pct": 3.0, "mixed": 13.0}, "新陳代謝及內分泌": {"n": 138, "pct": 2.9, "mixed": 10.9}, "眼": {"n": 162, "pct": 3.1, "mixed": 8.6}, "耳鼻喉": {"n": 207, "pct": 5.8, "mixed": 7.7}, "皮膚": {"n": 105, "pct": 2.9, "mixed": 10.5}, "整形外科": {"n": 173, "pct": 1.7, "mixed": 8.7}};
+const DRYSUB_EST = {"植物保護、土壤及環保": {"n": 236, "pct": 5.9, "mixed": 6.4, "new": 41}, "森林水保及生工生機": {"n": 151, "pct": 20.5, "mixed": 11.3, "new": 30}, "生物多樣性": {"n": 219, "pct": 2.7, "mixed": 0.5, "new": 47}, "農藝、園藝及農化": {"n": 240, "pct": 3.3, "mixed": 9.2, "new": 44}, "漁業、水產": {"n": 154, "pct": 10.4, "mixed": 9.1, "new": 36}, "畜牧、獸醫及實驗動物": {"n": 187, "pct": 0.0, "mixed": 17.6, "new": 31}, "基礎生物": {"n": 300, "pct": 1.7, "mixed": 7.7, "new": 54}, "生物化學及分子生物": {"n": 336, "pct": 0.9, "mixed": 8.0, "new": 67}, "生理": {"n": 295, "pct": 0.0, "mixed": 9.2, "new": 58}, "細胞生物及解剖": {"n": 178, "pct": 0.0, "mixed": 6.7, "new": 32}, "病理及法醫": {"n": 107, "pct": 1.9, "mixed": 7.5, "new": 19}, "藥理及毒理": {"n": 185, "pct": 0.0, "mixed": 9.7, "new": 42}, "醫學生化及分子生物": {"n": 512, "pct": 0.2, "mixed": 3.1, "new": 106}, "微生物免疫": {"n": 245, "pct": 0.0, "mixed": 4.9, "new": 43}, "寄生蟲及醫技與實驗診斷": {"n": 251, "pct": 1.2, "mixed": 7.6, "new": 48}, "藥學": {"n": 292, "pct": 7.5, "mixed": 21.2, "new": 60}, "中醫藥學": {"n": 419, "pct": 2.1, "mixed": 16.0, "new": 75}, "食品科學": {"n": 223, "pct": 1.8, "mixed": 13.5, "new": 42}, "營養保健": {"n": 286, "pct": 2.8, "mixed": 11.5, "new": 54}, "公衛及環境醫學": {"n": 508, "pct": 41.5, "mixed": 28.5, "new": 91}, "精神醫學、老人醫學及家庭醫學": {"n": 394, "pct": 27.9, "mixed": 21.1, "new": 80}, "護理": {"n": 400, "pct": 41.8, "mixed": 13.2, "new": 82}, "食品安全": {"n": 41, "pct": 7.3, "mixed": 24.4, "new": 10}, "醫工、骨科、幹細胞": {"n": 597, "pct": 5.7, "mixed": 8.7, "new": 124}, "牙醫": {"n": 288, "pct": 4.9, "mixed": 6.6, "new": 56}, "放射核醫": {"n": 370, "pct": 18.6, "mixed": 17.8, "new": 73}, "復健": {"n": 247, "pct": 19.8, "mixed": 8.1, "new": 44}, "肝膽胃腸": {"n": 375, "pct": 4.8, "mixed": 17.6, "new": 69}, "消化外科": {"n": 112, "pct": 8.9, "mixed": 8.0, "new": 30}, "心臟血管內科": {"n": 437, "pct": 10.1, "mixed": 13.7, "new": 101}, "心臟血管外科": {"n": 80, "pct": 3.8, "mixed": 8.8, "new": 18}, "胸腔內科": {"n": 319, "pct": 5.3, "mixed": 13.8, "new": 64}, "胸腔外科": {"n": 49, "pct": 4.1, "mixed": 16.3, "new": 10}, "神經內科": {"n": 293, "pct": 7.8, "mixed": 13.3, "new": 62}, "神經外科": {"n": 185, "pct": 2.7, "mixed": 10.8, "new": 42}, "麻醉": {"n": 122, "pct": 7.4, "mixed": 16.4, "new": 24}, "婦產醫學": {"n": 199, "pct": 0.5, "mixed": 10.6, "new": 38}, "小兒醫學": {"n": 319, "pct": 4.7, "mixed": 15.7, "new": 65}, "血液": {"n": 77, "pct": 0.0, "mixed": 14.3, "new": 14}, "腫瘤": {"n": 362, "pct": 1.1, "mixed": 6.1, "new": 77}, "風濕免疫": {"n": 121, "pct": 1.7, "mixed": 15.7, "new": 30}, "感染": {"n": 164, "pct": 3.0, "mixed": 14.0, "new": 35}, "腎臟": {"n": 253, "pct": 0.8, "mixed": 16.6, "new": 46}, "泌尿": {"n": 230, "pct": 3.0, "mixed": 13.0, "new": 53}, "新陳代謝及內分泌": {"n": 138, "pct": 2.9, "mixed": 10.9, "new": 30}, "眼": {"n": 162, "pct": 3.1, "mixed": 8.6, "new": 36}, "耳鼻喉": {"n": 207, "pct": 5.8, "mixed": 7.7, "new": 39}, "皮膚": {"n": 105, "pct": 2.9, "mixed": 10.5, "new": 20}, "整形外科": {"n": 173, "pct": 1.7, "mixed": 8.7, "new": 40}};
 const DRYSUB2 = {...Object.fromEntries(Object.entries(DRYSUB).map(([k,v])=>[k,v[1]])),'小兒醫學':4.2,'婦產醫學':2.6,'風濕免疫':2.8,'感染':3.1,'腫瘤':1.5,'血液':1.3,...Object.fromEntries(Object.entries(DRYSUB_EST).map(([k,v])=>[k,v.pct]))};
 const SUBRATE_BY = Object.fromEntries(SUBRATE.map(r=>[r[2],r]));
 function dryOf(xm){
@@ -813,12 +822,12 @@ $('#aAreas').innerHTML = XMS.map(x=>`<button type="button" aria-pressed="false" 
 const xmSel = ()=>[...document.querySelectorAll('#aAreas button[aria-pressed="true"]')].map(b=>b.dataset.x);
 const subSel = ()=>[...document.querySelectorAll('#aSubs button[aria-pressed="true"]')].map(b=>b.dataset.s);
 function renderSubChips(){ const keep=new Set(subSel()), xs=xmSel();
-  $('#aSubRow').hidden = !xs.length;
-  $('#aSubs').innerHTML = xs.flatMap(x=>SUBS[x]||[]).map(sn=>`<button type="button" aria-pressed="${keep.has(sn)}" data-s="${sn}">${sn}</button>`).join('');
+  $('#aSubs').innerHTML = xs.length ? xs.flatMap(x=>SUBS[x]||[]).map(sn=>`<button type="button" aria-pressed="${keep.has(sn)}" data-s="${sn}">${sn}</button>`).join('') : '<span class="note">先點上方學門，這裡會列出該學門的學科（例如公衛：公衛及環境醫學、精神醫學／老人醫學及家庭醫學、護理、食品安全）。</span>';
   document.querySelectorAll('#aSubs button').forEach(b=>b.onclick=()=>{ b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'); runAlgo(); }); }
 $('#aTypes').innerHTML = RULES.map((r,i)=>`<button type="button" aria-pressed="false" data-i="${i}"><i style="background:${COLORS[i]}"></i>${r[0]}</button>`).join('');
 document.querySelectorAll('#aTypes button,#aIds button').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');runAlgo()});
 document.querySelectorAll('#aAreas button').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');renderSubChips();runAlgo()});
+renderSubChips();
 const pressed = sel => [...document.querySelectorAll(sel+' button[aria-pressed="true"]')].map(b=>+b.dataset.i);
 
 const SUBKW = {
@@ -887,7 +896,7 @@ function runAlgo(){
   const alts = top.length>1 ? `<div class="fchips" role="group" aria-label="切換候選學門">${top.map((c,k)=>`<button type="button" class="falt" data-k="${k}" aria-pressed="${c===first}">${short(c.xm)} ${c.dry?c.dry.v.toFixed(1)+'%':'—'}</button>`).join('')}</div>` : '';
   const n1 = `<div class="fnode" id="aS1"><div class="fk">決定一・學門${noTopic?'（未指定主題）':''}</div><div class="fv">${first.xm}</div>
     <div class="fstat"><span class="pill ${d&&d.v>=5?'hi':'lo'}">純 dry lab ${d?d.v.toFixed(1)+'%':'無資料'}</span>${r.gen_rate!=null?`<span class="fsm">學門整體通過率 ${r.gen_rate.toFixed(1)}%（不分 dry／wet）</span>`:''}</div>
-    ${(()=>{const t=(ALGO.trend||{})[first.xm]; if(!t||t[0]==null) return ''; const dd=t[1]-t[0]; const a=dd>=2?'↑ 上升':dd<=-1?'↓ 下降':'→ 持平'; const np=(ALGO.newpure||{})[first.xm]; return (np!=null?`<div class="fsm">每年約 <b>${np}</b> 件純 dry lab 新案（113–114）</div>`:'')+`<div class="fsm" title="104–106 vs 112–114，只看標題判斷">十年趨勢 ${t[0].toFixed(1)}→${t[1].toFixed(1)}%（${a}）</div>`})()}
+    ${(()=>{const t=(ALGO.trend||{})[first.xm]; if(!t||t[0]==null) return ''; const dd=t[1]-t[0]; const a=dd>=2?'↑ 上升':dd<=-1?'↓ 下降':'→ 持平'; const np=(ALGO.newpure||{})[first.xm], dp=(ALGO.drypass||{})[first.xm]; return (dp?`<div class="fsm">dry lab 通過率（推估）<b>${dp[0]}%</b>（${dp[1]}–${dp[2]}%）</div>`:'')+(np!=null?`<div class="fsm">每年約 <b>${np}</b> 件純 dry lab 新案（113–114）</div>`:'')+`<div class="fsm" title="104–106 vs 112–114，只看標題判斷">十年趨勢 ${t[0].toFixed(1)}→${t[1].toFixed(1)}%（${a}）</div>`})()}
     ${d&&d.v<3?'<div class="fwarn">⚠ 比例偏低，建議加入實驗驗證</div>':''}${alts}</div>`;
   const sl = (SUBS[first.xm]||[]).map(sn=>{ const dd=DRYSUB2[sn], sr=SUBRATE_BY[sn]; const g=sr&&sr[3]&&sr[4]!=null?sr[4]*100/sr[3]:null; return {sn,dd,g}; })
     .map(x=>({...x, pick: pickS.has(x.sn), hit: SUBKW[x.sn] ? SUBKW[x.sn].test(text) : false}))
@@ -924,12 +933,13 @@ document.querySelectorAll('#algo .steps button').forEach(b=>b.onclick=()=>{
 const GRPNAME={A:'生物農學組',B:'基礎醫學組',C:'臨床醫學組',D:'新興／其他'};
 const pc=(a,b)=>a&&b!=null?b*100/a:null;
 const fmtRate=(a,b,r)=>{ if(r!=null&&a==null) return `<span class="pill">${r.toFixed(1)}%</span>`; if(a==null) return '<span class="na">—</span>'; const v=r!=null?r:pc(a,b); return `${a}→${b??'—'}${v!=null?` <span class="pill ${v>=45?'':'w'}">${v.toFixed(1)}%</span>`:''}`; };
+const dpCell=(v,sub)=>v?`<b>${v[0]}%</b><div class="note">（${v[1]}–${v[2]}%）</div>`:`<span class="na">${sub?'—':'樣本太少'}</span>`;
 let uSort='dry', uOpen=new Set();
 function renderUnits(){
   const rows=ALGO.rows.filter(r=>r.name!=='新興/其他領域').map(r=>({...r, dry:r.est_dry!=null?r.est_dry:(r.name==='生物科學'?ALGO.grp['生物']:(r.name==='農產資源科學'||r.name==='生農環境與多樣性')?ALGO.grp['農']:null)}));
   const key={dry:r=>r.dry, g:r=>r.gen_rate, n:r=>r.new_rate, grp:r=>r.group}[uSort];
   rows.sort((a,b)=>{ if(uSort==='grp') return (a.group+a.name).localeCompare(b.group+b.name); const x=key(a),y=key(b); if(x==null&&y==null) return 0; if(x==null) return 1; if(y==null) return -1; return y-x; });
-  let h='<thead><tr><th>學門／學科</th><th class="hd-dry">純 dry lab 比例<br><span class="note">dry lab 計畫占核定案</span></th><th class="hd-all">一般計畫：申請→核定（通過率）<br><span class="note">全部計畫，不分 dry／wet，114 年</span></th><th class="hd-all">新進人員：申請→核定（通過率）<br><span class="note">全部計畫，不分 dry／wet，114 年</span></th><th class="hd-all">每年新核定<br><span class="note">全部計畫，113–114</span></th><th>備註</th></tr></thead>';
+  let h='<thead><tr><th>學門／學科</th><th class="hd-dry">純 dry lab 比例<br><span class="note">dry lab 計畫占核定案</span></th><th class="hd-dry">dry lab 通過率<br><span class="note">推估，括號為 90% 區間</span></th><th class="hd-all">一般計畫：申請→核定（通過率）<br><span class="note">全部計畫，不分 dry／wet，114 年</span></th><th class="hd-all">新進人員：申請→核定（通過率）<br><span class="note">全部計畫，不分 dry／wet，114 年</span></th><th class="hd-all">每年新核定<br><span class="note">全部計畫，113–114</span></th><th>備註</th></tr></thead>';
   rows.forEach(r=>{
     const subs=SUBRATE.filter(x=>x[1]===r.name), names=(SUBS[r.name]||[]);
     const open=uOpen.has(r.name);
@@ -937,14 +947,15 @@ function renderUnits(){
     const note=[r.multi, (r.trend||'').replace(/<[^>]+>/g,'')].filter(Boolean).join('；');
     h+=`<tbody><tr class="u-row"><td><button type="button" class="u-tog" data-x="${r.name}" aria-expanded="${open}">${open?'▾':'▸'} <span class="grp">${r.group}</span> <b>${r.name}</b></button><div class="note">${GRPNAME[r.group]||''}・${names.length} 個學科</div></td>
       <td class="num">${r.dry!=null?`<span class="pill ${r.dry>=5?'':'w'}">${r.dry.toFixed(1)}%</span><div class="note">${dsrc}</div>`:'<span class="na">—</span>'}</td>
-      <td class="num">${fmtRate(r.gen_app,r.gen_ok,r.gen_rate)}</td><td class="num">${fmtRate(r.new_app,r.new_ok,r.new_rate)}</td>
+      <td class="num">${dpCell((ALGO.drypass||{})[r.name])}</td>
+      <td class="num">${r.gen_app==null&&r.gen_rate==null?`<span class="na">申請數未公開</span>${r.est_new?`<div class="note">核定約 ${r.est_new} 件／年（一般＋新進）</div>`:''}`:fmtRate(r.gen_app,r.gen_ok,r.gen_rate)}</td><td class="num">${r.new_app==null&&r.new_rate==null?'<span class="na">申請數未公開</span>':fmtRate(r.new_app,r.new_ok,r.new_rate)}</td>
       <td class="num">${r.est_new?r.est_new.toLocaleString():'<span class="na">—</span>'}</td><td class="note">${note||(r.gen_app==null?'114 年報告未揭露件數':'')}</td></tr>`;
     if(open){
       names.forEach(nm=>{
         const sr=subs.find(x=>x[2]===nm || nm.startsWith(x[2]) || x[2].startsWith(nm));
         const dd=DRYSUB2[nm]!=null?DRYSUB2[nm]:(sr?DRYSUB2[sr[2]]:null);
-        h+=`<tr class="u-sub"><td>　└ ${nm}</td><td class="num">${dd!=null?`${dd.toFixed(1)}%<div class="note">${DRYSUB_EST[nm]?`官方清冊 ${ALGO.window||'112–114'}（${DRYSUB_EST[nm].n} 筆）`:'清冊'}</div>`:'<span class="na">—</span>'}</td>
-          <td class="num">${sr?fmtRate(sr[3],sr[4]):'<span class="na">—</span>'}</td><td class="num">${sr?fmtRate(sr[5],sr[6]):'<span class="na">—</span>'}</td><td></td><td></td></tr>`;
+        h+=`<tr class="u-sub"><td>　└ ${nm}</td><td class="num">${dd!=null?`${dd.toFixed(1)}%<div class="note">${DRYSUB_EST[nm]?`官方清冊 ${ALGO.window||'112–114'}（${DRYSUB_EST[nm].n} 筆）`:'清冊'}</div>`:'<span class="na">—</span>'}</td><td class="num">${dpCell((ALGO.drypass_sub||{})[nm],true)}</td>
+          <td class="num">${sr?fmtRate(sr[3],sr[4]):`<span class="na">申請數未公開</span>${(DRYSUB_EST[nm]||{}).new?`<div class="note">核定約 ${DRYSUB_EST[nm].new} 件／年</div>`:''}`}</td><td class="num">${sr?fmtRate(sr[5],sr[6]):'<span class="na">申請數未公開</span>'}</td><td class="num">${(DRYSUB_EST[nm]||{}).new||''}</td><td></td></tr>`;
       });
     }
     h+='</tbody>';
