@@ -495,7 +495,7 @@ ol.list>li{padding-left:.2em}
     <div class="controls">
       <label for="fXm">學門 <select id="fXm"></select></label>
       <label for="fY0">年度 <select id="fY0"></select> 至 <select id="fY1"></select></label>
-      <a class="note" href="#searchCard" style="align-self:center">找特定主持人或 2030／優輕計畫 → 用下方「查核定計畫」</a>
+      <a class="note" href="#searchCard" style="align-self:center">找特定主持人 → 用下方「查核定計畫」；2030／優輕計畫在學門選單最後一項</a>
       <span class="seg" role="group" aria-label="計算範圍">
         <button type="button" id="mPure" aria-pressed="true">只算純 dry</button>
         <button type="button" id="mAll" aria-pressed="false">含混合（dry＋wet）</button>
@@ -737,8 +737,9 @@ const $=s=>document.querySelector(s);
 fetch('drylab_data.json').then(r=>r.json()).then(d=>{D=d;init();if(typeof wizRender==='function')wizRender()}).catch(()=>{$('#kpis').innerHTML='<p class="note">資料載入失敗，請重新整理頁面。</p>'});
 
 function init(){
-  const xms=[...new Set(D.subs.map(s=>s[0]))];
-  $('#fXm').innerHTML=`<option value="">全部 ${xms.length} 個學門</option>`+xms.map(x=>`<option ${x==='公共衛生及社會醫學'?'selected':''}>${x}</option>`).join('');
+  const YXM='年輕學者方案（2628-B）';
+  const xms=[...new Set(D.subs.map(s=>s[0]))].filter(x=>x!==YXM);
+  $('#fXm').innerHTML=`<option value="">全部 ${xms.length} 個學門</option>`+xms.map(x=>`<option ${x==='公共衛生及社會醫學'?'selected':''}>${x}</option>`).join('')+(D.subs.some(s=>s[0]===YXM)?`<option disabled>──────────</option><option value="${YXM}">${YXM}：優輕／新秀／國際・青穗（依經費推估）</option>`:'');
   const ys=[...new Set(D.recs.map(r=>r[0]))].sort((a,b)=>a-b);
   $('#fY0').innerHTML=ys.map(y=>`<option ${y===Math.max(ys[0],110)?'selected':''}>${y}</option>`).join('');
   $('#fY1').innerHTML=ys.map(y=>`<option ${y===ys.at(-1)?'selected':''}>${y}</option>`).join('');
@@ -751,7 +752,7 @@ function init(){
 }
 function filtered(){
   const xm=$('#fXm').value, y0=+$('#fY0').value, y1=+$('#fY1').value;
-  return D.recs.filter(r=>r[0]>=Math.min(y0,y1)&&r[0]<=Math.max(y0,y1)&&(!xm||D.subs[r[1]][0]===xm));
+  return D.recs.filter(r=>r[0]>=Math.min(y0,y1)&&r[0]<=Math.max(y0,y1)&&(xm?D.subs[r[1]][0]===xm:D.subs[r[1]][0]!=='年輕學者方案（2628-B）'));
 }
 const isDry=r=>mode==='pure'?r[2]===0:r[2]<=1;
 const hasT=(r,i)=>isDry(r)&&(r[3]>>i&1)&&on[i];
