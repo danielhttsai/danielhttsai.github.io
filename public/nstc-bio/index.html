@@ -326,6 +326,9 @@ section>*{min-width:0}
 details.fold{margin:8px 0}
 details.fold summary{cursor:pointer;font-size:.86rem;color:var(--accent)}
 details.fold p{margin-top:6px}
+
+.tag-hit{font-size:.7rem;font-weight:600;background:var(--accent-soft);color:var(--accent-deep);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap}
+.fsubs li.hit .fsm::before{content:""}
 </style>
 
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -807,6 +810,21 @@ $('#aTypes').innerHTML = RULES.map((r,i)=>`<button type="button" aria-pressed="f
 document.querySelectorAll('#aAreas button,#aTypes button,#aIds button').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');runAlgo()});
 const pressed = sel => [...document.querySelectorAll(sel+' button[aria-pressed="true"]')].map(b=>+b.dataset.i);
 
+const SUBKW = {
+  '精神醫學、老人醫學及家庭醫學':/精神|憂鬱|焦慮|思覺|自殺|成癮|失智|老人|長者|高齡|家醫|家庭醫學|心理/,
+  '護理':/護理|照護|護士|照顧/, '公衛及環境醫學':/公衛|流行病|環境|空汙|空氣污染|暴露|職業|健康政策|社會/, '食品安全':/食安|食品安全/,
+  '放射核醫':/影像|放射|MRI|CT|磁振|斷層|核醫|超音波|X光/i, '復健':/復健|步態|平衡|物理治療|職能|中風後|運動/, '牙醫':/牙|口腔|齒/, '醫工、骨科、幹細胞':/醫工|骨科|骨折|關節|幹細胞|材料|器材|穿戴/,
+  '神經內科':/失智|巴金森|癲癇|中風|腦|神經/, '神經外科':/神經外科|腦瘤|顱/, '麻醉':/麻醉|疼痛|鎮靜/,
+  '心臟血管內科':/心臟|心衰竭|心律|心房|冠狀|高血壓|血管/, '心臟血管外科':/心臟手術|瓣膜|繞道|葉克膜|ECMO/,
+  '胸腔內科':/肺|呼吸|氣喘|COPD|重症|睡眠呼吸/i, '胸腔外科':/肺葉|胸腔鏡|食道/,
+  '肝膽胃腸':/肝|膽|胃|腸|胰/, '消化外科':/大腸直腸|肝移植|腹腔鏡/,
+  '眼':/眼|視網膜|青光眼|角膜|黃斑|近視/, '耳鼻喉':/耳|鼻|喉|聽|吞嚥|眩暈|頭頸/, '皮膚':/皮膚|乾癬|異位性/, '整形外科／乳房外科':/整形|乳房|乳癌|燒燙傷/,
+  '小兒醫學':/兒童|小兒|兒科|新生兒|早產|青少年|自閉/, '婦產醫學':/孕|產|子宮|卵巢|不孕|婦/,
+  '腎臟':/腎|透析|洗腎/, '泌尿':/泌尿|攝護腺|膀胱/, '新陳代謝及內分泌':/糖尿病|代謝|甲狀腺|肥胖|內分泌/,
+  '腫瘤':/癌|腫瘤/, '血液':/白血病|淋巴瘤|骨髓|血液/, '風濕免疫':/風濕|狼瘡|免疫|過敏/, '感染':/感染|病毒|細菌|疫苗|抗藥|敗血/,
+  '藥學':/藥物|用藥|藥學|處方|藥品/, '中醫藥學':/中醫|中藥|針灸|方劑/, '食品科學':/食品|加工|保鮮/, '營養保健':/營養|飲食|膳食|保健/,
+  '森林水保及生工生機':/森林|水保|集水區|農機|感測|遙測|智慧農業/, '植物保護、土壤及環保':/病害|蟲害|土壤|農藥|植物保護/, '生物多樣性':/生態|多樣性|保育|物種/,
+};
 let aPick=0, aKey='';
 function runAlgo(){
   if(!D){ $('#algoOut').innerHTML='<h3>結果</h3><p class="note">資料還在載入，請稍候再按一次。</p>'; return; }
@@ -859,8 +877,9 @@ function runAlgo(){
     <div class="fstat"><span class="pill ${d&&d.v>=5?'hi':'lo'}">純 dry lab ${d?d.v.toFixed(1)+'%':'無資料'}</span>${r.gen_rate!=null?`<span class="fsm">通過率 ${r.gen_rate.toFixed(1)}%</span>`:''}</div>
     ${d&&d.v<3?'<div class="fwarn">⚠ 比例偏低，建議加入實驗驗證</div>':''}${alts}</div>`;
   const sl = (SUBS[first.xm]||[]).map(sn=>{ const dd=DRYSUB2[sn], sr=SUBRATE_BY[sn]; const g=sr&&sr[3]&&sr[4]!=null?sr[4]*100/sr[3]:null; return {sn,dd,g}; })
-    .sort((x,y)=>(y.dd??-1)-(x.dd??-1));
-  const n2 = `<div class="fnode" id="aS2"><div class="fk">決定二・學科</div><ul class="fsubs">${sl.map((x,i)=>`<li class="${i===0&&x.dd!=null?'best':''}"><span>${x.sn}</span><span class="fsm">${x.dd!=null?'dry '+x.dd.toFixed(1)+'%'+(DRYSUB_EST[x.sn]?'（推估）':''):x.g!=null?'通過 '+x.g.toFixed(1)+'%':''}</span></li>`).join('')}</ul>
+    .map(x=>({...x, hit: SUBKW[x.sn] ? SUBKW[x.sn].test(text) : false}))
+    .sort((x,y)=>(y.hit-x.hit)||((y.dd??-1)-(x.dd??-1)));
+  const n2 = `<div class="fnode" id="aS2"><div class="fk">決定二・學科</div><ul class="fsubs">${sl.map((x,i)=>`<li class="${x.hit?'best hit':(i===0&&x.dd!=null&&!sl.some(z=>z.hit)?'best':'')}"><span>${x.sn}${x.hit?' <span class="tag-hit">符合主題</span>':''}</span><span class="fsm">${x.dd!=null?'dry '+x.dd.toFixed(1)+'%'+(DRYSUB_EST[x.sn]?'（推估）':''):x.g!=null?'通過 '+x.g.toFixed(1)+'%':''}</span></li>`).join('')}</ul>
     ${sl.length&&sl.every(x=>x.dd==null)?'<div class="fsm">此學門無學科層級 dry lab 資料</div>':''}</div>`;
   const n3 = `<div class="fnode" id="aS3"><div class="fk">決定三・管道</div>${routes.map((x,i)=>`<div class="${i?'fv2':'fv'}">${x.n}</div><div class="fsm">${x.s}</div>`).join('')}</div>`;
   const simHtml = sim.length ? '<ol class="list">'+sim.map(({p})=>{const ys=[...p.years].sort();return `<li>${esc(p.t)} <span class="note">（${esc(p.sub)}，${ys[0]}${ys.length>1?'–'+ys.at(-1):''}）</span></li>`}).join('')+'</ol>' : '<p class="note">未找到相似計畫；可改用較短的詞，或至第二節「相似計畫查詢」。</p>';
