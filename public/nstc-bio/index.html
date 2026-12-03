@@ -329,6 +329,9 @@ details.fold p{margin-top:6px}
 
 .tag-hit{font-size:.7rem;font-weight:600;background:var(--accent-soft);color:var(--accent-deep);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap}
 .fsubs li.hit .fsm::before{content:""}
+
+#utbl th.hd-dry{background:var(--accent-soft);color:var(--accent-deep)}
+#utbl th .note{font-weight:400;font-size:.72rem}
 </style>
 
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -447,13 +450,13 @@ details.fold p{margin-top:6px}
 
   <section id="units">
     <h2><span class="q">三 · 學門、學科與管道</span>學門、學科與計畫管道</h2>
-    <p class="sub">每列一個學門，點學門名稱可展開其學科。學門與學科的純 dry lab 比例、每年新核定件數，全部來自國科會<b>官方核定清冊</b>（112–114 年；能找到 GRB 摘要的計畫用標題＋摘要判斷，其餘只看標題）。申請件數與通過率來自 114 年各學門規劃報告。</p>
+    <p class="sub">每列一個學門，點學門名稱可展開其學科。學門與學科的純 dry lab 比例、每年新核定件數，全部來自國科會<b>官方核定清冊</b>（112–114 年；能找到 GRB 摘要的計畫用標題＋摘要判斷，其餘只看標題）。申請件數與通過率來自 114 年各學門規劃報告。<br><b>注意：</b>只有「純 dry lab 比例」是 dry lab 的數字；申請→核定與通過率是該學門<b>全部計畫</b>的數字（不分 dry／wet）。dry lab 計畫自己的通過率，國科會沒有公布申請案，無法計算。</p>
     <div class="controls" style="box-shadow:none">
       <span class="note">排序</span>
       <span class="seg" role="group" aria-label="排序方式" id="uSort">
         <button type="button" data-k="dry" aria-pressed="true">純 dry lab 比例</button>
-        <button type="button" data-k="g" aria-pressed="false">一般通過率</button>
-        <button type="button" data-k="n" aria-pressed="false">新進通過率</button>
+        <button type="button" data-k="g" aria-pressed="false">一般通過率（全部計畫）</button>
+        <button type="button" data-k="n" aria-pressed="false">新進通過率（全部計畫）</button>
         <button type="button" data-k="grp" aria-pressed="false">審查組</button>
       </span>
       <button type="button" class="btn ghost" id="uAll" style="padding:4px 12px;font-size:.85rem">全部展開</button>
@@ -510,8 +513,8 @@ details.fold p{margin-top:6px}
   </section>
 
   <section id="rates">
-    <h2><span class="q">五 · 一般 vs 新進</span>一般與新進通過率對照</h2>
-    <p class="sub">每列一個學門：淺色空心點是一般計畫通過率，深色實心點是新進人員通過率，中間的數字是新進多出的百分點。右欄是官方核定清冊 112–114 年的純 dry lab 比例，供做 dry lab 的人對照。</p>
+    <h2><span class="q">五 · 一般 vs 新進</span>一般與新進通過率對照（全部計畫）</h2>
+    <p class="sub">每列一個學門：淺色空心點是一般計畫通過率，深色實心點是新進人員通過率，中間的數字是新進多出的百分點。<b>這兩個通過率是該學門全部計畫（不分 dry／wet，114 年各學門規劃報告）</b>，dry lab 計畫自己的通過率沒有公開資料。右欄是官方核定清冊 112–114 年的純 dry lab 比例，供做 dry lab 的人對照。</p>
     <div class="card dumb-card"><div id="dot" role="img" aria-label="各學門一般與新進通過率及純 dry lab 比例"></div></div>
   </section>
 
@@ -883,7 +886,7 @@ function runAlgo(){
   const short = x=>x.split(/[、及]/)[0];
   const alts = top.length>1 ? `<div class="fchips" role="group" aria-label="切換候選學門">${top.map((c,k)=>`<button type="button" class="falt" data-k="${k}" aria-pressed="${c===first}">${short(c.xm)} ${c.dry?c.dry.v.toFixed(1)+'%':'—'}</button>`).join('')}</div>` : '';
   const n1 = `<div class="fnode" id="aS1"><div class="fk">決定一・學門${noTopic?'（未指定主題）':''}</div><div class="fv">${first.xm}</div>
-    <div class="fstat"><span class="pill ${d&&d.v>=5?'hi':'lo'}">純 dry lab ${d?d.v.toFixed(1)+'%':'無資料'}</span>${r.gen_rate!=null?`<span class="fsm">通過率 ${r.gen_rate.toFixed(1)}%</span>`:''}</div>
+    <div class="fstat"><span class="pill ${d&&d.v>=5?'hi':'lo'}">純 dry lab ${d?d.v.toFixed(1)+'%':'無資料'}</span>${r.gen_rate!=null?`<span class="fsm">學門整體通過率 ${r.gen_rate.toFixed(1)}%（不分 dry／wet）</span>`:''}</div>
     ${(()=>{const t=(ALGO.trend||{})[first.xm]; if(!t||t[0]==null) return ''; const dd=t[1]-t[0]; const a=dd>=2?'↑ 上升':dd<=-1?'↓ 下降':'→ 持平'; const np=(ALGO.newpure||{})[first.xm]; return (np!=null?`<div class="fsm">每年約 <b>${np}</b> 件純 dry lab 新案（113–114）</div>`:'')+`<div class="fsm" title="104–106 vs 112–114，只看標題判斷">十年趨勢 ${t[0].toFixed(1)}→${t[1].toFixed(1)}%（${a}）</div>`})()}
     ${d&&d.v<3?'<div class="fwarn">⚠ 比例偏低，建議加入實驗驗證</div>':''}${alts}</div>`;
   const sl = (SUBS[first.xm]||[]).map(sn=>{ const dd=DRYSUB2[sn], sr=SUBRATE_BY[sn]; const g=sr&&sr[3]&&sr[4]!=null?sr[4]*100/sr[3]:null; return {sn,dd,g}; })
@@ -894,7 +897,7 @@ function runAlgo(){
   const n3 = `<div class="fnode" id="aS3"><div class="fk">決定三・管道</div>${routes.map((x,i)=>`<div class="${i?'fv2':'fv'}">${x.n}</div><div class="fsm">${x.s}</div>`).join('')}</div>`;
   const simHtml = sim.length ? '<ol class="list">'+sim.map(({p})=>{const ys=[...p.years].sort();return `<li>${esc(p.t)} <span class="note">（${esc(p.sub)}，${ys[0]}${ys.length>1?'–'+ys.at(-1):''}）</span></li>`}).join('')+'</ol>' : '<p class="note">未找到相似計畫；可改用較短的詞，或至第二節「相似計畫查詢」。</p>';
   const why = `<details class="fwhy"><summary>依據、dry lab 類型提醒與相似核定計畫</summary>
-    <p class="note"><b>學門依據：</b>${[...first.why].slice(0,4).join('、')}${d?'｜'+d.src:''}${r.new_rate!=null?`｜新進通過率 ${r.new_rate.toFixed(1)}%`:''}${r.est_new?`｜每年新核定約 ${r.est_new} 件（推估）`:''}</p>
+    <p class="note"><b>學門依據：</b>${[...first.why].slice(0,4).join('、')}${d?'｜'+d.src:''}${r.new_rate!=null?`｜學門整體新進通過率 ${r.new_rate.toFixed(1)}%（不分 dry／wet）`:''}${r.est_new?`｜每年新核定約 ${r.est_new} 件（推估）`:''}</p>
     <p class="note"><b>dry lab 類型：</b>${typeMsg}</p>
     <ul class="rules">${routes.map(x=>`<li><b>${x.n}</b>：${x.d}</li>`).join('')}</ul>
     <p class="note"><b>相似的核定計畫</b>（18 個學門 104–114 年）</p>${simHtml}</details>`;
@@ -926,7 +929,7 @@ function renderUnits(){
   const rows=ALGO.rows.filter(r=>r.name!=='新興/其他領域').map(r=>({...r, dry:r.est_dry!=null?r.est_dry:(r.name==='生物科學'?ALGO.grp['生物']:(r.name==='農產資源科學'||r.name==='生農環境與多樣性')?ALGO.grp['農']:null)}));
   const key={dry:r=>r.dry, g:r=>r.gen_rate, n:r=>r.new_rate, grp:r=>r.group}[uSort];
   rows.sort((a,b)=>{ if(uSort==='grp') return (a.group+a.name).localeCompare(b.group+b.name); const x=key(a),y=key(b); if(x==null&&y==null) return 0; if(x==null) return 1; if(y==null) return -1; return y-x; });
-  let h='<thead><tr><th>學門／學科</th><th>純 dry lab 比例</th><th>一般：申請→核定（通過率）</th><th>新進：申請→核定（通過率）</th><th>每年新核定<br>（官方清冊）</th><th>備註</th></tr></thead>';
+  let h='<thead><tr><th>學門／學科</th><th class="hd-dry">純 dry lab 比例<br><span class="note">dry lab 計畫占核定案</span></th><th class="hd-all">一般計畫：申請→核定（通過率）<br><span class="note">全部計畫，不分 dry／wet，114 年</span></th><th class="hd-all">新進人員：申請→核定（通過率）<br><span class="note">全部計畫，不分 dry／wet，114 年</span></th><th class="hd-all">每年新核定<br><span class="note">全部計畫，113–114</span></th><th>備註</th></tr></thead>';
   rows.forEach(r=>{
     const subs=SUBRATE.filter(x=>x[1]===r.name), names=(SUBS[r.name]||[]);
     const open=uOpen.has(r.name);
