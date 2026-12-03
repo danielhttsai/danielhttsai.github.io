@@ -367,7 +367,8 @@ details.fold p{margin-top:6px}
       <div class="ain-row"><span class="ain-k">主題</span>
         <input id="aTopic" type="text" placeholder="關鍵字，例如：失智 照護 機器學習" aria-label="研究主題關鍵字">
         <button type="button" class="btn ghost" id="aDemo">範例</button><button type="button" class="btn ghost" id="aClear">清除</button></div>
-      <div class="ain-row"><span class="ain-k">領域</span><div class="legend" id="aAreas"></div></div>
+      <div class="ain-row"><span class="ain-k">學門</span><div class="legend" id="aAreas"></div></div>
+      <div class="ain-row" id="aSubRow" hidden><span class="ain-k">學科</span><div class="legend" id="aSubs"></div></div>
       <div class="ain-row"><span class="ain-k">身分</span><div class="legend" id="aIds">
         <button type="button" aria-pressed="false" id="aNew" title="博士或首次任教 5 年內、未主持過國科會計畫">新進人員</button>
         <button type="button" aria-pressed="false" id="aWomen" title="113/8–116/7 未執行國科會專題">女性（暫無專題）</button>
@@ -805,9 +806,17 @@ function dryOf(xm){
   return null;
 }
 const rowOf = xm => ALGO.rows.find(r=>r.name===xm) || {};
-$('#aAreas').innerHTML = AREAS.map((a,i)=>`<button type="button" aria-pressed="false" data-i="${i}">${a[0]}</button>`).join('');
+const GORD={C:0,B:1,A:2,D:3}; const XMS = Object.keys(SUBS).sort((a,b)=>(GORD[(rowOf(a)||{}).group]??9)-(GORD[(rowOf(b)||{}).group]??9));
+$('#aAreas').innerHTML = XMS.map(x=>`<button type="button" aria-pressed="false" data-x="${x}">${x}</button>`).join('');
+const xmSel = ()=>[...document.querySelectorAll('#aAreas button[aria-pressed="true"]')].map(b=>b.dataset.x);
+const subSel = ()=>[...document.querySelectorAll('#aSubs button[aria-pressed="true"]')].map(b=>b.dataset.s);
+function renderSubChips(){ const keep=new Set(subSel()), xs=xmSel();
+  $('#aSubRow').hidden = !xs.length;
+  $('#aSubs').innerHTML = xs.flatMap(x=>SUBS[x]||[]).map(sn=>`<button type="button" aria-pressed="${keep.has(sn)}" data-s="${sn}">${sn}</button>`).join('');
+  document.querySelectorAll('#aSubs button').forEach(b=>b.onclick=()=>{ b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'); runAlgo(); }); }
 $('#aTypes').innerHTML = RULES.map((r,i)=>`<button type="button" aria-pressed="false" data-i="${i}"><i style="background:${COLORS[i]}"></i>${r[0]}</button>`).join('');
-document.querySelectorAll('#aAreas button,#aTypes button,#aIds button').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');runAlgo()});
+document.querySelectorAll('#aTypes button,#aIds button').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');runAlgo()});
+document.querySelectorAll('#aAreas button').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');renderSubChips();runAlgo()});
 const pressed = sel => [...document.querySelectorAll(sel+' button[aria-pressed="true"]')].map(b=>+b.dataset.i);
 
 const SUBKW = {
@@ -829,25 +838,26 @@ let aPick=0, aKey='';
 function runAlgo(){
   if(!D){ $('#algoOut').innerHTML='<h3>結果</h3><p class="note">資料還在載入，請稍候再按一次。</p>'; return; }
   const text = $('#aTopic').value.trim();
-  const areaSel = pressed('#aAreas'), types = pressed('#aTypes');
+  const pickX = xmSel(), pickS = new Set(subSel()), types = pressed('#aTypes');
   // step 1: topic → candidate 學門 (with the words that matched)
   const cand = new Map();
   AREAS.forEach(([lab,xm,rx],i)=>{
     const words = text ? (text.match(new RegExp(rx.source,'g'))||[]) : [];
-    if(words.length || areaSel.includes(i)){
+    if(words.length){
       const c = cand.get(xm) || {xm, why:new Set()};
-      words.forEach(w=>c.why.add('「'+w+'」')); if(areaSel.includes(i)) c.why.add('選了「'+lab+'」');
+      words.forEach(w=>c.why.add('「'+w+'」'));
       cand.set(xm,c);
       if(xm==='生化及藥理醫學'){ ['形態及生理醫學','微免及檢驗醫學'].forEach(x=>{ if(!cand.has(x)) cand.set(x,{xm:x,why:new Set(['基礎機轉類'])}); }); }
       if(xm==='生物科學'){ ['農產資源科學','生農環境與多樣性'].forEach(x=>{ if(!cand.has(x)) cand.set(x,{xm:x,why:new Set(['農業／生態類'])}); }); }
     }
   });
+  pickX.forEach(x=>{ const c=cand.get(x)||{xm:x,why:new Set()}; c.why.add('你選的學門'); c.picked=true; cand.set(x,c); });
   let list = [...cand.values()];
   const noTopic = !list.length;
   if(noTopic) list = Object.keys(SUBS).map(xm=>({xm, why:new Set(['未指定主題，列出全部'])}));
   // step 2: rank by dry lab share, then general pass rate
   list.forEach(c=>{ c.dry = dryOf(c.xm); c.row = rowOf(c.xm); });
-  list.sort((a,b)=>((b.dry?b.dry.v:-1)-(a.dry?a.dry.v:-1)) || ((b.row.gen_rate||0)-(a.row.gen_rate||0)));
+  list.sort((a,b)=>((b.picked?1:0)-(a.picked?1:0)) || ((b.dry?b.dry.v:-1)-(a.dry?a.dry.v:-1)) || ((b.row.gen_rate||0)-(a.row.gen_rate||0)));
   if(noTopic) list = list.slice(0,6);
   // step 4: dry lab type check
   const tnames = types.map(i=>RULES[i][0]);
@@ -877,9 +887,9 @@ function runAlgo(){
     <div class="fstat"><span class="pill ${d&&d.v>=5?'hi':'lo'}">純 dry lab ${d?d.v.toFixed(1)+'%':'無資料'}</span>${r.gen_rate!=null?`<span class="fsm">通過率 ${r.gen_rate.toFixed(1)}%</span>`:''}</div>
     ${d&&d.v<3?'<div class="fwarn">⚠ 比例偏低，建議加入實驗驗證</div>':''}${alts}</div>`;
   const sl = (SUBS[first.xm]||[]).map(sn=>{ const dd=DRYSUB2[sn], sr=SUBRATE_BY[sn]; const g=sr&&sr[3]&&sr[4]!=null?sr[4]*100/sr[3]:null; return {sn,dd,g}; })
-    .map(x=>({...x, hit: SUBKW[x.sn] ? SUBKW[x.sn].test(text) : false}))
-    .sort((x,y)=>(y.hit-x.hit)||((y.dd??-1)-(x.dd??-1)));
-  const n2 = `<div class="fnode" id="aS2"><div class="fk">決定二・學科</div><ul class="fsubs">${sl.map((x,i)=>`<li class="${x.hit?'best hit':(i===0&&x.dd!=null&&!sl.some(z=>z.hit)?'best':'')}"><span>${x.sn}${x.hit?' <span class="tag-hit">符合主題</span>':''}</span><span class="fsm">${x.dd!=null?'dry '+x.dd.toFixed(1)+'%'+(DRYSUB_EST[x.sn]?'（推估）':''):x.g!=null?'通過 '+x.g.toFixed(1)+'%':''}</span></li>`).join('')}</ul>
+    .map(x=>({...x, pick: pickS.has(x.sn), hit: SUBKW[x.sn] ? SUBKW[x.sn].test(text) : false}))
+    .sort((x,y)=>(y.pick-x.pick)||(y.hit-x.hit)||((y.dd??-1)-(x.dd??-1)));
+  const n2 = `<div class="fnode" id="aS2"><div class="fk">決定二・學科</div><ul class="fsubs">${sl.map((x,i)=>`<li class="${x.pick||x.hit?'best hit':(i===0&&x.dd!=null&&!sl.some(z=>z.hit||z.pick)?'best':'')}"><span>${x.sn}${x.pick?' <span class="tag-hit">你選的</span>':x.hit?' <span class="tag-hit">符合主題</span>':''}</span><span class="fsm">${x.dd!=null?'dry '+x.dd.toFixed(1)+'%'+(DRYSUB_EST[x.sn]?'（推估）':''):x.g!=null?'通過 '+x.g.toFixed(1)+'%':''}</span></li>`).join('')}</ul>
     ${sl.length&&sl.every(x=>x.dd==null)?'<div class="fsm">此學門無學科層級 dry lab 資料</div>':''}</div>`;
   const n3 = `<div class="fnode" id="aS3"><div class="fk">決定三・管道</div>${routes.map((x,i)=>`<div class="${i?'fv2':'fv'}">${x.n}</div><div class="fsm">${x.s}</div>`).join('')}</div>`;
   const simHtml = sim.length ? '<ol class="list">'+sim.map(({p})=>{const ys=[...p.years].sort();return `<li>${esc(p.t)} <span class="note">（${esc(p.sub)}，${ys[0]}${ys.length>1?'–'+ys.at(-1):''}）</span></li>`}).join('')+'</ol>' : '<p class="note">未找到相似計畫；可改用較短的詞，或至第二節「相似計畫查詢」。</p>';
@@ -893,15 +903,15 @@ function runAlgo(){
   $('#algoOut').querySelectorAll('.falt').forEach(b=>b.onclick=()=>{ aPick=+b.dataset.k; runAlgo(); });
 }
 let aT; $('#aTopic').addEventListener('input',()=>{clearTimeout(aT);aT=setTimeout(runAlgo,250)});
-const EMPTY_MSG = '<div class="flow">'+['學門','學科','管道'].map((x,i)=>`<div class="fnode empty"><div class="fk">決定${'一二三'[i]}・${x}</div><div class="fsm">${i?'':'輸入主題或點一個領域開始'}</div></div>`).join('<div class="farrow" aria-hidden="true">→</div>')+'</div>';
+const EMPTY_MSG = '<div class="flow">'+['學門','學科','管道'].map((x,i)=>`<div class="fnode empty"><div class="fk">決定${'一二三'[i]}・${x}</div><div class="fsm">${i?'':'輸入主題或點一個學門開始'}</div></div>`).join('<div class="farrow" aria-hidden="true">→</div>')+'</div>';
 $('#algoOut').innerHTML = EMPTY_MSG;
 $('#aDemo').onclick = ()=>{ $('#aTopic').value='失智 照護 機器學習';
-  document.querySelectorAll('#aAreas button').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('#aAreas button').forEach(b=>b.setAttribute('aria-pressed','false')); renderSubChips();
   document.querySelectorAll('#aTypes button').forEach(b=>b.setAttribute('aria-pressed', ['1','5'].includes(b.dataset.i)?'true':'false'));
   document.querySelectorAll('#aIds button').forEach(b=>b.setAttribute('aria-pressed', b.id==='aNew'?'true':'false'));
   runAlgo(); };
 $('#aClear').onclick = ()=>{ $('#aTopic').value='';
-  document.querySelectorAll('#aAreas button,#aTypes button,#aIds button').forEach(b=>b.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('#aAreas button,#aTypes button,#aIds button').forEach(b=>b.setAttribute('aria-pressed','false')); renderSubChips();
   $('#algoOut').innerHTML = EMPTY_MSG; };
 function goStep(n){ const t=document.getElementById('aS'+n); if(!t) return false;
   t.scrollIntoView({block:'center'}); t.classList.add('flash'); setTimeout(()=>t.classList.remove('flash'),1200); return true; }
