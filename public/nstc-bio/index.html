@@ -792,7 +792,7 @@ const SUBS = {
  '生物科學':['基礎生物','生物化學及分子生物'],'農產資源科學':['農藝、園藝及農化','漁業、水產、畜牧、獸醫及實驗動物'],'生農環境與多樣性':['植物保護、土壤及環保','森林水保及生工生機','生物多樣性'],
 };
 // 小兒／風濕免疫／感染 dry lab shares come from the interactive data; 104–112
-const DRYSUB_EST = {"護理": {"n": 252, "pure": 113, "pct": 44.8}, "公衛及環境醫學": {"n": 322, "pure": 106, "pct": 32.9}, "牙醫": {"n": 203, "pure": 15, "pct": 7.4}, "醫工、骨科、幹細胞": {"n": 197, "pure": 2, "pct": 1.0}, "放射核醫": {"n": 153, "pure": 43, "pct": 28.1}, "精神醫學、老人醫學及家庭醫學": {"n": 220, "pure": 80, "pct": 36.4}, "復健": {"n": 158, "pure": 39, "pct": 24.7}, "食品安全": {"n": 18, "pure": 1, "pct": 5.6}};
+const DRYSUB_EST = {"護理": {"n": 252, "pure": 113, "pct": 44.8}, "公衛及環境醫學": {"n": 322, "pure": 106, "pct": 32.9}, "神經外科": {"n": 99, "pure": 2, "pct": 2.0}, "神經內科": {"n": 311, "pure": 20, "pct": 6.4}, "牙醫": {"n": 203, "pure": 15, "pct": 7.4}, "心臟血管內科": {"n": 247, "pure": 20, "pct": 8.1}, "醫工、骨科、幹細胞": {"n": 197, "pure": 2, "pct": 1.0}, "放射核醫": {"n": 153, "pure": 43, "pct": 28.1}, "精神醫學、老人醫學及家庭醫學": {"n": 220, "pure": 80, "pct": 36.4}, "麻醉": {"n": 80, "pure": 5, "pct": 6.2}, "復健": {"n": 158, "pure": 39, "pct": 24.7}, "心臟血管外科": {"n": 19, "pure": 6, "pct": 31.6}, "食品安全": {"n": 18, "pure": 1, "pct": 5.6}};
 const DRYSUB2 = {...Object.fromEntries(Object.entries(DRYSUB_EST).map(([k,v])=>[k,v.pct])),...Object.fromEntries(Object.entries(DRYSUB).map(([k,v])=>[k,v[1]])),'小兒醫學':4.2,'婦產醫學':2.6,'風濕免疫':2.8,'感染':3.1,'腫瘤':1.5,'血液':1.3};
 const SUBRATE_BY = Object.fromEntries(SUBRATE.map(r=>[r[2],r]));
 function dryOf(xm){
