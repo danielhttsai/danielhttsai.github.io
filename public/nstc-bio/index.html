@@ -391,6 +391,8 @@ details.fold p{margin-top:6px}
 .charts2 svg text.mut{fill:var(--muted)}
 #bars .hit{cursor:pointer}
 #bars .hit:hover{opacity:.8}
+
+.ktag{display:inline-block;font-size:.72rem;border:1px solid;border-radius:99px;padding:0 7px;margin-right:4px;white-space:nowrap}
 </style>
 
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -488,12 +490,12 @@ details.fold p{margin-top:6px}
     <div class="kpis" id="kpis"></div>
     <div class="grid2 charts2">
       <div class="card"><h3>各學科純 dry lab 比例</h3><div class="chartbox"><svg id="bars" role="img" aria-label="各學科純 dry lab 比例"></svg></div><p class="note">點一條橫條，下方列出該學科的計畫。</p></div>
-      <div class="card"><h3>逐年純 dry lab 比例</h3><div class="chartbox"><svg id="trend" role="img" aria-label="逐年純 dry lab 比例"></svg></div><p class="note">期間與學門依上方篩選。</p></div>
+      <div class="card"><h3>逐年組成（每條 100%）</h3><div class="chartbox"><svg id="trend" role="img" aria-label="逐年純 dry lab 比例"></svg></div><p class="note">點任一色塊，下方列出該年度、該類的計畫。期間與學門依上方篩選。</p></div>
     </div>
     <div class="card" id="searchCard">
         <h3>查核定計畫</h3>
         <div class="controls" style="border:0;padding:0;box-shadow:none">
-        <label for="q" style="flex:1 1 260px">關鍵字 <input id="q" type="search" placeholder="計畫關鍵字或主持人姓名，例如：健保、機器學習" style="flex:1;font:inherit;font-size:.9rem;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);min-width:0"></label>
+        <label for="q" style="flex:1 1 260px">關鍵字 <input id="q" type="search" placeholder="計畫關鍵字或主持人姓名（全部核定計畫）" style="flex:1;font:inherit;font-size:.9rem;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);min-width:0"></label>
         <span class="note" id="qCount"></span>
       </div>
       <div class="legend" id="qChips" aria-label="常用關鍵字"></div>
@@ -513,13 +515,19 @@ details.fold p{margin-top:6px}
         <p class="note">過去三年沒有國科會專題的女性研究者：鼓勵女性專案的審查比照新進人員，但名額少（全會核定 113 年僅 83 件，且逐年減少），通過率未公開，不宜假設和新進人員一樣高；只能拿一次、無申覆，建議同時準備一般專題。</p>
         <p class="note">新進人員（博士或首次任教 5 年內、未主持過國科會計畫）：直接走新進類別，通過率最高。</p>
       </div>
-      <div class="card" id="youngCard"><h3>生科處的優秀年輕學者與 2030 方案計畫（GRB）</h3>
-        <p class="note">計畫編號 2628-B 是生科處的「2030 跨世代年輕學者方案」（110–114 年，含新秀學者、國際年輕傑出學者、優秀年輕學者），115 年起分為優秀年輕學者與青穗學者。GRB 沒有計畫類別欄位，這裡<b>依每年經費區分</b>：未滿 250 萬元歸一般優秀年輕學者（上限 500 萬，多為 100–200 萬），250 萬元以上歸 2030 方案大型計畫（115 年起為青穗學者，上限 800 萬）。</p>
-        <div class="tbl"><table><thead><tr><th rowspan="2">年度</th><th colspan="2">一般優秀年輕學者</th><th colspan="2">2030 大型／青穗</th></tr><tr><th>新核定</th><th>純 dry lab</th><th>新核定</th><th>純 dry lab</th></tr></thead><tbody><tr><td>111</td><td class="num">161</td><td class="num">9%</td><td class="num">18</td><td class="num">12%</td></tr><tr><td>112</td><td class="num">100</td><td class="num">9%</td><td class="num">25</td><td class="num">10%</td></tr><tr><td>113</td><td class="num">47</td><td class="num">6%</td><td class="num">36</td><td class="num">9%</td></tr><tr><td>114</td><td class="num">45</td><td class="num">7%</td><td class="num">38</td><td class="num">6%</td></tr><tr><td>115</td><td class="num">46</td><td class="num">4%</td><td class="num">44</td><td class="num">2%</td></tr></tbody></table></div>
-        <p class="note">一般優秀年輕學者的核定件數由 111 年 161 件降到 113 年以後每年約 45 件。申請件數沒有公開資料，通過率無法計算。新核定以執行起始月為當年 8 月判定；純 dry lab 依標題＋摘要判斷。</p></div>
+      <div class="card" id="youngCard"><h3>年輕學者計畫的歷史脈絡與生科處件數</h3>
+        <div class="tbl"><table><thead><tr><th>期間</th><th>計畫</th><th>每年名額（全會）</th><th>每年經費上限</th></tr></thead><tbody>
+        <tr><td rowspan="3">110–114<br><span class="note">2030 跨世代年輕學者方案</span></td><td>新秀學者</td><td>25 件</td><td>500 萬</td></tr>
+        <tr><td>國際年輕傑出學者</td><td>15 件</td><td>1,000 萬</td></tr>
+        <tr><td>優秀年輕學者</td><td>擇優核給</td><td>擇優核給</td></tr>
+        <tr><td rowspan="2">115 起</td><td><b>青穗學者</b>（整合新秀＋國際）</td><td>50 件</td><td>800 萬</td></tr>
+        <tr><td><b>優秀年輕學者</b>（獨立計畫）</td><td>—</td><td>500 萬</td></tr></tbody></table></div>
+        <p class="note">生科處的這些計畫都用編號 2628-B，GRB 沒有類別欄位，無法逐件分出新秀、國際、優輕。依經費可做參考：每年超過 500 萬的只可能是國際年輕傑出學者、青穗，或 110–114 年擇優給高額的優輕。</p>
+        <div class="tbl"><table><thead><tr><th rowspan="2">年度</th><th colspan="2">每年 500 萬以下<br><span class="note">新秀／優輕（115 起優輕或青穗）</span></th><th colspan="2">每年超過 500 萬<br><span class="note">國際年輕傑出／青穗為主</span></th></tr><tr><th>新核定</th><th>純 dry lab</th><th>新核定</th><th>純 dry lab</th></tr></thead><tbody><tr><td>111</td><td class="num">172</td><td class="num">9%</td><td class="num">7</td><td class="num">20%</td></tr><tr><td>112</td><td class="num">115</td><td class="num">8%</td><td class="num">10</td><td class="num">20%</td></tr><tr><td>113</td><td class="num">70</td><td class="num">6%</td><td class="num">13</td><td class="num">15%</td></tr><tr><td>114</td><td class="num">69</td><td class="num">6%</td><td class="num">14</td><td class="num">7%</td></tr><tr><td>115</td><td class="num">75</td><td class="num">3%</td><td class="num">15</td><td class="num">0%</td></tr></tbody></table></div>
+        <p class="note">生科處 2628-B 新核定總數由 111 年 179 件降到 113 年後每年約 85–90 件，名額明顯縮減。申請件數沒有公開資料，通過率無法計算。新核定以執行起始月為當年 8 月判定；純 dry lab 依標題＋摘要判斷。</p></div>
       <div class="card"><h3>還缺的數字</h3>
-        <p class="note">優輕、青穗、鼓勵女性在生科處的<b>申請件數</b>沒有公開資料；優輕（年輕學者方案）的核定件數已由 GRB 計畫編號（2628）統計（左側卡片）。鼓勵女性的全會核定件數：109年129、110年131、111年134、112年115、113年83（第三方整理）；107–114年共補助1,007位（國科會立法院報告）。早年核定率曾低到 36.9%。</p>
-        <p class="note">優輕的前身「2030跨世代年輕學者方案」（113–114年度）：新秀學者每年約25件、國際年輕傑出學者約15件，優秀年輕學者擇優核給、不設名額；同樣沒有公開分處件數。</p>
+        <p class="note">優輕、青穗、鼓勵女性在生科處的<b>申請件數</b>沒有公開資料；年輕學者計畫（2628-B）的核定件數已由 GRB 統計（左側卡片）。鼓勵女性的全會核定件數：109年129、110年131、111年134、112年115、113年83（第三方整理）；107–114年共補助1,007位（國科會立法院報告）。早年核定率曾低到 36.9%。</p>
+        <p class="note">歷史脈絡：110–114 年的「2030 跨世代年輕學者方案」含新秀學者（全會每年約 25 件）、國際年輕傑出學者（約 15 件）、優秀年輕學者（擇優核給）三類；115 年起新秀與國際整合為青穗學者（每年約 50 件），優秀年輕學者獨立成計畫。三類在生科處都用編號 2628-B，無公開分類件數。</p>
         <p class="note">國科會學術統計資料庫恢復連線後，可補上「依處室別」的申請／核定件數。</p>
       </div>
     </div>
@@ -701,7 +709,7 @@ const SUBRATE=[
 ];
 const PROGS=[
  ['大批（一般專題）','具主持人資格者；新進人員另組審查','依需求編列','1–3年（多年期需排前20%）','生科處各學門一般 37–41%、新進 48–55%（114）','每年12月中前後（依公告）','主力管道；第2件需排前12%'],
- ['優秀年輕學者','45歲以下（生育每胎延2年），具主持人資格','每年≤500萬；主持人費2.5萬/月','至多4年','生科處一般優輕新核定：111年161件 → 113年後每年約45件','116/1/7（公告 115/11/3）','未達標可轉為一般專題申請案'],
+ ['優秀年輕學者','45歲以下（生育每胎延2年），具主持人資格','每年≤500萬；主持人費2.5萬/月','至多4年','生科處 2628-B 新核定：111年179件 → 113年後每年約85–90件','116/1/7（公告 115/11/3）','未達標可轉為一般專題申請案'],
  ['青穗學者','45歲以下（生育每胎延2年）；已具主持人資格，或有博士學位但尚無資格（須於核定通知後約2年內受聘取得資格才核定）','每年≤800萬；主持人費3萬/月','每期≤4年、以二期為原則，最長8年','全會每年新案約50件','116/1/7（公告 115/11/3）','申請時已具主持人資格、當年未申請專題且8/1後未執行專題者，可於未通過通知後一個月內改以隨到隨審投專題'],
  ['鼓勵女性專案','女性；113/8/1–116/7/31未執行國科會專題；曾執行本專案者不得再申請','依專題作業要點','1–3年','審查比照新進人員；全會核定逐年減少（113年83件）；通過率未公開','116/1/7','個別型；無申覆；隨到隨審資格者不可申請'],
 ];
@@ -765,25 +773,36 @@ function draw(){
   drawTrend(R);
 }
 function drawTrend(R){
-  // vertical bars: pure dry lab share per year (+ mixed when "含混合")
+  // 100% stacked bars per year: 純 dry lab / 混合 / 濕式及其他; numbers inside; click a segment to list projects
   const ys=[...new Set(R.map(r=>r[0]))].sort((a,b)=>a-b);
-  const anySel=r=>D.types.some((_,i)=>on[i]&&(r[3]>>i&1));
-  const v=ys.map(y=>{const rr=R.filter(r=>r[0]===y), n=rr.length||1; return {y,n:rr.length,pure:rr.filter(r=>r[2]===0&&anySel(r)).length*100/n,mix:rr.filter(r=>r[2]===1&&anySel(r)).length*100/n}});
-  const tot=d=>d.pure+(mode==='all'?d.mix:0);
-  const maxV=Math.max(5,...v.map(tot))*1.25;
-  const W=560,H=Math.max(260,Math.min(420,ys.length*0+320)),L=40,Rm=10,T=16,B=34;
-  const step=(W-L-Rm)/Math.max(ys.length,1), bw=Math.min(56,step*0.62);
-  const Y=x=>T+(1-x/maxV)*(H-T-B);
-  let s=`<svg id="trend" role="img" aria-label="逐年純 dry lab 比例" viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;height:auto">`;
-  const tick=maxV>40?10:maxV>16?5:maxV>8?2:1;
-  for(let t=0;t<=maxV;t+=tick) s+=`<line x1="${L}" x2="${W-Rm}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)" stroke-width=".7"/><text x="${L-6}" y="${Y(t)+4}" font-size="12" text-anchor="end" class="mut">${t}%</text>`;
-  v.forEach((d,k)=>{ const x=L+k*step+(step-bw)/2;
-    s+=`<rect x="${x}" y="${Y(d.pure)}" width="${bw}" height="${Y(0)-Y(d.pure)}" fill="var(--accent)" rx="3"><title>${d.y} 年：純 dry lab ${d.pure.toFixed(1)}%（${d.n} 件中）</title></rect>`;
-    if(mode==='all') s+=`<rect x="${x}" y="${Y(d.pure+d.mix)}" width="${bw}" height="${Y(d.pure)-Y(d.pure+d.mix)}" fill="var(--warm)" opacity=".55"><title>混合 ${d.mix.toFixed(1)}%</title></rect>`;
-    s+=`<text x="${x+bw/2}" y="${Y(tot(d))-6}" font-size="13" font-weight="700" text-anchor="middle">${tot(d).toFixed(1)}%</text>`;
-    s+=`<text x="${x+bw/2}" y="${H-B+18}" font-size="13" text-anchor="middle">${d.y}</text>`; });
-  if(mode==='all'){ s+=`<rect x="${L}" y="${H-12}" width="11" height="11" fill="var(--accent)"/><text x="${L+15}" y="${H-3}" font-size="12">純 dry lab</text><rect x="${L+100}" y="${H-12}" width="11" height="11" fill="var(--warm)" opacity=".55"/><text x="${L+115}" y="${H-3}" font-size="12">混合</text>`; }
+  const segs=[['純 dry lab','var(--accent)','#fff',0],['混合','var(--warm)','#fff',1],['濕式及其他','#dfe5e2','var(--fg)',2]];
+  const W=560,H=360,L=44,Rm=10,T=10,B=56;
+  const step=(W-L-Rm)/Math.max(ys.length,1), bw=Math.min(64,step*0.7);
+  const Y=v=>T+(1-v/100)*(H-T-B);
+  let s=`<svg id="trend" role="img" aria-label="各年度核定案組成：純 dry lab、混合、濕式及其他" viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;height:auto">`;
+  [0,25,50,75,100].forEach(v=>{s+=`<text x="${L-6}" y="${Y(v)+4}" font-size="12" text-anchor="end" class="mut">${v}%</text>`});
+  ys.forEach((y,k)=>{
+    const rr=R.filter(r=>r[0]===y), n=rr.length||1, x=L+k*step+(step-bw)/2;
+    let acc=0;
+    segs.forEach(([lab,col,tc,kind])=>{ const c=rr.filter(r=>r[2]===kind).length, v=c*100/n, y0=Y(acc+v), h=Y(acc)-Y(acc+v);
+      s+=`<rect class="hit" data-y="${y}" data-k="${kind}" x="${x}" y="${y0}" width="${bw}" height="${Math.max(h,0)}" fill="${col}"><title>${y} 年 ${lab}：${v.toFixed(1)}%（${c} / ${rr.length} 件），點一下列出計畫</title></rect>`;
+      if(h>=16) s+=`<text x="${x+bw/2}" y="${y0+h/2+5}" font-size="13" font-weight="700" text-anchor="middle" fill="${tc}" pointer-events="none">${v.toFixed(v<10?1:0)}%</text>`;
+      else if(kind===0&&v>0) s+=`<text x="${x+bw/2}" y="${y0-4}" font-size="12" font-weight="700" text-anchor="middle" pointer-events="none">${v.toFixed(1)}%</text>`;
+      acc+=v; });
+    s+=`<text x="${x+bw/2}" y="${H-B+18}" font-size="13" text-anchor="middle">${y}</text>`;
+  });
+  let lx=L; segs.forEach(([lab,col])=>{ s+=`<rect x="${lx}" y="${H-18}" width="12" height="12" fill="${col}" stroke="var(--line)"/><text x="${lx+17}" y="${H-8}" font-size="12">${lab}</text>`; lx+=lab.length*12+40; });
   $('#trend').outerHTML=s+'</svg>';
+  document.querySelectorAll('#trend .hit').forEach(el=>el.addEventListener('click',()=>showYear(+el.dataset.y,+el.dataset.k)));
+}
+function showYear(y,k){
+  const R=filtered().filter(r=>r[0]===y&&r[2]===k);
+  const lab=['純 dry lab','混合','濕式及其他'][k];
+  $('#listTitle').textContent=`${y} 年｜${lab}｜${R.length} 件`;
+  const tt=r=>r[4]>=0?D.titles[r[4]]:null;
+  const named=R.filter(tt);
+  $('#list').innerHTML=named.length?named.map(r=>`<li>${esc(tt(r))} <span class="note">（${D.subs[r[1]][1]}${D.pis&&D.pis[r[4]]?'，'+esc(D.pis[r[4]]):''}）</span></li>`).join('')+(R.length>named.length?`<li class="note">另有 ${R.length-named.length} 件（濕式／其他）未列出名稱，可用上方查詢搜尋。</li>`:''):`<li class="note">${R.length?'濕式／其他的計畫名稱未收在圖表資料裡，請用上方查詢搜尋。':'沒有符合的計畫。'}</li>`;
+  $('#listTitle').scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 function showSub(si){
   const R=filtered().filter(r=>r[1]===si&&isDry(r));
@@ -806,16 +825,17 @@ function buildProj(){
     e.years.add(r[0]);e.mask|=r[3];if(r[2]===0)e.kind=0;m.set(k,e)});
   PROJ=[...m.values()];
 }
+let SIDX=null, SIDX_LOADING=null;
 function runSearch(){
-  if(!D) return; if(!PROJ) buildProj();
   const q=$('#q').value.trim();
-  if(!q){$('#qCount').textContent='';return}
+  if(!q){$('#qCount').textContent='';$('#qList').innerHTML='<li class="note">輸入關鍵字或主持人姓名，搜尋生科處全部核定計畫（含 dry lab 與濕式；同一計畫多年度合併為一筆）。</li>';return}
+  if(!SIDX){ $('#qCount').textContent='載入中…'; if(!SIDX_LOADING) SIDX_LOADING=fetch('search_index.json').then(r=>r.json()).then(d=>{SIDX=d;runSearch()}).catch(()=>{$('#qCount').textContent='索引載入失敗'}); return; }
   const terms=q.split(/\s+/).filter(Boolean).map(s=>s.toLowerCase());
-  const hit=PROJ.filter(p=>terms.every(s=>p.t.toLowerCase().includes(s)||p.sub.includes(s)||(p.pi&&p.pi.includes(s))));
-  hit.sort((a,b)=>Math.max(...b.years)-Math.max(...a.years));
+  const hit=SIDX.r.filter(e=>terms.every(t=>e[0].toLowerCase().includes(t)||e[1].includes(t)||e[2].includes(t)||e[3].includes(t)));
+  hit.sort((a,b)=>(a[6]-b[6])||(b[5]-a[5]));
+  const KL=['純 dry lab','混合','濕式／其他'], KC=['var(--accent)','var(--warm)','var(--muted)'];
   $('#qCount').textContent=`${hit.length} 筆`;
-  $('#qList').innerHTML=hit.length?hit.slice(0,80).map(p=>{const ys=[...p.years].sort();const tags=D.types.map((t,i)=>p.mask>>i&1?`<span class="tag" style="background:${COLORS[i]}">${i+1}</span>`:'').join('');
-    return `<li>${tags}${esc(p.t)} <span class="note">（${p.pi?esc(p.pi)+'，':''}${esc(p.sub)}，${ys[0]}${ys.length>1?'–'+ys.at(-1):''}${p.kind===1?'，混合':''}）</span></li>`}).join('')+(hit.length>80?'<li class="note">只列前 80 筆，請加關鍵字縮小範圍。</li>':''):'<li class="note">沒有找到。換個說法試試（例如中文與英文縮寫都試）。</li>';
+  $('#qList').innerHTML=hit.length?hit.slice(0,100).map(e=>`<li><span class="ktag" style="border-color:${KC[e[6]]};color:${KC[e[6]]}">${KL[e[6]]}</span> ${esc(e[0])} <span class="note">（${e[1]?esc(e[1])+'，':''}${esc(e[3]||e[2])}${e[3]?'，'+esc(e[2]).replace(/、.*$/,''):''}，${e[4]}${e[5]>e[4]?'–'+e[5]:''}）</span></li>`).join('')+(hit.length>100?'<li class="note">只列前 100 筆，請加關鍵字縮小範圍。</li>':''):'<li class="note">沒有找到。換個說法試試（例如中文與英文縮寫都試、只輸入姓名）。主持人姓名來自 GRB，110 年以前的計畫沒有。</li>';
 }
 $('#q').addEventListener('input',runSearch);
 $('#qChips').innerHTML=['健保','真實世界','機器學習','孟德爾','流行病學','成本效益','問卷','質性','網路藥理','分子對接','預測模式','生物資訊'].map(w=>`<button type="button" data-w="${w}">${w}</button>`).join('');
@@ -1031,7 +1051,7 @@ function wizRender(){
     const routes=[];
     if(WZ.ids.has('new')) routes.push(['新進人員計畫',`另組審查，114 年各學門新進通過率約 48–55%${i.newrate!=null?`（本學門 ${i.newrate.toFixed(1)}%）`:''}`]);
     if(WZ.ids.has('women')) routes.push(['鼓勵女性專案','名額少：全會（全領域）核定 109–112 年每年約 115–134 件，113 年只有 83 件；通過率未公開。審查比照新進，只能拿一次、無申覆；116/1/7 前由學校送出。建議同時準備一般專題']);
-    if(WZ.ids.has('young')) routes.push(['優秀年輕學者／青穗學者','名額有限、競爭激烈：生科處一般優輕新核定由 111 年 161 件降到 113 年後每年約 45 件；青穗全會（全領域）每年約 50 件；通過率未公開。優輕沒過可轉一般專題、青穗沒過符合條件可改投隨到隨審，所以可以同時投。優輕每年≤500萬、至多4年；青穗每年≤800萬、最長8年；116/1/7 截止']);
+    if(WZ.ids.has('young')) routes.push(['優秀年輕學者／青穗學者','名額有限、競爭激烈：生科處年輕學者計畫（2628-B，含優輕與 2030 方案／青穗）新核定由 111 年 179 件降到 113 年後每年約 85–90 件；青穗全會（全領域）每年約 50 件；通過率未公開。優輕沒過可轉一般專題、青穗沒過符合條件可改投隨到隨審，所以可以同時投。優輕每年≤500萬、至多4年；青穗每年≤800萬、最長8年；116/1/7 截止']);
     if(!routes.length) routes.push(['一般專題（大批）',`學門整體通過率${i.rate!=null?' '+i.rate.toFixed(1)+'%':'約 37–41%'}；多年期需排前 20%；依各校校內截止日送件`]);
     const warn=[];
     const dd=x.dd??i.d;
