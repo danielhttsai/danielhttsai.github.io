@@ -1160,6 +1160,13 @@ const GRPNAME={A:'生物農學組',B:'基礎醫學組',C:'臨床醫學組',D:'�
 const pc=(a,b)=>a&&b!=null?b*100/a:null;
 const fmtRate=(a,b,r)=>{ if(r!=null&&a==null) return `<span class="pill">${r.toFixed(1)}%</span>`; if(a==null) return '<span class="na">—</span>'; const v=r!=null?r:pc(a,b); return `${a}→${b??'—'}${v!=null?` <span class="pill ${v>=45?'':'w'}">${v.toFixed(1)}%</span>`:''}`; };
 const dpCell=(v,sub)=>v?`<b>${v[0]}%</b><div class="note">（${v[1]}–${v[2]}%）</div>`:`<span class="na">${sub?'—':'樣本太少'}</span>`;
+// transcription caveats found by consistency checks (sub-field sums vs 學門 totals in the 114 reports)
+const SUBNOTE={
+  '公衛及環境醫學':'114 報告抄錄：本學科與「精神醫學、老人醫學及家庭醫學」數字完全相同（185→74），四學科加總 534→214 比學門 527→213 多，其一可能抄錄有誤，待核對原報告',
+  '精神醫學、老人醫學及家庭醫學':'114 報告抄錄：本學科與「公衛及環境醫學」數字完全相同（185→74），四學科加總 534→214 比學門 527→213 多，其一可能抄錄有誤，待核對原報告',
+  '生理':'114 報告的學科數字為一般＋新進合計（兩學科加總 243 = 一般 212 + 新進 31），不是只有一般計畫',
+  '細胞生物、解剖、病理及法醫':'114 報告的學科數字為一般＋新進合計（兩學科加總 243 = 一般 212 + 新進 31），不是只有一般計畫',
+};
 let uSort='dry', uOpen=new Set();
 function renderUnits(){
   // compact table: one number per cell, details in tooltips; dry lab columns shaded
@@ -1190,7 +1197,7 @@ function renderUnits(){
         const dd=DRYSUB2[nm]!=null?DRYSUB2[nm]:(sr?DRYSUB2[sr[2]]:null);
         const se=DRYSUB_EST[nm]||{};
         h+=`<tr class="u-sub"><td>└ ${nm}</td><td class="num">${pct(dd)}${nn(se.npure,se.n)}</td><td class="num">${dpv((ALGO.drypass_sub||{})[nm],se.npure)}</td><td class="num">${se.np!=null?se.np:'<span class="na">—</span>'}</td><td class="num">${trend(se.tr)}</td>
-          <td class="num">${sr?rate(sr[3],sr[4])+' ／ '+rate(sr[5],sr[6]):'<span class="na" title="114 年報告未揭露申請件數">未公開</span>'}</td><td class="num">${(DRYSUB_EST[nm]||{}).new??''}</td><td></td></tr>`;
+          <td class="num">${sr?rate(sr[3],sr[4])+' ／ '+rate(sr[5],sr[6])+(SUBNOTE[nm]?`<div class="cnt est" title="${SUBNOTE[nm]}">＊待核對</div>`:''):'<span class="na" title="114 年報告未揭露申請件數">未公開</span>'}</td><td class="num">${(DRYSUB_EST[nm]||{}).new??''}</td><td></td></tr>`;
       });
     }
     h+='</tbody>';
