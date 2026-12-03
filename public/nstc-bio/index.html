@@ -381,6 +381,8 @@ details.fold p{margin-top:6px}
   .wz-facts{grid-template-columns:repeat(2,1fr)}
   .wz-chip{flex:1 1 100%}
 }
+#grpYearly th.y115,#grpYearly td.y115{background:var(--warm-soft)}
+#grpYearly tr.tot td{font-weight:700;border-top:2px solid var(--line)}
 </style>
 
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -452,7 +454,10 @@ details.fold p{margin-top:6px}
       </span>
       <button type="button" class="btn ghost" id="uAll" style="padding:4px 12px;font-size:.85rem">全部展開</button>
     </div>
-    <div class="card" id="dpCard">
+  <div class="card" id="grpYearly"><h3>各審查組逐年純 dry lab 比例（含 115 年）</h3>
+      <div class="tbl"><table><thead><tr><th>審查組</th><th>110</th><th>111</th><th>112</th><th>113</th><th>114</th><th class="y115">115<br><span class="note">GRB</span></th></tr></thead><tbody><tr><td>臨床醫學組</td><td class="num">10.1%</td><td class="num">10.8%</td><td class="num">11.4%</td><td class="num">10.9%</td><td class="num">12.4%</td><td class="num y115" title="GRB 115 年 1673 件；同法算 114 年為 12.7%">11.4%</td></tr><tr><td>基礎醫學組（含藥學、食品）</td><td class="num">1.2%</td><td class="num">1.6%</td><td class="num">1.6%</td><td class="num">1.7%</td><td class="num">1.6%</td><td class="num y115" title="GRB 115 年 625 件；同法算 114 年為 1.9%">3.5%</td></tr><tr><td>生物學門</td><td class="num">1.0%</td><td class="num">0.5%</td><td class="num">1.0%</td><td class="num">1.4%</td><td class="num">1.4%</td><td class="num y115" title="GRB 115 年 124 件；同法算 114 年為 2.5%">3.2%</td></tr><tr><td>農學（農產、生農環境）</td><td class="num">3.2%</td><td class="num">6.1%</td><td class="num">6.2%</td><td class="num">6.4%</td><td class="num">6.4%</td><td class="num y115" title="GRB 115 年 182 件；同法算 114 年為 7.5%">7.1%</td></tr><tr class=tot><td>四組合計</td><td class="num">6.4%</td><td class="num">7.5%</td><td class="num">7.9%</td><td class="num">7.7%</td><td class="num">8.6%</td><td class="num y115" title="GRB 115 年 2604 件；同法算 114 年為 9.1%">8.8%</td></tr></tbody></table></div>
+      <p class="note">110–114 年：官方核定清冊。115 年官方清冊尚未公布，改用政府研究資訊系統（GRB）的 115 年計畫（依計畫編號分審查組，不含專案計畫），學門層級無法細分；同法算 114 年，臨床、基礎兩組與官方相差 1 個百分點內，生物、農兩組件數少、差距稍大（滑鼠移到 115 欄可看 GRB 的 114 年數字）。</p></div>
+  <div class="card" id="dpCard">
     <h3>dry lab 計畫的通過率（推估）</h3>
     <p class="note">國科會不公開未通過的計畫，dry lab 通過率無法直接計算。這裡利用「多年期只給排名前段」的規則反推：比較 dry lab 在多年期（排名前段）與一年期（剛過線）核定案中的比例，推出 dry lab 與 wet lab 的審查表現差異，再推算通過率（官方清冊 110–114 年新核定案）。全部學門合計：dry lab 通過率約 <b>43%（37–50%）</b>，與全部計畫的約 40% 相近；學門之間差異較大。各學門數字見下表「dry lab 通過率」欄。</p>
     <details class="fold"><summary>假設與限制（點開）</summary><p class="note">假設 dry lab 與 wet lab 的審查分數各呈常態分布、可差一個平均值（方向不預設）；多年期與一年期的差別只反映審查排名。「排名前段」分別以兩年以上、三年以上的多年期計算，數字取兩者平均，區間涵蓋兩種定義（兩年期計畫中 dry lab 比例特別高，定義不同時部分學門差異大）。若某類研究（例如世代研究）本來就較常申請多年期，會被讀成分數較高。核定 dry lab 少於 15 件的學門不顯示；區間為重複抽樣的 90% 區間，區間寬表示不確定性大。</p></details>
