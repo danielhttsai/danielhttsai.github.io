@@ -739,7 +739,7 @@ fetch('drylab_data.json').then(r=>r.json()).then(d=>{D=d;init();if(typeof wizRen
 function init(){
   const YXM='年輕學者方案（2628-B）';
   const xms=[...new Set(D.subs.map(s=>s[0]))].filter(x=>x!==YXM);
-  $('#fXm').innerHTML=`<option value="">全部 ${xms.length} 個學門</option>`+xms.map(x=>`<option ${x==='公共衛生及社會醫學'?'selected':''}>${x}</option>`).join('')+(D.subs.some(s=>s[0]===YXM)?`<option disabled>──────────</option><option value="${YXM}">${YXM}：優輕／新秀／國際・青穗（依經費推估）</option>`:'');
+  $('#fXm').innerHTML=`<option value="">全部 ${xms.length} 個學門</option>`+xms.map(x=>`<option ${x==='公共衛生及社會醫學'?'selected':''}>${x}</option>`).join('')+(D.subs.some(s=>s[0]===YXM)?`<option disabled>──────────</option><option value="${YXM}">${YXM}：優秀年輕學者／新秀學者／國際年輕傑出學者・青穗（依經費推估）</option>`:'');
   const ys=[...new Set(D.recs.map(r=>r[0]))].sort((a,b)=>a-b);
   $('#fY0').innerHTML=ys.map(y=>`<option ${y===Math.max(ys[0],110)?'selected':''}>${y}</option>`).join('');
   $('#fY1').innerHTML=ys.map(y=>`<option ${y===ys.at(-1)?'selected':''}>${y}</option>`).join('');
@@ -772,11 +772,12 @@ function draw(){
     .sort((a,b)=>(b.pure+(mode==='all'?b.mix:0))-(a.pure+(mode==='all'?a.mix:0)));
   const tot=r=>r.pure+(mode==='all'?r.mix:0);
   const maxV=Math.max(5,...rows.map(tot))*1.15;
-  const W=560,L=Math.min(220,10+Math.max(...rows.map(r=>D.subs[r.s][1].length))*14),Rm=56,bh=20,rowH=30,T=8,H=T+rows.length*rowH+4;
+  const W=600,L=Math.min(270,10+Math.max(...rows.map(r=>D.subs[r.s][1].length))*14),Rm=56,bh=20,rowH=30,T=8,H=T+rows.length*rowH+4;
   const X=v=>L+v/maxV*(W-L-Rm);
   let s=`<svg id="bars" role="img" aria-label="各學科純 dry lab 比例" viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;height:auto">`;
   rows.forEach((r,k)=>{const y=T+k*rowH, nm=D.subs[r.s][1];
-    s+=`<text x="${L-8}" y="${y+bh/2+5}" text-anchor="end" font-size="14">${nm.length>14?nm.slice(0,13)+'…':nm}<title>${nm}（${D.subs[r.s][0]}，${r.n} 件）</title></text>`;
+    const tip={'優秀年輕學者（推估）':'依每年經費 200 萬以下推估','新秀學者（推估）':'依每年經費 200–499 萬推估','國際年輕傑出學者／青穗（推估）':'依每年經費 500 萬以上推估；115 年起為青穗'}[nm]||'';
+    s+=`<text x="${L-8}" y="${y+bh/2+5}" text-anchor="end" font-size="14">${nm.length>18?nm.slice(0,17)+'…':nm}<title>${nm}（${D.subs[r.s][0]}，${r.n} 件）${tip?'：'+tip:''}</title></text>`;
     s+=`<rect class="hit" data-s="${r.s}" x="${L}" y="${y}" width="${Math.max(r.pure?2:0,X(r.pure)-L)}" height="${bh}" fill="var(--accent)" rx="3"><title>${nm}：純 dry lab ${r.pure.toFixed(1)}%（${r.n} 件中）</title></rect>`;
     if(mode==='all') s+=`<rect class="hit" data-s="${r.s}" x="${X(r.pure)}" y="${y}" width="${Math.max(0,X(r.pure+r.mix)-X(r.pure))}" height="${bh}" fill="var(--warm)" opacity=".55"><title>混合 ${r.mix.toFixed(1)}%</title></rect>`;
     s+=`<text x="${X(tot(r))+6}" y="${y+bh/2+5}" font-size="13" font-weight="700">${tot(r).toFixed(1)}%</text>`;
