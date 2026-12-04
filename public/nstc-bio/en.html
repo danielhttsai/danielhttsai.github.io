@@ -1040,12 +1040,12 @@ $('#t2 tbody').innerHTML=DATA.map(d=>`<tr><td><span class="grp">${d.group}</span
 (()=>{
 const COLORS=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)','var(--c6)'];
 const RULES=[
- ['生物資訊／多體學再分析','生物資訊、TCGA、GWAS、孟德爾隨機、多體學整合、系統生物、網絡分析'],
- ['AI／機器學習','人工智慧、AI、機器學習、深度學習、類神經、radiomics、演算法'],
- ['次級資料庫研究','健保資料庫、Biobank、電子病歷、registry、真實世界資料、癌症登記、連結健康資料、大數據'],
- ['流病／生統／模型模擬','流行病學、世代研究、病例對照、統合分析、預測模型／模式、藥物流行病學、用藥與死亡／出血風險、共病指數、多重用藥、利用情形、攝取與健康關聯、長期趨勢、PK 模型、數學模型、電腦模擬、目標試驗模擬（target trial emulation）'],
- ['計算化學／in silico 藥物','分子對接、分子動力、虛擬篩選、藥效團、QSAR、網路藥理'],
- ['問卷／質性／健康政策','問卷調查、質性研究、混合研究法、訪談、焦點團體、健康政策、給付、成本效益、預算、醫療費用、病人自述成效（PROM）、量表、德菲法'],
+ ['生物資訊／多體學再分析','生物資訊、TCGA、GWAS、孟德爾隨機、多體學整合、系統生物、網絡分析','生物資訊、全基因體關聯、孟德爾隨機、多體學整合、系統生物、網絡分析','TCGA、GWAS'],
+ ['AI／機器學習','人工智慧、AI、機器學習、深度學習、類神經、radiomics、演算法','人工智慧、機器學習、深度學習、類神經、影像組學、演算法','AI、radiomics'],
+ ['次級資料庫研究','健保資料庫、Biobank、電子病歷、registry、真實世界資料、癌症登記、連結健康資料、大數據','健保資料庫、生物資料庫、電子病歷、真實世界資料、癌症登記、連結健康資料、大數據','Biobank、registry'],
+ ['流病／生統／模型模擬','流行病學、世代研究、病例對照、統合分析、預測模型／模式、藥物流行病學、用藥與死亡／出血風險、共病指數、多重用藥、利用情形、攝取與健康關聯、長期趨勢、PK 模型、數學模型、電腦模擬、目標試驗模擬（target trial emulation）','流行病學、世代研究、病例對照、統合分析、預測模型／模式、藥物流行病學、用藥與死亡／出血風險、共病指數、多重用藥、利用情形、攝取與健康關聯、長期趨勢、數學模型、電腦模擬、目標試驗模擬','PK model、trial emulation'],
+ ['計算化學／in silico 藥物','分子對接、分子動力、虛擬篩選、藥效團、QSAR、網路藥理','分子對接、分子動力、虛擬篩選、藥效團、網路藥理','QSAR'],
+ ['問卷／質性／健康政策','問卷調查、質性研究、混合研究法、訪談、焦點團體、健康政策、給付、成本效益、預算、醫療費用、病人自述成效（PROM）、量表、德菲法','問卷調查、質性研究、混合研究法、訪談、焦點團體、健康政策、給付、成本效益、預算、醫療費用、病人自述成效、量表、德菲法','PROM'],
 ];
 const SUBRATE=[
  ['A','生農環境與多樣性','植物保護、土壤及環保',87,37,null,null],['A','生農環境與多樣性','森林水保及生工生機',77,32,null,null],['A','生農環境與多樣性','生物多樣性',116,46,null,null],
@@ -1601,7 +1601,7 @@ function renderSub(){
 }
 if(document.getElementById('subtbl')) renderSub();
 $('#progtbl').innerHTML='<thead><tr><th>計畫</th><th>申請資格</th><th>經費</th><th>期間</th><th>名額／通過</th><th>116年度截止</th><th>備註</th></tr></thead><tbody>'+PROGS.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join('')}</tr>`).join('')+'</tbody>';
-$('#ruletbl').innerHTML='<thead><tr><th>#</th><th>類別</th><th>關鍵字（中英文標題）</th></tr></thead><tbody>'+RULES.map((r,i)=>`<tr><td><span class="tag" style="background:${COLORS[i]}">${i+1}</span></td><td>${r[0]}</td><td class="note">${r[1]}</td></tr>`).join('')+'</tbody>';
+$('#ruletbl').innerHTML='<thead><tr><th>#</th><th>類別</th><th>'+((document.documentElement.lang||'').startsWith('en')?'關鍵字（中英文標題）':'標題關鍵字')+'</th></tr></thead><tbody>'+RULES.map((r,i)=>`<tr><td><span class="tag" style="background:${COLORS[i]}">${i+1}</span></td><td>${r[0]}</td><td class="note">${(document.documentElement.lang||'').startsWith('en')?r[1]:r[2]+'<br><span class="mut" style="font-size:.92em">英文標題另比對：'+r[3]+'</span>'}</td></tr>`).join('')+'</tbody>';
 })();
 </script>
 <dialog id="meDlg" class="dp-dlg" onclick="if(event.target===this)this.close()"><div class="dp-body" id="meDlgBody"></div></dialog>
