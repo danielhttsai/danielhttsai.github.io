@@ -1013,7 +1013,7 @@ $('#t2 tbody').innerHTML=DATA.map(d=>`<tr><td><span class="grp">${d.group}</span
   const show=(xm,k)=>{ const rx=KRX[k]; const hit=SI.r.filter(e=>e[2]===xm&&rx&&rx.test(e[0])).sort((a,b)=>b[5]-a[5]);
     const KL=['純 dry lab','混合','wet lab／其他'];
     dlg.innerHTML=`<div class="dp-body"><button type="button" class="dp-x" aria-label="關閉">✕</button><h3>${xm}｜${k}</h3><p class="note">104–115 年的核定計畫裡，標題提到這個主題的有 <b>${hit.length} 件</b>，由新到舊排列。點計畫名稱，可以到 GRB 看摘要和成果報告。</p><ol class="hm-list">`+
-      hit.slice(0,60).map(e=>`<li>${e[7]?`<a href="https://www.grb.gov.tw/search/planDetail?id=${e[7]}" target="_blank" rel="noopener">${e[0]}</a>`:e[0]} <span class="note">（${e[1]?e[1]+'，':''}${e[4]}${e[5]>e[4]?'–'+e[5]:''}，${KL[e[6]]}）</span></li>`).join('')+`</ol>${hit.length>60?'<p class="note">只列最新 60 件。</p>':''}</div>`;
+      hit.slice(0,60).map(e=>`<li>${e[7]?`<a href="https://www.grb.gov.tw/search/planDetail?id=${e[7]}" target="_blank" rel="noopener">${e[0]}</a>`:e[0]+'<span class="note" title="政府研究資訊系統 GRB 目前查不到這件計畫的紀錄，所以沒有連結">（GRB 查無紀錄）</span>'} <span class="note">（${e[1]?e[1]+'，':''}${e[4]}${e[5]>e[4]?'–'+e[5]:''}，${KL[e[6]]}）</span></li>`).join('')+`</ol>${hit.length>60?'<p class="note">只列最新 60 件。</p>':''}</div>`;
     dlg.querySelector('.dp-x').onclick=()=>dlg.close(); dlg.showModal(); };
   document.getElementById('t3').addEventListener('click',e=>{ const td=e.target.closest('td.hcell'); if(!td) return;
     if(SI) return show(td.dataset.xm,td.dataset.k);
@@ -1174,7 +1174,7 @@ function runSearch(){
   hit.sort((a,b)=>(a[6]-b[6])||(b[5]-a[5]));
   const KL=['純 dry lab','混合','wet lab／其他'], KC=['var(--accent)','var(--warm)','var(--muted)'];
   $('#qCount').textContent=`${hit.length} 筆`;
-  $('#qList').innerHTML=hit.length?hit.slice(0,100).map(e=>`<li><span class="ktag" style="border-color:${KC[e[6]]};color:${KC[e[6]]}">${KL[e[6]]}</span> ${e[7]?`<a href="https://www.grb.gov.tw/search/planDetail?id=${e[7]}" target="_blank" rel="noopener" title="在 GRB 開啟：計畫摘要與成果報告">${esc(e[0])}</a>`:esc(e[0])} <span class="note">（${e[1]?esc(e[1])+'，':''}${esc(e[3]||e[2])}${e[3]?'，'+esc(e[2]).replace(/、.*$/,''):''}，${e[4]}${e[5]>e[4]?'–'+e[5]:''}）</span></li>`).join('')+(hit.length>100?'<li class="note">只列前 100 筆，請加關鍵字縮小範圍。</li>':''):'<li class="note">沒有找到。換個說法試試（例如中文與英文縮寫都試、只輸入姓名）。主持人姓名來自 GRB，110 年以前的計畫沒有。</li>';
+  $('#qList').innerHTML=hit.length?hit.slice(0,100).map(e=>`<li><span class="ktag" style="border-color:${KC[e[6]]};color:${KC[e[6]]}">${KL[e[6]]}</span> ${e[7]?`<a href="https://www.grb.gov.tw/search/planDetail?id=${e[7]}" target="_blank" rel="noopener" title="在 GRB 開啟：計畫摘要與成果報告">${esc(e[0])}</a>`:esc(e[0])+'<span class="note" title="政府研究資訊系統 GRB 目前查不到這件計畫的紀錄，所以沒有連結">（GRB 查無紀錄）</span>'} <span class="note">（${e[1]?esc(e[1])+'，':''}${esc(e[3]||e[2])}${e[3]?'，'+esc(e[2]).replace(/、.*$/,''):''}，${e[4]}${e[5]>e[4]?'–'+e[5]:''}）</span></li>`).join('')+(hit.length>100?'<li class="note">只列前 100 筆，請加關鍵字縮小範圍。</li>':''):'<li class="note">沒有找到。換個說法試試（例如中文與英文縮寫都試、只輸入姓名）。主持人姓名來自 GRB，110 年以前的計畫沒有。</li>';
 }
 $('#q').addEventListener('input',runSearch);
 $('#qChips').innerHTML=['健保','真實世界','機器學習','孟德爾','流行病學','成本效益','問卷','質性','網路藥理','分子對接','預測模式','生物資訊'].map(w=>`<button type="button" data-w="${w}">${w}</button>`).join('');
