@@ -924,7 +924,7 @@ $('#t2 tbody').innerHTML=DATA.map(d=>`<tr><td><span class="grp">${d.group}</span
   let h='<thead><tr><th>學門</th>'+keys.map(k=>`<th>${k}</th>`).join('')+'</tr></thead><tbody>';
   DATA.filter(d=>d.kw && d.kw.chars).forEach(d=>{
     h+=`<tr><td>${d.name}</td>`+keys.map(k=>{const v=d.kw[k], a=max[k]?v/max[k]:0;
-      return `<td class="hcell" data-xm="${d.name}" data-k="${k}" data-tip="點一下：${d.name} 過去核定、標題提到「${k}」的計畫" style="background:color-mix(in srgb,var(--accent) ${Math.round(a*85)}%,transparent);color:${a>.55?'var(--bg)':'var(--fg)'}">${v?v.toFixed(0):''}</td>`}).join('')+'</tr>';
+      return `<td class="hcell" data-xm="${d.name}" data-k="${k}" data-tip="${v?`${d.name} 規劃報告每萬字提到「${k}」${v.toFixed(1)} 次；點一下列出相關的過去核定計畫`:`${d.name} 的規劃報告中沒有提到「${k}」；點一下仍可列出相關計畫`}" style="background:color-mix(in srgb,var(--accent) ${Math.round(a*85)}%,transparent);color:${a>.55?'var(--bg)':(v?'var(--fg)':'var(--muted)')}">${v?v.toFixed(0):'0'}</td>`}).join('')+'</tr>';
   });
   $('#t3').innerHTML=h+'</tbody>';
   // click a cell → list past approved projects of that 學門 whose titles mention the topic (same keyword groups as the heatmap)
