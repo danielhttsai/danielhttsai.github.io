@@ -597,7 +597,7 @@ h2{margin-bottom:0}
     <div class="rates2">
     <div class="card dumb-card"><div id="dot" role="img" aria-label="各學門一般與新進通過率及純 dry lab 比例"></div></div>
     <div class="card"><h3>各學門通過率：點 ▸ 展開學科</h3>
-      <div class="tblwrap"><table id="subrt"><thead><tr><th>學門</th><th>一般通過率</th><th>新進通過率</th><th>多出</th><th>純 dry</th></tr></thead><tbody></tbody></table></div>
+      <div class="tblwrap"><table id="subrt"><thead><tr><th>學門</th><th>一般通過率</th><th>新進通過率</th><th>多出</th><th title="110–114 年核定的計畫中，純 dry lab 占的比例">核定中純 dry</th></tr></thead><tbody></tbody></table></div>
       <p class="note">資料：114 年各學門規劃報告；純 dry lab 為官方核定清冊 110–114 年。</p></div>
     </div>
   </section>
@@ -870,7 +870,7 @@ renderT1(DATA);
     let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block">`;
     rows.forEach((d,i)=>{ if(i%2===0) s+=`<rect x="0" y="${T+i*rowH}" width="${W}" height="${rowH}" fill="var(--band)"/>`; });
     for(let v=x0;v<=x1;v+=5){ s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H-8}" stroke="var(--line)" stroke-dasharray="${v===40||v===50?'':'2 4'}"/><text x="${X(v)}" y="${T-12}" text-anchor="middle" font-size="11" class="mut">${v}%</text>`; }
-    s+=`<text x="${W-R/2}" y="${T-12}" text-anchor="middle" font-size="11" class="mut">純 dry</text>`;
+    s+=`<text x="${W-R/2}" y="${T-12}" text-anchor="middle" font-size="11" class="mut">核定中純 dry</text>`;
     rows.forEach((d,i)=>{
       const y=T+i*rowH+rowH/2, g=X(d.gen_rate);
       s+=`<g class="dr" data-xm="${d.name}" style="cursor:pointer"><rect x="0" y="${T+i*rowH}" width="${W}" height="${rowH}" fill="transparent"/>`;
@@ -885,7 +885,7 @@ renderT1(DATA);
       }
       s+=`<circle cx="${g}" cy="${y}" r="6.5" fill="var(--panel)" stroke="var(--accent)" stroke-width="2.5" data-tip="${d.name}｜一般通過${d.gen_app&&d.gen_ok!=null?` ${d.gen_ok} 件 ÷ 申請 ${d.gen_app} 件 ＝`:'率'} ${d.gen_rate.toFixed(1)}%"/><text x="${g-11}" y="${y+4}" text-anchor="end" font-size="11" class="mut">${d.gen_rate.toFixed(0)}%</text>`;
       const dv=d.est_dry;
-      if(dv!=null){ const bw=Math.max(2,Math.min(1,dv/40)*(R-36)); s+=`<rect x="${W-R+6}" y="${y-5}" width="${bw}" height="10" rx="2" fill="var(--warm)" fill-opacity=".8"/><text x="${W-R+10+bw}" y="${y+4}" font-size="10.5" class="mut">${dv.toFixed(0)}%</text>`; }
+      if(dv!=null){ const bw=Math.max(2,Math.min(1,dv/40)*(R-36)); s+=`<rect x="${W-R+6}" y="${y-5}" width="${bw}" height="10" rx="2" fill="var(--warm)" fill-opacity=".8" data-tip="${d.name}｜110–114 年核定的計畫中，純 dry lab 占 ${dv.toFixed(1)}%"/><text x="${W-R+10+bw}" y="${y+4}" font-size="10.5" class="mut">${dv.toFixed(0)}%</text>`; }
       else s+=`<text x="${W-R+8}" y="${y+4}" font-size="10.5" class="mut">—</text>`;
       s+='</g>';
     });
