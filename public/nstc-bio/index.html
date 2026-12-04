@@ -1432,7 +1432,7 @@ function wizRender(){
         <div><b>${x.nw??'—'}</b><span>學科每年新核定</span></div>
       </div>
       ${warn.length?`<ul class="wz-warn">${warn.map(w=>`<li>${w}</li>`).join('')}</ul>`:''}
-      <h4>計畫管道（依你的條件排序）</h4><ol class="wz-rank">${best.map(r=>`<li class="r1"><span class="wz-tag t1">首選</span><b>${r[0]}</b>：${r[1]}${r[2]?`<details><summary>細節</summary>${r[2]}</details>`:''}</li>`).join('')}${also.map(r=>`<li><span class="wz-tag t2">${r[3]||'可同時投'}</span><b>${r[0]}</b>：${r[1]}${r[2]?`<details><summary>細節</summary>${r[2]}</details>`:''}</li>`).join('')}${not.map(r=>`<li class="r3"><span class="wz-tag t3">不建議</span><b>${r[0]}</b>：${r[1]}${r[2]?`<details><summary>細節</summary>${r[2]}</details>`:''}</li>`).join('')}</ol><p class="note">建議依 116 年度審查須知與各計畫徵求公告整理；細節（例如能否同時投青穗與優秀年輕學者）請以國科會最新公告為準。</p>
+      <h4>適合你的計畫管道（由上往下優先）</h4><ol class="wz-rank">${best.map(r=>`<li class="r1"><span class="wz-tag t1">首選</span><b>${r[0]}</b>：${r[1]}${r[2]?`<details><summary>細節</summary>${r[2]}</details>`:''}</li>`).join('')}${also.map(r=>`<li><span class="wz-tag t2">${r[3]||'可同時投'}</span><b>${r[0]}</b>：${r[1]}${r[2]?`<details><summary>細節</summary>${r[2]}</details>`:''}</li>`).join('')}${not.map(r=>`<li class="r3"><span class="wz-tag t3">不建議</span><b>${r[0]}</b>：${r[1]}${r[2]?`<details><summary>細節</summary>${r[2]}</details>`:''}</li>`).join('')}</ol><p class="note">建議依 116 年度審查須知與各計畫徵求公告整理；細節（例如能否同時投青穗與優秀年輕學者）請以國科會最新公告為準。</p>
       <h4>這個學科近年核定的純 dry lab 計畫</h4>${sim?`<ol class="list">${sim}</ol>`:'<p class="note">'+(D?'近年沒有核定的純 dry lab 計畫。':'資料載入中…')+'</p>'}
       <div class="cta"><button type="button" class="btn ghost" id="wzReset">重新開始</button></div></div>`);
   }
