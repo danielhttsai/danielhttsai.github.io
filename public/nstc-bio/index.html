@@ -500,6 +500,9 @@ h2{margin-bottom:0}
 .vs{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
 .vs>div{display:grid;gap:2px}
 .vs-x{font-size:1rem;color:var(--muted);padding-bottom:1.4em}
+:root{--on-accent:#fff}
+@media (prefers-color-scheme: dark){:root{--on-accent:#0d1f19}}
+.tipbox{background:#18211e;color:#f2f5f3;border:1px solid #3a4a44}
 </style>
 
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -987,7 +990,7 @@ function draw(){
 function drawTrend(R){
   // 100% stacked bars per year: 純 dry lab / 混合 / 濕式及其他; numbers inside; click a segment to list projects
   const ys=[...new Set(R.map(r=>r[0]))].sort((a,b)=>a-b);
-  const segs=[['純 dry lab','var(--accent)','#fff',0],['混合','var(--warm)','#fff',1],['濕式及其他','#dfe5e2','var(--fg)',2]];
+  const segs=[['純 dry lab','var(--accent)','var(--on-accent)',0],['混合','var(--warm)','var(--on-accent)',1],['濕式及其他','#dfe5e2','#24302c',2]];
   const W=560,H=370,L=44,Rm=10,T=10,B=66;
   const step=(W-L-Rm)/Math.max(ys.length,1), bw=Math.min(64,step*0.7);
   const Y=v=>T+(1-v/100)*(H-T-B);
