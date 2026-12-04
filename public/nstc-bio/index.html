@@ -426,6 +426,15 @@ ol.list>li{padding-left:.2em}
 .tblwrap{overflow-x:auto}
 #subrt td,#subrt th{padding:.35em .6em}
 #subrt tr.grp th{background:var(--band);font-weight:700}
+
+.dp-open{font:inherit;font-weight:600;padding:.45em 1em;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent-soft);color:inherit;cursor:pointer}
+.dp-dlg{max-width:min(760px,94vw);border:none;border-radius:14px;padding:0;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.dp-dlg::backdrop{background:rgba(0,0,0,.45)}
+.dp-body{padding:1.4em 1.6em;position:relative;line-height:1.75}
+.dp-x{position:absolute;top:.6em;right:.8em;border:none;background:none;font-size:1.3em;cursor:pointer}
+.dp-steps{padding-left:1.6em}.dp-steps li{margin:.5em 0}
+.dp-eq{font-family:ui-monospace,Consolas,monospace;background:var(--band);border-radius:6px;padding:.3em .6em;margin:.3em 0;overflow-x:auto;font-size:.92em}
+.dp-ex{width:100%;border-collapse:collapse;margin:.5em 0}.dp-ex td,.dp-ex th{padding:.35em .5em;text-align:center;border-bottom:1px solid var(--line)}
 </style>
 
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -510,6 +519,33 @@ ol.list>li{padding-left:.2em}
   <div class="card" id="dpCard">
     <h3>dry lab 計畫的通過率（推估）</h3>
     <p class="note">國科會不公開未通過的計畫，dry lab 通過率無法直接計算。這裡利用「多年期只給排名前段」的規則反推：比較 dry lab 在多年期（排名前段）與一年期（剛過線）核定案中的比例，推出 dry lab 與 wet lab 的審查表現差異，再推算通過率（官方清冊 110–114 年新核定案）。全部學門合計：dry lab 通過率約 <b>39%（34–44%）</b>，與全部計畫的約 40% 相近；學門之間差異較大。各學門數字見下表「dry lab 通過率」欄。</p>
+    <p><button type="button" class="dp-open" onclick="document.getElementById('dpFormula').showModal()">看公式：白話一步步推導</button></p>
+    <dialog id="dpFormula" class="dp-dlg" onclick="if(event.target===this)this.close()">
+      <div class="dp-body">
+        <button type="button" class="dp-x" onclick="this.closest('dialog').close()" aria-label="關閉">✕</button>
+        <h3>dry lab 通過率怎麼推估</h3>
+        <ol class="dp-steps">
+          <li><b>出發點：審查就是排序。</b>學門約前 40% 通過；其中排名最前段的才拿到多年期（審查須知：多年期約前 20%）。所以核定案可分兩層：<b>多年期＝前段</b>、<b>一年期＝剛過線</b>。</li>
+          <li><b>關鍵觀察：</b>如果 dry lab 的審查分數普遍比較高，dry lab 在「前段」的比例就會比在「剛過線」高；比較低則相反。兩層比例差多少，透露分數差多少。</li>
+          <li><b>假設分數長這樣：</b>每件申請的分數呈鐘形分布。wet lab 平均 0，dry lab 平均 <i>δ</i>（可正可負，不預設方向），兩者分散程度相同；申請案中 dry lab 占 <i>p</i>。<i>δ</i> 和 <i>p</i> 是要解的兩個未知數。</li>
+          <li><b>畫兩條線：</b><i>S</i>(<i>x</i>) 表示「分數高於 <i>x</i> 的機率」。
+            <div class="dp-eq">及格線 c₂：　p·S(c₂−δ) + (1−p)·S(c₂) = 通過率 P</div>
+            <div class="dp-eq">前段線 c₁：　p·S(c₁−δ) + (1−p)·S(c₁) = P × 多年期占核定比例 m</div>
+            白話：全部申請中，超過及格線的比例要等於通過率；超過前段線的比例要等於多年期件數占申請的比例。</li>
+          <li><b>模型會預測兩個比例：</b>
+            <div class="dp-eq">前段中 dry 的比例 ＝ 前段裡的 dry ÷ 前段全部 ＝ p·S(c₁−δ) ÷ [p·S(c₁−δ) + (1−p)·S(c₁)]</div>
+            <div class="dp-eq">剛過線中 dry 的比例 ＝ p·[S(c₂−δ)−S(c₁−δ)] ÷ {p·[S(c₂−δ)−S(c₁−δ)] + (1−p)·[S(c₂)−S(c₁)]}</div></li>
+          <li><b>對答案：</b>調整 <i>p</i> 和 <i>δ</i>，直到這兩個預測值等於官方清冊實際看到的比例（兩個式子、兩個未知數）。</li>
+          <li><b>得到通過率：</b><span class="dp-eq" style="display:inline">dry lab 通過率 ＝ S(c₂−δ)</span>，也就是 dry lab 申請案中分數超過及格線的比例。</li>
+        </ol>
+        <h4>實際數字（全部學門，110–114 年新核定 10,309 件，其中純 dry lab 804 件）</h4>
+        <table class="dp-ex"><thead><tr><th>「前段」的定義</th><th>多年期占核定</th><th>前段中 dry</th><th>剛過線中 dry</th><th>推得 dry 通過率</th></tr></thead>
+          <tbody><tr><td>兩年以上</td><td>46.7%</td><td>8.2%</td><td>7.5%</td><td><b>44%</b></td></tr>
+          <tr><td>三年以上</td><td>32.1%</td><td>7.0%</td><td>8.2%</td><td><b>34%</b></td></tr></tbody></table>
+        <p>兩種定義取平均：<b>約 39%</b>；再把核定案重複抽樣（bootstrap）30 次，90% 範圍與兩種定義合併為 <b>34–44%</b>。學門通過率 P 取 114 年報告值（未揭露者用 40%）。</p>
+        <p class="note">限制：若某類研究（例如世代研究）本來就較常申請多年期，模型會把它讀成「分數較高」；兩年期計畫中 dry lab 比例特別高，所以兩種定義的結果差距大。</p>
+      </div>
+    </dialog>
     <details class="fold"><summary>假設與限制（點開）</summary><p class="note">假設 dry lab 與 wet lab 的審查分數各呈常態分布、可差一個平均值（方向不預設）；多年期與一年期的差別只反映審查排名。「排名前段」分別以兩年以上、三年以上的多年期計算，數字取兩者平均，區間涵蓋兩種定義（兩年期計畫中 dry lab 比例特別高，定義不同時部分學門差異大）。若某類研究（例如世代研究）本來就較常申請多年期，會被讀成分數較高。核定 dry lab 少於 15 件的學門不顯示；區間為重複抽樣的 90% 區間，區間寬表示不確定性大。</p></details>
   </div>
     <div class="tbl"><table id="utbl"></table></div>
@@ -964,7 +1000,24 @@ function xmInfo(xm){ const d=dryOf(xm), r=rowOf(xm); return {d:d?d.v:null, dp:(A
 function suggestXm(text){ const out=new Map(); if(!text) return out;
   AREAS.forEach(([lab,xm,rx])=>{ const w=text.match(new RegExp(rx.source,'g')); if(w) out.set(xm,[...(out.get(xm)||[]),...w]); });
   return out; }
-function sgText(sg, kw){ if(sg.size) return '建議：'+[...sg.entries()].map(([x,w])=>`<b>${x}</b>（${[...new Set(w)].slice(0,3).join('、')}）`).join('、')+'（已在下方標出）';
+// data-driven fallback: which 學門 approved the most past projects whose titles contain the keywords (all 104–115 titles)
+function loadSidx(cb){ if(SIDX) return cb(); if(!SIDX_LOADING) SIDX_LOADING=fetch('search_index.json').then(r=>r.json()).then(d=>{SIDX=d;}); SIDX_LOADING.then(cb).catch(()=>{}); }
+function titleSuggest(kw){
+  if(!SIDX||!kw) return null;
+  const terms=kw.toLowerCase().split(/[\s,，、;；]+/).filter(t=>t.length>=2); if(!terms.length) return null;
+  const XMSET=new Set(XMS), cnt=new Map(); let tot=0, mode='all';
+  let hit=SIDX.r.filter(e=>XMSET.has(e[2])&&terms.every(t=>e[0].toLowerCase().includes(t)));
+  if(!hit.length&&terms.length>1){ mode='any'; hit=SIDX.r.filter(e=>XMSET.has(e[2])&&terms.some(t=>e[0].toLowerCase().includes(t))); }
+  hit.forEach(e=>{cnt.set(e[2],(cnt.get(e[2])||0)+1); tot++;});
+  return {mode, tot, top:[...cnt.entries()].sort((a,b)=>b[1]-a[1]).slice(0,4)};
+}
+function sgText(sg, kw){
+  const ts=titleSuggest(kw), strong=ts&&ts.tot>=5;
+  const tline=ts&&ts.tot?`過去核定計畫標題${ts.mode==='all'?'同時含這些字':'含其中任一字'}的有 ${ts.tot} 件，最多在：${ts.top.map(([x,n])=>`<b>${x}</b> ${n} 件（${(n*100/ts.tot).toFixed(0)}%）`).join('、')}`:'';
+  const kline=sg.size?`關鍵字對照：${[...sg.entries()].map(([x,w])=>`${x}（${[...new Set(w)].slice(0,3).join('、')}）`).join('、')}`:'';
+  if(tline||kline) return [strong?tline:kline, strong?kline:tline].filter(Boolean).join('<br>')+'<br><small>已在下方標出建議學門。</small>';
+  return kw&&kw.trim()?(SIDX?'過去核定計畫的標題也找不到這些字，請試試其他說法（例如疾病名稱、族群或方法）。':'比對過去核定計畫中…'):''; }
+function _sgOld(sg, kw){ if(sg.size) return '建議：'+[...sg.entries()].map(([x,w])=>`<b>${x}</b>（${[...new Set(w)].slice(0,3).join('、')}）`).join('、')+'（已在下方標出）';
   return kw&&kw.trim()?'沒有對應的關鍵字，請試試其他說法（例如疾病名稱、族群或方法）。':''; }
 function wzStepHead(n,title,done,summary){
   return `<div class="wz-head"><span class="wz-n ${done?'ok':''}">${done?'✓':n}</span><b>${title}</b>${done?`<span class="wz-sum">${summary}</span><button type="button" class="wz-back" data-back="${n}">改選</button>`:''}</div>`; }
@@ -975,7 +1028,7 @@ function wizRender(){
   if(!WZ.xm){
     const sg=suggestXm(WZ.kw);
     h.push(`<div class="wz-step on">${wzStepHead(1,'你的研究屬於哪個學門？',false)}
-      <label class="wz-kw">不確定？輸入研究主題關鍵字，會標出建議的學門 <input id="wzKw" type="text" value="${esc(WZ.kw)}" placeholder="例如：失智 照護 機器學習、心衰竭 健保資料庫"></label>
+      <label class="wz-kw">不確定？輸入研究主題關鍵字，會標出建議的學門 <input id="wzKw" type="text" value="${esc(WZ.kw)}" placeholder="多個詞用空格分開，例如：失智 照護、心衰竭 健保資料庫"></label>
       <p class="note" id="wzSg">${sgText(sg, WZ.kw)}</p>
       ${GRPS.map(([g,gn])=>`<div class="wz-grp"><span class="wz-gn">${gn}</span><div class="wz-chips">${XMS.filter(x=>rowOf(x).group===g).map(x=>{const i=xmInfo(x);return `<button type="button" class="wz-chip ${sg.has(x)?'sugg':''}" data-xm="${x}"><span>${x}</span><small>純 dry lab ${pctTxt(i.d)}</small></button>`}).join('')}</div></div>`).join('')}
       <p class="note">每個學門下方是 110–114 年核定案中純 dry lab 的比例。</p></div>`);
@@ -1089,8 +1142,10 @@ function wizRender(){
   const kw=document.getElementById('wzKw');
   if(kw){ // update the suggestion in place (no re-render), so Chinese input methods are not interrupted while composing
     const upd=()=>{ WZ.kw=kw.value; const sg=suggestXm(WZ.kw);
-      const n=document.getElementById('wzSg'); if(n) n.innerHTML=sgText(sg, WZ.kw);
-      el.querySelectorAll('.wz-chip[data-xm]').forEach(b=>b.classList.toggle('sugg', sg.has(b.dataset.xm))); };
+      const paint=()=>{ const ts=titleSuggest(WZ.kw); const tops=new Set(ts&&ts.tot?ts.top.filter(([x,n],i)=>i===0||n/ts.tot>=0.2).slice(0,3).map(x=>x[0]):[]);
+        const n=document.getElementById('wzSg'); if(n) n.innerHTML=sgText(sg, WZ.kw);
+        el.querySelectorAll('.wz-chip[data-xm]').forEach(b=>b.classList.toggle('sugg', (ts&&ts.tot>=5)?tops.has(b.dataset.xm):(sg.has(b.dataset.xm)||tops.has(b.dataset.xm)))); };
+      paint(); if(!SIDX&&WZ.kw.trim()) loadSidx(paint); };
     kw.addEventListener('input', e=>{ if(!e.isComposing) upd(); });
     kw.addEventListener('compositionend', upd); }
   el.querySelectorAll('[data-xm]').forEach(b=>b.onclick=()=>{ WZ.xm=b.dataset.xm; WZ.sub=null; WZ.done=false; wizRender(); });
