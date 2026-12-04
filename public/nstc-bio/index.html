@@ -756,7 +756,7 @@ pre.code{background:var(--band);padding:10px 12px;border-radius:8px;overflow-x:a
         <span class="note" id="qCount"></span>
       </div>
       <div class="legend" id="qChips" aria-label="常用關鍵字"></div>
-              <ol class="list" id="qList"><li class="note">輸入關鍵字或主持人姓名，搜尋 18 個學門被判為 dry lab 或混合的核定計畫（同一計畫多年度合併為一筆；主持人姓名來自 GRB，110 年以後的計畫才有）。</li></ol>
+              <ol class="list" id="qList"><li class="note">輸入關鍵字或主持人姓名，就能搜尋生科處全部核定計畫的<b>標題與主持人</b>（不含摘要；dry lab 和 wet lab 都有；同一計畫多年度合併為一筆）。點計畫名稱可到政府研究資訊系統（GRB）看摘要，已結案的計畫多半能下載成果報告。</li></ol>
         <h3 id="listTitle" style="margin-top:12px">或點左側橫條，列出該學科的計畫</h3>
         <ol class="list" id="list"><li class="note">尚未選擇。</li></ol>
       </div>
@@ -1140,7 +1140,7 @@ function buildProj(){
 let SIDX=null, SIDX_LOADING=null;
 function runSearch(){
   const q=$('#q').value.trim();
-  if(!q){$('#qCount').textContent='';$('#qList').innerHTML='<li class="note">輸入關鍵字或主持人姓名，搜尋生科處全部核定計畫的<b>標題與主持人</b>（不含摘要；含 dry lab 與 wet lab；同一計畫多年度合併為一筆）。點計畫名稱可到政府研究資訊系統（GRB）看摘要，已結案的計畫多半可下載成果報告。</li>';return}
+  if(!q){$('#qCount').textContent='';$('#qList').innerHTML='<li class="note">輸入關鍵字或主持人姓名，就能搜尋生科處全部核定計畫的<b>標題與主持人</b>（不含摘要；dry lab 和 wet lab 都有；同一計畫多年度合併為一筆）。點計畫名稱可到政府研究資訊系統（GRB）看摘要，已結案的計畫多半能下載成果報告。</li>';return}
   if(!SIDX){ $('#qCount').textContent='載入中…'; if(!SIDX_LOADING) SIDX_LOADING=fetch('search_index.json').then(r=>r.json()).then(d=>{SIDX=d;runSearch()}).catch(()=>{$('#qCount').textContent='索引載入失敗'}); return; }
   const terms=q.split(/\s+/).filter(Boolean).map(s=>s.toLowerCase());
   const hit=SIDX.r.filter(e=>terms.every(t=>e[0].toLowerCase().includes(t)||e[1].includes(t)||e[2].includes(t)||e[3].includes(t)));
