@@ -663,12 +663,12 @@ h2{margin-bottom:0}
     <h2>四種計畫比較：大批、優秀年輕學者、青穗、鼓勵女性</h2>
     <div class="tbl"><table id="progtbl"></table></div>
     <div class="tri">
-      <div class="card pr"><span class="pr-k">原則一｜新進人員</span><b class="big">≈50%</b><span class="pr-s">新進通過率（一般約 37–41%）</span>
+      <div class="card pr"><span class="pr-k">原則一｜新進人員</span><b class="big">50%</b><span class="pr-s">新進通過率（一般約 37–41%）</span>
         <p class="note">博士或首次任教 5 年內、沒主持過國科會專題：直接投新進。審查另組，通過率比一般高 8–17 個百分點。</p></div>
-      <div class="card pr"><span class="pr-k">原則二｜優秀年輕學者 vs 大批</span><b class="big">1 : 34</b><span class="pr-s">生科處每年新核定：優青約 60 件，一般與新進約 2,060 件（111–114 年）</span>
-        <p class="note">45 歲以下才能投，每人一件；沒過是轉一般專題（不是新進）。名額很少；錢也只多一些（優青每年中位數約 165–200 萬，一般專題約 130–150 萬），多的主要是名號與 4 年期。實務上和大批二選一。</p></div>
-      <div class="card pr"><span class="pr-k">原則三｜鼓勵女性專案</span><b class="big">−36%</b><span class="pr-s">全會核定件數 109→113 年（129→83 件）</span>
-        <p class="note">過去三年沒有國科會專題的女性可投，審查比照新進；但名額少、只能拿一次、無申覆，通過率未公開，建議同時準備一般專題。</p></div>
+      <div class="card pr"><span class="pr-k">原則二｜優秀年輕學者 vs 大批</span><b class="big">約 18%</b><span class="pr-s">優秀年輕學者通過率（全會 110 年 195/1,125、111 年 180/920）</span>
+        <p class="note">45 歲以下才能投，每人一件；沒過是轉一般專題（不是新進）。通過率約一般專題（37–41%）的一半；生科處每年新核定約 60 件，錢也只多一些（優青每年中位數約 165–200 萬，一般專題約 130–150 萬），多的主要是名號與 4 年期。實務上和大批二選一。</p></div>
+      <div class="card pr"><span class="pr-k">原則三｜鼓勵女性專案</span><b class="big">37%</b><span class="pr-s">鼓勵女性通過率（全會 113 年 144/393）</span>
+        <p class="note">過去三年沒有國科會專題的女性可投，審查比照新進；但通過率和一般專題差不多、不像新進那麼高；只能拿一次、無申覆，建議同時準備一般專題。</p></div>
     </div>
     <div class="card" id="youngCard"><h3>年輕學者計畫的歷史脈絡與生科處件數</h3>
         <div class="tbl"><table class="hist"><thead><tr><th>期間</th><th>計畫</th><th>每年名額（全會）</th><th>每年經費上限</th></tr></thead><tbody>
@@ -848,7 +848,9 @@ renderT1(DATA);
 })();
 
 // convener table
-const tag=x=>x.replace(/([^、（]+)\*（/g,'$1<span class="pill hi">新任</span>（').replace(/([^、（]+)#（/g,'$1<span class="pill">升任</span>（');
+const PLINK={"鄒裕民": "https://soil.nchu.edu.tw/member_detail.php?Key=14", "湯森林": "https://biodiv.sinica.edu.tw/zh_lab-Marine_Microbial_Ecology_Lab", "陳明汝": "https://scholars.lib.ntu.edu.tw/cris/rp/rp07199", "郭瑋君": "https://dbbs.ncku.edu.tw/p/404-1153-130927.php?Lang=zh-tw", "許翱麟": "https://biochem.nycu.edu.tw/english/?p=547", "王育民": "https://dbbs.ncku.edu.tw/p/404-1153-150515.php?Lang=zh-tw", "郭余民": "https://researchoutput.ncku.edu.tw/en/persons/yu-min-kuo/", "陳志成": "https://www.ibms.sinica.edu.tw/chih-cheng-chen/", "林國儀": "https://grcintern.genomics.sinica.edu.tw/參與師資/林國儀博士", "王憶卿": "https://researchoutput.ncku.edu.tw/en/persons/yi-ching-wang/", "黃澤宏": "https://www.cgmh.org.tw/tw/Services/DoctorInfo/5395", "潘敏雄": "https://www.fst.ntu.edu.tw/zh_tw/Facultymembers/Full_time/Min-Hsiung-Pan-79915466", "藍先元": "https://webap.cmu.edu.tw/TchEportfolio/index/lanehy", "賴嘉鎮": "https://researchoutput.ncku.edu.tw/en/persons/edward-lai/", "陳佳慧": "https://scholars.lib.ntu.edu.tw/entities/person/28d38d1d-900c-4209-a042-0458bacd0aa0", "賴瑞陽": "https://pure.lib.cgu.edu.tw/en/persons/jui-yang-lai/", "鄭景暉": "https://scholars.lib.ntu.edu.tw/entities/person/49e80946-2871-4305-a192-f4f440470d38", "鄭修琦": "https://researchoutput.ncku.edu.tw/en/persons/hsiu-chi-cheng/", "葉勇信": "https://pure.lib.cgu.edu.tw/en/persons/yung-hsin-yeh/", "林建中": "https://researchoutput.ncku.edu.tw/en/persons/chien-chung-lin/", "陳世彬": "https://icm.nycu.edu.tw/陳世彬/", "陳慧玲": "https://scholars.lib.ntu.edu.tw/entities/person/fbd89add-e257-4399-bbd1-97f7397a0163", "魏凌鴻": "https://scholars.lib.ntu.edu.tw/entities/person/0cb0df50-3fb5-42c0-9ed4-0e5700589896", "謝育嘉": "https://www.cgmh.org.tw/tw/Services/DoctorInfo/0923", "郭頌鑫": "https://scholars.lib.ntu.edu.tw/entities/person/581e2ad0-14e2-43ca-ad32-0cb9e9bd92ba", "王景淵": "https://scholars.lib.ntu.edu.tw/entities/person/9ec8f442-2494-44c5-b5bf-4b9481317ea9", "吳家兆": "https://wwwv.tsgh.ndmctsgh.edu.tw/DocDet/191/10052/24985/466", "曾令民": "https://www.vghtpe.gov.tw/doc/files/cmd/Teacher.action?tid=519", "朱家瑜": "https://scholars.lib.ntu.edu.tw/entities/person/42e2fbe6-93cd-409f-9480-56a984a08015", "楊台鴻": "https://scholars.lib.ntu.edu.tw/cris/rp/rp06123?locale=en"};
+const plink=x=>x.replace(/[一-鿿]{2,4}(?=[*#]?（)/g,m=>PLINK[m]?`<a href="${PLINK[m]}" target="_blank" rel="noopener" title="學術頁面">${m}</a>`:m);
+const tag=x=>plink(x).replace(/([^、（]+)\*（/g,'$1<span class="pill hi">新任</span>（').replace(/([^、（]+)#（/g,'$1<span class="pill">升任</span>（');
 $('#t2 tbody').innerHTML=DATA.map(d=>`<tr><td><span class="grp">${d.group}</span></td><td>${d.name}</td><td>${tag(d.conv)}</td><td>${tag(d.coconv)}</td></tr>`).join('');
 
 // dry-lab proxy (old section, only if present)
@@ -899,7 +901,7 @@ const PROGS=[
  ['大批（一般專題）','具主持人資格者；新進人員另組審查','依需求編列','1–3年（多年期需排前20%）','生科處各學門一般 37–41%、新進 48–55%（114）','每年12月中前後（依公告）','主力管道；第2件需排前12%'],
  ['優秀年輕學者','45歲以下（生育每胎延2年），具主持人資格','每年≤500萬；主持人費2.5萬/月','至多4年','生科處 2628-B 每年新核定約 57–65 件，約七成每年 200 萬以下','116/1/7（公告 115/11/3）','未達標可轉為一般專題申請案'],
  ['青穗學者','45歲以下（生育每胎延2年）；已具主持人資格，或有博士學位但尚無資格（須於核定通知後約2年內受聘取得資格才核定）','每年≤800萬；主持人費3萬/月','每期≤4年、以二期為原則，最長8年','全會每年新案約50件','116/1/7（公告 115/11/3）','申請時已具主持人資格、當年未申請專題且8/1後未執行專題者，可於未通過通知後一個月內改以隨到隨審投專題'],
- ['鼓勵女性專案','女性；113/8/1–116/7/31未執行國科會專題；曾執行本專案者不得再申請','依專題作業要點','1–3年','審查比照新進人員；全會核定逐年減少（113年83件）；通過率未公開','116/1/7','個別型；無申覆；隨到隨審資格者不可申請'],
+ ['鼓勵女性專案','女性；113/8/1–116/7/31未執行國科會專題；曾執行本專案者不得再申請','依專題作業要點','1–3年','審查比照新進人員；全會 113 年申請 393、通過 144（約 37%），114 年核定 149 件','116/1/7','個別型；無申覆；隨到隨審資格者不可申請'],
 ];
 // 純 dry lab 占核定案：[104–112, 110–112]
 const DRYSUB={'中醫藥學':[1.4,1.6],'藥學':[7.5,9.2],'食品科學':[0.0,0.0],'營養保健':[2.3,0.7],'腎臟':[1.5,1.6],'泌尿':[0.4,0.5],'新陳代謝及內分泌':[2.6,2.4]};
@@ -1294,9 +1296,9 @@ function wizRender(){
       neu:['新進人員計畫','通過率最高（'+(i.newrate!=null?'本學門新進 '+nr+'，一般 '+gr:'各學門新進約 48–55%、一般約 37–41%；本學門未公開')+'）。','新進人員另組審查。資格：取得博士或首次專任教研職 5 年內、未曾主持國科會專題。依各校校內截止日送件。'],
       gen:second?['一般專題（第二件）','第二件需排學門前 12%，比第一件難很多。','第二件指 116/8/1 起手上仍有執行中的國科會專題，或同年度申請兩件時排序第 2 的那件；第一件約需前 40%（本學門一般通過率 '+gr+'）。']
                  :['一般專題（大批）','本學門一般計畫通過率 '+gr+'。','多年期需排前 20%；依各校校內截止日送件。'],
-      yo:['優秀年輕學者',second?'有執行中計畫也能申請；但未通過轉一般專題時仍算第二件，需排前 12%。':'名號與經費較多，但每人只能投一件；沒過是轉成一般專題審查，不是多一次機會。','每年 ≤500 萬、至多 4 年，但生科處實際多為每年 100–200 萬（2628-B 每年經費中位數約 165–200 萬；一般專題臨床組約 130 萬、基礎組約 150 萬）。轉成一般專題後經費與年期依一般規定（多年期需前 20%），以 500 萬規模寫的計畫書可能被大砍。'+(second?'':'同時再投一件一般專題，排序第 2 的那件需前 12%，所以實務上是二選一。')+'116/1/7 截止。'],
+      yo:['優秀年輕學者',second?'有執行中計畫也能申請；但未通過轉一般專題時仍算第二件，需排前 12%。':'通過率約 18%（全會），約一般專題的一半；每人只能投一件，沒過轉成一般專題審查，不是多一次機會。','每年 ≤500 萬、至多 4 年，但生科處實際多為每年 100–200 萬（2628-B 每年經費中位數約 165–200 萬；一般專題臨床組約 130 萬、基礎組約 150 萬）。轉成一般專題後經費與年期依一般規定（多年期需前 20%），以 500 萬規模寫的計畫書可能被大砍。'+(second?'':'同時再投一件一般專題，排序第 2 的那件需前 12%，所以實務上是二選一。')+'116/1/7 截止。'],
       qs:['青穗學者','名額很少（全會每年約 50 件），適合規模大的長期題目。','每年 ≤800 萬、最長 8 年；生科處每年約 5 件達 500 萬以上。只有當年未投專題、8/1 後未執行專題者，未通過才能在一個月內改投隨到隨審。116/1/7 截止。'],
-      wo:['鼓勵女性專案','審查比照新進，比一般專題有利；但只能拿一次。','名額少（全會 113 年核定 83 件）、無申覆、通過率未公開。資格：女性、113/8/1–116/7/31 未執行國科會專題、未曾執行本專案。116/1/7 前由學校送出。'],
+      wo:['鼓勵女性專案','審查比照新進，但實際通過率約 37%，和一般專題相近；只能拿一次。','全會 113 年申請 393 件、通過 144 件（約 37%，與一般專題相近）、無申覆。資格：女性、113/8/1–116/7/31 未執行國科會專題、未曾執行本專案。116/1/7 前由學校送出。'],
     };
     if(isNew){
       best.push(R.neu);
