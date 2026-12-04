@@ -1021,6 +1021,8 @@ function xmInfo(xm){ const d=dryOf(xm), r=rowOf(xm); return {d:d?d.v:null, dp:(A
 function suggestXm(text){ const out=new Map(); if(!text) return out;
   AREAS.forEach(([lab,xm,rx])=>{ const w=text.match(new RegExp(rx.source,'g')); if(w) out.set(xm,[...(out.get(xm)||[]),...w]); });
   return out; }
+function sgText(sg, kw){ if(sg.size) return '建議：'+[...sg.entries()].map(([x,w])=>`<b>${x}</b>（${[...new Set(w)].slice(0,3).join('、')}）`).join('、')+'（已在下方標出）';
+  return kw&&kw.trim()?'沒有對應的關鍵字，請試試其他說法（例如疾病名稱、族群或方法）。':''; }
 function wzStepHead(n,title,done,summary){
   return `<div class="wz-head"><span class="wz-n ${done?'ok':''}">${done?'✓':n}</span><b>${title}</b>${done?`<span class="wz-sum">${summary}</span><button type="button" class="wz-back" data-back="${n}">改選</button>`:''}</div>`; }
 function wizRender(){
@@ -1031,7 +1033,7 @@ function wizRender(){
     const sg=suggestXm(WZ.kw);
     h.push(`<div class="wz-step on">${wzStepHead(1,'你的研究屬於哪個學門？',false)}
       <label class="wz-kw">不確定？輸入研究主題關鍵字，會標出建議的學門 <input id="wzKw" type="text" value="${esc(WZ.kw)}" placeholder="例如：失智 照護 機器學習、心衰竭 健保資料庫"></label>
-      ${sg.size?`<p class="note">建議：${[...sg.entries()].map(([x,w])=>`<b>${x}</b>（${[...new Set(w)].slice(0,3).join('、')}）`).join('、')}</p>`:''}
+      <p class="note" id="wzSg">${sgText(sg, WZ.kw)}</p>
       ${GRPS.map(([g,gn])=>`<div class="wz-grp"><span class="wz-gn">${gn}</span><div class="wz-chips">${XMS.filter(x=>rowOf(x).group===g).map(x=>{const i=xmInfo(x);return `<button type="button" class="wz-chip ${sg.has(x)?'sugg':''}" data-xm="${x}"><span>${x}</span><small>純 dry lab ${pctTxt(i.d)}</small></button>`}).join('')}</div></div>`).join('')}
       <p class="note">每個學門下方是 110–114 年核定案中純 dry lab 的比例。</p></div>`);
   } else {
@@ -1142,7 +1144,12 @@ function wizRender(){
   el.innerHTML=h.join('');
   // events
   const kw=document.getElementById('wzKw');
-  if(kw){ kw.oninput=()=>{ WZ.kw=kw.value; const pos=kw.selectionStart; clearTimeout(wizRender.t); wizRender.t=setTimeout(()=>{ wizRender(); const k2=document.getElementById('wzKw'); if(k2){k2.focus(); k2.setSelectionRange(pos,pos);} },250); }; }
+  if(kw){ // update the suggestion in place (no re-render), so Chinese input methods are not interrupted while composing
+    const upd=()=>{ WZ.kw=kw.value; const sg=suggestXm(WZ.kw);
+      const n=document.getElementById('wzSg'); if(n) n.innerHTML=sgText(sg, WZ.kw);
+      el.querySelectorAll('.wz-chip[data-xm]').forEach(b=>b.classList.toggle('sugg', sg.has(b.dataset.xm))); };
+    kw.addEventListener('input', e=>{ if(!e.isComposing) upd(); });
+    kw.addEventListener('compositionend', upd); }
   el.querySelectorAll('[data-xm]').forEach(b=>b.onclick=()=>{ WZ.xm=b.dataset.xm; WZ.sub=null; WZ.done=false; wizRender(); });
   el.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{ WZ.sub=b.dataset.sub; WZ.done=false; wizRender(); });
   el.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{ const k=b.dataset.id; WZ.ids.has(k)?WZ.ids.delete(k):WZ.ids.add(k); wizRender(); });
