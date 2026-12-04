@@ -588,7 +588,7 @@ pre.code{background:var(--band);padding:10px 12px;border-radius:8px;overflow-x:a
 </head>
 <body>
 <div class="wrap" id="top">
-  <nav class="toc" aria-label="章節"><a class="brand" href="#top">生科處 Dry Lab 學門主題與樣態分析</a><a href="#algo">一．決策流程</a><a href="#dry">二．學門與學科的 dry lab</a><a href="#conv">三．召集人與規劃主題</a><a href="#rules">四．116 審查規則</a><a href="#method">五．分類規則</a><a href="#src">附．資料來源</a></nav>
+  <nav class="toc" aria-label="章節"><a class="brand" href="#top">生科處 Dry Lab 學門主題與樣態分析</a><a href="#conv">一．召集人與規劃主題</a><a href="#method">二．分類規則</a><a href="#dry">三．學門與學科的 dry lab</a><a href="#rules">四．116 審查規則</a><a href="#algo">五．投件決策流程</a><a href="#src">附．資料來源</a></nav>
   <header class="lede">
    <div class="lede-l">
     <div class="eyebrow">國科會生命科學研究發展處 · NSTC Life Sciences</div>
@@ -610,7 +610,7 @@ pre.code{background:var(--band);padding:10px 12px;border-radius:8px;overflow-x:a
     <dl class="terms">
       <div><dt>學門</dt><dd>國科會生科處的審查單位，共 18 個（另有新興／其他領域），各有召集人與複審委員，例如「公共衛生及社會醫學」「工程醫學」。申請時先選學門。</dd></div>
       <div><dt>學科</dt><dd>學門底下的細分領域，例如公衛學門下有「公衛及環境醫學」「精神醫學、老人醫學及家庭醫學」「護理」「食品安全」。審查須知的通過率與多年期、第二件排序比例，都以學門申請總數計算。</dd></div>
-      <div><dt>純 dry lab 計畫</dt><dd>只用計算、數據、問卷或文獻，不含 wet lab 實驗；<b>混合型</b>則是 dry lab 方法加上 wet lab 實驗驗證。dry lab 依方法分六類（第五節）。</dd></div>
+      <div><dt>純 dry lab 計畫</dt><dd>只用計算、數據、問卷或文獻，不含 wet lab 實驗；<b>混合型</b>則是 dry lab 方法加上 wet lab 實驗驗證。dry lab 依方法分六類（第二節）。</dd></div>
     </dl>
     <ol>
       <li><b>整體：</b>110–114 年生科處每 100 件核定計畫，約 7 件是純 dry lab（6.7%）。這些計畫多半落在臨床醫學組（9.9%），其他審查組只有 2.0%。而且比例逐年上升：105–109 年約 4%，110–114 年已來到 6–8%。</li>
@@ -621,40 +621,43 @@ pre.code{background:var(--band);padding:10px 12px;border-radius:8px;overflow-x:a
     </ol>
   </div>
 
-  <section id="algo">
-    <h2><span class="q">一 · 決策流程</span>投件決策流程</h2>
-    <p class="sub">先選學門和學科，再回答幾個關於你的問題：是不是第一次主持、年齡、這是不是第二件計畫。系統會對照國科會規則和過去的核定資料，排出最適合你的投件管道。選錯了，隨時按「改選」回上一步。</p>
-    <div id="wiz" aria-live="polite"></div>
-    <div id="algoLegacy" hidden>
-    <div class="card ain" id="algoIn">
-      <div class="ain-row"><span class="ain-k">主題</span>
-        <input id="aTopic" type="text" placeholder="關鍵字，例如：失智 照護 機器學習" aria-label="研究主題關鍵字">
-        <button type="button" class="btn ghost" id="aDemo">範例</button><button type="button" class="btn ghost" id="aClear">清除</button></div>
-      <div class="ain-row"><span class="ain-k">學門</span><div class="legend" id="aAreas"></div></div>
-      <div class="ain-row" id="aSubRow"><span class="ain-k">學科</span><div class="legend" id="aSubs"></div></div>
-      <div class="ain-row"><span class="ain-k">身分</span><div class="legend" id="aIds">
-        <button type="button" aria-pressed="false" id="aNew" title="博士或首次任教 5 年內、未主持過國科會計畫">新進人員</button>
-        <button type="button" aria-pressed="false" id="aWomen" title="113/8–116/7 未執行國科會專題">女性（暫無專題）</button>
-        <button type="button" aria-pressed="false" id="aYoung" title="45 歲以下、近五年表現強">45 歲以下</button>
-      </div></div>
-      <details class="ain-more"><summary>dry lab 類型（選填）</summary><div class="legend" id="aTypes"></div></details>
+  <section id="conv">
+    <h2><span class="q">一 · 召集人與規劃主題</span>各學門的召集人與規劃主題</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>人員組成（召集人19＋共同召集人11＝30人）</h3>
+        <div class="stat">
+          <div><b>12</b><span>116/1 新任</span></div>
+          <div><b>5</b><span>共同召集人升任</span></div>
+          <div><b>9 / 18</b><span>學門換召集人</span></div>
+          <div><b>11</b><span>學門無共同召集人</span></div>
+        </div>
+        <p class="note">換召集人的學門：生農環境、農產資源、藥學中醫、公衛社醫、心臟、胸腔、婦幼、血液腫瘤、感官。新召集人第一年，審查重點可能調整，值得留意學門說明會。</p>
+      </div>
+      <div class="card">
+        <h3>服務機構分布（30人）</h3>
+        <div id="inst" style="display:grid;gap:6px"></div>
+        <p class="note">台大與成大合計16人，超過一半。基礎醫學組的召集人有3位來自中研院。</p>
+      </div>
     </div>
-    <div class="flowwrap" id="algoOut" aria-live="polite"></div>
-    </div>
+    <div class="tbl"><table id="t2"><thead><tr><th>組</th><th>學門</th><th>召集人</th><th>共同召集人</th></tr></thead><tbody></tbody></table></div>
+    <p class="note"><span class="pill hi">新任</span>＝116 年 1 月新聘；<span class="pill">升任</span>＝原本是共同召集人，116 年升為召集人；沒有標籤＝續任。</p>
   </section>
-  <section id="rates">
-    <h2>一般與新進通過率對照（全部計畫）</h2>
-    <p class="sub">每一列是一個學門。空心點是一般計畫的通過率，實心點是新進人員的通過率，中間的數字是新進多出幾個百分點。兩種通過率都算學門全部計畫，不分 dry 或 wet，資料來自 114 年各學門規劃報告。新進普遍高出 8–17 個百分點，但這個資格只能用一次。右邊表格可以展開到學科；滑鼠移到任一邊，另一邊的同一學門也會一起亮起來。</p>
-    <div class="rates2">
-    <div class="card dumb-card"><div id="dot" role="img" aria-label="各學門一般與新進通過率及純 dry lab 比例"></div></div>
-    <div class="card"><h3>各學門通過率：點 ▸ 看學科</h3>
-      <div class="tblwrap"><table id="subrt"><thead><tr><th>學門</th><th>一般通過率</th><th>新進通過率</th><th>多出</th><th title="110–114 年核定的計畫中，純 dry lab 占的比例">核定中<br>純 dry</th></tr></thead><tbody></tbody></table></div>
-      <p class="note">通過率取自 114 年各學門規劃報告；「核定中純 dry」用官方核定清冊 110–114 年計算。</p></div>
-    </div>
+  <section id="topics">
+    <h3 style="margin-top:12px">各學門規劃報告的主題重點</h3>
+    <p class="sub">顏色越深，代表這個學門在 114 年規劃報告裡越常談到該主題（以每萬字出現次數計）。拿自己的題目對照，就能看出哪個學門的發展方向和你最接近。</p>
+    <div class="tbl"><table class="heat" id="t3"></table></div>
+  </section>
+
+  <section id="method">
+    <h2><span class="q">二 · 分類規則</span>怎麼判斷一件計畫是不是 dry lab</h2>
+    <p class="sub">我們逐件讀計畫名稱、關鍵字和摘要。用到下表六類方法任一種，而且沒有做 wet lab 實驗，就算純 dry lab。</p>
+    <div class="tbl"><table id="ruletbl"></table></div>
+    <p class="note">「純 dry lab」只用計算、數據、問卷或文獻；「混合」是計算之外還做 wet lab 實驗驗證；介入試驗兩者都不算。每一件計畫的分類結果都能下載，歡迎檢查或拿去用：<a href="nstc_bio_drylab_projects.csv" download>官方核定清冊每件計畫的 dry lab 分類（18 學門 104–114 年，CSV，41,011 筆）</a>、<a href="nstc_bio_disciplines_114.csv" download>各學門 114 年案件數與通過率（CSV）</a>、<a href="nstc_bio_grb_projects.csv" download>生科處 110–115 年 GRB 計畫分類（CSV，15,870 筆）</a>，用 Excel 開啟即可。</p>
   </section>
 
 <div id="dry"></div>  <section id="units">
-    <h2><span class="q">二 · 學門與學科的 dry lab</span>哪些學門和學科，最常通過 dry lab 計畫</h2>
+    <h2><span class="q">三 · 學門與學科的 dry lab</span>哪些學門和學科，最常通過 dry lab 計畫</h2>
     <p class="sub">每一列是一個學門，點名稱就能展開底下的學科，按「看圖」看細節。淡綠底的欄位是 dry lab 的數字，統計 110–114 年；「趨勢」欄拿來和 105–109 年比。小字是件數（分子／分母），橘色字是推估值。通過率則算學門全部計畫，不分 dry 或 wet。</p>
     
   <div class="grid2 gy2">
@@ -731,6 +734,16 @@ pre.code{background:var(--band);padding:10px 12px;border-radius:8px;overflow-x:a
     <div class="tbl"><table id="utbl"></table></div>
     <p class="note">比例是 dry lab 占「核定案」的比例；dry lab 通過率為推估。</p>
   </section>
+  <section id="rates">
+    <h2>一般與新進通過率對照（全部計畫）</h2>
+    <p class="sub">每一列是一個學門。空心點是一般計畫的通過率，實心點是新進人員的通過率，中間的數字是新進多出幾個百分點。兩種通過率都算學門全部計畫，不分 dry 或 wet，資料來自 114 年各學門規劃報告。新進普遍高出 8–17 個百分點，但這個資格只能用一次。右邊表格可以展開到學科；滑鼠移到任一邊，另一邊的同一學門也會一起亮起來。</p>
+    <div class="rates2">
+    <div class="card dumb-card"><div id="dot" role="img" aria-label="各學門一般與新進通過率及純 dry lab 比例"></div></div>
+    <div class="card"><h3>各學門通過率：點 ▸ 看學科</h3>
+      <div class="tblwrap"><table id="subrt"><thead><tr><th>學門</th><th>一般通過率</th><th>新進通過率</th><th>多出</th><th title="110–114 年核定的計畫中，純 dry lab 占的比例">核定中<br>純 dry</th></tr></thead><tbody></tbody></table></div>
+      <p class="note">通過率取自 114 年各學門規劃報告；「核定中純 dry」用官方核定清冊 110–114 年計算。</p></div>
+    </div>
+  </section>
   <section id="dry-detail">
     <h2>細看學科：六類 dry lab、逐年組成與計畫查詢</h2>
     <p class="sub">選一個學門，或在上方表格按「看圖」，就能看到各學科六類 dry lab 的比例、每年的組成，以及可以查詢的核定計畫。預設看 110–114 年。</p>
@@ -763,6 +776,41 @@ pre.code{background:var(--band);padding:10px 12px;border-radius:8px;overflow-x:a
 
     <div class="tbl"><table id="tbl"></table></div>
   </section>
+
+  <section id="rules">
+    <h2><span class="q">四 · 116 審查規則</span>116 年度審查規則：五個重點</h2>
+    <div class="card">
+      <ul class="rules">
+        <li><b>分數決定排名：</b>分數對應排名：極優（88–94 分）是前 12%，優（85–87 分）是前 12–20%，良（80–84 分）是前 20–40%，79 分以下為「可」。</li>
+        <li><b>排名決定結果：</b>各學門大約四成會過。想拿多年期，要排進前 20%；同一年送第二件計畫，第二件得排進前 12% 才會過。</li>
+        <li><b>篇幅有上限：</b>計畫內容含參考文獻最多 25 頁，超過的頁數不會被審。</li>
+        <li><b>誰來審：</b>每件原則上由 2 位委員初審；單一年度申請 500 萬元以上的，至少送 4 位書面審查。</li>
+        <li><b>禁用 AI 代審：</b>審查委員不能把計畫書丟給生成式 AI 代為審查。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="algo">
+    <h2><span class="q">五 · 投件決策流程</span>投件決策流程</h2>
+    <p class="sub">先選學門和學科，再回答幾個關於你的問題：是不是第一次主持、年齡、這是不是第二件計畫。系統會對照國科會規則和過去的核定資料，排出最適合你的投件管道。選錯了，隨時按「改選」回上一步。</p>
+    <div id="wiz" aria-live="polite"></div>
+    <div id="algoLegacy" hidden>
+    <div class="card ain" id="algoIn">
+      <div class="ain-row"><span class="ain-k">主題</span>
+        <input id="aTopic" type="text" placeholder="關鍵字，例如：失智 照護 機器學習" aria-label="研究主題關鍵字">
+        <button type="button" class="btn ghost" id="aDemo">範例</button><button type="button" class="btn ghost" id="aClear">清除</button></div>
+      <div class="ain-row"><span class="ain-k">學門</span><div class="legend" id="aAreas"></div></div>
+      <div class="ain-row" id="aSubRow"><span class="ain-k">學科</span><div class="legend" id="aSubs"></div></div>
+      <div class="ain-row"><span class="ain-k">身分</span><div class="legend" id="aIds">
+        <button type="button" aria-pressed="false" id="aNew" title="博士或首次任教 5 年內、未主持過國科會計畫">新進人員</button>
+        <button type="button" aria-pressed="false" id="aWomen" title="113/8–116/7 未執行國科會專題">女性（暫無專題）</button>
+        <button type="button" aria-pressed="false" id="aYoung" title="45 歲以下、近五年表現強">45 歲以下</button>
+      </div></div>
+      <details class="ain-more"><summary>dry lab 類型（選填）</summary><div class="legend" id="aTypes"></div></details>
+    </div>
+    <div class="flowwrap" id="algoOut" aria-live="polite"></div>
+    </div>
+  </section>
   <section id="programs">
     <h2>四種計畫怎麼選：大批、優秀年輕學者、青穗，還是鼓勵女性？</h2>
     <div class="tbl"><table id="progtbl"></table></div>
@@ -786,54 +834,6 @@ pre.code{background:var(--band);padding:10px 12px;border-radius:8px;overflow-x:a
         <p class="note">生科處這三類計畫共用編號 2628-B，公開資料分不出是哪一類。下表改用每年核定經費分成三級，大致推估類別。</p>
         <div class="tbl"><table><thead><tr><th>年度</th><th>新核定</th><th>200 萬以下<br><span class="note">推估：優秀年輕學者</span></th><th>200–499 萬<br><span class="note">推估：新秀學者為主</span></th><th>500 萬以上<br><span class="note">推估：國際年輕傑出／青穗</span></th><th>經費中位數</th><th>其中純 dry lab</th><th>當年執行中（含延續）</th></tr></thead><tbody><tr><td>111</td><td class="num"><b>65</b></td><td class="num">46（71%）</td><td class="num">12</td><td class="num">7</td><td class="num">167 萬</td><td class="num">7</td><td class="num">186</td></tr><tr><td>112</td><td class="num"><b>57</b></td><td class="num">40（70%）</td><td class="num">14</td><td class="num">3</td><td class="num">165 萬</td><td class="num">5</td><td class="num">132</td></tr><tr><td>113</td><td class="num"><b>60</b></td><td class="num">42（70%）</td><td class="num">14</td><td class="num">4</td><td class="num">180 萬</td><td class="num">4</td><td class="num">90</td></tr><tr><td>114</td><td class="num"><b>59</b></td><td class="num">39（66%）</td><td class="num">15</td><td class="num">5</td><td class="num">180 萬</td><td class="num">3</td><td class="num">93</td></tr><tr><td>115</td><td class="num"><b>64</b></td><td class="num">33（52%）</td><td class="num">26</td><td class="num">5</td><td class="num">198 萬</td><td class="num">2</td><td class="num">101</td></tr></tbody></table></div>
         <p class="note">生科處每年新核定約 57–65 件，多數金額不高：111–114 年約七成每年不到 200 萬，115 年降到約五成；每年 500 萬以上的只有 3–7 件。</p></div>
-  </section>
-
-  <section id="conv">
-    <h2><span class="q">三 · 召集人與規劃主題</span>各學門的召集人與規劃主題</h2>
-    <div class="grid2">
-      <div class="card">
-        <h3>人員組成（召集人19＋共同召集人11＝30人）</h3>
-        <div class="stat">
-          <div><b>12</b><span>116/1 新任</span></div>
-          <div><b>5</b><span>共同召集人升任</span></div>
-          <div><b>9 / 18</b><span>學門換召集人</span></div>
-          <div><b>11</b><span>學門無共同召集人</span></div>
-        </div>
-        <p class="note">換召集人的學門：生農環境、農產資源、藥學中醫、公衛社醫、心臟、胸腔、婦幼、血液腫瘤、感官。新召集人第一年，審查重點可能調整，值得留意學門說明會。</p>
-      </div>
-      <div class="card">
-        <h3>服務機構分布（30人）</h3>
-        <div id="inst" style="display:grid;gap:6px"></div>
-        <p class="note">台大與成大合計16人，超過一半。基礎醫學組的召集人有3位來自中研院。</p>
-      </div>
-    </div>
-    <div class="tbl"><table id="t2"><thead><tr><th>組</th><th>學門</th><th>召集人</th><th>共同召集人</th></tr></thead><tbody></tbody></table></div>
-    <p class="note"><span class="pill hi">新任</span>＝116 年 1 月新聘；<span class="pill">升任</span>＝原本是共同召集人，116 年升為召集人；沒有標籤＝續任。</p>
-  </section>
-  <section id="topics">
-    <h3 style="margin-top:12px">各學門規劃報告的主題重點</h3>
-    <p class="sub">顏色越深，代表這個學門在 114 年規劃報告裡越常談到該主題（以每萬字出現次數計）。拿自己的題目對照，就能看出哪個學門的發展方向和你最接近。</p>
-    <div class="tbl"><table class="heat" id="t3"></table></div>
-  </section>
-
-  <section id="rules">
-    <h2><span class="q">四 · 116 審查規則</span>116 年度審查規則：五個重點</h2>
-    <div class="card">
-      <ul class="rules">
-        <li><b>分數決定排名：</b>分數對應排名：極優（88–94 分）是前 12%，優（85–87 分）是前 12–20%，良（80–84 分）是前 20–40%，79 分以下為「可」。</li>
-        <li><b>排名決定結果：</b>各學門大約四成會過。想拿多年期，要排進前 20%；同一年送第二件計畫，第二件得排進前 12% 才會過。</li>
-        <li><b>篇幅有上限：</b>計畫內容含參考文獻最多 25 頁，超過的頁數不會被審。</li>
-        <li><b>誰來審：</b>每件原則上由 2 位委員初審；單一年度申請 500 萬元以上的，至少送 4 位書面審查。</li>
-        <li><b>禁用 AI 代審：</b>審查委員不能把計畫書丟給生成式 AI 代為審查。</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="method">
-    <h2><span class="q">五 · 分類規則</span>怎麼判斷一件計畫是不是 dry lab</h2>
-    <p class="sub">我們逐件讀計畫名稱、關鍵字和摘要。用到下表六類方法任一種，而且沒有做 wet lab 實驗，就算純 dry lab。</p>
-    <div class="tbl"><table id="ruletbl"></table></div>
-    <p class="note">「純 dry lab」只用計算、數據、問卷或文獻；「混合」是計算之外還做 wet lab 實驗驗證；介入試驗兩者都不算。每一件計畫的分類結果都能下載，歡迎檢查或拿去用：<a href="nstc_bio_drylab_projects.csv" download>官方核定清冊每件計畫的 dry lab 分類（18 學門 104–114 年，CSV，41,011 筆）</a>、<a href="nstc_bio_disciplines_114.csv" download>各學門 114 年案件數與通過率（CSV）</a>、<a href="nstc_bio_grb_projects.csv" download>生科處 110–115 年 GRB 計畫分類（CSV，15,870 筆）</a>，用 Excel 開啟即可。</p>
   </section>
 
   <section id="src">
@@ -1276,7 +1276,7 @@ function runAlgo(){
   const n2 = `<div class="fnode" id="aS2"><div class="fk">決定二・學科</div><ul class="fsubs">${sl.map((x,i)=>`<li class="${x.pick||x.hit?'best hit':(i===0&&x.dd!=null&&!sl.some(z=>z.hit||z.pick)?'best':'')}"><span>${x.sn}${x.pick?' <span class="tag-hit">你選的</span>':x.hit?' <span class="tag-hit">符合主題</span>':''}</span><span class="fsm">${x.dd!=null?'dry '+x.dd.toFixed(1)+'%'+'':x.g!=null?'通過 '+x.g.toFixed(1)+'%':''}</span></li>`).join('')}</ul>
     ${sl.length&&sl.every(x=>x.dd==null)?'<div class="fsm">此學門無學科層級 dry lab 資料</div>':''}</div>`;
   const n3 = `<div class="fnode" id="aS3"><div class="fk">決定三・管道</div>${routes.map((x,i)=>`<div class="${i?'fv2':'fv'}">${x.n}</div><div class="fsm">${x.s}</div>`).join('')}</div>`;
-  const simHtml = sim.length ? '<ol class="list">'+sim.map(({p})=>{const ys=[...p.years].sort();return `<li>${esc(p.t)} <span class="note">（${esc(p.sub)}，${ys[0]}${ys.length>1?'–'+ys.at(-1):''}）</span></li>`}).join('')+'</ol>' : '<p class="note">未找到相似計畫；可改用較短的詞，或至第二節「相似計畫查詢」。</p>';
+  const simHtml = sim.length ? '<ol class="list">'+sim.map(({p})=>{const ys=[...p.years].sort();return `<li>${esc(p.t)} <span class="note">（${esc(p.sub)}，${ys[0]}${ys.length>1?'–'+ys.at(-1):''}）</span></li>`}).join('')+'</ol>' : '<p class="note">未找到相似計畫；可改用較短的詞，或至第三節「相似計畫查詢」。</p>';
   const why = `<details class="fwhy"><summary>依據、dry lab 類型提醒與相似核定計畫</summary>
     <p class="note"><b>學門依據：</b>${[...first.why].slice(0,4).join('、')}${d?'｜'+d.src:''}${r.new_rate!=null?`｜學門整體新進通過率 ${r.new_rate.toFixed(1)}%（不分 dry／wet）`:''}${r.est_new?`｜每年新核定約 ${r.est_new} 件（推估）`:''}</p>
     <p class="note"><b>dry lab 類型：</b>${typeMsg}</p>
