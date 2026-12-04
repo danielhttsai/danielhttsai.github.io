@@ -605,6 +605,8 @@ pre.code{background:var(--band);padding:10px 12px;border-radius:8px;overflow-x:a
 #dot{min-width:0;width:100%}
 @media(max-width:1000px){.rates2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1000px){.rates2 .dumb-card{overflow-x:auto}}
+/* phones: keep the language switch visible at the right end of the scrolling nav */
+nav.toc .lang{position:sticky;right:0;background:var(--panel);padding-left:12px;box-shadow:-10px 0 10px -8px rgba(0,0,0,.25)}
 </style>
 
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -750,9 +752,9 @@ pre.code{background:var(--band);padding:10px 12px;border-radius:8px;overflow-x:a
       <h3>操作型定義與假說</h3>
       <ol class="dp-steps">
         <li><b>純 dry lab：</b>標題（有 GRB 摘要時含摘要與關鍵字）命中六類之一（生物資訊／多體學再分析、AI／機器學習、次級資料庫研究、流病／生統／模型模擬、計算化學／in silico 藥物、問卷／質性／健康政策），且沒有 wet lab 字眼（細胞、動物、體外、蛋白、機轉、萃取物、合成、臨床試驗等）。</li>
-        <li><b>混合：</b>六類字眼與 wet lab 字眼同時出現，多為「計算＋實驗驗證」。</li>
+        <li><b>混合：</b>計畫在標題或關鍵字點出六類方法，同時也做 wet lab 實驗，多半是「計算＋實驗驗證」。實驗研究只在摘要零星提到分析字眼，不算混合。</li>
         <li><b>不算 dry lab：</b>介入試驗（隨機分派、準實驗、方案／課程成效）、量測生理指標的研究、材料或器材測試；看標題判定。資料庫、健保、真實世界、世代研究、目標試驗模擬等標題，摘要裡零星的 wet lab 字眼不算，只有標題或明確實驗字眼（動物、細胞實驗、藥理學驗證、定序技術等）才算 wet lab。</li>
-        <li><b>資料：</b>學門與學科取自官方核定清冊（18 學門，104–114 年）；清冊只有標題，能在 GRB 對到同一計畫者改用標題＋摘要分類。主要期間 110–114 年；趨勢比較 105–109 與 110–114 年；115 年清冊未公布，以 GRB 補到審查組層級。比例以「計畫×年度」計算。</li>
+        <li><b>資料：</b>學門與學科取自官方核定清冊（18 學門，104–114 年）；清冊只有標題，能在 GRB 對到同一計畫者改用標題＋摘要分類。主要期間 110–114 年；趨勢比較 105–109 與 110–114 年；115 年清冊未公布，以 GRB 補到審查組層級。比例以「計畫×年度」計算；同一計畫各年度採同一分類（取較保守的那一個）。</li>
         <li><b>新核定：</b>執行起始月為當年 8 月，且前一年同學門沒有相同標題（排除延續年度）。</li>
         <li><b>標題缺字修復：</b>官方清冊以 Big5 匯出，Big5 沒有的字（酶、肽、苷、萜等）變成「?」，約 3,800 筆。先用 GRB 同一計畫的完整標題補回，比對不到的依前後文補字（保留測試準確率約 98%，沒把握的不補），仍有約 440 筆保留問號。</li>
         <li><b>分類準確度：</b>持續抽查。早期抽 30 件純 dry lab 約 87% 正確；常見誤判為材料／物理性質測試、生理量測與介入試驗，以及摘要零星字眼造成的混合，已逐輪修正規則。各比例宜視為 ±1–2 個百分點。</li>
