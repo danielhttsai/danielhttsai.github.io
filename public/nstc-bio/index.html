@@ -537,6 +537,7 @@ h2{margin-bottom:0}
 .reg-big span{font-size:.85rem;color:var(--muted);line-height:1.45}
 pre.code{background:var(--band);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:.82rem;line-height:1.5}
 #regDlg .dp-body{max-width:none}
+@media(min-width:900px){.reg-big{grid-template-columns:repeat(4,1fr)}}
 </style>
 
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -1268,7 +1269,8 @@ function loadSidx(cb){ if(SIDX) return cb(); if(!SIDX_LOADING) SIDX_LOADING=fetc
 // hidden reference: typing "/op" (outside text boxes) or opening #op shows all operational definitions and assumptions
 (function(){ let buf=''; const open=()=>{ const d=document.getElementById('opDlg'); if(d&&!d.open) d.showModal(); };
   document.addEventListener('keydown',e=>{ const t=e.target; if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable)) return;
-    if(e.key.length!==1) return; buf=(buf+e.key.toLowerCase()).slice(-3); if(buf==='/op'){ e.preventDefault(); buf=''; open(); } });
+    const c=e.key&&e.key.length===1?e.key.toLowerCase():(/^Key[A-Z]$/.test(e.code)?e.code.slice(3).toLowerCase():e.code==='Slash'||e.code==='NumpadDivide'?'/':'');
+    if(!c) return; buf=(buf+c).slice(-3); if(buf==='/op'){ e.preventDefault(); buf=''; open(); } });
   if(location.hash==='#op') setTimeout(open,300); })();
 // hover tooltip for any element with data-tip (numerator ÷ denominator)
 (function(){ const t=document.createElement('div'); t.className='tipbox'; document.body.appendChild(t);
@@ -1371,10 +1373,10 @@ function wizRender(){
     const best=[], also=[], not=[];
     // [name, one-line reason, details]
     const R={
-      neu:['新進人員計畫','通過率最高（'+(i.newrate!=null?'本學門新進 '+nr+'，一般 '+gr:'各學門新進約 48–55%、一般約 37–41%；本學門未公開')+'）。','新進人員另組審查。資格：取得博士或首次專任教研職 5 年內、未曾主持國科會專題。依各校校內截止日送件。'],
+      neu:['新進人員計畫','通過率最高（'+(i.newrate!=null?'本學門新進 '+nr+'，一般 '+gr:'各學門新進約 48–55%、一般約 37–41%；本學門未公開')+'）。','新進人員另組審查。資格：取得博士或首次專任教研職 5 年內、未曾主持國科會專題。生科處首次主持者得獎前 5 年 PubMed 論文中位數 12 篇、第一作者 3 篇，7 成有 3 篇以上自己主導的論文；新進只有一次機會，手上有幾篇代表作再投較穩。依各校校內截止日送件。'],
       gen:second?['一般專題（第二件）','第二件需排學門前 12%，比第一件難很多。','第二件指 116/8/1 起手上仍有執行中的國科會專題，或同年度申請兩件時排序第 2 的那件；第一件約需前 40%（本學門一般通過率 '+gr+'）。']
                  :['一般專題（大批）','本學門一般計畫通過率 '+gr+'。','多年期需排前 20%；依各校校內截止日送件。'],
-      yo:['優秀年輕學者',second?'有執行中計畫也能申請；但未通過轉一般專題時仍算第二件，需排前 12%。':'通過率約 18%（全會），約一般專題的一半；生科處得獎者 9 成之前已主持過專題（距第一件中位數 6 年）。每人只能投一件，沒過轉成一般專題審查，不是多一次機會。','每年 ≤500 萬、至多 4 年，但生科處實際多為每年 100–200 萬（2628-B 每年經費中位數約 165–200 萬；一般專題臨床組約 130 萬、基礎組約 150 萬）。轉成一般專題後經費與年期依一般規定（多年期需前 20%），以 500 萬規模寫的計畫書可能被大砍。'+(second?'':'同時再投一件一般專題，排序第 2 的那件需前 12%，所以實務上是二選一。')+'116/1/7 截止。'],
+      yo:['優秀年輕學者',second?'有執行中計畫也能申請；但未通過轉一般專題時仍算第二件，需排前 12%。':'通過率約 18%（全會），約一般專題的一半；生科處得獎者 9 成之前已主持過專題（距第一件中位數 6 年），得獎前 5 年 PubMed 論文中位數 17 篇、其中第一作者 3 篇、最後作者 2 篇，約 3/4 有 3 篇以上自己主導（第一或最後作者）的論文。每人只能投一件，沒過轉成一般專題審查，不是多一次機會。','每年 ≤500 萬、至多 4 年，但生科處實際多為每年 100–200 萬（2628-B 每年經費中位數約 165–200 萬；一般專題臨床組約 130 萬、基礎組約 150 萬）。轉成一般專題後經費與年期依一般規定（多年期需前 20%），以 500 萬規模寫的計畫書可能被大砍。'+(second?'':'同時再投一件一般專題，排序第 2 的那件需前 12%，所以實務上是二選一。')+'116/1/7 截止。'],
       qs:['青穗學者','名額很少（全會每年約 50 件），適合規模大的長期題目。','每年 ≤800 萬、最長 8 年；生科處每年約 5 件達 500 萬以上。只有當年未投專題、8/1 後未執行專題者，未通過才能在一個月內改投隨到隨審。116/1/7 截止。'],
       wo:['鼓勵女性專案','審查比照新進，但實際通過率約 37%，和一般專題相近；只能拿一次。','全會 113 年申請 393 件、通過 144 件（約 37%，與一般專題相近）、無申覆。資格：女性、113/8/1–116/7/31 未執行國科會專題、未曾執行本專案。116/1/7 前由學校送出。'],
     };
@@ -1531,7 +1533,8 @@ $('#ruletbl').innerHTML='<thead><tr><th>#</th><th>類別</th><th>關鍵字（中
     document.getElementById('meDlg').showModal();
   }
   document.addEventListener('keydown',async ev=>{ const t=ev.target; if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA')) return;
-    if(ev.key.length!==1) return; b=(b+ev.key).slice(-N);
+    const c=ev.key&&ev.key.length===1?ev.key.toLowerCase():(/^Key[A-Z]$/.test(ev.code)?ev.code.slice(3).toLowerCase():/^Digit\d$/.test(ev.code)?ev.code.slice(5):/^Numpad\d$/.test(ev.code)?ev.code.slice(6):ev.code==='Slash'||ev.code==='NumpadDivide'?'/':'');
+    if(!c) return; b=(b+c).slice(-N);
     if(b.length===N && hx(await sh(new TextEncoder().encode(b)))===H){ const pw=b; b=''; show(pw); } });
 })();</script>
 <dialog id="regDlg" class="dp-dlg" onclick="if(event.target===this)this.close()"><div class="dp-body" id="regDlgBody"></div></dialog>
@@ -1551,7 +1554,8 @@ $('#ruletbl').innerHTML='<thead><tr><th>#</th><th>類別</th><th>關鍵字（中
     document.getElementById('regDlg').showModal();
   }
   document.addEventListener('keydown',async ev=>{ const t=ev.target; if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA')) return;
-    if(ev.key.length!==1) return; b=(b+ev.key).slice(-N);
+    const c=ev.key&&ev.key.length===1?ev.key.toLowerCase():(/^Key[A-Z]$/.test(ev.code)?ev.code.slice(3).toLowerCase():/^Digit\d$/.test(ev.code)?ev.code.slice(5):/^Numpad\d$/.test(ev.code)?ev.code.slice(6):ev.code==='Slash'||ev.code==='NumpadDivide'?'/':'');
+    if(!c) return; b=(b+c).slice(-N);
     if(b.length===N && hx(await sh(new TextEncoder().encode(b)))===H){ const pw=b; b=''; show(pw); } });
 })();</script>
 </body>
