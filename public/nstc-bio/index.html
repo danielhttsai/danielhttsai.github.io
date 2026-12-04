@@ -1090,7 +1090,7 @@ function wizRender(){
       neu:['新進人員計畫','通過率最高（'+(i.newrate!=null?'本學門新進 '+nr+'，一般 '+gr:'各學門新進約 48–55%、一般約 37–41%；本學門未公開')+'）。','新進人員另組審查。資格：取得博士或首次專任教研職 5 年內、未曾主持國科會專題。依各校校內截止日送件。'],
       gen:second?['一般專題（第二件）','第二件需排學門前 12%，比第一件難很多。','第二件指 116/8/1 起手上仍有執行中的國科會專題，或同年度申請兩件時排序第 2 的那件；第一件約需前 40%（本學門一般通過率 '+gr+'）。']
                  :['一般專題（大批）','本學門一般計畫通過率 '+gr+'。','多年期需排前 20%；依各校校內截止日送件。'],
-      yo:['優秀年輕學者',second?'有執行中計畫也能申請，比投第二件一般專題有利。':'沒過會自動轉成一般專題審查，等於多一次機會。','每年 ≤500 萬、至多 4 年；生科處每年新核定約 40 件，多為每年 100–200 萬。'+(second?'未通過轉成一般專題時仍算第二件、需排前 12%。':'')+'116/1/7 截止。'],
+      yo:['優秀年輕學者',second?'有執行中計畫也能申請；但未通過轉一般專題時仍算第二件，需排前 12%。':'名號與經費較多，但每人只能投一件；沒過是轉成一般專題審查，不是多一次機會。','每年 ≤500 萬、至多 4 年，但生科處實際多為每年 100–200 萬（2628-B 每年經費中位數約 165–200 萬；一般專題臨床組約 130 萬、基礎組約 150 萬）。轉成一般專題後經費與年期依一般規定（多年期需前 20%），以 500 萬規模寫的計畫書可能被大砍。'+(second?'':'同時再投一件一般專題，排序第 2 的那件需前 12%，所以實務上是二選一。')+'116/1/7 截止。'],
       qs:['青穗學者','名額很少（全會每年約 50 件），適合規模大的長期題目。','每年 ≤800 萬、最長 8 年；生科處每年約 5 件達 500 萬以上。只有當年未投專題、8/1 後未執行專題者，未通過才能在一個月內改投隨到隨審。116/1/7 截止。'],
       wo:['鼓勵女性專案','審查比照新進，比一般專題有利；但只能拿一次。','名額少（全會 113 年核定 83 件）、無申覆、通過率未公開。資格：女性、113/8/1–116/7/31 未執行國科會專題、未曾執行本專案。116/1/7 前由學校送出。'],
     };
@@ -1102,7 +1102,7 @@ function wizRender(){
       if(women) best.push(R.wo);
       if(young){ (women?also:best).push(R.yo); also.push(R.qs); }
       if(!young) (best.length?also:best).push(R.gen);
-      else not.push([R.gen[0],'不必另外投：優秀年輕學者沒過會自動轉成一般專題。','']);
+      else also.push([R.gen[0],'與優秀年輕學者二選一。題目規模與一般專題相當、或近五年研究表現不突出時，直接投一般較穩；優青名額少，多的主要是名號與 4 年期。',R.gen[2],'或改投']);
       if(F.pi==='never') not.push([R.neu[0],'已超過 5 年，不符合資格。','']);
     }
     if(!young) not.push(['優秀年輕學者、青穗學者','超過 45 歲，不符合資格。','']);
@@ -1133,7 +1133,7 @@ function wizRender(){
         <div><b>${x.nw??'—'}</b><span>學科每年新核定</span></div>
       </div>
       ${warn.length?`<ul class="wz-warn">${warn.map(w=>`<li>${w}</li>`).join('')}</ul>`:''}
-      <h4>計畫管道（依你的條件排序）</h4><ol class="wz-rank">${best.map(r=>`<li class="r1"><span class="wz-tag t1">首選</span><b>${r[0]}</b>：${r[1]}${r[2]?`<details><summary>細節</summary>${r[2]}</details>`:''}</li>`).join('')}${also.map(r=>`<li><span class="wz-tag t2">可同時投</span><b>${r[0]}</b>：${r[1]}${r[2]?`<details><summary>細節</summary>${r[2]}</details>`:''}</li>`).join('')}${not.map(r=>`<li class="r3"><span class="wz-tag t3">不建議</span><b>${r[0]}</b>：${r[1]}${r[2]?`<details><summary>細節</summary>${r[2]}</details>`:''}</li>`).join('')}</ol><p class="note">規則依 115 年度各計畫公告與 2030 方案常見問答；116 年度以國科會當年公告為準（例如能否同時投青穗與優秀年輕學者）。</p>
+      <h4>計畫管道（依你的條件排序）</h4><ol class="wz-rank">${best.map(r=>`<li class="r1"><span class="wz-tag t1">首選</span><b>${r[0]}</b>：${r[1]}${r[2]?`<details><summary>細節</summary>${r[2]}</details>`:''}</li>`).join('')}${also.map(r=>`<li><span class="wz-tag t2">${r[3]||'可同時投'}</span><b>${r[0]}</b>：${r[1]}${r[2]?`<details><summary>細節</summary>${r[2]}</details>`:''}</li>`).join('')}${not.map(r=>`<li class="r3"><span class="wz-tag t3">不建議</span><b>${r[0]}</b>：${r[1]}${r[2]?`<details><summary>細節</summary>${r[2]}</details>`:''}</li>`).join('')}</ol><p class="note">規則依 115 年度各計畫公告與 2030 方案常見問答；116 年度以國科會當年公告為準（例如能否同時投青穗與優秀年輕學者）。</p>
       <h4>這個學科近年核定的純 dry lab 計畫</h4>${sim?`<ol class="list">${sim}</ol>`:'<p class="note">'+(D?'近年沒有核定的純 dry lab 計畫。':'資料載入中…')+'</p>'}
       <div class="cta"><button type="button" class="btn ghost" id="wzReset">重新開始</button></div></div>`);
   }
