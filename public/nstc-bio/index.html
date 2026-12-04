@@ -539,7 +539,7 @@ h2{margin-bottom:0}
     <dl class="terms">
       <div><dt>學門</dt><dd>國科會生科處的審查單位，共 18 個（另有新興／其他領域），各有召集人與複審委員，例如「公共衛生及社會醫學」「工程醫學」。申請時先選學門。</dd></div>
       <div><dt>學科</dt><dd>學門底下的細分領域，例如公衛學門下有「公衛及環境醫學」「精神醫學、老人醫學及家庭醫學」「護理」「食品安全」。審查須知的通過率與多年期、第二件排序比例，都以學門申請總數計算。</dd></div>
-      <div><dt>純 dry lab 計畫</dt><dd>只用計算、數據、問卷或文獻，不含濕式實驗；<b>混合型</b>則是 dry lab 方法加上濕式實驗驗證。dry lab 依方法分六類（第五節）。</dd></div>
+      <div><dt>純 dry lab 計畫</dt><dd>只用計算、數據、問卷或文獻，不含 wet lab 實驗；<b>混合型</b>則是 dry lab 方法加上 wet lab 實驗驗證。dry lab 依方法分六類（第五節）。</dd></div>
     </dl>
     <ol>
       <li><b>整體：</b>生科處 110–114 年的核定案中，純 dry lab 計畫約占 7.1%，集中於臨床醫學組（10.3%）；其他審查組僅 2.4%。整體比例逐年上升（105–109 年約 4%，110–114 年 6–8%）。</li>
@@ -635,9 +635,9 @@ h2{margin-bottom:0}
       <button type="button" class="dp-x" onclick="this.closest('dialog').close()" aria-label="關閉">✕</button>
       <h3>操作型定義與假說</h3>
       <ol class="dp-steps">
-        <li><b>純 dry lab：</b>標題（有 GRB 摘要時含摘要與關鍵字）命中六類之一（生物資訊／多體學再分析、AI／機器學習、次級資料庫研究、流病／生統／模型模擬、計算化學／in silico 藥物、問卷／質性／健康政策），且沒有濕式字眼（細胞、動物、體外、蛋白、機轉、萃取物、合成、臨床試驗等）。</li>
-        <li><b>混合：</b>六類字眼與濕式字眼同時出現，多為「計算＋實驗驗證」。</li>
-        <li><b>不算 dry lab：</b>介入試驗（隨機分派、準實驗、方案／課程成效）、量測生理指標的研究、材料或器材測試；看標題判定。資料庫、健保、真實世界、世代研究、目標試驗模擬等標題，摘要裡零星的濕式字眼不算，只有標題或明確實驗字眼（動物、細胞實驗、藥理學驗證、定序技術等）才算濕式。</li>
+        <li><b>純 dry lab：</b>標題（有 GRB 摘要時含摘要與關鍵字）命中六類之一（生物資訊／多體學再分析、AI／機器學習、次級資料庫研究、流病／生統／模型模擬、計算化學／in silico 藥物、問卷／質性／健康政策），且沒有 wet lab 字眼（細胞、動物、體外、蛋白、機轉、萃取物、合成、臨床試驗等）。</li>
+        <li><b>混合：</b>六類字眼與 wet lab 字眼同時出現，多為「計算＋實驗驗證」。</li>
+        <li><b>不算 dry lab：</b>介入試驗（隨機分派、準實驗、方案／課程成效）、量測生理指標的研究、材料或器材測試；看標題判定。資料庫、健保、真實世界、世代研究、目標試驗模擬等標題，摘要裡零星的 wet lab 字眼不算，只有標題或明確實驗字眼（動物、細胞實驗、藥理學驗證、定序技術等）才算 wet lab。</li>
         <li><b>資料：</b>學門與學科取自官方核定清冊（18 學門，104–114 年）；清冊只有標題，能在 GRB 對到同一計畫者改用標題＋摘要分類。主要期間 110–114 年；趨勢比較 105–109 與 110–114 年；115 年清冊未公布，以 GRB 補到審查組層級。比例以「計畫×年度」計算。</li>
         <li><b>新核定：</b>執行起始月為當年 8 月，且前一年同學門沒有相同標題（排除延續年度）。</li>
         <li><b>標題缺字修復：</b>官方清冊以 Big5 匯出，Big5 沒有的字（酶、肽、苷、萜等）變成「?」，約 3,800 筆。先用 GRB 同一計畫的完整標題補回，比對不到的依前後文補字（保留測試準確率約 98%，沒把握的不補），仍有約 440 筆保留問號。</li>
@@ -758,7 +758,7 @@ h2{margin-bottom:0}
   <section id="method">
     <h2><span class="q">五 · 分類規則</span>分類規則</h2>
     <div class="tbl"><table id="ruletbl"></table></div>
-    <p class="note">「純 dry lab」＝只用計算、數據、問卷或文獻；「混合」＝計算加上濕式實驗驗證；介入試驗不算。逐筆分類結果可下載檢查或重用：<a href="nstc_bio_drylab_projects.csv" download>官方核定清冊每件計畫的 dry lab 分類（18 學門 104–114 年，CSV，41,011 筆）</a>、<a href="nstc_bio_disciplines_114.csv" download>各學門 114 年案件數與通過率（CSV）</a>、<a href="nstc_bio_grb_projects.csv" download>生科處 110–115 年 GRB 計畫分類（CSV，15,870 筆）</a>，用 Excel 開啟即可。</p>
+    <p class="note">「純 dry lab」＝只用計算、數據、問卷或文獻；「混合」＝計算加上 wet lab 實驗驗證；介入試驗不算。逐筆分類結果可下載檢查或重用：<a href="nstc_bio_drylab_projects.csv" download>官方核定清冊每件計畫的 dry lab 分類（18 學門 104–114 年，CSV，41,011 筆）</a>、<a href="nstc_bio_disciplines_114.csv" download>各學門 114 年案件數與通過率（CSV）</a>、<a href="nstc_bio_grb_projects.csv" download>生科處 110–115 年 GRB 計畫分類（CSV，15,870 筆）</a>，用 Excel 開啟即可。</p>
   </section>
 
   <section id="src">
@@ -996,13 +996,13 @@ function draw(){
   drawTrend(R);
 }
 function drawTrend(R){
-  // 100% stacked bars per year: 純 dry lab / 混合 / 濕式及其他; numbers inside; click a segment to list projects
+  // 100% stacked bars per year: 純 dry lab / 混合 / wet lab 及其他; numbers inside; click a segment to list projects
   const ys=[...new Set(R.map(r=>r[0]))].sort((a,b)=>a-b);
-  const segs=[['純 dry lab','var(--accent)','var(--on-accent)',0],['混合','var(--warm)','var(--on-accent)',1],['濕式及其他','#dfe5e2','#24302c',2]];
+  const segs=[['純 dry lab','var(--accent)','var(--on-accent)',0],['混合','var(--warm)','var(--on-accent)',1],['wet lab 及其他','#dfe5e2','#24302c',2]];
   const W=560,H=370,L=44,Rm=10,T=10,B=66;
   const step=(W-L-Rm)/Math.max(ys.length,1), bw=Math.min(64,step*0.7);
   const Y=v=>T+(1-v/100)*(H-T-B);
-  let s=`<svg id="trend" role="img" aria-label="各年度核定案組成：純 dry lab、混合、濕式及其他" viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;height:auto">`;
+  let s=`<svg id="trend" role="img" aria-label="各年度核定案組成：純 dry lab、混合、wet lab 及其他" viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;height:auto">`;
   [0,25,50,75,100].forEach(v=>{s+=`<text x="${L-6}" y="${Y(v)+4}" font-size="12" text-anchor="end" class="mut">${v}%</text>`});
   ys.forEach((y,k)=>{
     const rr=R.filter(r=>r[0]===y), n=rr.length||1, x=L+k*step+(step-bw)/2;
@@ -1020,11 +1020,11 @@ function drawTrend(R){
 }
 function showYear(y,k){
   const R=filtered().filter(r=>r[0]===y&&r[2]===k);
-  const lab=['純 dry lab','混合','濕式及其他'][k];
+  const lab=['純 dry lab','混合','wet lab 及其他'][k];
   $('#listTitle').textContent=`${y} 年｜${lab}｜${R.length} 件`;
   const tt=r=>r[4]>=0?D.titles[r[4]]:null;
   const named=R.filter(tt);
-  $('#list').innerHTML=named.length?named.map(r=>`<li>${esc(tt(r))} <span class="note">（${D.subs[r[1]][1]}${D.pis&&D.pis[r[4]]?'，'+esc(D.pis[r[4]]):''}）</span></li>`).join('')+(R.length>named.length?`<li class="note">另有 ${R.length-named.length} 件（濕式／其他）未列出名稱，可用上方查詢搜尋。</li>`:''):`<li class="note">${R.length?'濕式／其他的計畫名稱未收在圖表資料裡，請用上方查詢搜尋。':'沒有符合的計畫。'}</li>`;
+  $('#list').innerHTML=named.length?named.map(r=>`<li>${esc(tt(r))} <span class="note">（${D.subs[r[1]][1]}${D.pis&&D.pis[r[4]]?'，'+esc(D.pis[r[4]]):''}）</span></li>`).join('')+(R.length>named.length?`<li class="note">另有 ${R.length-named.length} 件（wet lab／其他）未列出名稱，可用上方查詢搜尋。</li>`:''):`<li class="note">${R.length?'wet lab／其他的計畫名稱未收在圖表資料裡，請用上方查詢搜尋。':'沒有符合的計畫。'}</li>`;
   $('#listTitle').scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 function showSub(si){
@@ -1051,12 +1051,12 @@ function buildProj(){
 let SIDX=null, SIDX_LOADING=null;
 function runSearch(){
   const q=$('#q').value.trim();
-  if(!q){$('#qCount').textContent='';$('#qList').innerHTML='<li class="note">輸入關鍵字或主持人姓名，搜尋生科處全部核定計畫的<b>標題與主持人</b>（不含摘要；含 dry lab 與濕式；同一計畫多年度合併為一筆）。點計畫名稱可到政府研究資訊系統（GRB）看摘要，已結案的計畫多半可下載成果報告。</li>';return}
+  if(!q){$('#qCount').textContent='';$('#qList').innerHTML='<li class="note">輸入關鍵字或主持人姓名，搜尋生科處全部核定計畫的<b>標題與主持人</b>（不含摘要；含 dry lab 與 wet lab；同一計畫多年度合併為一筆）。點計畫名稱可到政府研究資訊系統（GRB）看摘要，已結案的計畫多半可下載成果報告。</li>';return}
   if(!SIDX){ $('#qCount').textContent='載入中…'; if(!SIDX_LOADING) SIDX_LOADING=fetch('search_index.json').then(r=>r.json()).then(d=>{SIDX=d;runSearch()}).catch(()=>{$('#qCount').textContent='索引載入失敗'}); return; }
   const terms=q.split(/\s+/).filter(Boolean).map(s=>s.toLowerCase());
   const hit=SIDX.r.filter(e=>terms.every(t=>e[0].toLowerCase().includes(t)||e[1].includes(t)||e[2].includes(t)||e[3].includes(t)));
   hit.sort((a,b)=>(a[6]-b[6])||(b[5]-a[5]));
-  const KL=['純 dry lab','混合','濕式／其他'], KC=['var(--accent)','var(--warm)','var(--muted)'];
+  const KL=['純 dry lab','混合','wet lab／其他'], KC=['var(--accent)','var(--warm)','var(--muted)'];
   $('#qCount').textContent=`${hit.length} 筆`;
   $('#qList').innerHTML=hit.length?hit.slice(0,100).map(e=>`<li><span class="ktag" style="border-color:${KC[e[6]]};color:${KC[e[6]]}">${KL[e[6]]}</span> ${e[7]?`<a href="https://www.grb.gov.tw/search/planDetail?id=${e[7]}" target="_blank" rel="noopener" title="在 GRB 開啟：計畫摘要與成果報告">${esc(e[0])}</a>`:esc(e[0])} <span class="note">（${e[1]?esc(e[1])+'，':''}${esc(e[3]||e[2])}${e[3]?'，'+esc(e[2]).replace(/、.*$/,''):''}，${e[4]}${e[5]>e[4]?'–'+e[5]:''}）</span></li>`).join('')+(hit.length>100?'<li class="note">只列前 100 筆，請加關鍵字縮小範圍。</li>':''):'<li class="note">沒有找到。換個說法試試（例如中文與英文縮寫都試、只輸入姓名）。主持人姓名來自 GRB，110 年以前的計畫沒有。</li>';
 }
