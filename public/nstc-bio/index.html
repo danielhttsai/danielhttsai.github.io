@@ -489,6 +489,13 @@ h2{margin-bottom:0}
 #conv .grid2>.card:first-child .stat{display:grid;grid-template-columns:1fr 1fr;gap:22px 18px;margin:8px 0}
 #conv .grid2>.card:first-child .stat b{font-size:clamp(2.4rem,4vw,3.4rem);line-height:1}
 #conv .grid2>.card:first-child .stat span{font-size:.9rem}
+.rates2{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+#subrt{width:100%}
+#subrt tr.xmrow td{height:38px;padding-top:2px;padding-bottom:2px;vertical-align:middle}
+#subrt tr.xmrow td:first-child{white-space:nowrap}
+#subrt td:first-child b{font-weight:600}
+#subrt th{white-space:nowrap}
+#subrt small.c{font-size:.78em}
 </style>
 
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -770,7 +777,7 @@ const DATA = [{"group": "A", "name": "生農環境與多樣性", "gen_app": 280,
   let h='';
   rows.forEach((d,i)=>{
     const subs=bySub[d.name]||[], yr=subs.length&&subs[0][6]!==114?`（學科為 ${subs[0][6]} 年）`:'';
-    h+=`<tr class="xmrow${subs.length?' has':''}" data-i="${i}" data-xm="${d.name}"><td>${subs.length?'<span class="tg">▸</span> ':'<span class="tg"></span> '}<b>${d.name}</b>${yr?` <small class="c">${yr}</small>`:''}</td>`+
+    h+=`<tr class="xmrow${subs.length?' has':''}" data-i="${i}" data-xm="${d.name}"><td>${subs.length?'<span class="tg">▸</span> ':'<span class="tg"></span> '}<b title="${d.name}">${d.name.replace('、腫瘤、免疫及感染醫學','腫瘤免疫感染').replace('、泌尿及內分泌醫學','泌尿內分泌').replace('公共衛生及社會醫學','公衛社醫')}</b>${yr?` <small class="c">${yr}</small>`:''}</td>`+
        `<td class="num">${d.gen_app&&d.gen_ok!=null?r(d.gen_app,d.gen_ok):pc(d.gen_rate)}</td><td class="num">${d.new_app&&d.new_ok!=null?r(d.new_app,d.new_ok):(d.new_rate!=null?pc(d.new_rate):'<span class="na">未揭露</span>')}${(d.trend||'').includes('新進為 113')?' <small class="c">113 年</small>':''}</td>`+
        `<td class="num">${d.new_rate!=null?((d.new_rate-d.gen_rate)>=0?'+':'')+(d.new_rate-d.gen_rate).toFixed(0):'—'}</td><td class="num">${pc(d.est_dry)}</td></tr>`;
     subs.forEach(([xm,lab,ga,go,na,no,yr2,dry,note])=>{
