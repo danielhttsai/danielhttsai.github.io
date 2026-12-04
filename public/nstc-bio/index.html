@@ -583,6 +583,9 @@ pre.code{background:var(--band);padding:10px 12px;border-radius:8px;overflow-x:a
 .reg-big.simg span{font-size:.78rem}
 .cmpw{overflow-x:auto}.cmpw table{width:100%;font-size:.88rem}.cmpw th,.cmpw td{padding:5px 6px;text-align:center}.cmpw td:first-child{text-align:left;white-space:nowrap}
 .dp-adv{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.dp-adv>summary{cursor:pointer;font-weight:700;color:var(--accent)}
+/* topic heatmap: keep the 學門 column visible while scrolling sideways on phones */
+#t3 th:first-child,#t3 td:first-child{position:sticky;left:0;z-index:1;background:var(--panel);box-shadow:1px 0 0 var(--line)}
+@media(max-width:600px){#t3 td:first-child{max-width:7.5em;white-space:normal;font-size:.8rem}}
 </style>
 
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
