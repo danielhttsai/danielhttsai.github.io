@@ -511,6 +511,23 @@ h2{margin-bottom:0}
 .me{display:flex;gap:22px;align-items:flex-start}
 .me-av{flex:none;width:96px;height:96px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:2rem;font-weight:800}
 .me-body h3{margin:0 0 6px}.me-body ul{margin:0;padding-left:1.2em;line-height:1.8}
+/* 學門通過率表：固定欄寬、不需左右捲動 */
+#subrt{table-layout:fixed;width:100%}
+#subrt th:nth-child(1),#subrt td:nth-child(1){width:34%}
+#subrt th:nth-child(2),#subrt td:nth-child(2),#subrt th:nth-child(3),#subrt td:nth-child(3){width:23%}
+#subrt th:nth-child(4),#subrt td:nth-child(4){width:9%}
+#subrt th:nth-child(5),#subrt td:nth-child(5){width:11%}
+#subrt td,#subrt th,#subrt td.num,#subrt tr.xmrow td:first-child{white-space:normal;overflow-wrap:anywhere}
+#subrt td.num small.c{display:block;line-height:1.2}
+#subrt tr.xmrow td{height:auto}
+#subrt th:nth-child(1),#subrt td:nth-child(1){width:31%}
+#subrt th:nth-child(2),#subrt td:nth-child(2),#subrt th:nth-child(3),#subrt td:nth-child(3){width:22%}
+#subrt th:nth-child(4),#subrt td:nth-child(4){width:11%}
+#subrt th:nth-child(5),#subrt td:nth-child(5){width:14%}
+#subrt td:nth-child(4),#subrt td:nth-child(5),#subrt th:nth-child(4),#subrt th:nth-child(5){white-space:nowrap;overflow-wrap:normal}
+#subrt td.num{font-size:.95em}
+.rates2 .dumb-card{overflow-x:visible}
+.rates2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 </style>
 
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -577,7 +594,7 @@ h2{margin-bottom:0}
     <div class="rates2">
     <div class="card dumb-card"><div id="dot" role="img" aria-label="各學門一般與新進通過率及純 dry lab 比例"></div></div>
     <div class="card"><h3>各學門通過率：點 ▸ 展開學科</h3>
-      <div class="tblwrap"><table id="subrt"><thead><tr><th>學門</th><th>一般通過率</th><th>新進通過率</th><th>新進多出</th><th>純 dry lab</th></tr></thead><tbody></tbody></table></div>
+      <div class="tblwrap"><table id="subrt"><thead><tr><th>學門</th><th>一般通過率</th><th>新進通過率</th><th>多出</th><th>純 dry</th></tr></thead><tbody></tbody></table></div>
       <p class="note">資料：114 年各學門規劃報告；純 dry lab 為官方核定清冊 110–114 年。</p></div>
     </div>
   </section>
@@ -844,10 +861,10 @@ renderT1(DATA);
   const host=document.getElementById('dot');
   const short=n=>n.replace('、腫瘤、免疫及感染醫學','腫瘤免疫感染').replace('、泌尿及內分泌醫學','泌尿內分泌').replace('公共衛生及社會醫學','公共衛生及社會醫學');
   function draw(){
-    const W=Math.max(320,host.clientWidth), narrow=W<560;
+    const W=Math.max(600,host.clientWidth), narrow=false;  // drawn at ≥600 and scaled down to fit the card
     const L=narrow?112:190, R=narrow?62:118, rowH=narrow?34:38, T=34, H=T+rows.length*rowH+8, x0=35, x1=60;
     const X=v=>L+(v-x0)/(x1-x0)*(W-L-R);
-    let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+    let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block">`;
     rows.forEach((d,i)=>{ if(i%2===0) s+=`<rect x="0" y="${T+i*rowH}" width="${W}" height="${rowH}" fill="var(--band)"/>`; });
     for(let v=x0;v<=x1;v+=5){ s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H-8}" stroke="var(--line)" stroke-dasharray="${v===40||v===50?'':'2 4'}"/><text x="${X(v)}" y="${T-12}" text-anchor="middle" font-size="11" class="mut">${v}%</text>`; }
     s+=`<text x="${W-R/2}" y="${T-12}" text-anchor="middle" font-size="11" class="mut">純 dry</text>`;
