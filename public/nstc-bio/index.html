@@ -711,11 +711,11 @@ pre.code{background:var(--band);padding:10px 12px;border-radius:8px;overflow-x:a
 ② 在鐘形分布下，這代表任何分數位置上的「dry 件數 ÷ wet 件數」，分數每高 1 級就 <b>× 1.15</b>，每低 1 級就 ÷ 1.15（少約 13%）。<br>
 ③ 三段申請的平均分數。先畫兩條切線：<b>及格線</b>是分數最高 40% 的下緣，在 +0.26 級；<b>前段線</b>是最高 18.7%（40% × 拿多年期的 46.7%）的下緣，在 +0.90 級。三段分別占全部申請的 18.7%、21.3%、60%。<br>
 　鐘形曲線切出一段，該段平均 ＝（下界的曲線高度 − 上界的曲線高度）÷ 該段占比；曲線高度在 +0.26 是 0.385、在 +0.90 是 0.266，兩端無限遠是 0。<br>
-　・沒通過：(0 − 0.385) ÷ 60% ≈ -0.63　・剛過線：(0.385 − 0.266) ÷ 21.3% ≈ +0.56　・前段：(0.266 − 0) ÷ 18.7% ≈ +1.45 級<br>
+　• 沒通過：(0 − 0.385) ÷ 60% ≈ -0.63　• 剛過線：(0.385 − 0.266) ÷ 21.3% ≈ +0.56　• 前段：(0.266 − 0) ÷ 18.7% ≈ +1.45 級<br>
 　（程式另把 dry 平均高 0.14 級一併算進去，手算會差 0.01–0.02。）<br>
 ④ 從「剛過線」出發，把 dry 的占比換成「dry 件數 ÷ wet 件數」：7.2 ÷ 92.8 ＝ <b>0.077</b>（每 100 件 wet lab，約有 7.7 件 dry lab）。<br>
-　・<b>往上驗算前段</b>：前段平均分數高 0.89 級，所以比值要乘上「1.13 的 0.89 次方」，算出來約 <b>1.13</b>。0.077 × 1.13 ＝ 0.087，換回占比：0.087 ÷ (1 ＋ 0.087) ≈ <b>8.0%</b>。清冊實際是 8.0%，幾乎一樣，表示模型抓得準。<br>
-　・<b>往下推估沒通過</b>：沒通過的平均分數低 1.20 級，所以比值要除以「1.13 的 1.20 次方」，約 <b>1.18</b>。0.077 ÷ 1.18 ＝ 0.065，換回占比：0.065 ÷ (1 ＋ 0.065) ≈ <b>6.1%</b>。這就是表中的推估值。</div></li>
+　• <b>往上驗算前段</b>：前段平均分數高 0.89 級，所以比值要乘上「1.13 的 0.89 次方」，算出來約 <b>1.13</b>。0.077 × 1.13 ＝ 0.087，換回占比：0.087 ÷ (1 ＋ 0.087) ≈ <b>8.0%</b>。清冊實際是 8.0%，幾乎一樣，表示模型抓得準。<br>
+　• <b>往下推估沒通過</b>：沒通過的平均分數低 1.20 級，所以比值要除以「1.13 的 1.20 次方」，約 <b>1.18</b>。0.077 ÷ 1.18 ＝ 0.065，換回占比：0.065 ÷ (1 ＋ 0.065) ≈ <b>6.1%</b>。這就是表中的推估值。</div></li>
           <li><b>算出通過率。</b>三段加起來就是 dry lab 的申請總數：385 ＋ 394 ＋ 950 ＝ 1,729 件。其中通過的是前兩段 385 ＋ 394 ＝ 779 件。通過率 ＝ 779 ÷ 1,729 ≈ <b>45%</b>。</li>
         </ol>
         <p><b>那為什麼網站寫約 39%？</b>如果「前段」改用三年以上計算，趨勢會反轉：前段 6.7%、剛過線 8.0%，算出來只有 33%。換個切法結果就差了十個百分點，代表這個方法對切法很敏感。因此我們取兩者平均 39%，再加上重複抽樣的誤差，把範圍放寬到 33–45%。</p>
@@ -1071,7 +1071,7 @@ fetch('drylab_data.json').then(r=>r.json()).then(d=>{D=d;init();if(typeof wizRen
 function init(){
   const YXM='年輕學者方案（2628-B）';
   const xms=[...new Set(D.subs.map(s=>s[0]))].filter(x=>x!==YXM);
-  $('#fXm').innerHTML=`<option value="">全部 ${xms.length} 個學門</option>`+xms.map(x=>`<option ${x==='公共衛生及社會醫學'?'selected':''}>${x}</option>`).join('')+(D.subs.some(s=>s[0]===YXM)?`<option disabled>──────────</option><option value="${YXM}">${YXM}：優秀年輕學者／新秀學者／國際年輕傑出學者・青穗（依經費推估）</option>`:'');
+  $('#fXm').innerHTML=`<option value="">全部 ${xms.length} 個學門</option>`+xms.map(x=>`<option ${x==='公共衛生及社會醫學'?'selected':''}>${x}</option>`).join('')+(D.subs.some(s=>s[0]===YXM)?`<option disabled>──────────</option><option value="${YXM}">${YXM}：優秀年輕學者／新秀學者／國際年輕傑出學者• 青穗（依經費推估）</option>`:'');
   const ys=[...new Set(D.recs.map(r=>r[0]))].sort((a,b)=>a-b);
   $('#fY0').innerHTML=ys.map(y=>`<option ${y===Math.max(ys[0],110)?'selected':''}>${y}</option>`).join('');
   $('#fY1').innerHTML=ys.map(y=>`<option ${y===ys.at(-1)?'selected':''}>${y}</option>`).join('');
@@ -1303,16 +1303,16 @@ function runAlgo(){
   const d = first.dry, r = first.row;
   const short = x=>x.split(/[、及]/)[0];
   const alts = top.length>1 ? `<div class="fchips" role="group" aria-label="切換候選學門">${top.map((c,k)=>`<button type="button" class="falt" data-k="${k}" aria-pressed="${c===first}">${short(c.xm)} ${c.dry?c.dry.v.toFixed(1)+'%':'—'}</button>`).join('')}</div>` : '';
-  const n1 = `<div class="fnode" id="aS1"><div class="fk">決定一・學門${noTopic?'（未指定主題）':''}</div><div class="fv">${first.xm}</div>
+  const n1 = `<div class="fnode" id="aS1"><div class="fk">決定一• 學門${noTopic?'（未指定主題）':''}</div><div class="fv">${first.xm}</div>
     <div class="fstat"><span class="pill ${d&&d.v>=5?'hi':'lo'}">純 dry lab ${d?d.v.toFixed(1)+'%':'無資料'}</span>${r.gen_rate!=null?`<span class="fsm">學門整體通過率 ${r.gen_rate.toFixed(1)}%（不分 dry／wet）</span>`:''}</div>
     ${(()=>{const t=(ALGO.trend||{})[first.xm]; if(!t||t[0]==null) return ''; const dd=t[1]-t[0]; const a=dd>=2?'↑ 上升':dd<=-1?'↓ 下降':'→ 持平'; const np=(ALGO.newpure||{})[first.xm], dp=(ALGO.drypass||{})[first.xm]; return (dp?`<div class="fsm">dry lab 通過率（推估）<b>${dp[0]}%</b>（${dp[1]}–${dp[2]}%）</div>`:'')+(np!=null?`<div class="fsm">每年約 <b>${np}</b> 件純 dry lab 新案（110–114 平均）</div>`:'')+`<div class="fsm" title="105–109 vs 110–114，只看標題判斷">趨勢 ${t[0].toFixed(1)}→${t[1].toFixed(1)}%（${a}）</div>`})()}
     ${d&&d.v<3?'<div class="fwarn">⚠ 比例偏低，建議加入實驗驗證</div>':''}${alts}</div>`;
   const sl = (SUBS[first.xm]||[]).map(sn=>{ const dd=DRYSUB2[sn], sr=SUBRATE_BY[sn]; const g=sr&&sr[3]&&sr[4]!=null?sr[4]*100/sr[3]:null; return {sn,dd,g}; })
     .map(x=>({...x, pick: pickS.has(x.sn), hit: SUBKW[x.sn] ? SUBKW[x.sn].test(text) : false}))
     .sort((x,y)=>(y.pick-x.pick)||(y.hit-x.hit)||((y.dd??-1)-(x.dd??-1)));
-  const n2 = `<div class="fnode" id="aS2"><div class="fk">決定二・學科</div><ul class="fsubs">${sl.map((x,i)=>`<li class="${x.pick||x.hit?'best hit':(i===0&&x.dd!=null&&!sl.some(z=>z.hit||z.pick)?'best':'')}"><span>${x.sn}${x.pick?' <span class="tag-hit">你選的</span>':x.hit?' <span class="tag-hit">符合主題</span>':''}</span><span class="fsm">${x.dd!=null?'dry '+x.dd.toFixed(1)+'%'+'':x.g!=null?'通過 '+x.g.toFixed(1)+'%':''}</span></li>`).join('')}</ul>
+  const n2 = `<div class="fnode" id="aS2"><div class="fk">決定二• 學科</div><ul class="fsubs">${sl.map((x,i)=>`<li class="${x.pick||x.hit?'best hit':(i===0&&x.dd!=null&&!sl.some(z=>z.hit||z.pick)?'best':'')}"><span>${x.sn}${x.pick?' <span class="tag-hit">你選的</span>':x.hit?' <span class="tag-hit">符合主題</span>':''}</span><span class="fsm">${x.dd!=null?'dry '+x.dd.toFixed(1)+'%'+'':x.g!=null?'通過 '+x.g.toFixed(1)+'%':''}</span></li>`).join('')}</ul>
     ${sl.length&&sl.every(x=>x.dd==null)?'<div class="fsm">此學門無學科層級 dry lab 資料</div>':''}</div>`;
-  const n3 = `<div class="fnode" id="aS3"><div class="fk">決定三・管道</div>${routes.map((x,i)=>`<div class="${i?'fv2':'fv'}">${x.n}</div><div class="fsm">${x.s}</div>`).join('')}</div>`;
+  const n3 = `<div class="fnode" id="aS3"><div class="fk">決定三• 管道</div>${routes.map((x,i)=>`<div class="${i?'fv2':'fv'}">${x.n}</div><div class="fsm">${x.s}</div>`).join('')}</div>`;
   const simHtml = sim.length ? '<ol class="list">'+sim.map(({p})=>{const ys=[...p.years].sort();return `<li>${esc(p.t)} <span class="note">（${esc(p.sub)}，${ys[0]}${ys.length>1?'–'+ys.at(-1):''}）</span></li>`}).join('')+'</ol>' : '<p class="note">未找到相似計畫；可改用較短的詞，或至第三節「相似計畫查詢」。</p>';
   const why = `<details class="fwhy"><summary>依據、dry lab 類型提醒與相似核定計畫</summary>
     <p class="note"><b>學門依據：</b>${[...first.why].slice(0,4).join('、')}${d?'｜'+d.src:''}${r.new_rate!=null?`｜學門整體新進通過率 ${r.new_rate.toFixed(1)}%（不分 dry／wet）`:''}${r.est_new?`｜每年新核定約 ${r.est_new} 件（推估）`:''}</p>
@@ -1324,7 +1324,7 @@ function runAlgo(){
   $('#algoOut').querySelectorAll('.falt').forEach(b=>b.onclick=()=>{ aPick=+b.dataset.k; runAlgo(); });
 }
 let aT; $('#aTopic').addEventListener('input',()=>{clearTimeout(aT);aT=setTimeout(runAlgo,250)});
-const EMPTY_MSG = '<div class="flow">'+['學門','學科','管道'].map((x,i)=>`<div class="fnode empty"><div class="fk">決定${'一二三'[i]}・${x}</div><div class="fsm">${i?'':'輸入主題或點一個學門開始'}</div></div>`).join('<div class="farrow" aria-hidden="true">→</div>')+'</div>';
+const EMPTY_MSG = '<div class="flow">'+['學門','學科','管道'].map((x,i)=>`<div class="fnode empty"><div class="fk">決定${'一二三'[i]}• ${x}</div><div class="fsm">${i?'':'輸入主題或點一個學門開始'}</div></div>`).join('<div class="farrow" aria-hidden="true">→</div>')+'</div>';
 $('#algoOut').innerHTML = EMPTY_MSG;
 $('#aDemo').onclick = ()=>{ $('#aTopic').value='失智 照護 機器學習';
   document.querySelectorAll('#aAreas button').forEach(b=>b.setAttribute('aria-pressed','false')); renderSubChips();
