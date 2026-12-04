@@ -717,7 +717,7 @@ pre.code{background:var(--band);padding:10px 12px;border-radius:8px;overflow-x:a
         <li><b>學門／學科通過率：</b>取自 114 年各學門規劃報告；生農環境與多樣性的新進與學科分項用 113 年報告；公衛四學科申請數加總（534）與學門總數（527）不一致，為報告原文。審查須知的通過率與排序比例以學門計算。</li>
         <li><b>年輕學者類別：</b>2628-B 在 GRB 沒有類別欄位，依每年核定經費分級推估：200 萬以下≈優秀年輕學者、200–499 萬≈新秀、500 萬以上≈國際年輕傑出（110–114）／青穗（115 起）。逐一搜尋主持人與 23 所學校公告，可確認的 15 件中 14 件與級距一致（唯一例外為愛因斯坦計畫轉入，每年 450 萬）。新核定以計畫第一次出現的年度判定。</li>
         <li><b>115 年與 GRB：</b>115 年官方清冊未公布，以 GRB 的 115 年計畫依計畫編號分審查組（不含專案計畫）；同法算 114 年，臨床、基礎兩組與官方相差 1 個百分點內，生物、農兩組件數少、差距稍大。官方清冊約 74% 的計畫能在 GRB 找到同名計畫，用標題＋關鍵字＋摘要判斷，其餘只看標題。</li>
-        <li><b>報告缺口：</b>微免、工程、消化、心臟、胸腔、神經、婦幼等學門的 114 年報告未揭露申請件數；各學門報告口徑不完全一致（有的含新進、有的只算一般）；清冊沒有標記新進人員計畫。</li>
+        <li><b>報告缺口：</b>微免、工程、消化、心臟、胸腔、神經、婦幼等學門的 114 年報告沒有公布申請件數，無法算通過率；各學門報告口徑不完全一致（有的含新進、有的只算一般）；清冊沒有標記新進人員計畫。</li>
         <li><b>年輕學者經費：</b>經費為 GRB 每年核定金額；新核定以計畫第一次出現的年度判定；申請件數為全會數字（國科會立法院書面報告），生科處無公開分處數字。</li>
         <li><b>主持經驗與發表：</b>「之前主持過」＝103 年以來 GRB 有該主持人的生科處專題（只看生科處）。PubMed 以主持人中文姓名轉成威妥瑪與漢語拼音，加 Taiwan[Affiliation] 搜尋得獎前 5 年論文；作者清單比對本人位置以算第一、最後作者；5 年超過 150 篇視為同名歧義排除，查無論文者另計。迴歸為邏輯斯迴歸，只含得獎者，結果打 /reg 查看。</li>
         <li><b>搜尋連結：</b>官方清冊標題對到 GRB 同一計畫才有連結（含缺字萬用比對、整合型子計畫、標題開頭 14 字唯一比對），約 95% 的不重複標題可連到 GRB。</li>
@@ -1524,7 +1524,7 @@ function renderUnits(){
       <td class="num">${dpv((ALGO.drypass||{})[r.name],(ALGO.npure||{})[r.name])}</td>
       <td class="num">${(ALGO.newpure||{})[r.name]??'<span class="na">—</span>'}</td>
       <td class="num">${trend((ALGO.trend||{})[r.name])}</td>
-      <td class="num">${r.gen_rate==null&&r.gen_app==null?'<span class="na" title="114 年報告未揭露申請件數">未公開</span>':rate(r.gen_app,r.gen_ok,r.gen_rate)+' ／ '+rate(r.new_app,r.new_ok,r.new_rate)}</td>
+      <td class="num">${r.gen_rate==null&&r.gen_app==null?'<span class="na" title="114 年報告沒有公布申請件數，無法算通過率">未公開</span>':rate(r.gen_app,r.gen_ok,r.gen_rate)+' ／ '+rate(r.new_app,r.new_ok,r.new_rate)}</td>
       <td class="num">${r.est_new??'<span class="na">—</span>'}</td>
       <td><button type="button" class="u-fig" data-x="${r.name}">看圖</button></td></tr>`;
     if(open){
@@ -1533,7 +1533,7 @@ function renderUnits(){
         const dd=DRYSUB2[nm]!=null?DRYSUB2[nm]:(sr?DRYSUB2[sr[2]]:null);
         const se=DRYSUB_EST[nm]||{};
         h+=`<tr class="u-sub"><td>└ ${nm}</td><td class="num">${pct(dd)}${nn(se.npure,se.n)}</td><td class="num">${dpv((ALGO.drypass_sub||{})[nm],se.npure)}</td><td class="num">${se.np!=null?se.np:'<span class="na">—</span>'}</td><td class="num">${trend(se.tr)}</td>
-          <td class="num">${sr?rate(sr[3],sr[4])+' ／ '+rate(sr[5],sr[6])+(SUBNOTE[nm]?`<div class="cnt est" title="${SUBNOTE[nm]}">＊見說明</div>`:''):'<span class="na" title="114 年報告未揭露申請件數">未公開</span>'}</td><td class="num">${(DRYSUB_EST[nm]||{}).new??''}</td><td></td></tr>`;
+          <td class="num">${sr?rate(sr[3],sr[4])+' ／ '+rate(sr[5],sr[6])+(SUBNOTE[nm]?`<div class="cnt est" title="${SUBNOTE[nm]}">＊見說明</div>`:''):'<span class="na" title="114 年報告沒有公布申請件數，無法算通過率">未公開</span>'}</td><td class="num">${(DRYSUB_EST[nm]||{}).new??''}</td><td></td></tr>`;
       });
     }
     h+='</tbody>';
