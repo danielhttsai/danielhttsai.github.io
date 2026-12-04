@@ -1014,7 +1014,7 @@ $('#t2 tbody').innerHTML=DATA.map(d=>`<tr><td><span class="grp">${d.group}</span
     dlg.querySelector('.dp-x').onclick=()=>dlg.close(); dlg.showModal(); };
   document.getElementById('t3').addEventListener('click',e=>{ const td=e.target.closest('td.hcell'); if(!td) return;
     if(SI) return show(td.dataset.xm,td.dataset.k);
-    fetch('search_index.json?v=5923f95716').then(r=>r.json()).then(d=>{SI=d; show(td.dataset.xm,td.dataset.k);}); });
+    fetch('search_index.json?v=ffddcce17f').then(r=>r.json()).then(d=>{SI=d; show(td.dataset.xm,td.dataset.k);}); });
 })();
 })();
 </script>
@@ -1165,7 +1165,7 @@ let SIDX=null, SIDX_LOADING=null;
 function runSearch(){
   const q=$('#q').value.trim();
   if(!q){$('#qCount').textContent='';$('#qList').innerHTML='<li class="note">輸入關鍵字或主持人姓名，就能搜尋生科處全部核定計畫的<b>標題與主持人</b>（不含摘要；dry lab 和 wet lab 都有；同一計畫多年度合併為一筆）。點計畫名稱可到政府研究資訊系統（GRB）看摘要，已結案的計畫多半能下載成果報告。</li>';return}
-  if(!SIDX){ $('#qCount').textContent='載入中…'; if(!SIDX_LOADING) SIDX_LOADING=fetch('search_index.json?v=5923f95716').then(r=>r.json()).then(d=>{SIDX=d;runSearch()}).catch(()=>{$('#qCount').textContent='索引載入失敗'}); return; }
+  if(!SIDX){ $('#qCount').textContent='載入中…'; if(!SIDX_LOADING) SIDX_LOADING=fetch('search_index.json?v=ffddcce17f').then(r=>r.json()).then(d=>{SIDX=d;runSearch()}).catch(()=>{$('#qCount').textContent='索引載入失敗'}); return; }
   const terms=q.split(/\s+/).filter(Boolean).map(s=>s.toLowerCase());
   const hit=SIDX.r.filter(e=>terms.every(t=>e[0].toLowerCase().includes(t)||e[1].includes(t)||e[2].includes(t)||e[3].includes(t)));
   hit.sort((a,b)=>(a[6]-b[6])||(b[5]-a[5]));
@@ -1335,7 +1335,7 @@ function suggestXm(text){ const out=new Map(); if(!text) return out;
   AREAS.forEach(([lab,xm,rx])=>{ const w=text.match(new RegExp(rx.source,'g')); if(w) out.set(xm,[...(out.get(xm)||[]),...w]); });
   return out; }
 // data-driven fallback: which 學門 approved the most past projects whose titles contain the keywords (all 104–115 titles)
-function loadSidx(cb){ if(SIDX) return cb(); if(!SIDX_LOADING) SIDX_LOADING=fetch('search_index.json?v=5923f95716').then(r=>r.json()).then(d=>{SIDX=d;}); SIDX_LOADING.then(cb).catch(()=>{}); }
+function loadSidx(cb){ if(SIDX) return cb(); if(!SIDX_LOADING) SIDX_LOADING=fetch('search_index.json?v=ffddcce17f').then(r=>r.json()).then(d=>{SIDX=d;}); SIDX_LOADING.then(cb).catch(()=>{}); }
 // hidden reference: typing "/op" (outside text boxes) or opening #op shows all operational definitions and assumptions
 (function(){ let buf=''; const open=()=>{ const d=document.getElementById('opDlg'); if(d&&!d.open) d.showModal(); };
   document.addEventListener('keydown',e=>{ const t=e.target; if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable)) return;
