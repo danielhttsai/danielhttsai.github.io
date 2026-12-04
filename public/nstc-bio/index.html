@@ -985,7 +985,7 @@ $('#t2 tbody').innerHTML=DATA.map(d=>`<tr><td><span class="grp">${d.group}</span
   let SI=null; const dlg=document.createElement('dialog'); dlg.className='dp-dlg'; dlg.id='hmDlg'; dlg.onclick=e=>{if(e.target===dlg)dlg.close()}; document.body.appendChild(dlg);
   const show=(xm,k)=>{ const rx=KRX[k]; const hit=SI.r.filter(e=>e[2]===xm&&rx&&rx.test(e[0])).sort((a,b)=>b[5]-a[5]);
     const KL=['純 dry lab','混合','wet lab／其他'];
-    dlg.innerHTML=`<div class="dp-body"><button type="button" class="dp-x" aria-label="關閉">✕</button><h3>${xm}｜${k}</h3><p class="note">104–115 年核定計畫中，標題提到這個主題的共 ${hit.length} 件（新到舊；點名稱可到 GRB 看摘要與報告）。</p><ol class="hm-list">`+
+    dlg.innerHTML=`<div class="dp-body"><button type="button" class="dp-x" aria-label="關閉">✕</button><h3>${xm}｜${k}</h3><p class="note">104–115 年的核定計畫裡，標題提到這個主題的有 ${hit.length} 件，由新到舊排列。點計畫名稱，可以到 GRB 看摘要和成果報告。</p><ol class="hm-list">`+
       hit.slice(0,60).map(e=>`<li>${e[7]?`<a href="https://www.grb.gov.tw/search/planDetail?id=${e[7]}" target="_blank" rel="noopener">${e[0]}</a>`:e[0]} <span class="note">（${e[1]?e[1]+'，':''}${e[4]}${e[5]>e[4]?'–'+e[5]:''}，${KL[e[6]]}）</span></li>`).join('')+`</ol>${hit.length>60?'<p class="note">只列最新 60 件。</p>':''}</div>`;
     dlg.querySelector('.dp-x').onclick=()=>dlg.close(); dlg.showModal(); };
   document.getElementById('t3').addEventListener('click',e=>{ const td=e.target.closest('td.hcell'); if(!td) return;
