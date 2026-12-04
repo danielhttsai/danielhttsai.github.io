@@ -549,6 +549,10 @@ pre.code{background:var(--band);padding:10px 12px;border-radius:8px;overflow-x:a
 @media(min-width:700px){.reg-big.reg2{grid-template-columns:repeat(2,1fr)}}
 #cTerms .dp-ex td,#cTerms .dp-ex th{text-align:left;font-size:.88rem}
 #cTerms tr.grp th{background:var(--band);font-weight:600}
+#subrt th{white-space:normal!important;line-height:1.25;vertical-align:bottom}
+#subrt th:nth-child(5),#subrt td:nth-child(5){width:13%}
+#subrt{table-layout:fixed;max-width:100%}
+.rates2 .card{min-width:0;overflow:hidden}
 </style>
 
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -615,7 +619,7 @@ pre.code{background:var(--band);padding:10px 12px;border-radius:8px;overflow-x:a
     <div class="rates2">
     <div class="card dumb-card"><div id="dot" role="img" aria-label="各學門一般與新進通過率及純 dry lab 比例"></div></div>
     <div class="card"><h3>各學門通過率：點 ▸ 展開學科</h3>
-      <div class="tblwrap"><table id="subrt"><thead><tr><th>學門</th><th>一般通過率</th><th>新進通過率</th><th>多出</th><th title="110–114 年核定的計畫中，純 dry lab 占的比例">核定中純 dry</th></tr></thead><tbody></tbody></table></div>
+      <div class="tblwrap"><table id="subrt"><thead><tr><th>學門</th><th>一般通過率</th><th>新進通過率</th><th>多出</th><th title="110–114 年核定的計畫中，純 dry lab 占的比例">核定中<br>純 dry</th></tr></thead><tbody></tbody></table></div>
       <p class="note">資料：114 年各學門規劃報告；純 dry lab 為官方核定清冊 110–114 年。</p></div>
     </div>
   </section>
