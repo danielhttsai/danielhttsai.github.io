@@ -1189,7 +1189,7 @@ function runSearch(){
   if(!q){$('#qCount').textContent='';$('#qList').innerHTML='<li class="note">輸入關鍵字或主持人姓名，就能搜尋生科處全部核定計畫的<b>標題與主持人</b>（不含摘要；dry lab 和 wet lab 都有；同一計畫多年度合併為一筆）。點計畫名稱可到政府研究資訊系統（GRB）看摘要，已結案的計畫多半能下載成果報告。</li>';return}
   if(!SIDX){ $('#qCount').textContent='載入中…'; if(!SIDX_LOADING) SIDX_LOADING=fetch('search_index.json?v=2e5a975e34').then(r=>r.json()).then(d=>{SIDX=d;runSearch()}).catch(()=>{$('#qCount').textContent='索引載入失敗'}); return; }
   const terms=q.split(/\s+/).filter(Boolean).map(s=>s.toLowerCase());
-  const hit=SIDX.r.filter(e=>terms.every(t=>e[0].toLowerCase().includes(t)||e[1].includes(t)||e[2].includes(t)||e[3].includes(t)));
+  const hit=SIDX.r.filter(e=>terms.every(t=>e[0].toLowerCase().includes(t)||e[1].toLowerCase().includes(t)||e[2].includes(t)||e[3].includes(t)||(e[8]||'').includes(t)));
   hit.sort((a,b)=>(a[6]-b[6])||(b[5]-a[5]));
   const KL=['純 dry lab','混合','wet lab／其他'], KC=['var(--accent)','var(--warm)','var(--muted)'];
   $('#qCount').textContent=`${hit.length} 筆`;
