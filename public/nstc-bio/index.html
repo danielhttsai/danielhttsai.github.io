@@ -1113,7 +1113,7 @@ function draw(){
     .sort((a,b)=>(b.pure+(mode==='all'?b.mix:0))-(a.pure+(mode==='all'?a.mix:0)));
   const tot=r=>r.pure+(mode==='all'?r.mix:0);
   const maxV=Math.max(5,...rows.map(tot))*1.15;
-  const W=600,L=Math.min(270,10+Math.max(...rows.map(r=>D.subs[r.s][1].length))*14),Rm=56,rowH=Math.max(30,Math.min(84,420/Math.max(rows.length,1))),bh=Math.min(40,Math.round(rowH*0.6)),T=8,H=T+rows.length*rowH+4;  // few 學科 → taller rows, so the card is not half empty
+  const EN=(document.documentElement.lang||'').startsWith('en'),W=EN?940:600,L=EN?550:Math.min(270,10+Math.max(...rows.map(r=>D.subs[r.s][1].length))*14),Rm=56,rowH=Math.max(30,Math.min(84,420/Math.max(rows.length,1))),bh=Math.min(40,Math.round(rowH*0.6)),T=8,H=T+rows.length*rowH+4;  // few 學科 → taller rows, so the card is not half empty
   const X=v=>L+v/maxV*(W-L-Rm);
   let s=`<svg id="bars" role="img" aria-label="各學科純 dry lab 比例" viewBox="0 0 ${W} ${H}" width="${W}" style="max-width:100%;height:auto">`;
   rows.forEach((r,k)=>{const y=T+k*rowH, nm=D.subs[r.s][1];
