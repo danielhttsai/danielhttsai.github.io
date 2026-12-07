@@ -610,6 +610,10 @@ nav.toc .lang{position:sticky;right:0;background:var(--panel);padding-left:12px;
 #utbl small{font-size:12px}
 /* English division names are long: keep the dumbbell chart at full size on phones and let it scroll */
 @media (max-width:720px){html[lang="en"] #dot svg{min-width:880px}}
+/* English subfield names are long: give the subfield bar chart a full row, and let it scroll on phones */
+html[lang="en"] .grid2:has(#bars){grid-template-columns:minmax(0,1fr)}
+html[lang="en"] #bars{max-width:100%}
+@media (max-width:720px){html[lang="en"] .chartbox svg#bars{min-width:900px!important}}
 </style>
 
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
