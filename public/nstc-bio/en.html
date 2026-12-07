@@ -1075,7 +1075,7 @@ const pct=(a,b)=>a&&b!=null?(b*100/a):null;
 let D, mode='pure', on=[1,1,1,1,1,1];
 const $=s=>document.querySelector(s);
 
-fetch('drylab_data_en.json').then(r=>r.json()).then(d=>{D=d;init();if(typeof wizRender==='function')wizRender()}).catch(()=>{$('#kpis').innerHTML='<p class="note">資料載入失敗，請重新整理頁面。</p>'});
+fetch('drylab_data_en.json?v=3b9236c84d').then(r=>r.json()).then(d=>{D=d;init();if(typeof wizRender==='function')wizRender()}).catch(()=>{$('#kpis').innerHTML='<p class="note">資料載入失敗，請重新整理頁面。</p>'});
 
 function init(){
   const YXM='年輕學者方案（2628-B）';
