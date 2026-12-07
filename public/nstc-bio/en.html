@@ -608,6 +608,8 @@ pre.code{background:var(--band);padding:10px 12px;border-radius:8px;overflow-x:a
 /* phones: keep the language switch visible at the right end of the scrolling nav */
 nav.toc .lang{position:sticky;right:0;background:var(--panel);padding-left:12px;box-shadow:-10px 0 10px -8px rgba(0,0,0,.25)}
 #utbl small{font-size:12px}
+/* English division names are long: keep the dumbbell chart at full size on phones and let it scroll */
+@media (max-width:720px){html[lang="en"] #dot svg{min-width:880px}}
 </style>
 
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -1603,7 +1605,7 @@ function renderSub(){
 }
 if(document.getElementById('subtbl')) renderSub();
 $('#progtbl').innerHTML='<thead><tr><th>計畫</th><th>申請資格</th><th>經費</th><th>期間</th><th>名額／通過</th><th>116年度截止</th><th>備註</th></tr></thead><tbody>'+PROGS.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join('')}</tr>`).join('')+'</tbody>';
-$('#ruletbl').innerHTML='<thead><tr><th>#</th><th>類別</th><th>'+((document.documentElement.lang||'').startsWith('en')?'關鍵字（中英文標題）':'標題關鍵字')+'</th></tr></thead><tbody>'+RULES.map((r,i)=>`<tr><td><span class="tag" style="background:${COLORS[i]}">${i+1}</span></td><td>${r[0]}</td><td class="note">${(document.documentElement.lang||'').startsWith('en')?r[1]:r[2]+'<br><span class="mut" style="font-size:.92em">英文標題另比對：'+r[3]+'</span>'}</td></tr>`).join('')+'</tbody>';
+$('#ruletbl').innerHTML='<thead><tr><th>#</th><th>類別</th><th>'+((document.documentElement.lang||'').startsWith('en')?'關鍵字（中英文標題）':'標題關鍵字')+'</th></tr></thead><tbody>'+RULES.map((r,i)=>`<tr><td><span class="tag" style="background:${COLORS[i]}">${i+1}</span></td><td>${r[0]}</td><td class="note">${(document.documentElement.lang||'').startsWith('en')?r[1]:r[2]+'<br><span class="mut" style="font-size:.92em">英文標題也會比對：'+r[3]+'</span>'}</td></tr>`).join('')+'</tbody>';
 })();
 </script>
 <dialog id="meDlg" class="dp-dlg" onclick="if(event.target===this)this.close()"><div class="dp-body" id="meDlgBody"></div></dialog>
