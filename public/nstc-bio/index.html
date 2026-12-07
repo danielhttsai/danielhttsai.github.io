@@ -1448,7 +1448,7 @@ function wizRender(){
   if(WZ.sub){
     const ans=need.filter(q=>F[q[0]]!=null).map(q=>q[2].find(o=>o[0]===F[q[0]])[1]);
     if(pending){
-      h.push(`<div class="wz-step on">${wzStepHead(3,'你的基本狀況（客觀條件，一題一題回答）',false)}
+      h.push(`<div class="wz-step on">${wzStepHead(3,'你的基本條件（一次回答一題）',false)}
         ${ans.length?`<p class="note">已回答：${ans.join('｜')}　<button type="button" class="wz-back" data-fq="undo">上一題</button></p>`:''}
         <p class="wz-q">${pending[1]}</p>
         <div class="wz-chips">${pending[2].map(o=>`<button type="button" class="wz-chip" data-fk="${pending[0]}" data-fv="${o[0]}"><span>${o[1]}</span></button>`).join('')}</div></div>`);
