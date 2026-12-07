@@ -756,7 +756,7 @@ nav.toc .lang{position:sticky;right:0;background:var(--panel);padding-left:12px;
         <li><b>不算 dry lab：</b>介入試驗（隨機分派、準實驗、方案／課程成效）、量測生理指標的研究、材料或器材測試；看標題判定。資料庫、健保、真實世界、世代研究、目標試驗模擬等標題，摘要裡零星的 wet lab 字眼不算，只有標題或明確實驗字眼（動物、細胞實驗、藥理學驗證、定序技術等）才算 wet lab。</li>
         <li><b>資料：</b>學門與學科取自官方核定清冊（18 學門，104–114 年）；清冊只有標題，能在 GRB 對到同一計畫者改用標題＋摘要分類。主要期間 110–114 年；趨勢比較 105–109 與 110–114 年；115 年清冊未公布，以 GRB 補到審查組層級。學門、學科表格與總覽的比例以新核定件數計算（一件計畫只算一次）；逐年折線圖、趨勢欄與「細看學科」區以「計畫×年度」計算。同一計畫各年度採同一分類（取較保守的那一個）。</li>
         <li><b>新核定：</b>執行起始月為當年 8 月，且前一年同學門沒有相同標題（排除延續年度）。</li>
-        <li><b>標題缺字修復：</b>官方清冊以 Big5 匯出，Big5 沒有的字（酶、肽、苷、萜等）變成「?」，約 3,800 筆。先用 GRB 同一計畫的完整標題補回，比對不到的依前後文補字（保留測試準確率約 98%，沒把握的不補），仍有約 440 筆保留問號。</li>
+        <li><b>標題缺字修復：</b>官方清冊以 Big5 編碼匯出，Big5 沒有的字（酶、肽、苷、萜等）都變成「?」，約 3,800 筆。我們先用 GRB 同一計畫的完整標題補回；對不到的，再依前後文補字（保留測試準確率約 98%，沒把握的不補）。目前仍有約 440 筆保留問號。</li>
         <li><b>分類準確度：</b>我們持續抽樣檢查。早期抽 30 件純 dry lab，約 87% 判對；常見的誤判是材料或物理性質測試、生理量測、介入試驗，以及摘要裡零星字眼造成的「混合」，都已逐輪修正規則。各比例的誤差大約 ±1–2 個百分點。</li>
         <li><b>dry lab 通過率推估：</b>假設 dry 與 wet 審查分數各呈常態、分散程度相同，平均可差 δ；多年期只給排名前段，年期只反映排名。用「兩年以上」與「三年以上」兩種前段定義各算一次取平均，再以 bootstrap 30 次取 90% 區間。三層模型（另估分散程度）結果不穩定，不採用。學門通過率取 114 年報告，未揭露者用 40%。</li>
         <li><b>學門／學科通過率：</b>取自 114 年各學門規劃報告；生農環境與多樣性的新進與學科分項用 113 年報告；公衛四學科申請數加總（534）與學門總數（527）不一致，為報告原文。審查須知的通過率與排序比例以學門計算。</li>
@@ -961,8 +961,8 @@ renderT1(DATA);
   const host=document.getElementById('dot');
   const short=n=>n.replace('、腫瘤、免疫及感染醫學','腫瘤免疫感染').replace('、泌尿及內分泌醫學','泌尿內分泌').replace('公共衛生及社會醫學','公共衛生及社會醫學');
   function draw(){
-    const EN=(document.documentElement.lang||"").startsWith("en"), W=Math.max(EN?820:600,host.clientWidth), narrow=false;  // drawn at ≥600 (English ≥760, longer names) and scaled down to fit the card
-    const L=EN?400:(narrow?112:190), R=narrow?62:118, rowH=narrow?34:38, T=34, H=T+rows.length*rowH+8, x0=35, x1=60;
+    const EN=(document.documentElement.lang||"").startsWith("en"), W=Math.max(EN?900:600,host.clientWidth), narrow=false;  // drawn at ≥600 (English ≥760, longer names) and scaled down to fit the card
+    const L=EN?480:(narrow?112:190), R=narrow?62:118, rowH=narrow?34:38, T=34, H=T+rows.length*rowH+8, x0=35, x1=60;
     const X=v=>L+(v-x0)/(x1-x0)*(W-L-R);
     let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;height:auto;display:block">`;
     rows.forEach((d,i)=>{ if(i%2===0) s+=`<rect x="0" y="${T+i*rowH}" width="${W}" height="${rowH}" fill="var(--band)"/>`; });
