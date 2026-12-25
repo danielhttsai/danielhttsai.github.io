@@ -36,13 +36,28 @@ const experience = [
     org: "Centre for Neonatal and Paediatric Infection, St George's, University of London, UK",
     orgZh: "英國倫敦大學聖喬治學院 Centre for Neonatal and Paediatric Infection",
     when: "Aug 2021 – Jul 2024",
+    points: [
+      "Conducted multinational drug utilisation analyses to evaluate the availability and use of age-appropriate formulations of essential medicines across countries with different income levels.",
+      "Contributed to the final technical report for the WHO-hosted GAP-f network to inform global priorities for paediatric medicine development.",
+    ],
+    pointsZh: [
+      "執行跨國藥物使用分析，評估不同所得水準國家中，基本藥物適齡劑型的可得性與使用情形。",
+      "參與撰寫 WHO 轄下 GAP-f 網絡的期末技術報告，提供全球兒科藥物開發優先順序的依據。",
+    ],
+    report: { label: "GAP-f Final Report (2022)", href: "https://cdn.who.int/media/docs/default-source/essential-medicines/2023-eml-expert-committee/reviews/r1_emlc-review_attach1-annexb.pdf" },
   },
   {
     role: "Clinical Pharmacist",
     roleZh: "臨床藥師",
-    org: "National Cheng Kung University Hospital, Taiwan",
-    orgZh: "國立成功大學醫學院附設醫院",
+    org: "National Cheng Kung University Hospital, Taiwan (Licensed in Taiwan; MoHW No. 045275)",
+    orgZh: "國立成功大學醫學院附設醫院（領有台灣藥師證書，MoHW No. 045275）",
     when: "Sep 2019 – Jul 2021",
+    points: [
+      "Nephrology-ward service with duties in antibiotic stewardship, medication reconciliation, renal pharmacotherapy optimization, therapeutic drug monitoring, adverse drug reaction prevention, and patient education within a multidisciplinary team.",
+    ],
+    pointsZh: [
+      "腎臟科病房臨床服務，包括 antibiotic stewardship、medication reconciliation、腎臟病藥物治療最佳化、藥物血中濃度監測、藥物不良反應預防，以及在跨專業團隊中的病人衛教。",
+    ],
   },
 ];
 
@@ -138,6 +153,16 @@ const selected = (SELECTED_DOIS.map((d) => byDoi.get(d)).filter(Boolean) as Pub[
             <div>
               <p class="font-bold text-slate-900"><span class="l-en">{e.role}</span><span class="l-zh">{e.roleZh}</span></p>
               <p class="text-sm text-slate-600"><span class="l-en">{e.org}</span><span class="l-zh">{e.orgZh}</span></p>
+              {"points" in e && (
+                <ul class="mt-2 list-disc pl-5 space-y-1 text-sm text-slate-600 leading-relaxed">
+                  {(e as any).points.map((pt: string, i: number) => (
+                    <li><span class="l-en">{pt}</span><span class="l-zh">{(e as any).pointsZh[i]}</span></li>
+                  ))}
+                  {"report" in e && (
+                    <li><a class="text-brand-700 underline underline-offset-2" href={(e as any).report.href} target="_blank" rel="noopener">{(e as any).report.label} ↗</a></li>
+                  )}
+                </ul>
+              )}
             </div>
             <span class="text-sm text-slate-500 shrink-0"><span class="l-en">{e.when}</span><span class="l-zh">{e.when.replace("present", "迄今")}</span></span>
           </li>
@@ -154,10 +179,6 @@ const selected = (SELECTED_DOIS.map((d) => byDoi.get(d)).filter(Boolean) as Pub[
           2,000 萬人）執行大型藥物流行病學研究，並用多種研究設計交叉驗證結果。這些工作支撐了發表在 BMJ、Nature
           Communications、CMAJ、JAMA Network Open、PLOS Medicine 與 BMC Medicine 等期刊的複雜設計與進階統計分析。
         </p>
-        <p>
-          <strong class="text-slate-800">臨床藥師</strong>（領有台灣藥師證書，MoHW No. 045275）：腎臟科病房臨床服務，包括
-          antibiotic stewardship、medication reconciliation、腎臟病藥物治療最佳化、藥物血中濃度監測、藥物不良反應預防，以及在跨專業團隊中的病人衛教。
-        </p>
       </div>
       <div class="mt-4 space-y-4 text-slate-600 leading-relaxed l-en">
         <p>
@@ -167,12 +188,6 @@ const selected = (SELECTED_DOIS.map((d) => byDoi.get(d)).filter(Boolean) as Pub[
           Insurance Database (20M+ individuals). This work has supported complex designs and advanced statistical
           analyses published in journals including BMJ, Nature Communications, CMAJ, JAMA Network Open, PLOS Medicine,
           and BMC Medicine.
-        </p>
-        <p>
-          <strong class="text-slate-800">Clinical Pharmacist</strong> (Licensed in Taiwan; MoHW No. 045275):
-          nephrology-ward service covering antibiotic stewardship, medication reconciliation, renal pharmacotherapy
-          optimization, therapeutic drug monitoring, adverse drug reaction prevention, and patient education within a
-          multidisciplinary team.
         </p>
       </div>
     </section>

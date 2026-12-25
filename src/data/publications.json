@@ -1,6 +1,28 @@
 [
   {
     "year": "2026",
+    "doi": "10.1007/s00228-026-04242-0",
+    "citation": "Lee PH, Liu CM, Tsai DHT, Ko YL, Lu ZH, Lai EC, Liu CJ. Differential risk of nephrolithiasis among individual GLP-1 receptor agonists in type 2 diabetes mellitus: A cohort study. European Journal of Clinical Pharmacology. 2026 Dec 5;82(12):310.",
+    "isOA": false,
+    "oaUrl": "",
+    "pmid": "43142447",
+    "ris": "TY  - JOUR\r\nTI  - Differential risk of nephrolithiasis among individual GLP-1 receptor agonists in type 2 diabetes mellitus: A cohort study\r\nAU  - Lee, Pei-Hsin\r\nAU  - Liu, Chia-Min\r\nAU  - Tsai, Daniel Hsiang-Te\r\nAU  - Ko, Yen-Ling\r\nAU  - Lu, Ze-Hong\r\nAU  - Lai, Edward Chia-Cheng\r\nAU  - Liu, Chan-Jung\r\nJO  - European Journal of Clinical Pharmacology\r\nT2  - European Journal of Clinical Pharmacology\r\nPY  - 2026\r\nVL  - 82\r\nIS  - 12\r\nDO  - 10.1007/s00228-026-04242-0\r\nUR  - https://doi.org/10.1007/s00228-026-04242-0\r\nAN  - 43142447\r\nER  - \r\n",
+    "date": 20261205,
+    "cover": "papers/glp1ra-nephrolithiasis.jpg"
+  },
+  {
+    "year": "2026",
+    "doi": "10.1253/circj.cj-26-0298",
+    "citation": "Lee KT, Chang MY, Ling AW, Li SY, Chen SW, Lai EC, Tsai DHT, Cheng YT, Wang CL, Chu PH. Risk and Outcomes of Acute Aortic Events in Patients With Polycystic Kidney Disease. Circulation Journal. 2026 Nov 21.",
+    "isOA": true,
+    "oaUrl": "https://www.jstage.jst.go.jp/article/circj/advpub/0/advpub_CJ-26-0298/_pdf",
+    "pmid": "43072759",
+    "ris": "TY  - JOUR\r\nTI  - Risk and Outcomes of Acute Aortic Events in Patients With Polycystic Kidney Disease\r\nAU  - Lee, Kuang-Tso\r\nAU  - Chang, Ming-Yang\r\nAU  - Ling, Ann Wan-Chin\r\nAU  - Li, Szu-Yuan\r\nAU  - Chen, Shao-Wei\r\nAU  - Lai, Edward Chia-Cheng\r\nAU  - Tsai, Daniel Hsiang-Te\r\nAU  - Cheng, Yu-Ting\r\nAU  - Wang, Chun-Li\r\nAU  - Chu, Pao-Hsien\r\nJO  - Circulation Journal\r\nT2  - Circulation Journal\r\nPY  - 2026\r\nDO  - 10.1253/circj.cj-26-0298\r\nUR  - https://doi.org/10.1253/circj.cj-26-0298\r\nAN  - 43072759\r\nER  - \r\n",
+    "date": 20261121,
+    "cover": "papers/pkd-aortic.jpg"
+  },
+  {
+    "year": "2026",
     "doi": "10.1016/j.lanwpc.2026.102014",
     "citation": "Zhang R, Lam ICH, Chai Y, Liu X, Tan GSQ, Ilomäki J, Bell JS, Tsai DHT, Lai ECC, Shen CY, Cheng MCY, Harrison J, Chan AHY, Hong B, Shin JY, Abtahi S, Klungel OH, Chui CSL, Li X, Chan EWY, Wong ICK, Wan EYF. Short-, medium- and long-term sequelae following COVID-19 infection: a network cohort study across multiple Asia-Pacific regions. The Lancet Regional Health – Western Pacific. 2026 Nov 11;76:102014.",
     "isOA": true,
@@ -62,7 +84,7 @@
   {
     "year": "2026",
     "doi": "10.1007/s00210-026-05793-w",
-    "citation": "Lee WJA, Tsai DHT, Lai ECC. Real-world safety of aflibercept 8 mg in neovascular age-related macular degeneration. Naunyn-Schmiedeberg's Archives of Pharmacology. 2026 Aug 11.",
+    "citation": "Lee WJA, Tsai DHT, Lai ECC. Real-world safety of aflibercept 8 mg in neovascular age-related macular degeneration. Naunyn-Schmiedeberg's Archives of Pharmacology. 2026 Nov;399(14):23329-23333.",
     "isOA": false,
     "oaUrl": "",
     "pmid": "42576020",
@@ -70,18 +92,6 @@
     "ris": "TY  - JOUR\r\nTI  - Real-world safety of aflibercept 8 mg in neovascular age-related macular degeneration\r\nAU  - Lee, Wan-Ju Annabelle\r\nAU  - Tsai, Daniel Hsiang-Te\r\nAU  - Lai, Edward Chia-Cheng\r\nJO  - Naunyn-Schmiedeberg's Archives of Pharmacology\r\nT2  - Naunyn-Schmiedeberg's Archives of Pharmacology\r\nPY  - 2026\r\nDO  - 10.1007/s00210-026-05793-w\r\nUR  - https://doi.org/10.1007/s00210-026-05793-w\r\nAN  - 42576020\r\nER  - \r\n",
     "date": 20260811,
     "cover": "papers/aflibercept-8mg.jpg"
-  },
-  {
-    "year": "2026",
-    "doi": "10.1192/bjp.2026.10700",
-    "citation": "Tsai DHT, Yang ASH, Wong ZX, Chuang ATM, Cheng MCY, Shen CY, Shao SC, Lai ECC. Methodological considerations of suicide risk following antipsychotic therapy in treatment-resistant depression. British Journal of Psychiatry. 2026 Oct;229(4):476.",
-    "isOA": false,
-    "oaUrl": "",
-    "pmid": "42343883",
-    "pmcid": "",
-    "ris": "TY  - JOUR\r\nTI  - Methodological considerations of suicide risk following antipsychotic therapy in treatment-resistant depression\r\nAU  - Tsai, Daniel Hsiang-Te\r\nAU  - Yang, Avery Shuei-He\r\nAU  - Wong, Zi-Xuan\r\nAU  - Chuang, Albert Tzu-Ming\r\nAU  - Cheng, Michael Chun-Yuan\r\nAU  - Shen, Chin-Yao\r\nAU  - Shao, Shih-Chieh\r\nAU  - Lai, Edward Chia-Cheng\r\nJO  - The British Journal of Psychiatry\r\nT2  - The British Journal of Psychiatry\r\nPY  - 2026\r\nSP  - 1\r\nEP  - 1\r\nDO  - 10.1192/bjp.2026.10700\r\nUR  - https://doi.org/10.1192/bjp.2026.10700\r\nAN  - 42343883\r\nER  - \r\n",
-    "date": 20260625,
-    "cover": "papers/trd-ap-commentary.jpg"
   },
   {
     "year": "2026",
@@ -106,18 +116,6 @@
     "ris": "TY  - JOUR\r\nTI  - Hyperuricemia risk in bempedoic acid-treated hyperlipidemic patients\r\nAU  - Su, Po-Hsueh\r\nAU  - Tsai, Daniel Hsiang-Te\r\nAU  - Hsieh, Miyuki Hsing-Chun\r\nAU  - Vairaperumal, Tharmaraj\r\nAU  - Lai, Edward Chia-Cheng\r\nAU  - Liu, Ping-Yen\r\nJO  - Communications Medicine\r\nT2  - Communications Medicine\r\nPY  - 2026\r\nVL  - 6\r\nIS  - 1\r\nDO  - 10.1038/s43856-026-01545-2\r\nUR  - https://doi.org/10.1038/s43856-026-01545-2\r\nAN  - 41922723\r\nER  - \r\n",
     "date": 20260401,
     "cover": "papers/ba-ua.jpg"
-  },
-  {
-    "year": "2026",
-    "doi": "10.2147/clep.s609824",
-    "citation": "Yang ASH, Fan Chiang HY, Tsai DHT, Chuang ATM, Lai ECC. Association Between Pneumonia Risk and Anticholinergic Burden Among Patients with Different Frailty Levels [Response to Letter]. Clinical Epidemiology. 2026 Apr 30;18:609824.",
-    "isOA": true,
-    "oaUrl": "https://doi.org/10.2147/clep.s609824",
-    "pmid": "42088160",
-    "pmcid": "PMC13138278",
-    "ris": "TY  - JOUR\r\nTI  - Association Between Pneumonia Risk and Anticholinergic Burden Among Patients with Different Frailty Levels [Response to Letter]\r\nAU  - Yang, Avery Shuei-He\r\nAU  - Fan Chiang, Hsin-Yu\r\nAU  - Tsai, Daniel Hsiang-Te\r\nAU  - Chuang, Albert Tzu-Ming\r\nAU  - Lai, Edward Chia-Cheng\r\nJO  - Clinical Epidemiology\r\nT2  - Clinical Epidemiology\r\nPY  - 2026\r\nVL  - Volume 18\r\nSP  - 1\r\nEP  - 2\r\nDO  - 10.2147/clep.s609824\r\nUR  - https://doi.org/10.2147/clep.s609824\r\nAN  - 42088160\r\nER  - \r\n",
-    "date": 20260400,
-    "cover": "papers/acb-pn-response.jpg"
   },
   {
     "year": "2026",
