@@ -11,6 +11,9 @@ interface Props {
   descriptionZh?: string;
   /** Add a subtle teal-green tint to the body (used by the home page). */
   tint?: boolean;
+  /** The page may switch to Chinese. Only the Posts page does (LinkedIn / Facebook);
+   *  every other page is English whatever the saved choice or browser language. */
+  langSwitch?: boolean;
   /** OpenGraph object type — "article" for the Writing posts, else "website". */
   ogType?: "website" | "article";
   /** ISO date the article was published (Writing posts only). */
@@ -26,6 +29,7 @@ const {
   titleZh = Astro.props.title ? undefined : "蔡相德 Daniel Tsai：藥物流行病學與真實世界證據",
   descriptionZh,
   tint = false,
+  langSwitch = false,
   ogType = "website",
   publishedTime,
 } = Astro.props;
@@ -66,7 +70,7 @@ const personSchema = {
 ---
 
 <!doctype html>
-<html lang="en" data-title-en={title} data-title-zh={titleZh} data-desc-en={description} data-desc-zh={descriptionZh}>
+<html lang="en" data-lang-switch={langSwitch ? "" : undefined} data-title-en={title} data-title-zh={titleZh} data-desc-en={description} data-desc-zh={descriptionZh}>
   <head>
     <meta charset="UTF-8" />
     <!-- Inter, the site's typeface, with every weight from 400 to 900: without it the
@@ -78,14 +82,15 @@ const personSchema = {
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <title>{title}</title>
-    <!-- Language choice, applied before first paint so the page never flashes
-         the other language. Order: ?lang= in the URL, then the saved choice,
-         then the browser language on a first visit. The switch itself lives in
-         Header.astro. -->
+    <!-- The site is in English. Only a page with data-lang-switch (Posts) can show
+         Chinese; there the choice is applied before first paint so the page never
+         flashes the other language. Order: ?lang= in the URL, then the saved choice,
+         then the browser language on a first visit. The switch is on the Posts page. -->
     <script is:inline>
       (function () {
         try {
           var h = document.documentElement;
+          if (!h.hasAttribute("data-lang-switch")) return;
           var q = new URLSearchParams(location.search).get("lang");
           var saved = null;
           try { saved = localStorage.getItem("lang"); } catch (e) {}

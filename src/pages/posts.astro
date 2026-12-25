@@ -43,6 +43,7 @@ const facebook = social.facebook.slice(0, SHOW).map((p) => ({
   titleZh="貼文｜蔡相德 Daniel Tsai"
   description="Recent LinkedIn posts by Daniel Tsai on pharmacoepidemiology, causal inference and real-world evidence."
   descriptionZh="蔡相德在 Facebook 的近期公開貼文：藥物流行病學、因果推論與 real-world evidence。"
+  langSwitch
 >
   <PageHeader
     eyebrow="From LinkedIn"
@@ -52,6 +53,12 @@ const facebook = social.facebook.slice(0, SHOW).map((p) => ({
     description="What I have been working on and thinking about lately, as posted on LinkedIn."
     descriptionZh="最近在做什麼、在想什麼，都寫在 Facebook 上。"
   />
+
+  <!-- The only language switch on the site: LinkedIn posts in English, Facebook posts in Chinese. -->
+  <div class="mx-auto max-w-5xl px-3 sm:px-6 lg:px-8 pt-8 -mb-6 flex items-center gap-1" role="group" aria-label="Posts language 貼文語言">
+    <button type="button" data-set-lang="en" aria-pressed="true" class="lang-btn px-3 py-1.5 rounded-md text-sm font-bold transition">LinkedIn · English</button>
+    <button type="button" data-set-lang="zh" aria-pressed="false" lang="zh-Hant" class="lang-btn px-3 py-1.5 rounded-md text-sm font-bold transition">Facebook · 中文</button>
+  </div>
 
   <!-- English: LinkedIn -->
   <div class="l-en mx-auto max-w-5xl px-3 sm:px-6 lg:px-8 py-12" data-feed="en">

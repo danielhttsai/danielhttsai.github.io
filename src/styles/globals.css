@@ -26,6 +26,14 @@ html { scroll-behavior: smooth; }
    BaseLayout sets lang before first paint; the switch is in Header.astro. */
 html:not([lang="zh-Hant"]) .l-zh,
 html[lang="zh-Hant"] .l-en { display: none !important; }
+/* The site is in English. Only the Posts page switches (LinkedIn in English,
+   Facebook in Chinese), and the header and footer stay English there too. */
+html[lang="zh-Hant"] .site-chrome .l-zh { display: none !important; }
+html[lang="zh-Hant"] .site-chrome .l-en { display: revert !important; }
+/* The switch on the Posts page. */
+.lang-btn { color: #64748b; }
+.lang-btn:hover { color: var(--color-brand-700); background: #f1f5f9; }
+.lang-btn[aria-pressed="true"] { color: var(--color-brand-700); background: var(--color-brand-50); }
 /* Chinese reads tighter at Latin tracking and looser line height. */
 html[lang="zh-Hant"] .uppercase { letter-spacing: 0.08em; }
 html[lang="zh-Hant"] body { line-height: 1.7; }
