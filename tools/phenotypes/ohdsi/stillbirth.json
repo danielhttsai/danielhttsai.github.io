@@ -1,0 +1,38 @@
+{
+ "phenotype": "Stillbirth",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#stillbirth",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in Medicaid, USA (Nduaguba 2023)",
+   "concept_codes": [
+    "651.31",
+    "651.41",
+    "651.51",
+    "651.61",
+    "656.40",
+    "656.41",
+    "656.43",
+    "V27.1",
+    "V27.3",
+    "V27.4",
+    "V27.6",
+    "V27.7",
+    "V32.00",
+    "V32.01",
+    "V32.1",
+    "V32.2",
+    "V35.00",
+    "V35.01",
+    "V35.1",
+    "V35.2",
+    "V36.00",
+    "V36.01",
+    "V36.1",
+    "V36.2"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": []
+}

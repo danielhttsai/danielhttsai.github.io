@@ -1,0 +1,29 @@
+{
+ "phenotype": "Metformin",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#metformin",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ATC",
+   "source": "library definition",
+   "concept_codes": [
+    "A10BA02"
+   ]
+  },
+  {
+   "vocabulary_id": "RxNorm",
+   "source": "mapped from ATC with RxNav RxClass ATC class members (A10BA), not validated",
+   "concept_codes": [
+    "6809"
+   ]
+  },
+  {
+   "vocabulary_id": "BNF (no OMOP vocabulary)",
+   "source": "mapped from ATC with NHSBSA BNF Code Information, not validated",
+   "concept_codes": [
+    "0601022B0 Metformin hydrochloride"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": []
+}

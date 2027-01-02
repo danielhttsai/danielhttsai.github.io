@@ -1,0 +1,111 @@
+{
+ "phenotype": "Chronic hepatitis B",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#chronic-hepatitis-b",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD10CM",
+   "source": "validated in NHIRD, Taiwan (Sheu 2020)",
+   "concept_codes": [
+    "B18.0",
+    "B18.1",
+    "B18.2",
+    "B18.8",
+    "B18.9",
+    "B19.0",
+    "B19.10",
+    "B19.11",
+    "B19.20",
+    "B19.21",
+    "B19.9"
+   ]
+  },
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in US claims / EHR, USA (Mahajan 2013)",
+   "concept_codes": [
+    "070.20",
+    "070.21",
+    "070.22",
+    "070.23",
+    "070.30",
+    "070.31",
+    "070.32",
+    "070.33"
+   ]
+  },
+  {
+   "vocabulary_id": "KCD7",
+   "source": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "concept_codes": [
+    "B18.0",
+    "B18.1",
+    "B18.2",
+    "B18.8",
+    "B18.9",
+    "B19.0",
+    "B19.10",
+    "B19.11",
+    "B19.20",
+    "B19.21",
+    "B19.9"
+   ]
+  },
+  {
+   "vocabulary_id": "Read",
+   "source": "published list: CALIBER (HDR UK) Read v2 list(s) CPRD_chr_hep, Kuan et al. 2019 chronological map, GitHub commit f4f614f (2024-06-28) [Read v2]",
+   "concept_codes": [
+    "43B4.00",
+    "43B5.00",
+    "43j5.00",
+    "43jG.00",
+    "43X3.00",
+    "4J3B.00",
+    "4J3D.00",
+    "4JQ3.00",
+    "4JQD.00",
+    "4JQD.11",
+    "4JQF.00",
+    "7Q05200",
+    "8BB5.00",
+    "9kV..00",
+    "9kV..11",
+    "9kZ..00",
+    "9kZ..11",
+    "9NgR.00",
+    "A703.00",
+    "A705000",
+    "A705100",
+    "A707000",
+    "A707100",
+    "A707200",
+    "A707300",
+    "A707.00",
+    "A707X00",
+    "A70A.00",
+    "A70B.00",
+    "A70C.00",
+    "A70D.00",
+    "A70z000",
+    "AyuB100",
+    "AyuB200",
+    "Q409100"
+   ]
+  },
+  {
+   "vocabulary_id": "ICPC2",
+   "source": "mapped with ICPC-2e v7.0 (WONCA; file by Norwegian Directorate of eHealth, not validated",
+   "concept_codes": [
+    "D72"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": [
+  {
+   "id": 666,
+   "name": "[P][R] Type B viral hepatitis",
+   "json": "https://raw.githubusercontent.com/OHDSI/PhenotypeLibrary/main/inst/cohorts/666.json",
+   "github": "https://github.com/OHDSI/PhenotypeLibrary/blob/main/inst/cohorts/666.json"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "phenotype": "Pancreatic cancer",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#pancreatic-cancer",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD10CM",
+   "source": "validated in Hospital claims, Korea (Hwang 2019)",
+   "concept_codes": [
+    "C25.0",
+    "C25.1",
+    "C25.2",
+    "C25.3",
+    "C25.4",
+    "C25.7",
+    "C25.8",
+    "C25.9"
+   ]
+  },
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in NHIRD, Taiwan (Kao 2018)",
+   "concept_codes": [
+    "157.0",
+    "157.1",
+    "157.2",
+    "157.3",
+    "157.4",
+    "157.8",
+    "157.9"
+   ]
+  },
+  {
+   "vocabulary_id": "KCD7",
+   "source": "validated in Hospital claims, Korea (Hwang 2019)",
+   "concept_codes": [
+    "C25.0",
+    "C25.1",
+    "C25.2",
+    "C25.3",
+    "C25.4",
+    "C25.7",
+    "C25.8",
+    "C25.9"
+   ]
+  },
+  {
+   "vocabulary_id": "Read",
+   "source": "published list: CALIBER (HDR UK) Read v2 list(s) CPRD_pri_pancr, Kuan et al. 2019 chronological map, GitHub commit f4f614f (2024-06-28) [Read v2]",
+   "concept_codes": [
+    "B170.00",
+    "B171.00",
+    "B172.00",
+    "B173.00",
+    "B174.00",
+    "B175.00",
+    "B17..00",
+    "B17y000",
+    "B17y.00",
+    "B17yz00",
+    "B17z.00",
+    "BB5B100",
+    "BB5B300",
+    "BB5B500",
+    "BB5B600",
+    "BB5C100"
+   ]
+  },
+  {
+   "vocabulary_id": "ICPC2",
+   "source": "mapped with ICPC-2e v7.0 (WONCA; file by Norwegian Directorate of eHealth, not validated",
+   "concept_codes": [
+    "D76"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": []
+}

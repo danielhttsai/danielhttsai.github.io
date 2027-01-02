@@ -1,0 +1,74 @@
+{
+ "phenotype": "Carbon monoxide poisoning",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#carbon-monoxide-poisoning",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD10CM",
+   "source": "validated in CGRD, Taiwan (Chiang 2022)",
+   "concept_codes": [
+    "T58.01XA",
+    "T58.02XA",
+    "T58.03XA",
+    "T58.04XA",
+    "T58.11XA",
+    "T58.12XA",
+    "T58.13XA",
+    "T58.14XA",
+    "T58.2X1A",
+    "T58.2X2A",
+    "T58.2X3A",
+    "T58.2X4A",
+    "T58.8X1A",
+    "T58.8X2A",
+    "T58.8X3A",
+    "T58.8X4A",
+    "T58.91XA",
+    "T58.92XA",
+    "T58.93XA",
+    "T58.94XA"
+   ]
+  },
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in CGRD, Taiwan (Chiang 2022)",
+   "concept_codes": [
+    "986"
+   ]
+  },
+  {
+   "vocabulary_id": "KCD7",
+   "source": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "concept_codes": [
+    "T58.01XA",
+    "T58.02XA",
+    "T58.03XA",
+    "T58.04XA",
+    "T58.11XA",
+    "T58.12XA",
+    "T58.13XA",
+    "T58.14XA",
+    "T58.2X1A",
+    "T58.2X2A",
+    "T58.2X3A",
+    "T58.2X4A",
+    "T58.8X1A",
+    "T58.8X2A",
+    "T58.8X3A",
+    "T58.8X4A",
+    "T58.91XA",
+    "T58.92XA",
+    "T58.93XA",
+    "T58.94XA"
+   ]
+  },
+  {
+   "vocabulary_id": "ICPC2",
+   "source": "mapped with ICPC-2e v7.0 (WONCA; file by Norwegian Directorate of eHealth, not validated",
+   "concept_codes": [
+    "A86"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": []
+}

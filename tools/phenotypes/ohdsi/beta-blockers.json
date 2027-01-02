@@ -1,0 +1,68 @@
+{
+ "phenotype": "Beta-blockers",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#beta-blockers",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ATC",
+   "source": "library definition",
+   "concept_codes": [
+    "C07A"
+   ]
+  },
+  {
+   "vocabulary_id": "RxNorm",
+   "source": "mapped from ATC with RxNav RxClass ATC class members (C07A), not validated",
+   "concept_codes": [
+    "597",
+    "7801",
+    "8332",
+    "8787",
+    "10600",
+    "9947",
+    "7226",
+    "29518",
+    "2116",
+    "37840",
+    "19605",
+    "1817",
+    "7973",
+    "8620",
+    "6918",
+    "1202",
+    "149",
+    "1520",
+    "19484",
+    "20498",
+    "49737",
+    "31555",
+    "37546",
+    "2712070",
+    "6185",
+    "20352"
+   ]
+  },
+  {
+   "vocabulary_id": "BNF (no OMOP vocabulary)",
+   "source": "mapped from ATC with NHSBSA BNF Code Information, not validated",
+   "concept_codes": [
+    "020400060 Celiprolol hydrochloride",
+    "020400080 Carvedilol",
+    "0204000AB Nebivolol",
+    "0204000C0 Acebutolol hydrochloride",
+    "0204000E0 Atenolol",
+    "0204000G0 Betaxolol hydrochloride",
+    "0204000H0 Bisoprolol fumarate",
+    "0204000I0 Labetalol hydrochloride",
+    "0204000K0 Metoprolol tartrate",
+    "0204000M0 Nadolol",
+    "0204000N0 Oxprenolol hydrochloride",
+    "0204000P0 Pindolol",
+    "0204000R0 Propranolol hydrochloride",
+    "0204000T0 Sotalol hydrochloride",
+    "0204000V0 Timolol"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": []
+}

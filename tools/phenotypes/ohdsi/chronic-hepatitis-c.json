@@ -1,0 +1,115 @@
+{
+ "phenotype": "Chronic hepatitis C",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#chronic-hepatitis-c",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD10CM",
+   "source": "validated in NHIRD, Taiwan (Sheu 2020)",
+   "concept_codes": [
+    "B18.0",
+    "B18.1",
+    "B18.2",
+    "B18.8",
+    "B18.9",
+    "B19.0",
+    "B19.10",
+    "B19.11",
+    "B19.20",
+    "B19.21",
+    "B19.9"
+   ]
+  },
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in US claims / EHR, USA (Abara 2018)",
+   "concept_codes": [
+    "070.41",
+    "070.44",
+    "070.51",
+    "070.54",
+    "070.70",
+    "070.71"
+   ]
+  },
+  {
+   "vocabulary_id": "KCD7",
+   "source": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "concept_codes": [
+    "B18.0",
+    "B18.1",
+    "B18.2",
+    "B18.8",
+    "B18.9",
+    "B19.0",
+    "B19.10",
+    "B19.11",
+    "B19.20",
+    "B19.21",
+    "B19.9"
+   ]
+  },
+  {
+   "vocabulary_id": "Read",
+   "source": "validated in THIN, UK (Lo 2009)",
+   "concept_codes": [
+    "A704000",
+    "A705000",
+    "A707200",
+    "A70z000",
+    "ZV02C00",
+    "2J11.00",
+    "43X3.00",
+    "65Q7.00 (with GP comment 'hepatitis C')",
+    "A705400",
+    "2J1..00"
+   ]
+  },
+  {
+   "vocabulary_id": "CTV3 (no OMOP vocabulary)",
+   "source": "published list: OpenCodelists: Hepatitis C (OpenSAFELY), version 2020-07-10, updated 2023-12-16 [CTV3]",
+   "concept_codes": [
+    "A7040",
+    "A7050",
+    "A7072",
+    "A70z0",
+    "X306e",
+    "X306k",
+    "Xa0v1",
+    "XaFDz",
+    "XaIrY",
+    "XaIrZ",
+    "XaJX1",
+    "XaMEl",
+    "XaPLl",
+    "XaXBp",
+    "XaXET",
+    "XaYbh",
+    "XaZ5P",
+    "XaZ5Q",
+    "XaZ5S",
+    "XaZ5T",
+    "XaZ5U",
+    "XaZ5V",
+    "XaZBl",
+    "XaZDB",
+    "XaZDE"
+   ]
+  },
+  {
+   "vocabulary_id": "ICPC2",
+   "source": "mapped with ICPC-2e v7.0 (WONCA; file by Norwegian Directorate of eHealth, not validated",
+   "concept_codes": [
+    "D72"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": [
+  {
+   "id": 490,
+   "name": "[P] Viral hepatitis C",
+   "json": "https://raw.githubusercontent.com/OHDSI/PhenotypeLibrary/main/inst/cohorts/490.json",
+   "github": "https://github.com/OHDSI/PhenotypeLibrary/blob/main/inst/cohorts/490.json"
+  }
+ ]
+}

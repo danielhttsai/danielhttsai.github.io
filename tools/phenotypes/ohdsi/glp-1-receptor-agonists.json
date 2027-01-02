@@ -1,0 +1,43 @@
+{
+ "phenotype": "GLP-1 receptor agonists",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#glp-1-receptor-agonists",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ATC",
+   "source": "library definition",
+   "concept_codes": [
+    "A10BJ",
+    "A10BJ01",
+    "A10BJ02",
+    "A10BJ05",
+    "A10BJ06"
+   ]
+  },
+  {
+   "vocabulary_id": "RxNorm",
+   "source": "mapped from ATC with RxNav RxClass ATC class members (A10BJ), not validated",
+   "concept_codes": [
+    "60548",
+    "475968",
+    "1440051",
+    "1534763",
+    "1551291",
+    "1991302"
+   ]
+  },
+  {
+   "vocabulary_id": "BNF (no OMOP vocabulary)",
+   "source": "mapped from ATC with NHSBSA BNF Code Information, not validated",
+   "concept_codes": [
+    "0601023AB Liraglutide",
+    "0601023AI Lixisenatide",
+    "0601023AQ Dulaglutide",
+    "0601023AS Albiglutide",
+    "0601023AW Semaglutide",
+    "0601023Y0 Exenatide"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": []
+}

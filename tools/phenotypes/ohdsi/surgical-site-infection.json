@@ -1,0 +1,52 @@
+{
+ "phenotype": "Surgical site infection",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#surgical-site-infection",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in NHI claims (hospital), Taiwan (Yu 2014)",
+   "concept_codes": [
+    "038.0",
+    "038.10",
+    "038.11",
+    "038.12",
+    "038.19",
+    "038.2",
+    "038.3",
+    "038.40",
+    "038.41",
+    "038.42",
+    "038.43",
+    "038.44",
+    "038.49",
+    "038.8",
+    "038.9",
+    "682.6",
+    "682.9",
+    "780.60",
+    "780.61",
+    "780.62",
+    "780.63",
+    "780.64",
+    "780.65",
+    "780.66",
+    "790.7",
+    "875.0",
+    "875.1",
+    "891.0",
+    "891.1",
+    "996.03",
+    "996.61",
+    "996.72",
+    "998.30",
+    "998.31",
+    "998.32",
+    "998.33",
+    "998.51",
+    "998.59"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": []
+}

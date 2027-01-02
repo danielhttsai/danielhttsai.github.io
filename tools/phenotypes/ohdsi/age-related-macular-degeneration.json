@@ -1,0 +1,54 @@
+{
+ "phenotype": "Age-related macular degeneration",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#age-related-macular-degeneration",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in NHI claims (hospital), Taiwan (Lin 2018)",
+   "concept_codes": [
+    "362.50",
+    "362.51",
+    "362.52",
+    "362.53",
+    "362.54",
+    "362.55",
+    "362.56",
+    "362.57"
+   ]
+  },
+  {
+   "vocabulary_id": "Read",
+   "source": "published list: CALIBER (HDR UK) Read v2 list(s) CPRD_macula_degen, Kuan et al. 2019 chronological map, GitHub commit f4f614f (2024-06-28) [Read v2]",
+   "concept_codes": [
+    "2BBH.00",
+    "F424200",
+    "F424300",
+    "F424400",
+    "F425000",
+    "F425100",
+    "F425200",
+    "F425211",
+    "F425700",
+    "F425.00",
+    "F425.11",
+    "F425z00"
+   ]
+  },
+  {
+   "vocabulary_id": "ICPC2",
+   "source": "mapped with ICPC-2e v7.0 (WONCA; file by Norwegian Directorate of eHealth, not validated",
+   "concept_codes": [
+    "F84"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": [
+  {
+   "id": 536,
+   "name": "[P][R] Age related macular degeneration",
+   "json": "https://raw.githubusercontent.com/OHDSI/PhenotypeLibrary/main/inst/cohorts/536.json",
+   "github": "https://github.com/OHDSI/PhenotypeLibrary/blob/main/inst/cohorts/536.json"
+  }
+ ]
+}

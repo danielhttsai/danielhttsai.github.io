@@ -1,0 +1,70 @@
+{
+ "phenotype": "ACE inhibitors",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#ace-inhibitors",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ATC",
+   "source": "library definition",
+   "concept_codes": [
+    "C09A",
+    "C09B"
+   ]
+  },
+  {
+   "vocabulary_id": "RxNorm",
+   "source": "mapped from ATC with RxNav RxClass ATC class members (C09A, not validated",
+   "concept_codes": [
+    "1998",
+    "3827",
+    "29046",
+    "54552",
+    "35296",
+    "35208",
+    "18867",
+    "21102",
+    "50166",
+    "38454",
+    "36908",
+    "30131",
+    "39990",
+    "60245",
+    "1033889",
+    "389179",
+    "214866",
+    "214223"
+   ]
+  },
+  {
+   "vocabulary_id": "BNF (no OMOP vocabulary)",
+   "source": "mapped from ATC with NHSBSA BNF Code Information, not validated",
+   "concept_codes": [
+    "0205051AA Perindopril tosilate",
+    "0205051AB Perindopril tosilate/indapamide",
+    "0205051AC Perindopril with calcium channel blocker",
+    "0205051C0 Moexipril hydrochloride",
+    "0205051E0 Cilazapril",
+    "0205051F0 Captopril",
+    "0205051G0 Co-zidocapt (Hydrochlorothiazide/captopril)",
+    "0205051H0 Enalapril maleate with diuretic",
+    "0205051I0 Enalapril maleate",
+    "0205051J0 Fosinopril sodium",
+    "0205051K0 Lisinopril with diuretic",
+    "0205051L0 Lisinopril",
+    "0205051M0 Perindopril erbumine",
+    "0205051N0 Perindopril erbumine with diuretic",
+    "0205051P0 Quinapril hydrochloride with diuretic",
+    "0205051Q0 Quinapril hydrochloride",
+    "0205051R0 Ramipril",
+    "0205051S0 Ramipril with calcium channel blocker",
+    "0205051U0 Trandolapril",
+    "0205051V0 Trandolapril with calcium channel blocker",
+    "0205051W0 Imidapril hydrochloride",
+    "0205051Y0 Perindopril arginine",
+    "0205051Z0 Perindopril arginine with diuretic",
+    "0206020AA Enalapril/Lercanidipine"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": []
+}

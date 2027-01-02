@@ -1,0 +1,38 @@
+{
+ "phenotype": "Anticoagulants; DOACs",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#anticoagulants-doacs",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ATC",
+   "source": "library definition",
+   "concept_codes": [
+    "B01AE07",
+    "B01AF01",
+    "B01AF02",
+    "B01AF03"
+   ]
+  },
+  {
+   "vocabulary_id": "RxNorm",
+   "source": "mapped from ATC with RxNav RxClass ATC class members (B01AE, not validated",
+   "concept_codes": [
+    "1037042",
+    "1114195",
+    "1364430",
+    "1599538"
+   ]
+  },
+  {
+   "vocabulary_id": "BNF (no OMOP vocabulary)",
+   "source": "mapped from ATC with NHSBSA BNF Code Information, not validated",
+   "concept_codes": [
+    "0208020X0 Dabigatran etexilate",
+    "0208020Y0 Rivaroxaban",
+    "0208020Z0 Apixaban",
+    "0208020AA Edoxaban"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": []
+}

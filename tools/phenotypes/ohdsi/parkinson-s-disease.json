@@ -1,0 +1,52 @@
+{
+ "phenotype": "Parkinson's disease",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#parkinson-s-disease",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD10CM",
+   "source": "validated in FinReg, Finland (Räty 2026)",
+   "concept_codes": [
+    "G20"
+   ]
+  },
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in NHI claims (hospital), Taiwan (Liu 2016)",
+   "concept_codes": [
+    "332.0"
+   ]
+  },
+  {
+   "vocabulary_id": "KCD7",
+   "source": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "concept_codes": [
+    "G20"
+   ]
+  },
+  {
+   "vocabulary_id": "Read",
+   "source": "published list: CALIBER (HDR UK) Read v2 list(s) CPRD_Parkinsons, Kuan et al. 2019 chronological map, GitHub commit f4f614f (2024-06-28) [Read v2]",
+   "concept_codes": [
+    "F120.00",
+    "F12..00",
+    "F12z.00"
+   ]
+  },
+  {
+   "vocabulary_id": "ICPC2",
+   "source": "mapped with ICPC-2e v7.0 (WONCA; file by Norwegian Directorate of eHealth, not validated",
+   "concept_codes": [
+    "N87"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": [
+  {
+   "id": 552,
+   "name": "[P][R] Parkinson's disease",
+   "json": "https://raw.githubusercontent.com/OHDSI/PhenotypeLibrary/main/inst/cohorts/552.json",
+   "github": "https://github.com/OHDSI/PhenotypeLibrary/blob/main/inst/cohorts/552.json"
+  }
+ ]
+}

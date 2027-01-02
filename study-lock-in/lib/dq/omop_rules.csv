@@ -1,0 +1,47 @@
+# OMOP CDM v5.4 data quality rules for Study Lock-in: a subset of the OHDSI
+# Data Quality Dashboard checks (conformance, completeness, plausibility) for
+# the tables this pipeline reads.
+rule_id,role,table,field,alias,check,param,severity
+om-001,person,person,,,table,,error
+om-002,person,person,person_id,,exists,,error
+om-003,person,person,person_id,,notnull,,error
+om-004,person,person,gender_concept_id,,exists,,error
+om-005,person,person,gender_concept_id,,codebook,8507|8532|8551|0,warn
+om-006,person,person,year_of_birth,,exists,,error
+om-007,person,person,year_of_birth,,intrange,1890|DATA_END_YEAR,error
+om-008,observation_period,observation_period,,,table,,error
+om-009,observation_period,observation_period,person_id,,notnull,,error
+om-010,observation_period,observation_period,observation_period_start_date,,date,,error
+om-011,observation_period,observation_period,observation_period_end_date,,date,,error
+om-012,observation_period,observation_period,observation_period_end_date,,order,observation_period_start_date,error
+om-013,visit_occurrence,visit_occurrence,,,table,,error
+om-014,visit_occurrence,visit_occurrence,visit_occurrence_id,,notnull,,error
+om-015,visit_occurrence,visit_occurrence,person_id,,notnull,,error
+om-016,visit_occurrence,visit_occurrence,visit_concept_id,,exists,,error
+om-017,visit_occurrence,visit_occurrence,visit_start_date,,date,,error
+om-018,visit_occurrence,visit_occurrence,visit_start_date,,daterange,1995-01-01|DATA_END,warn
+om-019,condition_occurrence,condition_occurrence,,,table,,error
+om-020,condition_occurrence,condition_occurrence,person_id,,notnull,,error
+om-021,condition_occurrence,condition_occurrence,condition_start_date,,date,,error
+om-022,condition_occurrence,condition_occurrence,condition_start_date,,daterange,1995-01-01|DATA_END,warn
+om-023,condition_occurrence,condition_occurrence,condition_source_value,,notnull,,warn
+om-024,condition_occurrence,condition_occurrence,condition_source_value,,maxlen,50,warn
+om-025,condition_occurrence,condition_occurrence,condition_status_concept_id,,exists,,warn
+om-026,condition_occurrence,condition_occurrence,visit_occurrence_id,,exists,,error
+om-027,drug_exposure,drug_exposure,,,table,,error
+om-028,drug_exposure,drug_exposure,person_id,,notnull,,error
+om-029,drug_exposure,drug_exposure,drug_concept_id,,notnull,,error
+om-030,drug_exposure,drug_exposure,drug_exposure_start_date,,date,,error
+om-031,drug_exposure,drug_exposure,drug_exposure_start_date,,daterange,1995-01-01|DATA_END,warn
+om-032,drug_exposure,drug_exposure,days_supply,,numrange,0|366,warn
+om-033,death,death,,,table,,error
+om-034,death,death,person_id,,notnull,,error
+om-035,death,death,death_date,,date,,error
+om-036,death,death,cause_source_value,,exists,,warn
+om-037,concept,concept,,,table,,error
+om-038,concept,concept,concept_id,,notnull,,error
+om-039,concept,concept,vocabulary_id,,notnull,,error
+om-040,concept,concept,concept_code,,notnull,,error
+om-041,concept_ancestor,concept_ancestor,,,table,,error
+om-042,concept_ancestor,concept_ancestor,ancestor_concept_id,,notnull,,error
+om-043,concept_ancestor,concept_ancestor,descendant_concept_id,,notnull,,error

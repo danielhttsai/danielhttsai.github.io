@@ -1,0 +1,40 @@
+{
+ "phenotype": "Infective endocarditis",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#infective-endocarditis",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD10CM",
+   "source": "validated in CGRD, Taiwan (Lin 2025)",
+   "concept_codes": [
+    "I33.0",
+    "I33.9",
+    "I39"
+   ]
+  },
+  {
+   "vocabulary_id": "KCD7",
+   "source": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "concept_codes": [
+    "I33.0",
+    "I33.9",
+    "I39"
+   ]
+  },
+  {
+   "vocabulary_id": "ICPC2",
+   "source": "mapped with ICPC-2e v7.0 (WONCA; file by Norwegian Directorate of eHealth, not validated",
+   "concept_codes": [
+    "K70"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": [
+  {
+   "id": 1336,
+   "name": "[P] Infective Endocarditis",
+   "json": "https://raw.githubusercontent.com/OHDSI/PhenotypeLibrary/main/inst/cohorts/1336.json",
+   "github": "https://github.com/OHDSI/PhenotypeLibrary/blob/main/inst/cohorts/1336.json"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "phenotype": "ADHD stimulants",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#adhd-stimulants",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ATC",
+   "source": "library definition",
+   "concept_codes": [
+    "N06BA01",
+    "N06BA02",
+    "N06BA04",
+    "N06BA12"
+   ]
+  },
+  {
+   "vocabulary_id": "RxNorm",
+   "source": "mapped from ATC with RxNav RxClass ATC class members (N06BA), not validated",
+   "concept_codes": [
+    "725",
+    "3288",
+    "6901",
+    "700810"
+   ]
+  },
+  {
+   "vocabulary_id": "BNF (no OMOP vocabulary)",
+   "source": "mapped from ATC with NHSBSA BNF Code Information, not validated",
+   "concept_codes": [
+    "0404000L0 Dexamfetamine sulfate",
+    "0404000M0 Methylphenidate hydrochloride",
+    "0404000U0 Lisdexamfetamine dimesylate"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": []
+}

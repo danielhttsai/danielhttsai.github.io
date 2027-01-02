@@ -1,0 +1,50 @@
+{
+ "phenotype": "Asthma exacerbation",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#asthma-exacerbation",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD10CM",
+   "source": "validated in TMUCRD, Taiwan (Hung 2026)",
+   "concept_codes": [
+    "J45.21",
+    "J45.31",
+    "J45.41",
+    "J45.51",
+    "J45.901"
+   ]
+  },
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in US claims / EHR, USA (Sundaresan 2018)",
+   "concept_codes": [
+    "493.00",
+    "493.01",
+    "493.02",
+    "493.10",
+    "493.11",
+    "493.12",
+    "493.20",
+    "493.21",
+    "493.22",
+    "493.81",
+    "493.82",
+    "493.90",
+    "493.91",
+    "493.92"
+   ]
+  },
+  {
+   "vocabulary_id": "KCD7",
+   "source": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "concept_codes": [
+    "J45.21",
+    "J45.31",
+    "J45.41",
+    "J45.51",
+    "J45.901"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": []
+}

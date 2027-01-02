@@ -1,0 +1,43 @@
+{
+ "phenotype": "DPP-4 inhibitors",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#dpp-4-inhibitors",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ATC",
+   "source": "library definition",
+   "concept_codes": [
+    "A10BH",
+    "A10BH01",
+    "A10BH02",
+    "A10BH03",
+    "A10BH05",
+    "A10BH04"
+   ]
+  },
+  {
+   "vocabulary_id": "RxNorm",
+   "source": "mapped from ATC with RxNav RxClass ATC class members (A10BH), not validated",
+   "concept_codes": [
+    "593411",
+    "596554",
+    "857974",
+    "1368001",
+    "1100699",
+    "1189803"
+   ]
+  },
+  {
+   "vocabulary_id": "BNF (no OMOP vocabulary)",
+   "source": "mapped from ATC with NHSBSA BNF Code Information, not validated",
+   "concept_codes": [
+    "0601023AA Vildagliptin",
+    "0601023AC Saxagliptin",
+    "0601023AE Linagliptin",
+    "0601023AK Alogliptin",
+    "0601023X0 Sitagliptin"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": []
+}

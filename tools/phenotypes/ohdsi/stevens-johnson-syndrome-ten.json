@@ -1,0 +1,28 @@
+{
+ "phenotype": "Stevens-Johnson syndrome / TEN",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#stevens-johnson-syndrome-ten",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in HealthCore, USA (Davis 2015)",
+   "concept_codes": [
+    "695.10",
+    "695.11",
+    "695.12",
+    "695.13",
+    "695.14",
+    "695.15",
+    "695.19"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": [
+  {
+   "id": 222,
+   "name": "[P] Stevens-Johnson syndrome, toxic epidermal necrolysis spectrum",
+   "json": "https://raw.githubusercontent.com/OHDSI/PhenotypeLibrary/main/inst/cohorts/222.json",
+   "github": "https://github.com/OHDSI/PhenotypeLibrary/blob/main/inst/cohorts/222.json"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "phenotype": "COVID-19",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#covid-19",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "CTV3 (no OMOP vocabulary)",
+   "source": "published list: OpenCodelists: COVID identification in primary care - probable covid - clinical code (OpenSAFELY), version 2020-07-16, updated 2023-11-16 [CTV3]",
+   "concept_codes": [
+    "A795.",
+    "A7y00",
+    "AyuDC",
+    "X73lE",
+    "X73lF",
+    "Y20fa",
+    "Y210b",
+    "Y211c",
+    "Y228e",
+    "Y229c",
+    "Y22a4",
+    "Y22a5",
+    "Y22aa",
+    "Y246c"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": [
+  {
+   "id": 44,
+   "name": "[P][R] COVID-19 ",
+   "json": "https://raw.githubusercontent.com/OHDSI/PhenotypeLibrary/main/inst/cohorts/44.json",
+   "github": "https://github.com/OHDSI/PhenotypeLibrary/blob/main/inst/cohorts/44.json"
+  }
+ ]
+}

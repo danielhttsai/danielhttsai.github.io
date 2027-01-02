@@ -1,0 +1,62 @@
+{
+ "phenotype": "ARBs",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#arbs",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ATC",
+   "source": "library definition",
+   "concept_codes": [
+    "C09C",
+    "C09D"
+   ]
+  },
+  {
+   "vocabulary_id": "RxNorm",
+   "source": "mapped from ATC with RxNav RxClass ATC class members (C09C, not validated",
+   "concept_codes": [
+    "52175",
+    "83515",
+    "69749",
+    "83818",
+    "214354",
+    "73494",
+    "321064",
+    "118463",
+    "1091643",
+    "1091642",
+    "729455",
+    "901212",
+    "852897",
+    "900937",
+    "1656339",
+    "1798280"
+   ]
+  },
+  {
+   "vocabulary_id": "BNF (no OMOP vocabulary)",
+   "source": "mapped from ATC with NHSBSA BNF Code Information, not validated",
+   "concept_codes": [
+    "0205052A0 Irbesartan with diuretic",
+    "0205052AB Olmesartan medoxomil/amlodipine",
+    "0205052AC Olmesartan medoxomil/amlodipine/hydrochlorothiazide",
+    "0205052AD Azilsartan medoxomil",
+    "0205052AE Sacubitril/valsartan",
+    "0205052AF Candesartan cilexetil with diuretic",
+    "0205052B0 Olmesartan medoxomil",
+    "0205052C0 Candesartan cilexetil",
+    "0205052I0 Irbesartan",
+    "0205052N0 Losartan potassium",
+    "0205052P0 Losartan potassium with diuretic",
+    "0205052Q0 Telmisartan",
+    "0205052R0 Telmisartan with diuretic",
+    "0205052V0 Valsartan",
+    "0205052W0 Eprosartan",
+    "0205052X0 Valsartan with diuretic",
+    "0205052Y0 Olmesartan medoxomil/hydrochlorothiazide",
+    "0206020Z0 Valsartan/amlodipine"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": []
+}

@@ -1,0 +1,92 @@
+{
+ "phenotype": "Atrial fibrillation",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#atrial-fibrillation",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD10CM",
+   "source": "validated in NZ hospital data, New Zealand (Chan 2024)",
+   "concept_codes": [
+    "I48.0",
+    "I48.1",
+    "I48.2",
+    "I48.3",
+    "I48.4",
+    "I48.91",
+    "I48.92"
+   ]
+  },
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in NHIRD, Taiwan (Sung 2016)",
+   "concept_codes": [
+    "427.31"
+   ]
+  },
+  {
+   "vocabulary_id": "KCD7",
+   "source": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "concept_codes": [
+    "I48.0",
+    "I48.1",
+    "I48.2",
+    "I48.3",
+    "I48.4",
+    "I48.91",
+    "I48.92"
+   ]
+  },
+  {
+   "vocabulary_id": "CTV3 (no OMOP vocabulary)",
+   "source": "published list: OpenCodelists: Atrial fibrillation - Clinical finding (OpenSAFELY), version 2020-07-09, updated 2024-06-06 [CTV3]",
+   "concept_codes": [
+    "G573.",
+    "G5730",
+    "G5731",
+    "G573z",
+    "X202R",
+    "X202S",
+    "Xa2E8",
+    "Xa7nI",
+    "XaEga",
+    "XaOfa",
+    "XaOft",
+    "XaaUH",
+    "XaeUP",
+    "XaeUQ",
+    "XaeUR"
+   ]
+  },
+  {
+   "vocabulary_id": "Read",
+   "source": "published list: CALIBER (HDR UK) Read v2 list(s) CPRD_AF, Kuan et al. 2019 chronological map, GitHub commit f4f614f (2024-06-28) [Read v2]",
+   "concept_codes": [
+    "G573200",
+    "G573400",
+    "G573500",
+    "3272.00",
+    "G573000",
+    "G573300",
+    "G573.00",
+    "G573z00",
+    "3273.00",
+    "G573100"
+   ]
+  },
+  {
+   "vocabulary_id": "ICPC2",
+   "source": "mapped with ICPC-2e v7.0 (WONCA; file by Norwegian Directorate of eHealth, not validated",
+   "concept_codes": [
+    "K78"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": [
+  {
+   "id": 405,
+   "name": "[P] Atrial Fibrillation or Flutter",
+   "json": "https://raw.githubusercontent.com/OHDSI/PhenotypeLibrary/main/inst/cohorts/405.json",
+   "github": "https://github.com/OHDSI/PhenotypeLibrary/blob/main/inst/cohorts/405.json"
+  }
+ ]
+}

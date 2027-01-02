@@ -1,0 +1,91 @@
+{
+ "phenotype": "Opioid analgesics",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#opioid-analgesics",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ATC",
+   "source": "library definition",
+   "concept_codes": [
+    "N02A"
+   ]
+  },
+  {
+   "vocabulary_id": "RxNorm",
+   "source": "mapped from ATC with RxNav RxClass ATC class members (N02A), not validated",
+   "concept_codes": [
+    "7052",
+    "7676",
+    "3423",
+    "7804",
+    "23088",
+    "7894",
+    "7814",
+    "6754",
+    "4337",
+    "3290",
+    "8354",
+    "8785",
+    "8001",
+    "8119",
+    "1819",
+    "1841",
+    "7238",
+    "10597",
+    "10689",
+    "22713",
+    "6761",
+    "787390",
+    "2392230",
+    "1545902",
+    "1806700",
+    "214721",
+    "817579",
+    "135095",
+    "710303",
+    "352362",
+    "2588474",
+    "484259",
+    "214627",
+    "1007909"
+   ]
+  },
+  {
+   "vocabulary_id": "BNF (no OMOP vocabulary)",
+   "source": "mapped from ATC with NHSBSA BNF Code Information, not validated",
+   "concept_codes": [
+    "040702020 Morphine tartrate and cyclizine tartrate",
+    "040702040 Tramadol hydrochloride",
+    "040702050 Hydromorphone hydrochloride",
+    "0407020A0 Fentanyl",
+    "0407020AB Papaveretum",
+    "0407020AD Oxycodone hydrochloride",
+    "0407020AF Oxycodone hydrochloride/naloxone hydrochloride",
+    "0407020AG Tapentadol",
+    "0407020B0 Buprenorphine",
+    "0407020C0 Codeine phosphate",
+    "0407020D0 Dextromoramide tartrate",
+    "0407020E0 Dextropropoxyphene",
+    "0407020G0 Dihydrocodeine tartrate",
+    "0407020H0 Dipipanone hydrochloride",
+    "0407020K0 Diamorphine hydrochloride (Systemic)",
+    "0407020L0 Meptazinol hydrochloride",
+    "0407020M0 Methadone hydrochloride",
+    "0407020P0 Morphine hydrochloride",
+    "0407020Q0 Morphine sulfate",
+    "0407020T0 Pentazocine hydrochloride",
+    "0407020U0 Pentazocine lactate",
+    "0407020V0 Pethidine hydrochloride",
+    "0407020W0 Morphine (Opium Tincture)",
+    "0407020Y0 Nalbuphine hydrochloride",
+    "0407020Z0 Oxycodone",
+    "0407010A0 Aspirin and papaveretum",
+    "0407010F0 Co-codamol (Codeine phosphate/paracetamol)",
+    "0407010M0 Co-codaprin (Codeine phosphate/aspirin)",
+    "0407010N0 Co-dydramol (Dihydrocodeine/paracetamol)",
+    "0407010Q0 Co-proxamol (Dextropropoxyphene hydrochloride/paracetamol)"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": []
+}

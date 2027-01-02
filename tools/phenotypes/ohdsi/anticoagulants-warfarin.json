@@ -1,0 +1,29 @@
+{
+ "phenotype": "Anticoagulants; warfarin",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#anticoagulants-warfarin",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ATC",
+   "source": "library definition",
+   "concept_codes": [
+    "B01AA03"
+   ]
+  },
+  {
+   "vocabulary_id": "RxNorm",
+   "source": "mapped from ATC with RxNav RxClass ATC class members (B01AA), not validated",
+   "concept_codes": [
+    "11289"
+   ]
+  },
+  {
+   "vocabulary_id": "BNF (no OMOP vocabulary)",
+   "source": "mapped from ATC with NHSBSA BNF Code Information, not validated",
+   "concept_codes": [
+    "0208020V0 Warfarin sodium"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": []
+}

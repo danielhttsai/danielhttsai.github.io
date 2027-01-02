@@ -1,0 +1,38 @@
+{
+ "phenotype": "Aortic dissection",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#aortic-dissection",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD10CM",
+   "source": "validated in DPC, Japan (Kishikawa 2026)",
+   "concept_codes": [
+    "I71.00",
+    "I71.01",
+    "I71.02",
+    "I71.03"
+   ]
+  },
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "mapped with CMS GEMs 2018, not validated",
+   "concept_codes": [
+    "441.00",
+    "441.01",
+    "441.02",
+    "441.03"
+   ]
+  },
+  {
+   "vocabulary_id": "KCD7",
+   "source": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "concept_codes": [
+    "I71.00",
+    "I71.01",
+    "I71.02",
+    "I71.03"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": []
+}

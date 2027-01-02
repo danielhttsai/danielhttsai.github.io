@@ -1,0 +1,107 @@
+{
+ "phenotype": "Liver cirrhosis",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#liver-cirrhosis",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD10CM",
+   "source": "validated in NSW APDC, Australia (Hayward 2020)",
+   "concept_codes": [
+    "K70.30",
+    "K70.31",
+    "K74.4",
+    "K74.5",
+    "K74.60",
+    "K74.69"
+   ]
+  },
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in US claims / EHR, USA (Nehra 2013)",
+   "concept_codes": [
+    "456.0",
+    "456.1",
+    "456.20",
+    "456.21",
+    "567.23",
+    "571.2",
+    "571.5",
+    "572.2",
+    "572.3",
+    "572.4",
+    "789.59"
+   ]
+  },
+  {
+   "vocabulary_id": "KCD7",
+   "source": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "concept_codes": [
+    "K70.30",
+    "K70.31",
+    "K74.4",
+    "K74.5",
+    "K74.60",
+    "K74.69"
+   ]
+  },
+  {
+   "vocabulary_id": "Read",
+   "source": "published list: CALIBER (HDR UK) Read v2 list(s) CPRD_cirrhosis, Kuan et al. 2019 chronological map, GitHub commit f4f614f (2024-06-28) [Read v2]",
+   "concept_codes": [
+    "C310400",
+    "C350012",
+    "C370800",
+    "G852200",
+    "G852300",
+    "J612000",
+    "J612.00",
+    "J612.11",
+    "J612.12",
+    "J613000",
+    "J613.00",
+    "J615100",
+    "J615300",
+    "J615400",
+    "J615500",
+    "J615600",
+    "J615700",
+    "J615711",
+    "J615800",
+    "J615812",
+    "J615C00",
+    "J615D00",
+    "J615G00",
+    "J615H00",
+    "J615.00",
+    "J615.11",
+    "J615y00",
+    "J615z00",
+    "J615z11",
+    "J615z12",
+    "J615z13",
+    "J615z15",
+    "J616100",
+    "J616200",
+    "J616.00",
+    "J616z00",
+    "J617000",
+    "J617.00",
+    "J61..00",
+    "J61y300",
+    "J61y400",
+    "J61y500",
+    "J61y600",
+    "J635600",
+    "Jyu7100"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": [
+  {
+   "id": 710,
+   "name": "[P] Cirrhosis of liver or its sequela",
+   "json": "https://raw.githubusercontent.com/OHDSI/PhenotypeLibrary/main/inst/cohorts/710.json",
+   "github": "https://github.com/OHDSI/PhenotypeLibrary/blob/main/inst/cohorts/710.json"
+  }
+ ]
+}

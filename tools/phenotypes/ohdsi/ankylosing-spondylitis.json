@@ -1,0 +1,78 @@
+{
+ "phenotype": "Ankylosing spondylitis",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#ankylosing-spondylitis",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD10CM",
+   "source": "validated in Hospital EMR, Taiwan (Gau 2024)",
+   "concept_codes": [
+    "M45.0",
+    "M45.1",
+    "M45.2",
+    "M45.3",
+    "M45.4",
+    "M45.5",
+    "M45.6",
+    "M45.7",
+    "M45.8",
+    "M45.9"
+   ]
+  },
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in Hospital EMR, Taiwan (Gau 2024)",
+   "concept_codes": [
+    "720.0"
+   ]
+  },
+  {
+   "vocabulary_id": "KCD7",
+   "source": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "concept_codes": [
+    "M45.0",
+    "M45.1",
+    "M45.2",
+    "M45.3",
+    "M45.4",
+    "M45.5",
+    "M45.6",
+    "M45.7",
+    "M45.8",
+    "M45.9"
+   ]
+  },
+  {
+   "vocabulary_id": "Read",
+   "source": "validated in THIN, UK (Dubreuil 2016)",
+   "concept_codes": [
+    "N100.00"
+   ]
+  },
+  {
+   "vocabulary_id": "CTV3 (no OMOP vocabulary)",
+   "source": "published list: OpenCodelists: Ankylosing Spondylitis (OpenSAFELY), version 701b538a, updated 2023-11-21 [CTV3]",
+   "concept_codes": [
+    "N100.",
+    "X701x",
+    "X7023",
+    "X7024"
+   ]
+  },
+  {
+   "vocabulary_id": "ICPC2",
+   "source": "mapped with ICPC-2e v7.0 (WONCA; file by Norwegian Directorate of eHealth, not validated",
+   "concept_codes": [
+    "L88"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": [
+  {
+   "id": 1013,
+   "name": "[P] Earliest event of Ankylosing Spondylitis",
+   "json": "https://raw.githubusercontent.com/OHDSI/PhenotypeLibrary/main/inst/cohorts/1013.json",
+   "github": "https://github.com/OHDSI/PhenotypeLibrary/blob/main/inst/cohorts/1013.json"
+  }
+ ]
+}

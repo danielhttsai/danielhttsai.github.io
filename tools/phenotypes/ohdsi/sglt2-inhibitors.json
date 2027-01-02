@@ -1,0 +1,41 @@
+{
+ "phenotype": "SGLT2 inhibitors",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#sglt2-inhibitors",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ATC",
+   "source": "library definition",
+   "concept_codes": [
+    "A10BK",
+    "A10BK02",
+    "A10BK01",
+    "A10BK03",
+    "A10BK04"
+   ]
+  },
+  {
+   "vocabulary_id": "RxNorm",
+   "source": "mapped from ATC with RxNav RxClass ATC class members (A10BK), not validated",
+   "concept_codes": [
+    "1488564",
+    "1373458",
+    "1545653",
+    "1992672",
+    "2638675",
+    "2627044"
+   ]
+  },
+  {
+   "vocabulary_id": "BNF (no OMOP vocabulary)",
+   "source": "mapped from ATC with NHSBSA BNF Code Information, not validated",
+   "concept_codes": [
+    "0601023AG Dapagliflozin",
+    "0601023AM Canagliflozin",
+    "0601023AN Empagliflozin",
+    "0601023AX Ertugliflozin"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": []
+}

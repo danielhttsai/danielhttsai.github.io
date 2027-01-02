@@ -1,0 +1,68 @@
+{
+ "phenotype": "Diabetic ketoacidosis (DKA)",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#diabetic-ketoacidosis-dka",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD10CM",
+   "source": "validated in GEMINI, Canada (Hodzic-Santor 2024)",
+   "concept_codes": [
+    "E10.10",
+    "E11.10",
+    "E13.10"
+   ]
+  },
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in Medicaid, USA (Bobo 2011)",
+   "concept_codes": [
+    "250.10",
+    "250.11",
+    "250.12",
+    "250.13"
+   ]
+  },
+  {
+   "vocabulary_id": "KCD7",
+   "source": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "concept_codes": [
+    "E10.10",
+    "E10.11",
+    "E11.10",
+    "E11.11",
+    "E13.10",
+    "E13.11"
+   ]
+  },
+  {
+   "vocabulary_id": "CTV3 (no OMOP vocabulary)",
+   "source": "published list: OpenCodelists: Diabetes Ketoacidosis - CTV3 (DKA - unspecific) (OpenSAFELY), version 2020-10-07, updated 2024-06-06 [CTV3]",
+   "concept_codes": [
+    "C101.",
+    "C1010",
+    "C1011",
+    "C101y",
+    "C101z",
+    "C103.",
+    "C1030",
+    "C1031",
+    "C103z",
+    "C10A1",
+    "C3626",
+    "C3627",
+    "XE128",
+    "XM0q4",
+    "Xa3ee",
+    "XaXnX"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": [
+  {
+   "id": 743,
+   "name": "[P] Diabetic ketoacidosis IP-ER (SNOMED concept)",
+   "json": "https://raw.githubusercontent.com/OHDSI/PhenotypeLibrary/main/inst/cohorts/743.json",
+   "github": "https://github.com/OHDSI/PhenotypeLibrary/blob/main/inst/cohorts/743.json"
+  }
+ ]
+}

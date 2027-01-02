@@ -1,0 +1,26 @@
+{
+ "phenotype": "Systemic embolism",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#systemic-embolism",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in Medicare, USA (Birman-Deych 2005)",
+   "concept_codes": [
+    "444.01",
+    "444.09",
+    "444.1",
+    "444.21",
+    "444.22",
+    "444.81",
+    "444.89",
+    "444.9",
+    "445.01",
+    "445.02",
+    "445.81",
+    "445.89"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": []
+}

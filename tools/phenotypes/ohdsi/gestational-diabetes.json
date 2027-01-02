@@ -1,0 +1,69 @@
+{
+ "phenotype": "Gestational diabetes",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#gestational-diabetes",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD10CM",
+   "source": "validated in NSW APDC, Australia (Baldwin 2021)",
+   "concept_codes": [
+    "O24.410",
+    "O24.414",
+    "O24.415",
+    "O24.419",
+    "O24.420",
+    "O24.424",
+    "O24.425",
+    "O24.429",
+    "O24.430",
+    "O24.434",
+    "O24.435",
+    "O24.439"
+   ]
+  },
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in US claims / EHR, USA (Hsu 2023)",
+   "concept_codes": [
+    "648.80",
+    "648.81",
+    "648.82",
+    "648.83",
+    "648.84"
+   ]
+  },
+  {
+   "vocabulary_id": "KCD7",
+   "source": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "concept_codes": [
+    "O24.410",
+    "O24.414",
+    "O24.415",
+    "O24.419",
+    "O24.420",
+    "O24.424",
+    "O24.425",
+    "O24.429",
+    "O24.430",
+    "O24.434",
+    "O24.435",
+    "O24.439"
+   ]
+  },
+  {
+   "vocabulary_id": "ICPC2",
+   "source": "mapped with ICPC-2e v7.0 (WONCA; file by Norwegian Directorate of eHealth, not validated",
+   "concept_codes": [
+    "W85"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": [
+  {
+   "id": 619,
+   "name": "[P][R] Gestational diabetes mellitus",
+   "json": "https://raw.githubusercontent.com/OHDSI/PhenotypeLibrary/main/inst/cohorts/619.json",
+   "github": "https://github.com/OHDSI/PhenotypeLibrary/blob/main/inst/cohorts/619.json"
+  }
+ ]
+}

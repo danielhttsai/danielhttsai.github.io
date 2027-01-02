@@ -1,0 +1,88 @@
+{
+ "phenotype": "ADHD",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#adhd",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD10CM",
+   "source": "validated in Ontario ICES, Canada (Butt 2024)",
+   "concept_codes": [
+    "F90.0",
+    "F90.1",
+    "F90.2",
+    "F90.8",
+    "F90.9"
+   ]
+  },
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in US claims / EHR, USA (Gruschow 2019)",
+   "concept_codes": [
+    "314.00",
+    "314.01",
+    "314.1",
+    "314.2",
+    "314.8",
+    "314.9"
+   ]
+  },
+  {
+   "vocabulary_id": "KCD7",
+   "source": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "concept_codes": [
+    "F90.0",
+    "F90.1",
+    "F90.2",
+    "F90.8",
+    "F90.9"
+   ]
+  },
+  {
+   "vocabulary_id": "Read",
+   "source": "published list: CALIBER (HDR UK) Read v2 list(s) CPRD_ADHD, Kuan et al. 2019 chronological map, GitHub commit f4f614f (2024-06-28) [Read v2]",
+   "concept_codes": [
+    "6A61.00",
+    "8BPT.00",
+    "9Ngp.00",
+    "E2E0100",
+    "E2E1.00",
+    "E2E2.00",
+    "E2E..00",
+    "E2E..11",
+    "E2Ey.00",
+    "E2Ez.00",
+    "Eu84400",
+    "Eu90000",
+    "Eu90011",
+    "Eu90100",
+    "Eu90111",
+    "Eu90.00",
+    "Eu90y00",
+    "Eu90z00",
+    "Eu90z11",
+    "Eu90z12"
+   ]
+  },
+  {
+   "vocabulary_id": "ICPC2",
+   "source": "mapped with ICPC-2e v7.0 (WONCA; file by Norwegian Directorate of eHealth, not validated",
+   "concept_codes": [
+    "P81"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": [
+  {
+   "id": 1025,
+   "name": "[P] First event of Attention-deficit hyperactivity (ADHD) disorder or procedure",
+   "json": "https://raw.githubusercontent.com/OHDSI/PhenotypeLibrary/main/inst/cohorts/1025.json",
+   "github": "https://github.com/OHDSI/PhenotypeLibrary/blob/main/inst/cohorts/1025.json"
+  },
+  {
+   "id": 134,
+   "name": "[P] Attention Deficit Hyperactivity Disorder indexed on diagnosis or treatment",
+   "json": "https://raw.githubusercontent.com/OHDSI/PhenotypeLibrary/main/inst/cohorts/134.json",
+   "github": "https://github.com/OHDSI/PhenotypeLibrary/blob/main/inst/cohorts/134.json"
+  }
+ ]
+}

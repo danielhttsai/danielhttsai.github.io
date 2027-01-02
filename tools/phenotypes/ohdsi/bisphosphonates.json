@@ -1,0 +1,49 @@
+{
+ "phenotype": "Bisphosphonates",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#bisphosphonates",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ATC",
+   "source": "library definition",
+   "concept_codes": [
+    "M05BA",
+    "M05BB"
+   ]
+  },
+  {
+   "vocabulary_id": "RxNorm",
+   "source": "mapped from ATC with RxNav RxClass ATC class members (M05BA), not validated",
+   "concept_codes": [
+    "42682",
+    "1356715",
+    "3350",
+    "11473",
+    "1546406",
+    "46041",
+    "236083",
+    "11476",
+    "115264",
+    "115265",
+    "55685",
+    "77655"
+   ]
+  },
+  {
+   "vocabulary_id": "BNF (no OMOP vocabulary)",
+   "source": "mapped from ATC with NHSBSA BNF Code Information, not validated",
+   "concept_codes": [
+    "0606020A0 Alendronic acid",
+    "0606020C0 Etidronate disodium",
+    "0606020P0 Pamidronate disodium",
+    "0606020R0 Risedronate sodium",
+    "0606020T0 Sodium clodronate",
+    "0606020U0 Tiludronic acid",
+    "0606020V0 Zoledronic acid",
+    "0606020W0 Ibandronic acid",
+    "0606020Y0 Alendronic acid/colecalciferol"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": []
+}

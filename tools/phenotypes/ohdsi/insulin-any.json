@@ -1,0 +1,78 @@
+{
+ "phenotype": "Insulin (any)",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#insulin-any",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ATC",
+   "source": "library definition",
+   "concept_codes": [
+    "A10A"
+   ]
+  },
+  {
+   "vocabulary_id": "RxNorm",
+   "source": "mapped from ATC with RxNav RxClass ATC class members (A10A), not validated",
+   "concept_codes": [
+    "400008",
+    "86009",
+    "51428",
+    "221109",
+    "274783",
+    "139825",
+    "1670007",
+    "2740394",
+    "253182",
+    "1858994",
+    "1727493",
+    "352385",
+    "2754142",
+    "631657",
+    "1605101",
+    "314684",
+    "235284",
+    "235283",
+    "235285",
+    "235286",
+    "235278",
+    "314685",
+    "236646",
+    "235279",
+    "314686",
+    "235275",
+    "235280",
+    "314682",
+    "314683",
+    "93108",
+    "235282",
+    "235281",
+    "221110"
+   ]
+  },
+  {
+   "vocabulary_id": "BNF (no OMOP vocabulary)",
+   "source": "mapped from ATC with NHSBSA BNF Code Information, not validated",
+   "concept_codes": [
+    "0601011A0 Insulin aspart",
+    "0601011L0 Insulin Lispro",
+    "0601011N0 Soluble insulin (Neutral insulin)",
+    "0601011P0 Insulin glulisine",
+    "0601011Q0 Insulin human inhaled",
+    "0601011R0 Insulin human",
+    "0601012AB Insulin glargine/lixisenatide",
+    "0601012D0 Biphasic isophane insulin",
+    "0601012F0 Biphasic insulin lispro",
+    "0601012G0 Insulin zinc suspension",
+    "0601012N0 Insulin zinc suspension (Crystalline)",
+    "0601012S0 Isophane insulin",
+    "0601012U0 Protamine zinc insulin",
+    "0601012V0 Insulin glargine",
+    "0601012W0 Biphasic insulin aspart",
+    "0601012X0 Insulin detemir",
+    "0601012Z0 Insulin degludec",
+    "0601023AU Ins degludec/liraglutide"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": []
+}

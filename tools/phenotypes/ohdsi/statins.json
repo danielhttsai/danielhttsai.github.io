@@ -1,0 +1,41 @@
+{
+ "phenotype": "Statins",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#statins",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ATC",
+   "source": "library definition",
+   "concept_codes": [
+    "C10AA"
+   ]
+  },
+  {
+   "vocabulary_id": "RxNorm",
+   "source": "mapped from ATC with RxNav RxClass ATC class members (C10AA), not validated",
+   "concept_codes": [
+    "36567",
+    "6472",
+    "42463",
+    "41127",
+    "83367",
+    "596723",
+    "301542",
+    "861634"
+   ]
+  },
+  {
+   "vocabulary_id": "BNF (no OMOP vocabulary)",
+   "source": "mapped from ATC with NHSBSA BNF Code Information, not validated",
+   "concept_codes": [
+    "0212000AA Rosuvastatin calcium",
+    "0212000B0 Atorvastatin",
+    "0212000C0 Cerivastatin",
+    "0212000M0 Fluvastatin sodium",
+    "0212000X0 Pravastatin sodium",
+    "0212000Y0 Simvastatin"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": []
+}

@@ -1,0 +1,149 @@
+{
+ "phenotype": "Dementia (incident)",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#dementia-incident",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD10CM",
+   "source": "library definition, not validated",
+   "concept_codes": [
+    "F01.50",
+    "F01.51",
+    "F02.80",
+    "F02.81",
+    "F03.90",
+    "F03.91",
+    "G30.0",
+    "G30.1",
+    "G30.8",
+    "G30.9",
+    "G31.01",
+    "G31.09",
+    "G31.83"
+   ]
+  },
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "mapped with CMS GEMs 2018, not validated",
+   "concept_codes": [
+    "290.0",
+    "290.10",
+    "290.11",
+    "290.13",
+    "290.21",
+    "290.40",
+    "290.41",
+    "290.42",
+    "290.43",
+    "290.8",
+    "290.9",
+    "294.10",
+    "294.11",
+    "294.20",
+    "294.21",
+    "331.0",
+    "331.11",
+    "331.19",
+    "331.82"
+   ]
+  },
+  {
+   "vocabulary_id": "KCD7",
+   "source": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "concept_codes": [
+    "F01.50",
+    "F01.51",
+    "F02.80",
+    "F02.81",
+    "F03.90",
+    "F03.91",
+    "G30.0",
+    "G30.1",
+    "G30.8",
+    "G30.9",
+    "G31.01",
+    "G31.09",
+    "G31.83"
+   ]
+  },
+  {
+   "vocabulary_id": "Read",
+   "source": "published list: CALIBER (HDR UK) Read v2 list(s) CPRD_dementia, Kuan et al. 2019 chronological map, GitHub commit f4f614f (2024-06-28) [Read v2]",
+   "concept_codes": [
+    "E000.00",
+    "E001000",
+    "E001100",
+    "E001200",
+    "E001300",
+    "E001.00",
+    "E001z00",
+    "E002000",
+    "E002100",
+    "E002.00",
+    "E002z00",
+    "E003.00",
+    "E004000",
+    "E004100",
+    "E004200",
+    "E004300",
+    "E004.00",
+    "E004.11",
+    "E004z00",
+    "E00..00",
+    "E00..11",
+    "E00..12",
+    "E00y.00",
+    "E00y.11",
+    "E00z.00",
+    "E041.00",
+    "Eu00000",
+    "Eu00011",
+    "Eu00012",
+    "Eu00013",
+    "Eu00100",
+    "Eu00111",
+    "Eu00112",
+    "Eu00113",
+    "Eu00200",
+    "Eu00.00",
+    "Eu00z00",
+    "Eu00z11",
+    "Eu01000",
+    "Eu01100",
+    "Eu01111",
+    "Eu01200",
+    "Eu01300",
+    "Eu01.00",
+    "Eu01.11",
+    "Eu01y00",
+    "Eu01z00",
+    "Eu02z00",
+    "Eu02z11",
+    "Eu02z12",
+    "Eu02z13",
+    "Eu02z14",
+    "Eu02z15",
+    "Eu02z16",
+    "F110000",
+    "F110100",
+    "F110.00",
+    "Fyu3000"
+   ]
+  },
+  {
+   "vocabulary_id": "ICPC2",
+   "source": "mapped with ICPC-2e v7.0 (WONCA; file by Norwegian Directorate of eHealth, not validated",
+   "concept_codes": [
+    "P70"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": [
+  {
+   "id": 864,
+   "name": "[P] Earliest event of Dementia",
+   "json": "https://raw.githubusercontent.com/OHDSI/PhenotypeLibrary/main/inst/cohorts/864.json",
+   "github": "https://github.com/OHDSI/PhenotypeLibrary/blob/main/inst/cohorts/864.json"
+  }
+ ]
+}

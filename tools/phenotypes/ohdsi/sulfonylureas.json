@@ -1,0 +1,49 @@
+{
+ "phenotype": "Sulfonylureas",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#sulfonylureas",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ATC",
+   "source": "library definition",
+   "concept_codes": [
+    "A10BB",
+    "A10BB01",
+    "A10BB09",
+    "A10BB12",
+    "A10BB07"
+   ]
+  },
+  {
+   "vocabulary_id": "RxNorm",
+   "source": "mapped from ATC with RxNav RxClass ATC class members (A10BB), not validated",
+   "concept_codes": [
+    "4815",
+    "2404",
+    "10635",
+    "102846",
+    "10633",
+    "2068",
+    "4821",
+    "25793",
+    "4816",
+    "25789",
+    "173"
+   ]
+  },
+  {
+   "vocabulary_id": "BNF (no OMOP vocabulary)",
+   "source": "mapped from ATC with NHSBSA BNF Code Information, not validated",
+   "concept_codes": [
+    "0601021A0 Glimepiride",
+    "0601021E0 Chlorpropamide",
+    "0601021H0 Glibenclamide",
+    "0601021M0 Gliclazide",
+    "0601021P0 Glipizide",
+    "0601021R0 Gliquidone",
+    "0601021X0 Tolbutamide"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": []
+}

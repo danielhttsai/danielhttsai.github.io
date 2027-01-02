@@ -1,0 +1,51 @@
+{
+ "phenotype": "Cervical cancer",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#cervical-cancer",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in NHIRD, Taiwan (Kao 2018)",
+   "concept_codes": [
+    "180.0",
+    "180.1",
+    "180.8",
+    "180.9"
+   ]
+  },
+  {
+   "vocabulary_id": "Read",
+   "source": "published list: CALIBER (HDR UK) Read v2 list(s) CPRD_pri_cervical, Kuan et al. 2019 chronological map, GitHub commit f4f614f (2024-06-28) [Read v2]",
+   "concept_codes": [
+    "B410000",
+    "B410100",
+    "B410.00",
+    "B410z00",
+    "B411.00",
+    "B412.00",
+    "B41..00",
+    "B41..11",
+    "B41y000",
+    "B41y100",
+    "B41y.00",
+    "B41yz00",
+    "B41z.00"
+   ]
+  },
+  {
+   "vocabulary_id": "ICPC2",
+   "source": "mapped with ICPC-2e v7.0 (WONCA; file by Norwegian Directorate of eHealth, not validated",
+   "concept_codes": [
+    "X75"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": [
+  {
+   "id": 493,
+   "name": "[P][R] Malignant tumor of cervix",
+   "json": "https://raw.githubusercontent.com/OHDSI/PhenotypeLibrary/main/inst/cohorts/493.json",
+   "github": "https://github.com/OHDSI/PhenotypeLibrary/blob/main/inst/cohorts/493.json"
+  }
+ ]
+}

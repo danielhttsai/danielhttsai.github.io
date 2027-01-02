@@ -1,0 +1,47 @@
+{
+ "phenotype": "Out-of-hospital cardiac arrest",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#out-of-hospital-cardiac-arrest",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD10CM",
+   "source": "validated in Ditmanson RD, Taiwan (Tsai 2022)",
+   "concept_codes": [
+    "I46.2",
+    "I46.8",
+    "I46.9",
+    "R99"
+   ]
+  },
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in Ditmanson RD, Taiwan (Tsai 2022)",
+   "concept_codes": [
+    "427.5",
+    "798.0",
+    "798.1",
+    "798.2",
+    "798.9",
+    "799.9"
+   ]
+  },
+  {
+   "vocabulary_id": "KCD7",
+   "source": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "concept_codes": [
+    "I46.2",
+    "I46.8",
+    "I46.9",
+    "R99"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": [
+  {
+   "id": 219,
+   "name": "[P] Sudden Cardiac arrest or cardiac death",
+   "json": "https://raw.githubusercontent.com/OHDSI/PhenotypeLibrary/main/inst/cohorts/219.json",
+   "github": "https://github.com/OHDSI/PhenotypeLibrary/blob/main/inst/cohorts/219.json"
+  }
+ ]
+}

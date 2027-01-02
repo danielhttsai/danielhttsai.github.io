@@ -1,0 +1,163 @@
+{
+ "phenotype": "Psoriasis",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#psoriasis",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD10CM",
+   "source": "validated in Hospital claims, Korea (Ham 2020)",
+   "concept_codes": [
+    "L40.0",
+    "L40.1",
+    "L40.2",
+    "L40.3",
+    "L40.4",
+    "L40.50",
+    "L40.51",
+    "L40.52",
+    "L40.53",
+    "L40.54",
+    "L40.59",
+    "L40.8",
+    "L40.9"
+   ]
+  },
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in Kaiser Permanente, USA (Asgari 2013)",
+   "concept_codes": [
+    "696.1"
+   ]
+  },
+  {
+   "vocabulary_id": "KCD7",
+   "source": "validated in Hospital claims, Korea (Ham 2020)",
+   "concept_codes": [
+    "L40.0",
+    "L40.1",
+    "L40.2",
+    "L40.3",
+    "L40.4",
+    "L40.50",
+    "L40.51",
+    "L40.52",
+    "L40.53",
+    "L40.54",
+    "L40.59",
+    "L40.8",
+    "L40.9"
+   ]
+  },
+  {
+   "vocabulary_id": "CTV3 (no OMOP vocabulary)",
+   "source": "published list: OpenCodelists: Psoriasis (OpenSAFELY), version 01091de1, updated 2023-11-16 [CTV3]",
+   "concept_codes": [
+    "M07y0",
+    "M143.",
+    "M16..",
+    "M161.",
+    "M1610",
+    "M1611",
+    "M1612",
+    "M1613",
+    "M1614",
+    "M1615",
+    "M1616",
+    "M1617",
+    "M1618",
+    "M1619",
+    "M161A",
+    "M161B",
+    "M161C",
+    "M161D",
+    "M161E",
+    "M161F",
+    "M161z",
+    "M16y.",
+    "M16z.",
+    "Myu30",
+    "X506Y",
+    "X506Z",
+    "X506a",
+    "X506b",
+    "X506c",
+    "X506d",
+    "X506e",
+    "X506f",
+    "X506g",
+    "X506i",
+    "X506k",
+    "X506l",
+    "X506m",
+    "X506o",
+    "X506p",
+    "X506q",
+    "X506r",
+    "X506s",
+    "X506t",
+    "X506u",
+    "X506v",
+    "XE1CQ",
+    "XaNXa",
+    "XaNXt",
+    "XaYOx"
+   ]
+  },
+  {
+   "vocabulary_id": "Read",
+   "source": "published list: CALIBER (HDR UK) Read v2 list(s) CPRD_psoriasis, Kuan et al. 2019 chronological map, GitHub commit f4f614f (2024-06-28) [Read v2]",
+   "concept_codes": [
+    "M160000",
+    "M160100",
+    "M160200",
+    "M160.00",
+    "M160.11",
+    "M160z00",
+    "M161000",
+    "M161100",
+    "M161200",
+    "M161300",
+    "M161400",
+    "M161500",
+    "M161600",
+    "M161700",
+    "M161800",
+    "M161900",
+    "M161A00",
+    "M161B00",
+    "M161C00",
+    "M161D00",
+    "M161E00",
+    "M161F00",
+    "M161F11",
+    "M161H00",
+    "M161J00",
+    "M161.00",
+    "M161z00",
+    "M166.00",
+    "M16..00",
+    "M16y000",
+    "M16y.00",
+    "M16z.00",
+    "Myu3000",
+    "N045200",
+    "Nyu1300"
+   ]
+  },
+  {
+   "vocabulary_id": "ICPC2",
+   "source": "mapped with ICPC-2e v7.0 (WONCA; file by Norwegian Directorate of eHealth, not validated",
+   "concept_codes": [
+    "S91"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": [
+  {
+   "id": 749,
+   "name": "[P] Plaque Psoriasis",
+   "json": "https://raw.githubusercontent.com/OHDSI/PhenotypeLibrary/main/inst/cohorts/749.json",
+   "github": "https://github.com/OHDSI/PhenotypeLibrary/blob/main/inst/cohorts/749.json"
+  }
+ ]
+}

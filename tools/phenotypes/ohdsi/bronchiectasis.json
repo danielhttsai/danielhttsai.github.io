@@ -1,0 +1,46 @@
+{
+ "phenotype": "Bronchiectasis",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#bronchiectasis",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD10CM",
+   "source": "validated in DPC, Japan (Awano 2023)",
+   "concept_codes": [
+    "J47.0",
+    "J47.1",
+    "J47.9"
+   ]
+  },
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in HK CDARS, Hong Kong (Kwok 2023)",
+   "concept_codes": [
+    "494.0",
+    "494.1"
+   ]
+  },
+  {
+   "vocabulary_id": "KCD7",
+   "source": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "concept_codes": [
+    "J47.0",
+    "J47.1",
+    "J47.9"
+   ]
+  },
+  {
+   "vocabulary_id": "Read",
+   "source": "published list: CALIBER (HDR UK) Read v2 list(s) CPRD_bronchiectasis, Kuan et al. 2019 chronological map, GitHub commit f4f614f (2024-06-28) [Read v2]",
+   "concept_codes": [
+    "A115.00",
+    "H340.00",
+    "H341.00",
+    "H34..00",
+    "H34z.00",
+    "P861.00"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": []
+}

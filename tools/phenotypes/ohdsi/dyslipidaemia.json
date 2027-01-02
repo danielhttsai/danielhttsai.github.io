@@ -1,0 +1,76 @@
+{
+ "phenotype": "Dyslipidaemia",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#dyslipidaemia",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD10CM",
+   "source": "validated in JMDC, Japan (Hara 2018)",
+   "concept_codes": [
+    "E78.00",
+    "E78.01",
+    "E78.1",
+    "E78.2",
+    "E78.3",
+    "E78.4",
+    "E78.5",
+    "E78.6",
+    "E78.70",
+    "E78.71",
+    "E78.72",
+    "E78.79",
+    "E78.81",
+    "E78.89",
+    "E78.9"
+   ]
+  },
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in NHIRD, Taiwan (Sung 2016)",
+   "concept_codes": [
+    "272.0",
+    "272.1",
+    "272.2",
+    "272.3",
+    "272.4",
+    "272.9"
+   ]
+  },
+  {
+   "vocabulary_id": "KCD7",
+   "source": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "concept_codes": [
+    "E78.00",
+    "E78.01",
+    "E78.1",
+    "E78.2",
+    "E78.3",
+    "E78.4",
+    "E78.5",
+    "E78.6",
+    "E78.70",
+    "E78.71",
+    "E78.72",
+    "E78.79",
+    "E78.81",
+    "E78.89",
+    "E78.9"
+   ]
+  },
+  {
+   "vocabulary_id": "ICPC2",
+   "source": "mapped with ICPC-2e v7.0 (WONCA; file by Norwegian Directorate of eHealth, not validated",
+   "concept_codes": [
+    "T93"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": [
+  {
+   "id": 1219,
+   "name": "[P] Hyperlipidemia",
+   "json": "https://raw.githubusercontent.com/OHDSI/PhenotypeLibrary/main/inst/cohorts/1219.json",
+   "github": "https://github.com/OHDSI/PhenotypeLibrary/blob/main/inst/cohorts/1219.json"
+  }
+ ]
+}

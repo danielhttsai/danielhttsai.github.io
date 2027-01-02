@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en" data-title-en="ACB Calculator — Daniel Tsai" data-desc-en="Anticholinergic burden calculator embedded on Daniel Tsai's site: scores total anticholinergic load across 6 scales and quantifies 30-day cardiovascular, pneumonia, and OHCA risk."> <head><meta charset="UTF-8"><!-- Inter, the site's typeface, with every weight from 400 to 900: without it the
+         browser falls back to a system font whose bold weights look thin. --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Anticholinergic burden calculator embedded on Daniel Tsai's site: scores total anticholinergic load across 6 scales and quantifies 30-day cardiovascular, pneumonia, and OHCA risk."><link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>ACB Calculator — Daniel Tsai</title><!-- The site is in English. Only a page with data-lang-switch (Posts) can show
+         Chinese; there the choice is applied before first paint so the page never
+         flashes the other language. Order: ?lang= in the URL, then the saved choice,
+         then the browser language on a first visit. The switch is on the Posts page. --><script>
+      (function () {
+        try {
+          var h = document.documentElement;
+          if (!h.hasAttribute("data-lang-switch")) return;
+          var q = new URLSearchParams(location.search).get("lang");
+          var saved = null;
+          try { saved = localStorage.getItem("lang"); } catch (e) {}
+          var l = q === "zh" || q === "en" ? q : saved;
+          if (l !== "zh" && l !== "en") l = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+          if (q === "zh" || q === "en") { try { localStorage.setItem("lang", l); } catch (e) {} }
+          if (l === "zh") {
+            h.lang = "zh-Hant";
+            if (h.dataset.titleZh) document.title = h.dataset.titleZh;
+          }
+        } catch (e) {}
+      })();
+    </script><link rel="canonical" href="https://danielhttsai.github.io/tools/acb-calculator/"><meta property="og:title" content="ACB Calculator — Daniel Tsai"><meta property="og:description" content="Anticholinergic burden calculator embedded on Daniel Tsai's site: scores total anticholinergic load across 6 scales and quantifies 30-day cardiovascular, pneumonia, and OHCA risk."><meta property="og:type" content="website"><meta property="og:url" content="https://danielhttsai.github.io/tools/acb-calculator/"><meta property="og:site_name" content="Daniel Tsai"><meta property="og:image" content="https://danielhttsai.github.io/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ACB Calculator — Daniel Tsai"><meta name="twitter:description" content="Anticholinergic burden calculator embedded on Daniel Tsai's site: scores total anticholinergic load across 6 scales and quantifies 30-day cardiovascular, pneumonia, and OHCA risk."><meta name="twitter:image" content="https://danielhttsai.github.io/og.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Daniel Tsai","url":"https://danielhttsai.github.io","email":"mailto:danielhttsai@gmail.com","jobTitle":"Postdoctoral Research Fellow, Pharmacoepidemiology","affiliation":{"@type":"Organization","name":"Population Health Data Center, National Cheng Kung University","url":"https://www.phdcenter.org.tw/"},"image":"https://danielhttsai.github.io/images/daniel-cartoon.png","sameAs":["https://orcid.org/0000-0003-2841-0338","https://scholar.google.com/citations?user=3IxiZOoAAAAJ","https://www.linkedin.com/in/daniel-hsiang-te-tsai/","https://www.phdcenter.org.tw/","https://www.aspensig.asia/"]}</script><link rel="sitemap" type="application/xml" href="/sitemap-index.xml"><script data-goatcounter="https://danieltsai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><link rel="stylesheet" href="/_astro/about.BU0wpct4.css"></head> <body class="text-slate-800 antialiased bg-white"> <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-brand-600 text-white px-3 py-2 rounded"><span class="l-en">Skip to content</span><span class="l-zh">跳到主要內容</span></a> <header class="site-chrome sticky top-0 z-40 bg-white/85 backdrop-blur border-b border-slate-200"> <nav class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4"> <a href="/" class="flex items-center gap-2 font-extrabold text-slate-900 tracking-tight"> <span aria-hidden="true" class="text-2xl leading-none font-extrabold tracking-tighter text-brand-700">dt<span class="text-accent-500">.</span></span> <span>Daniel Tsai</span> </a> <!-- Desktop nav --> <div class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-semibold"> <a href="/" class="px-3 py-2 rounded-lg transition text-slate-600 hover:text-brand-700 hover:bg-slate-50"> <span class="l-en">Home</span><span class="l-zh">首頁</span> </a><a href="/about" class="px-3 py-2 rounded-lg transition text-slate-600 hover:text-brand-700 hover:bg-slate-50"> <span class="l-en">About</span><span class="l-zh">關於我</span> </a><a href="/publications" class="px-3 py-2 rounded-lg transition text-slate-600 hover:text-brand-700 hover:bg-slate-50"> <span class="l-en">Publications</span><span class="l-zh">論文</span> </a><a href="/posts" class="px-3 py-2 rounded-lg transition text-slate-600 hover:text-brand-700 hover:bg-slate-50"> <span class="l-en">Posts</span><span class="l-zh">貼文</span> </a><a href="/talks" class="px-3 py-2 rounded-lg transition text-slate-600 hover:text-brand-700 hover:bg-slate-50"> <span class="l-en">Talks</span><span class="l-zh">演講</span> </a><a href="/tools" class="px-3 py-2 rounded-lg transition text-brand-700 bg-brand-50" aria-current="page"> <span class="l-en">RWE Tools</span><span class="l-zh">RWE 工具</span> </a><a href="/networks" class="px-3 py-2 rounded-lg transition text-slate-600 hover:text-brand-700 hover:bg-slate-50"> <span class="l-en">Networks</span><span class="l-zh">合作網絡</span> </a> </div> <!-- Mobile hamburger --> <button type="button" data-menu-btn aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-grid place-items-center w-10 h-10 -mr-2 rounded-lg text-slate-700 hover:bg-slate-100 transition"> <svg data-menu-open class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"></path></svg> <svg data-menu-close class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"></path></svg> </button> </nav> <!-- Mobile panel --> <div id="mobile-menu" data-menu-panel class="md:hidden hidden border-t border-slate-200 bg-white"> <div class="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex flex-col gap-1 text-sm font-semibold"> <a href="/" class="px-3 py-2.5 rounded-lg transition text-slate-700 hover:bg-slate-50"> <span class="l-en">Home</span><span class="l-zh">首頁</span> </a><a href="/about" class="px-3 py-2.5 rounded-lg transition text-slate-700 hover:bg-slate-50"> <span class="l-en">About</span><span class="l-zh">關於我</span> </a><a href="/publications" class="px-3 py-2.5 rounded-lg transition text-slate-700 hover:bg-slate-50"> <span class="l-en">Publications</span><span class="l-zh">論文</span> </a><a href="/posts" class="px-3 py-2.5 rounded-lg transition text-slate-700 hover:bg-slate-50"> <span class="l-en">Posts</span><span class="l-zh">貼文</span> </a><a href="/talks" class="px-3 py-2.5 rounded-lg transition text-slate-700 hover:bg-slate-50"> <span class="l-en">Talks</span><span class="l-zh">演講</span> </a><a href="/tools" class="px-3 py-2.5 rounded-lg transition text-brand-700 bg-brand-50" aria-current="page"> <span class="l-en">RWE Tools</span><span class="l-zh">RWE 工具</span> </a><a href="/networks" class="px-3 py-2.5 rounded-lg transition text-slate-700 hover:bg-slate-50"> <span class="l-en">Networks</span><span class="l-zh">合作網絡</span> </a> </div> </div> </header> <script>
+  // Language switch. Its buttons are on the Posts page only (the rest of the site
+  // is English). The head script in BaseLayout has already set <html lang> from
+  // the saved choice; this keeps the buttons in step and handles clicks. The
+  // buttons come later in the page than this script, so they are looked up when
+  // needed and clicks are caught on the document.
+  (function () {
+    var h = document.documentElement;
+    function current() { return h.lang === "zh-Hant" ? "zh" : "en"; }
+    function paint() {
+      var l = current();
+      document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === l)); });
+      var t = l === "zh" ? h.dataset.titleZh : h.dataset.titleEn;
+      if (t) document.title = t;
+      var d = l === "zh" ? h.dataset.descZh : h.dataset.descEn;
+      var m = document.querySelector('meta[name="description"]');
+      if (m && d) m.setAttribute("content", d);
+      // Attributes cannot be doubled up the way text can, so elements carry
+      // data-zh-<attr> / data-en-<attr> and get the right one written in.
+      document.querySelectorAll("[data-i18n-attr]").forEach(function (el) {
+        el.getAttribute("data-i18n-attr").split(",").forEach(function (a) {
+          var v = el.getAttribute("data-" + l + "-" + a);
+          if (v !== null) el.setAttribute(a, v);
+        });
+      });
+    }
+    window.setLang = function (l) {
+      h.lang = l === "zh" ? "zh-Hant" : "en";
+      try { localStorage.setItem("lang", l === "zh" ? "zh" : "en"); } catch (e) {}
+      paint();
+      document.dispatchEvent(new CustomEvent("langchange", { detail: current() }));
+    };
+    window.getLang = current;
+    document.addEventListener("click", function (ev) {
+      var b = ev.target.closest && ev.target.closest("[data-set-lang]");
+      if (b) window.setLang(b.getAttribute("data-set-lang"));
+    });
+    paint();
+    // This script runs while the header is being parsed, before the rest of
+    // the page exists, so translated attributes further down are set once the
+    // document is complete.
+    document.addEventListener("DOMContentLoaded", paint);
+  })();
+  (function () {
+    var btn = document.querySelector("[data-menu-btn]");
+    var panel = document.querySelector("[data-menu-panel]");
+    if (!btn || !panel) return;
+    var openI = btn.querySelector("[data-menu-open]");
+    var closeI = btn.querySelector("[data-menu-close]");
+    function setOpen(open) {
+      panel.classList.toggle("hidden", !open);
+      btn.setAttribute("aria-expanded", String(open));
+      // The label has to track the state, or a screen reader keeps offering
+      // "Open menu" on a menu that is already open.
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      if (openI) openI.classList.toggle("hidden", open);
+      if (closeI) closeI.classList.toggle("hidden", !open);
+    }
+    btn.addEventListener("click", function () {
+      setOpen(panel.classList.contains("hidden"));
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !panel.classList.contains("hidden")) {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+  })();
+</script> <main id="main" class="min-h-[60vh]">  <div class="border-b border-slate-200 bg-slate-50"> <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-3"> <a href="/tools" class="text-sm font-semibold text-brand-700 hover:underline">← RWE Tools</a> <div class="flex items-center gap-4"> <span class="text-sm font-semibold text-slate-700 hidden sm:inline">ACB Calculator</span> <a href="https://phd-center.github.io/acb-calculator/" target="_blank" rel="noopener" class="text-xs text-slate-500 hover:text-brand-700">Open full screen ↗</a> </div> </div> </div> <iframe src="https://phd-center.github.io/acb-calculator/" title="Anticholinergic Burden (ACB) Calculator" class="w-full border-0 block" style="height: calc(100dvh - 7rem);" loading="lazy" allow="camera; microphone; clipboard-write; clipboard-read" referrerpolicy="no-referrer-when-downgrade"></iframe>  </main> <footer class="site-chrome border-t border-slate-200 bg-slate-50"> <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6"> <div> <p class="font-extrabold text-slate-900">Daniel Tsai</p> <p class="text-sm text-slate-600 mt-1"> <span class="l-en"><a href="https://www.phdcenter.org.tw/" target="_blank" rel="noopener" class="hover:text-brand-700 hover:underline">Population Health Data Center</a>, National Cheng Kung University · Tainan, Taiwan</span> <span class="l-zh"><a href="https://www.phdcenter.org.tw/" target="_blank" rel="noopener" class="hover:text-brand-700 hover:underline">成大群體健康數據中心（PHDc）</a> · 台灣台南</span> </p> </div> <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold"> <li> <a href="mailto:danielhttsai@gmail.com" class="text-brand-700 hover:underline">Email</a> </li><li> <a href="https://scholar.google.com/citations?user=3IxiZOoAAAAJ" target="_blank" rel="noopener" class="text-brand-700 hover:underline">Google Scholar</a> </li><li> <a href="https://orcid.org/0000-0003-2841-0338" target="_blank" rel="noopener" class="text-brand-700 hover:underline">ORCID</a> </li><li> <a href="https://www.linkedin.com/in/daniel-hsiang-te-tsai/" target="_blank" rel="noopener" class="text-brand-700 hover:underline">LinkedIn</a> </li><li> <a href="https://www.phdcenter.org.tw/" target="_blank" rel="noopener" class="text-brand-700 hover:underline">PHDc</a> </li><li> <a href="https://www.aspensig.asia/" target="_blank" rel="noopener" class="text-brand-700 hover:underline">AsPEN</a> </li> </ul> </div> <div class="border-t border-slate-200"> <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-4 text-xs text-slate-500"> <span class="l-en">© 2027 Daniel Tsai. The protocol generator is adapted from the AsPEN protocol templates.</span> <span class="l-zh">© 2027 蔡相德 Daniel Tsai。Protocol Generator 改編自 AsPEN 研究計畫書範本。</span> </div> </div> </footer> </body></html>

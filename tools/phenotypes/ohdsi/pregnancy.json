@@ -1,0 +1,22 @@
+{
+ "phenotype": "Pregnancy",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#pregnancy",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICPC2",
+   "source": "mapped with ICPC-2e v7.0 (WONCA; file by Norwegian Directorate of eHealth, not validated",
+   "concept_codes": [
+    "W78"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": [
+  {
+   "id": 671,
+   "name": "[P][R] Pregnant",
+   "json": "https://raw.githubusercontent.com/OHDSI/PhenotypeLibrary/main/inst/cohorts/671.json",
+   "github": "https://github.com/OHDSI/PhenotypeLibrary/blob/main/inst/cohorts/671.json"
+  }
+ ]
+}

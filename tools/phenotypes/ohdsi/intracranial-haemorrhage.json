@@ -1,0 +1,129 @@
+{
+ "phenotype": "Intracranial haemorrhage",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#intracranial-haemorrhage",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD10CM",
+   "source": "validated in NHI claims (hospital), Taiwan (Hsieh 2021)",
+   "concept_codes": [
+    "I60.00",
+    "I60.01",
+    "I60.02",
+    "I60.10",
+    "I60.11",
+    "I60.12",
+    "I60.2",
+    "I60.30",
+    "I60.31",
+    "I60.32",
+    "I60.4",
+    "I60.50",
+    "I60.51",
+    "I60.52",
+    "I60.6",
+    "I60.7",
+    "I60.8",
+    "I60.9",
+    "I61.0",
+    "I61.1",
+    "I61.2",
+    "I61.3",
+    "I61.4",
+    "I61.5",
+    "I61.6",
+    "I61.8",
+    "I61.9"
+   ]
+  },
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in Medicare, USA (Kumamaru 2014)",
+   "concept_codes": [
+    "430",
+    "431"
+   ]
+  },
+  {
+   "vocabulary_id": "KCD7",
+   "source": "validated in Hospital claims, Korea (Park 2016)",
+   "concept_codes": [
+    "I61.0",
+    "I61.1",
+    "I61.2",
+    "I61.3",
+    "I61.4",
+    "I61.5",
+    "I61.6",
+    "I61.8",
+    "I61.9",
+    "I62.00",
+    "I62.01",
+    "I62.02",
+    "I62.03",
+    "I62.1",
+    "I62.9"
+   ]
+  },
+  {
+   "vocabulary_id": "Read",
+   "source": "published list: CALIBER (HDR UK) Read v2 list(s) CPRD_Intracereb_haem + CPRD_Subarach, Kuan et al. 2019 chronological map, GitHub commit f4f614f (2024-06-28) [Read v2]",
+   "concept_codes": [
+    "7004300.0",
+    "G610.00",
+    "G611.00",
+    "G612.00",
+    "G613.00",
+    "G614.00",
+    "G615.00",
+    "G616.00",
+    "G617.00",
+    "G618.00",
+    "G619.00",
+    "G61..00",
+    "G61..11",
+    "G61..12",
+    "G61X000",
+    "G61X100",
+    "G61X.00",
+    "G61z.00",
+    "Gyu6200",
+    "Gyu6F00",
+    "G600.00",
+    "G601.00",
+    "G602.00",
+    "G603.00",
+    "G604.00",
+    "G605.00",
+    "G606.00",
+    "G60..00",
+    "G60X.00",
+    "G60z.00",
+    "Gyu6000",
+    "Gyu6100",
+    "Gyu6E00"
+   ]
+  },
+  {
+   "vocabulary_id": "ICPC2",
+   "source": "mapped with ICPC-2e v7.0 (WONCA; file by Norwegian Directorate of eHealth, not validated",
+   "concept_codes": [
+    "K90"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": [
+  {
+   "id": 935,
+   "name": "[P] Hemorrhagic stroke2",
+   "json": "https://raw.githubusercontent.com/OHDSI/PhenotypeLibrary/main/inst/cohorts/935.json",
+   "github": "https://github.com/OHDSI/PhenotypeLibrary/blob/main/inst/cohorts/935.json"
+  },
+  {
+   "id": 74,
+   "name": "[P] Hemorrhagic stroke (intracerebral bleeding) with inpatient admission",
+   "json": "https://raw.githubusercontent.com/OHDSI/PhenotypeLibrary/main/inst/cohorts/74.json",
+   "github": "https://github.com/OHDSI/PhenotypeLibrary/blob/main/inst/cohorts/74.json"
+  }
+ ]
+}

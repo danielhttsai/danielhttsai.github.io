@@ -1,0 +1,74 @@
+{
+ "phenotype": "Anaphylaxis",
+ "source": "https://danielhttsai.github.io/tools/phenotypes#anaphylaxis",
+ "note": "Source codes per vocabulary for ATLAS 'import source codes'; map them to standard concepts with your Athena vocabulary. Codes come from validation studies, published lists or official maps, as labelled.",
+ "concept_sets": [
+  {
+   "vocabulary_id": "ICD10CM",
+   "source": "validated in CGRD, Taiwan (Chang 2023)",
+   "concept_codes": [
+    "T78.00XA",
+    "T78.01XA",
+    "T78.02XA",
+    "T78.03XA",
+    "T78.04XA",
+    "T78.05XA",
+    "T78.06XA",
+    "T78.07XA",
+    "T78.08XA",
+    "T78.09XA",
+    "T78.2XXA",
+    "T80.51XA",
+    "T80.52XA",
+    "T80.59XA",
+    "T88.6XXA"
+   ]
+  },
+  {
+   "vocabulary_id": "ICD9CM",
+   "source": "validated in Sentinel, USA (Walsh 2013)",
+   "concept_codes": [
+    "995.0",
+    "999.41",
+    "999.42",
+    "999.49"
+   ]
+  },
+  {
+   "vocabulary_id": "KCD7",
+   "source": "ICD-10 codes; KCD adds Korean subdivisions, so match by prefix",
+   "concept_codes": [
+    "T78.00XA",
+    "T78.01XA",
+    "T78.02XA",
+    "T78.03XA",
+    "T78.04XA",
+    "T78.05XA",
+    "T78.06XA",
+    "T78.07XA",
+    "T78.08XA",
+    "T78.09XA",
+    "T78.2XXA",
+    "T80.51XA",
+    "T80.52XA",
+    "T80.59XA",
+    "T88.6XXA"
+   ]
+  },
+  {
+   "vocabulary_id": "ICPC2",
+   "source": "mapped with ICPC-2e v7.0 (WONCA; file by Norwegian Directorate of eHealth, not validated",
+   "concept_codes": [
+    "A92"
+   ]
+  }
+ ],
+ "ohdsi_phenotype_library": [
+  {
+   "id": 259,
+   "name": "[P] Anaphylaxis all cause",
+   "json": "https://raw.githubusercontent.com/OHDSI/PhenotypeLibrary/main/inst/cohorts/259.json",
+   "github": "https://github.com/OHDSI/PhenotypeLibrary/blob/main/inst/cohorts/259.json"
+  }
+ ]
+}
